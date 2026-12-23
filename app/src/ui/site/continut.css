@@ -1,0 +1,106 @@
+/* Întrebări, blog și tabelele din articole. Tot restul vine din site.css și globals.css. */
+
+/* Cât se încarcă fonturile, o rezervă de aceeași lățime, ca pagina să nu sară. Măsurată față de Arial. */
+@font-face { font-family: 'Brush rezerva'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); size-adjust: 80.5%; ascent-override: 119.3%; descent-override: 37.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Hand rezerva'; src: local('Arial Bold'), local('Arial'), local('Roboto'), local('Liberation Sans'); size-adjust: 108.5%; ascent-override: 94%; descent-override: 29.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Text rezerva'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); size-adjust: 104.1%; ascent-override: 93.2%; descent-override: 28.8%; line-gap-override: 0%; }
+.landing { --brush: 'Caveat Brush', 'Brush rezerva', cursive; --hand: 'Shantell Sans Variable', 'Hand rezerva', cursive; --text: 'Onest Variable', 'Text rezerva', system-ui, sans-serif; font-family: var(--text); }
+
+/* întrebări */
+.faq { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 56px; align-items: start; }
+.faq-nav { position: sticky; top: 24px; display: grid; gap: 16px; }
+.faq-nav label span { display: block; margin-bottom: 6px; font: 600 16px var(--hand); color: var(--soft); }
+.faq-nav input { width: 100%; min-height: 48px; padding: 8px 14px; border: 2.4px solid var(--ink); border-radius: 14px 11px 15px 10px / 11px 15px 10px 14px; background: var(--sheet); font: 500 16px var(--text); color: var(--ink); }
+.faq-nav ul { display: grid; gap: 4px; }
+.faq-nav a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-weight: 500; }
+.faq-nav a:hover { background: #edf3fa; }
+.faq-nav small { font: 600 15px var(--hand); color: var(--soft); }
+.faq section + section { margin-top: 48px; }
+.faq section h2 { margin-bottom: 18px; scroll-margin-top: 24px; }
+.faq details { margin-top: 10px; border: 2px solid #d9d2c0; border-radius: 16px 12px 18px 11px / 12px 17px 11px 16px; background: var(--sheet); scroll-margin-top: 24px; }
+.faq details[open] { border-color: var(--ink); }
+.faq summary { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 18px; list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; margin-left: auto; font: 400 34px/1 var(--brush); color: var(--link); }
+.faq details[open] summary::after { content: '−'; }
+.faq summary h3 { margin: 0; font: 650 18px/1.35 var(--text); }
+.faq details p { padding: 0 18px 16px; font-size: 17px; }
+.faq details a, .faq .aside a { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
+.faq .aside { margin-top: 40px; }
+.faq .none:not(:empty) { margin-top: 20px; font-weight: 600; }
+.faq [hidden] { display: none; }
+
+/* blog */
+.posts { display: block; }
+.topics ul { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.topics a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2.2px solid var(--ink); border-radius: 40px 12px 36px 12px / 12px 36px 12px 40px; background: var(--sheet); font: 600 17px var(--hand); }
+.topics a:hover { background: #ffe9ab; }
+.posts section { margin-top: 56px; }
+.posts section > h2 { scroll-margin-top: 24px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 26px; }
+.cards li { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; border: 2.4px solid var(--ink); border-radius: 18px 14px 20px 13px / 14px 19px 13px 18px; background: var(--sheet); }
+.cards li:hover { box-shadow: 0 14px 30px #6b5a3426; }
+.cards h3 { font: 400 27px/1.1 var(--brush); text-wrap: balance; }
+/* Tot cartonașul e legătura, dar ancora rămâne titlul. */
+.cards h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.cards h3 a:focus-visible { outline: none; }
+.cards li:focus-within { outline: 3px solid var(--link); outline-offset: 3px; }
+.cards p { font-size: 16.5px; }
+.cards time { margin-top: auto; color: var(--soft); font-size: 15px; }
+
+/* tabele în articole */
+.facts { width: 100%; margin-top: 22px; border-collapse: collapse; text-align: left; font-size: 16.5px; line-height: 1.45; }
+.facts :is(th, td) { padding: 11px 14px 11px 0; border-bottom: 1.5px solid #d9d2c0; vertical-align: top; }
+.facts thead th { border-color: var(--ink); font: 600 16px var(--hand); color: var(--soft); }
+
+@media (max-width: 1000px) {
+  .faq { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .faq-nav { position: static; }
+  .faq-nav ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .faq-nav a { gap: 8px; border: 2px solid #d9d2c0; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .cards svg { max-width: 240px; margin-inline: auto; display: block; }
+  .facts :is(tbody, tr, th, td) { display: block; }
+  .facts thead { position: absolute; clip-path: inset(50%); }
+  .facts tr { padding: 12px 0; border-bottom: 1.5px solid #d9d2c0; }
+  .facts :is(th, td) { padding: 2px 0; border: 0; }
+  .facts td::before { content: attr(data-label) ': '; font-weight: 650; }
+}
+@media (max-width: 360px) { .posts section > h2 > .under { white-space: normal; } }
+
+/* Paginile de sub prima pagină: aceleași butoane și aceleași panouri ca acolo. `.inner` le ține departe de aplicație. */
+.inner main :is(h1, h2, h3) { text-wrap: balance; }
+.inner .hero > div > .doors { gap: 14px 16px; }
+.inner .hero > div > .doors .btn.ink { min-height: 60px; padding: 0 30px; font-size: 19px; }
+.inner .hero > div > .doors .enter { min-height: 60px; padding: 0 28px; border-radius: 13px 16px 12px 15px / 16px 12px 15px 13px; background: var(--sheet); font-weight: 600; text-decoration: none; }
+.inner .hero > div > .doors .enter:hover { background: var(--pick); }
+.inner .last .doors .btn { min-height: 50px; }
+@media (max-width: 1000px) { .inner main .toc a { display: flex; align-items: center; min-height: 44px; padding-block: 4px; } }
+
+/* comparația: coloana noastră ca un panou, iar pe telefon fiecare rând e o fișă */
+.inner main .versus :is(td, th):nth-child(2) { background: #e4f1ff; }
+.inner main .versus thead th:nth-child(2) { border-radius: 22px 22px 0 0; }
+@media (max-width: 1000px) {
+  .inner main .versus tr { margin-top: 14px; padding: 18px 20px 20px; border: 0; border-radius: 26px 22px 28px 20px / 22px 28px 20px 26px; background: #fff; box-shadow: 0 1px 0 #6b5a3424, 0 8px 18px #6b5a3412; }
+}
+
+/* contact: câte un panou pentru fiecare motiv de a scrie, cu pasul lui */
+.inner main .p-doors { max-width: 1160px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.inner main .p-doors > * { max-width: none; }
+.inner main .p-doors > section { display: flex; flex-direction: column; align-items: flex-start; padding: 32px 34px 34px; border-radius: 44px 36px 48px 38px / 38px 48px 36px 44px; background: #c4e0ff; }
+.inner main .p-doors > section:nth-of-type(2) { background: #ffe39a; } .inner main .p-doors > section:nth-of-type(3) { background: #ffd9c9; } .inner main .p-doors > section:nth-of-type(4) { background: #cdeed9; }
+.inner main .p-doors h2 { margin: 0; } .inner main .p-doors code { background: #ffffff8c; white-space: nowrap; }
+.inner main .p-doors .next-step { margin-top: auto; padding-top: 22px; } .inner main .p-doors .next-step .btn { color: #fff; text-decoration: none; white-space: normal; text-align: center; }
+.inner main .p-doors > p { grid-column: 1 / -1; margin-top: 4px; }
+@media (max-width: 760px) { .inner main .p-doors { grid-template-columns: minmax(0, 1fr); gap: 14px; } .inner main .p-doors > section { padding: 24px 22px 26px; border-radius: 32px 26px 34px 28px / 28px 34px 26px 32px; } }
+
+/* întrebările: aceleași colțuri ca fișele */
+.inner main .faq details { border-color: transparent; border-radius: 24px 20px 26px 22px / 22px 26px 20px 24px; background: #fff; box-shadow: 0 1px 0 #6b5a3424, 0 8px 18px #6b5a3412; }
+.inner main .faq details[open] { border-color: var(--ink); }
+
+/* captura care se deschide mare */
+.inner main .shot a { display: block; cursor: zoom-in; border-radius: 14px; }
+.inner main .feature .ticks + p { margin-top: 18px; }

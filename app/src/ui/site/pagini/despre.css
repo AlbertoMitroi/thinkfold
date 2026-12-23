@@ -1,0 +1,9 @@
+/* Pagina „Despre”. */
+.facts { padding-block: 30px 40px; } .facts ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .facts li { padding: 28px 30px; border-radius: 34px 28px 36px 30px / 30px 36px 28px 34px; background: #c4e0ff; } .facts li:nth-child(2) { background: #ffe39a; } .facts li:nth-child(3) { background: #cdeed9; } .facts b { display: block; font: 400 40px/1.05 var(--brush); } .facts span { font-size: 16.5px; } .facts a { text-decoration: underline; text-underline-offset: 4px; }
+.facts .shot { max-width: 900px; margin: 46px auto 0; text-align: center; }
+.lists > div:first-child .ticks { gap: 10px; } .lists .ticks li, .lists .crosses li { font-size: 16.5px; }
+/* ce există și ce nu: două panouri față în față */
+.lists > div { padding: 32px 34px 36px; border-radius: 44px 36px 48px 38px / 38px 48px 36px 44px; background: #cdeed9; } .lists > div + div { background: #ffd9c9; } .lists { gap: 20px; }
+.lists .mark { font-size: clamp(34px, 4vw, 48px); }
+@media (max-width: 620px) { .lists { padding-inline: 16px; } .lists > div { padding: 26px 22px 28px; } .lists { gap: 14px; } }
+@media (max-width: 700px) { .facts ul { grid-template-columns: minmax(0, 1fr); gap: 16px; } }

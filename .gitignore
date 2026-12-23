@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.next-pachet/
+next-env.d.ts
+*.tsbuildinfo
+**/public/excalidraw/
+.env*.local
+.next-proba/
+.DS_Store
+*.log
+.claude/worktrees/
+out/
+.wrangler/
+dist/
+pachet/
+# Clipurile de prezentare rămân pe calculator: au biblioteci cu altă licență.
+/videos/

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd .. && pnpm install --frozen-lockfile",
+  "buildCommand": "cd .. && pnpm build:site",
+  "outputDirectory": "out",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {"source": "/", "has": [{"type": "cookie", "key": "limba", "value": "ro"}], "destination": "/ro", "permanent": false},
+    {"source": "/", "missing": [{"type": "cookie", "key": "limba"}], "has": [{"type": "header", "key": "x-vercel-ip-country", "value": "(RO|MD)"}], "destination": "/ro", "permanent": false},
+    {"source": "/", "missing": [{"type": "cookie", "key": "limba"}], "has": [{"type": "header", "key": "accept-language", "value": "ro.*"}], "destination": "/ro", "permanent": false}
+  ],
+  "rewrites": [
+    {"source": "/demo/((?!assets/).*)", "destination": "/demo"},
+    {"source": "/ro/demo/(.*)", "destination": "/ro/demo"}
+  ],
+  "headers": [
+    {
+      "source": "/((?!(?:ro/)?demo(?:/|$)).*)",
+      "headers": [
+        {"key": "X-Frame-Options", "value": "DENY"},
+        {"key": "X-Content-Type-Options", "value": "nosniff"},
+        {"key": "Referrer-Policy", "value": "same-origin"},
+        {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"},
+        {"key": "Cross-Origin-Opener-Policy", "value": "same-origin"},
+        {"key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}
+      ]
+    },
+    {
+      "source": "/((?:ro/)?demo(?:/.*)?)",
+      "headers": [
+        {"key": "X-Frame-Options", "value": "SAMEORIGIN"},
+        {"key": "X-Content-Type-Options", "value": "nosniff"},
+        {"key": "Referrer-Policy", "value": "same-origin"},
+        {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"},
+        {"key": "Cross-Origin-Opener-Policy", "value": "same-origin"},
+        {"key": "X-Robots-Tag", "value": "noindex"},
+        {"key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"}
+      ]
+    },
+    { "source": "/((?!og/|icon-512\\.png$).*)", "headers": [{"key": "Cross-Origin-Resource-Policy", "value": "same-origin"}] },
+    { "source": "/(og/.*|icon-512\\.png)", "headers": [{"key": "Cross-Origin-Resource-Policy", "value": "cross-origin"}] },
+    { "source": "/excalidraw/fonts/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}] },
+    { "source": "/demo/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}] },
+    { "source": "/_next/static/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}] },
+    { "source": "/(capturi|og|logo)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000"}] },
+    { "source": "/([^/]+)\\.(webp|png|svg)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000"}] },
+    { "source": "(/ro)?/blog/rss.xml", "headers": [{"key": "Content-Type", "value": "application/rss+xml; charset=utf-8"}] },
+    { "source": "(/ro)?/(install\\.md|llms\\.txt|llms-full\\.txt)", "headers": [{"key": "Content-Type", "value": "text/plain; charset=utf-8"}] }
+  ]
+}

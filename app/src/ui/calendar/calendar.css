@@ -1,0 +1,134 @@
+/* Calendarul: un bloc de foi. Culorile vin din `globals.css`; aici doar hârtia și îndoitura. */
+.page > .cal { max-width: 620px; margin-inline: auto; }
+.cal-tools { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 16px; }
+
+.cal-pad {
+  --page: var(--card);
+  --curl-tip: #f3f1ec; --curl-back: #fcfbf8; --curl-crease: #e6e3dc; --curl-shine: #fff; --curl-side: #efede7; --curl-edge: #d4d0c7;
+  --curl-cast: rgb(20 36 58 / .17); --curl-none: rgb(20 36 58 / 0); --curl-drop: rgb(20 36 58 / .2);
+  position: relative; margin-bottom: 44px; border: 1px solid var(--edge); border-radius: 30px; background: var(--page);
+  /* limba și foaia care cade pot ieși din bloc fără să dea pagină lată pe telefon */
+  contain: layout;
+  /* marginile foilor de dedesubt, apoi umbra moale */
+  box-shadow: 0 13px 0 -7px var(--page), 0 14px 0 -7px var(--line), 0 24px 0 -13px var(--page), 0 25px 0 -13px var(--line), 0 34px 54px -22px var(--shade), 0 2px 14px -6px var(--shade);
+}
+[data-theme=dark] .cal-pad {
+  --curl-tip: #2b3b52; --curl-back: #33465f; --curl-crease: #25354c; --curl-shine: #465a76; --curl-side: #30435b; --curl-edge: #1e2c3f;
+  --curl-cast: rgb(0 0 0 / .45); --curl-none: rgb(0 0 0 / 0); --curl-drop: rgb(0 0 0 / .55);
+}
+.cal-stub { position: relative; height: 24px; }
+.cal-stub::after { content: ''; position: absolute; inset: auto 28px 0; border-bottom: 2.5px dotted color-mix(in srgb, var(--ink) 20%, transparent); }
+.cal-leaves { position: relative; height: 540px; }
+.cal-leaf { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 14px 18px 18px; border-radius: 0 0 30px 30px; background: var(--page); -webkit-user-select: none; user-select: none; }
+.cal-shade, .cal-curl, .cal-ghost { position: absolute; inset: 0; pointer-events: none; }
+.cal-flap { position: absolute; inset: -30%; }
+/* foaia ruptă: marginea de sus zimțată, restul lăsat liber pentru îndoitură */
+.cal-ghost.ripped { clip-path: polygon(-60% 7px, 0 7px, 4% 1px, 9% 8px, 15% 2px, 20% 9px, 27% 1px, 33% 7px, 38% 2px, 45% 9px, 51% 1px, 58% 7px, 64% 2px, 70% 9px, 76% 1px, 82% 8px, 88% 2px, 94% 7px, 100% 2px, 160% 2px, 160% 240%, -60% 240%); }
+.cal-corner { position: absolute; right: 0; bottom: 0; z-index: 2; width: 68px; height: 68px; border-radius: 30px 0; touch-action: none; cursor: grab; }
+.cal-corner:active { cursor: grabbing; }
+
+.cal-title { display: flex; align-items: center; gap: 4px; padding: 0 0 16px 12px; }
+.cal-month { flex: 1; min-width: 0; font: 600 32px/1.15 var(--text); letter-spacing: -.022em; }
+.cal-month span { font-weight: 400; color: var(--hint); }
+.cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-week b { padding-bottom: 6px; text-align: center; font-size: 14.5px; font-weight: 500; color: var(--hint); }
+.cal-grid { flex: 1; min-height: 0; grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); }
+.cal-cell { position: relative; min-width: 0; min-height: 0; }
+.cal-cell > a { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 16px; -webkit-tap-highlight-color: transparent; }
+.cal-cell > a:hover { background: var(--hover); }
+.cal-cell.is-out > a { opacity: .34; }
+.cal .num { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font-size: 18px; font-variant-numeric: tabular-nums; }
+/* o zi cu notiță: cercul mov, ca până acum; azi: cercul plin */
+.cal-cell.has .num { background: var(--day); font-weight: 650; }
+.cal-cell.is-today .num { background: var(--ink); color: var(--card); font-weight: 650; }
+.cal-plus { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--calm); opacity: 0; transition: opacity .12s; }
+.cal-cell:hover .cal-plus { opacity: 1; }
+@media (hover: none) { .cal-plus { display: none; } }
+
+.tile { display: grid; place-items: center; flex: none; width: 46px; height: 46px; overflow: hidden; border-radius: 13px; background: #fff; box-shadow: 0 0 0 1px var(--edge), 0 5px 11px -4px var(--shade); }
+.tile svg { width: 60%; height: 60%; }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile img.cal-logo { width: 86%; height: 62%; object-fit: contain; }
+.tile.paper { background: #fbf4e2; color: #14243a; font: 400 25px/1 var(--brush); }
+.stack { position: relative; display: block; width: 46px; height: 46px; }
+.stack > .tile { position: absolute; inset: 0; }
+.stack.two > .tile:first-child { translate: 9px -6px; rotate: 10deg !important; }
+.cal-cell.is-today .stack > .tile:last-of-type { box-shadow: 0 0 0 2.5px var(--ink); }
+.cal-more { position: absolute; top: -8px; left: -9px; padding: 0 5px; border: 1px solid var(--edge); border-radius: 99px; background: var(--card); font: 700 11.5px/1.5 var(--text); }
+.pill { position: absolute; right: -11px; bottom: -8px; display: flex; align-items: center; justify-content: center; gap: 3px; min-width: 24px; padding: 1px 7px; border: 1px solid var(--edge); border-radius: 99px; background: var(--card); box-shadow: 0 2px 7px -1px var(--shade); font: 600 12.5px/1.45 var(--text); font-variant-numeric: tabular-nums; }
+.pill.paid svg { color: #1c7a4a; }
+[data-theme=dark] .pill.paid svg { color: #6fd49c; }
+.cal-cell.has .pill { background: var(--day); }
+.cal-cell.is-today .pill { background: var(--ink); color: var(--card); }
+.cal-cell.is-today .pill.paid svg { color: inherit; }
+.cal-cell .pill.late { border-color: transparent; background: var(--red); color: var(--card); }
+
+.cal section { margin-top: 36px; }
+.cal h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font: 400 27px/1.2 var(--brush); }
+.due li { display: flex; align-items: center; gap: 13px; padding: 10px 2px; border-bottom: 1.5px solid var(--edge); }
+.due .tile { width: 38px; height: 38px; border-radius: 11px; }
+.due .tile.paper { font-size: 21px; }
+.due li > a { display: grid; flex: 1; min-width: 0; line-height: 1.35; }
+.due b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.due small { color: var(--soft); font-size: 13.5px; }
+.due em, .entry-strip em { color: var(--red); font-style: normal; font-weight: 600; }
+.due .sum { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.cal-tick { display: flex; align-items: center; gap: 7px; min-width: 24px; min-height: 40px; color: var(--soft); font-size: 14px; cursor: pointer; }
+.cal-tick input { width: 21px; height: 21px; accent-color: #1c7a4a; }
+.totals { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+.totals > div { flex: 1 1 180px; padding: 13px 18px; border: 1.5px solid var(--edge); border-radius: 16px 13px 17px 14px; }
+.totals dt { color: var(--soft); font-size: 13.5px; }
+.totals dd { margin: 2px 0 0; font-size: 21px; font-weight: 650; }
+.broken li { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 2px; }
+.broken a { font-weight: 600; text-decoration: underline; }
+.add-entry { display: flex; align-items: center; gap: 7px; min-height: 40px; margin-top: 10px; padding: 0 13px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--soft); font-size: 14.5px; font-weight: 500; }
+.add-entry:hover { background: var(--hover); color: var(--ink); }
+.cal > .add-entry { margin: 32px auto 0; }
+.cal > .hint { margin-top: 8px; }
+.cal > section .rows { margin: 0; }
+
+.day-entries { margin: 18px 0 14px; }
+.day-entries h2 { margin-top: 6px; font: 400 23px/1.2 var(--brush); }
+.entry-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 18px 0; padding: 14px 16px; border: 1.5px solid var(--edge); border-radius: 16px 13px 17px 14px; }
+.entry-strip > div { display: grid; flex: 1 1 200px; min-width: 0; }
+.entry-strip small { color: var(--soft); font-size: 14px; }
+.entry-strip small a { text-decoration: underline; }
+
+/* formularul */
+.entry-form { display: flex; flex-direction: column; max-height: 82vh; }
+.entry-name { display: flex; align-items: center; gap: 14px; padding: 18px 22px 12px; border-bottom: 1.5px solid var(--line); }
+.entry-name input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font-size: 22px; }
+.entry-body { display: grid; gap: 15px; min-height: 0; padding: 16px 22px 18px; overflow-y: auto; }
+.entry-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.entry-form legend { margin-bottom: 6px; padding: 0; color: var(--soft); font-size: 13.5px; }
+.layer .entry-body .options { padding: 0; }
+.entry-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.entry-row label { display: grid; flex: 1 1 150px; gap: 4px; min-width: 0; color: var(--soft); font-size: 13.5px; }
+.entry-row label.short { flex: 0 1 130px; }
+.entry-row .field { width: 100%; color: var(--ink); font-size: 16px; }
+.entry-form summary { padding: 4px 0; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.entry-form details > * + * { margin-top: 10px; }
+.entry-logos > button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; margin-right: 8px; padding: 0 13px; border: 1.5px solid var(--line); border-radius: 11px; font-size: 14.5px; font-weight: 500; }
+.entry-logos > button[aria-pressed=true] { border-color: var(--link); background: var(--pick); }
+.entry-logos > div { display: flex; flex-wrap: wrap; gap: 5px; max-height: 158px; margin-top: 10px; padding: 3px; overflow-y: auto; }
+.entry-logos > div button { padding: 3px; border: 2px solid transparent; border-radius: 13px; }
+.entry-logos > div button[aria-pressed=true] { border-color: var(--link); }
+.entry-logos .tile { width: 34px; height: 34px; border-radius: 9px; rotate: 0deg !important; }
+.entry-form footer { flex-wrap: wrap; padding-left: 22px; }
+.entry-form .grow { flex: 1; }
+.entry-open { font-size: 14.5px; text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .cal-leaves { height: 446px; }
+  .cal-leaf { padding: 10px 6px 14px; }
+  .cal-title { padding-bottom: 12px; }
+  .cal-month { font-size: 25px; }
+  .cal-week b { font-size: 12.5px; }
+  .cal .num { width: 34px; height: 34px; font-size: 16px; }
+  .cal-grid .stack, .cal-grid .stack > .tile { width: 36px; height: 36px; }
+  .cal-grid .tile { border-radius: 10px; }
+  .cal-grid .tile.paper { font-size: 20px; }
+  .cal-grid .pill { right: -7px; min-width: 20px; padding: 0 5px; font-size: 11px; }
+  .due .cal-tick span { display: none; }
+  .due li { gap: 9px; }
+}

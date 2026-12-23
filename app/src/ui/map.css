@@ -1,0 +1,34 @@
+/* Harta: ce stă peste pânză. Restul stilului e în globals.css. */
+.tf-map { overflow: hidden; }
+.tf-map canvas:focus-visible { outline-offset: -4px; border-radius: 10px; }
+.tf-map .map-head { z-index: 1; right: 28px; flex-wrap: wrap; gap: 10px 20px; pointer-events: none; }
+.tf-map .map-head > * { pointer-events: auto; }
+.tf-map .map-head .mark { text-shadow: 0 0 6px var(--sheet), 0 0 14px var(--sheet), 0 0 20px var(--sheet); }
+.map-find { display: flex; align-items: center; gap: 6px; }
+.map-find .field { width: 250px; }
+.map-hits { display: flex; align-items: center; gap: 2px; padding: 3px 4px 3px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; white-space: nowrap; }
+.map-hits button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; }
+.map-hits button:hover { background: var(--hover); }
+.map-shown { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 7px 12px; border-radius: 12px; background: color-mix(in srgb, var(--sheet) 85%, transparent); }
+.map-way { display: flex; flex-wrap: wrap; align-items: center; order: 9; padding: 2px 6px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14.5px; }
+.map-way span { display: flex; align-items: center; min-width: 0; }
+.map-way i { color: var(--hint); font-style: normal; padding: 0 2px; }
+.map-way button { min-height: 30px; padding: 0 7px; border-radius: 8px; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-way button:hover { background: var(--hover); }
+.map-way button[aria-current] { font-weight: 650; }
+.map-head::after { content: ''; order: 8; flex-basis: 100%; margin-top: -10px; }
+.tf-map .legend { flex-wrap: wrap; padding: 4px 10px; border-radius: 10px; background: color-mix(in srgb, var(--sheet) 85%, transparent); left: 18px; bottom: 18px; margin: 0; }
+.map-wait { position: absolute; inset: 50% 0 auto; text-align: center; color: var(--soft); pointer-events: none; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Lista de ținuturi e pentru tastatură și cititoare de ecran: apare doar cât ai focusul pe ea. */
+.map-lands { position: absolute; right: 22px; bottom: 74px; display: grid; justify-items: end; gap: 4px; max-height: 40%; overflow: auto; }
+.map-lands:not(:focus-within) { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.map-lands button { padding: 5px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); }
+@media (max-width: 760px) {
+  .tf-map .map-head { left: 12px; right: 12px; top: 12px; gap: 8px 12px; }
+  .tf-map .map-head .mark { font-size: 32px; }
+  .map-find { flex: 1; min-width: 0; flex-wrap: wrap; }
+  .map-find .field { flex: 1 1 140px; width: auto; }
+  .tf-map .legend { left: 12px; right: 12px; bottom: 72px; width: fit-content; font-size: 13px; }
+  .tf-map .zoom { bottom: 14px; }
+}

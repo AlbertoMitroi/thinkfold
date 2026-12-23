@@ -1,0 +1,11 @@
+.export { padding: 20px 14px 0; max-height: 74vh; overflow-y: auto; }
+.export h2 { padding: 0 12px; font-size: 20px; font-weight: 650; }
+.export > p { padding: 4px 12px 0; }
+.export > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 14px 0; }
+.export > div button { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 9px 14px; border: 1.5px solid var(--line); border-radius: 13px; text-align: left; font-weight: 600; }
+.export > div button:hover:not(:disabled) { background: var(--hover); }
+.export > div button:disabled { opacity: .55; cursor: progress; }
+.export > div svg { flex: none; color: var(--link); }
+.export small { display: block; font-size: 13.5px; font-weight: 400; line-height: 1.35; color: var(--quiet); }
+.export footer { position: sticky; bottom: 0; margin: 0 -14px; background: var(--card); }
+@media (max-width: 560px) { .export > div { grid-template-columns: minmax(0, 1fr); } }

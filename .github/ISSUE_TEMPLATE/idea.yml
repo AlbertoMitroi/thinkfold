@@ -1,0 +1,18 @@
+name: Idea
+description: Suggest something Thinkfold could do
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please do not paste personal notes or anything private.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation where you miss it. Made-up examples are fine. English or Romanian.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?

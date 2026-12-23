@@ -1,0 +1,12 @@
+/* Banda demo-ului stă deasupra aplicației și îi ia doar înălțimea ei. */
+#root { display: flex; flex-direction: column; height: 100dvh; }
+#root > .app { flex: 1; min-height: 0; height: auto; }
+.band { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 16px; flex: none; padding: 0 12px; border-bottom: 1.5px solid var(--edge); background: var(--calm); font-size: 14px; line-height: 1.35; }
+.band p { margin: 0; }
+.band button, .band a { flex: none; min-height: 44px; display: inline-flex; align-items: center; gap: 4px; font: inherit; font-weight: 650; color: var(--link); white-space: nowrap; }
+/* Pe telefon textul stă pe rândul lui, iar ieșirea la capătul celui cu butoane. */
+@media (max-width: 760px) { .band { justify-content: flex-start; column-gap: 12px; padding-inline: 10px; font-size: 13px; } .band p { width: 100%; padding-top: 6px; } .band .exit { margin-left: auto; } }
+/* Pe un ecran scund, rândul de jos din meniu ar spune a doua oară ce spune banda. */
+@media (max-height: 880px) { .side .where { display: none; } }
+.boot { margin: auto; padding: 24px; font-size: 18px; color: var(--link); text-align: center; }
+@media print { .band { display: none; } #root { display: block; height: auto; } }
