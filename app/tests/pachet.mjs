@@ -47,8 +47,11 @@ const tree = async () => (await fs.readdir(home, { recursive: true })).filter((f
 let taken
 try {
   await fs.mkdir(bin, { recursive: true })
-  await step('se instalează cu npm, fără internet', () => {
-    const r = spawnSync('npm', ['install', '-g', '--offline', '--no-audit', '--no-fund', '--prefix', WIN ? `"${prefix}"` : prefix, WIN ? `"${path.join(app, 'pachet', tgz)}"` : path.join(app, 'pachet', tgz)], { env: { ...env, PATH: process.env.PATH }, encoding: 'utf8', shell: WIN })
+  // THINKFOLD_FROM=thinkfold@0.1.0 încearcă pachetul publicat, adus din npm, în locul celui abia făcut.
+  const from = process.env.THINKFOLD_FROM
+  await step(from ? `se instalează din npm: ${from}` : 'se instalează cu npm, fără internet', () => {
+    const what = from ?? path.join(app, 'pachet', tgz)
+    const r = spawnSync('npm', ['install', '-g', ...(from ? [] : ['--offline']), '--no-audit', '--no-fund', '--prefix', WIN ? `"${prefix}"` : prefix, WIN ? `"${what}"` : what], { env: { ...env, PATH: process.env.PATH }, encoding: 'utf8', shell: WIN })
     assert.equal(r.status, 0, r.stderr)
     assert.ok(existsSync(cli))
     assert.ok(existsSync(WIN ? path.join(prefix, 'thinkfold.cmd') : path.join(prefix, 'bin', 'thinkfold')))
