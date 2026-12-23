@@ -50,8 +50,11 @@ export const service = {
       const r = run('reg', ['add', RUN, '/v', 'Thinkfold', '/t', 'REG_SZ', '/f', '/d', `conhost.exe --headless ${quoted(me('start'))}`])
       if (!r.ok) throw new Error(t(`Windows nu a primit pornirea automată: ${r.err.trim()}`, `Windows did not accept the autostart: ${r.err.trim()}`))
     } else {
+      const had = existsSync(unit())
       put(unit(), `[Unit]\nDescription=Thinkfold\n\n[Service]\nExecStart=${quoted(cmd)}\n${env().map(([k, v]) => `Environment="${k}=${v.replace(/%/g, '%%')}"\n`).join('')}Restart=on-failure\nRestartSec=30\n\n[Install]\nWantedBy=default.target\n`)
       const r = run('systemctl', ['--user', 'enable', 'thinkfold.service'])
+      // Fără systemd, un fișier rămas aici ar spune că pornirea automată merge.
+      if (!r.ok && !had) rmSync(unit(), { force: true })
       if (!r.ok) throw new Error(t(`systemd nu a primit pornirea automată: ${r.err.trim()}`, `systemd did not accept the autostart: ${r.err.trim()}`))
     }
   },

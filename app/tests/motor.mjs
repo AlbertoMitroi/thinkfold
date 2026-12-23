@@ -18,7 +18,11 @@ setTimeout(() => {
   else { console.log(JSON.stringify(bad ? { is_error: true, result: bad } : { is_error: false, result: '', structured_output: JSON.parse(say) })); if (bad) process.exit(1) }
 }, slow)
 `
-  for (const n of ['claude', 'codex']) { writeFileSync(path.join(dir, n), body); chmodSync(path.join(dir, n), 0o755) }
+  for (const n of ['claude', 'codex']) {
+    // Pe Windows, npm pune un script .cmd care cheamă Node. Facem la fel.
+    if (process.platform === 'win32') { writeFileSync(path.join(dir, n + '.cjs'), body); writeFileSync(path.join(dir, n + '.cmd'), `@"${process.execPath}" "%~dp0${n}.cjs" %*\r\n`) }
+    else { writeFileSync(path.join(dir, n), body); chmodSync(path.join(dir, n), 0o755) }
+  }
   return { log, set: (next) => writeFileSync(answer, JSON.stringify(Array.isArray(next) ? { pages: next } : next)) }
 }
 

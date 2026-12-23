@@ -12,6 +12,7 @@ import { fakes, pdf } from './motor.mjs'
 
 const WIN = process.platform === 'win32'
 const MAC = process.platform === 'darwin'
+const LINUX = process.platform === 'linux'
 const app = path.join(import.meta.dirname, '..')
 const tgz = readdirSync(path.join(app, 'pachet')).find((f) => f.endsWith('.tgz'))
 const home = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'thinkfold om ')))
@@ -63,6 +64,10 @@ try {
     const f = path.join(os.homedir(), '.codex', 'config.toml'), a = process.argv.slice(2); fs.mkdirSync(path.dirname(f), { recursive: true })
     if (a[1] === 'add') fs.writeFileSync(f, '[mcp_servers.thinkfold]\\nargs = ' + JSON.stringify(a.slice(4)) + '\\n'); else fs.writeFileSync(f, '')`)
 
+  // systemd ține de contul adevărat, nu de cel inventat, deci aici doar notăm ce i se cere.
+  const systemd = (code) => fake('systemctl', `import fs from 'node:fs'; fs.appendFileSync(${JSON.stringify(at('systemd.txt'))}, process.argv.slice(2).join(' ') + '\\n'); ${code}`)
+  if (LINUX) await systemd('')
+
   await step('întâi arată ce ar face și nu schimbă nimic', async () => {
     const before = await tree()
     const out = tf(['setup', '--dry-run', '--port', String(PORT)])
@@ -87,6 +92,17 @@ try {
     tf(['doctor'])
     if (MAC) { const r = spawnSync('plutil', ['-lint', at('Library/LaunchAgents/app.thinkfold.plist'), at('Applications/Thinkfold.app/Contents/Info.plist')], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stdout) }
     if (!WIN) for (const f of ['.thinkfold/key', '.thinkfold/config.json', 'Thinkfold']) assert.equal((await fs.stat(at(f))).mode & 0o77, 0, f)
+  })
+
+  if (LINUX) await step('fără systemd, spune că nu pornește singur', async () => {
+    assert.match(await fs.readFile(at('systemd.txt'), 'utf8'), /^--user enable thinkfold\.service$/m)
+    tf(['service', 'off'])
+    await systemd('console.error("Failed to connect to bus"); process.exit(1)')
+    no(['service', 'on'], /systemd nu a primit pornirea automată: Failed to connect to bus/)
+    assert.equal(tf(['status', '--json']).service, false)
+    await systemd('')
+    tf(['service', 'on'])
+    assert.equal(tf(['status', '--json']).service, true)
   })
 
   const H = `127.0.0.1:${PORT}`

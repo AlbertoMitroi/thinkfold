@@ -33,9 +33,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm test:mcp
-      - run: pnpm pachet
-      - run: pnpm test:pachet
-      - if: matrix.os == 'ubuntu-latest'
+      - if: ${{ !cancelled() }}
+        run: pnpm test
+      - if: ${{ !cancelled() }}
+        run: pnpm test:mcp
+      - if: ${{ !cancelled() }}
+        run: pnpm pachet
+      - if: ${{ !cancelled() }}
+        run: pnpm test:pachet
+      - if: ${{ !cancelled() && matrix.os == 'ubuntu-latest' }}
         run: pnpm build && pnpm test:app
