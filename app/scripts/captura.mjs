@@ -18,8 +18,8 @@ const NAMES = {
   ro: { forget: 'De ce uităm', japan: 'Drum prin Japonia', bread: 'Pâine cu maia', curve: 'Curba uitării', route: 'Traseu Japonia', cooking: 'Gătit', lease: 'Contract de chirie', quick: 'De încercat: aluatul lângă calorifer', welcome: 'Începe aici' },
   en: { forget: 'Why we forget', japan: 'Trip through Japan', bread: 'Sourdough bread', curve: 'Forgetting curve', route: 'Japan route', cooking: 'Cooking', lease: 'Lease', quick: 'To try: dough next to the radiator', welcome: 'Start here' },
 }
-const note = (n) => '/notite/' + encodeURI(`Notițe/${n}.md`)
-const board = (n) => '/planse/' + encodeURI(`Planșe/${n}.excalidraw`)
+const note = (n) => '/notite/' + encodeURI(`Notes/${n}.md`)
+const board = (n) => '/planse/' + encodeURI(`Boards/${n}.excalidraw`)
 /** [fișierul, adresa, ce trebuie să apară, ce mai faci înainte de poză, ce fel de ecran, ce bucată]. Ce lipsește din aplicație se sare și se spune. */
 const shots = (n) => [
   ['aplicatia', note(n.forget), '.embed svg'],

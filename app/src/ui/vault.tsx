@@ -41,7 +41,7 @@ const Ctx = createContext<VaultState | null>(null)
 export const useVault = () => useContext(Ctx)!
 
 export const today = (d = new Date()) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
-export const isDay = (path: string) => /^Zile\/\d{4}-\d{2}-\d{2}\.md$/.test(path)
+export const isDay = (path: string) => path.startsWith(FOLDERS.day + '/') && /^\d{4}-\d{2}-\d{2}\.md$/.test(path.slice(FOLDERS.day.length + 1))
 export const isTalk = (path: string) => path.startsWith(FOLDERS.talk + '/')
 export const isSource = (path: string) => path.startsWith(FOLDERS.source + '/')
 export const dayPath = (day: string) => `${FOLDERS.day}/${day}.md`

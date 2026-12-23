@@ -1,5 +1,6 @@
 // Ce cere exportul de la browser: imaginile de pe serverul nostru și desenul planșelor.
 import { type Load, type Pic, safeHref } from '../core/export'
+import { FOLDERS } from '../core/names'
 import { t } from '../core/lang'
 import type { Resolve } from '../core/graph'
 import { api } from './api'
@@ -51,7 +52,7 @@ export async function boardPng(text: string): Promise<Pic | null> {
 
 export function loader(format: string, resolve: Resolve): Load {
   return async (r) => {
-    if (r.kind === 'image') return (await picture(r.target, format === 'docx')) ?? (r.target.includes('/') ? null : picture('Fișiere/' + r.target, format === 'docx')) // ro
+    if (r.kind === 'image') return (await picture(r.target, format === 'docx')) ?? (r.target.includes('/') ? null : picture(`${FOLDERS.file}/${r.target}`, format === 'docx'))
     const it = resolve(r.target)
     if (it?.kind !== 'board') return null
     const { text } = await api.read(it.path)

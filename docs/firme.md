@@ -56,7 +56,7 @@ Regulile țin aplicația. Un om care are voie să ruleze orice program poate cit
 - **Documente:** textul se citește pe calculator. La „Fă wiki-ul”, ajunge la furnizorul asistentului ales, prin contul omului, iar aplicația spune asta înainte. Asistentul pornește fără unelte, fără acces la fișiere și fără serverele MCP ale omului. O trecere se pornește doar de pe calculator, nu de pe telefon.
 - **Urme:** `~/.thinkfold/jurnal.jsonl` ține ce a schimbat fiecare asistent, fără textul notițelor.
 - **Rețea:** ascultă doar pe `127.0.0.1`. Accesul de pe telefon trece prin Tailscale și respectă regulile rețelei voastre.
-- **Licențe:** `TERTI.md`, din pachet, are toate bibliotecile și textul licențelor.
+- **Licențe:** `THIRD-PARTY.md`, din pachet, are toate bibliotecile și textul licențelor.
 - **Amenințări acoperite și neacoperite:** [SECURITY.md](../SECURITY.md).
 
 Ce nu există: autentificare unică (SSO), administrare centrală, certificări, suport cu termen garantat.

@@ -2,8 +2,9 @@
 // ca fusul orar și ora de vară să nu mute nimic cu o zi.
 import { Document, isMap, parseDocument } from 'yaml'
 import { t } from './lang'
+import { WAS, bothNames, field, local } from './names'
 
-export const KINDS = ['abonament', 'plata', 'nastere', 'eveniment'] as const
+export const KINDS = ['subscription', 'payment', 'birthday', 'event'] as const
 export type CalKind = (typeof KINDS)[number]
 /** La câte zile (`d`) sau luni (`m`) se repetă. */
 export type Every = [n: number, unit: 'd' | 'm']
@@ -16,7 +17,7 @@ export interface Entry {
   every?: Every
   /** Ultima zi în care mai cade. */
   until?: string
-  /** Numele unei sigle din aplicație sau o imagine din `Fișiere/`. */
+  /** Numele unei sigle din aplicație sau o imagine din `Files/`. */
   logo?: string
   sum?: number
   currency?: string
@@ -70,19 +71,19 @@ export function parseEvery(v: unknown): Every | null | undefined {
 export function writeEvery(e: Every | null | undefined): string | null {
   if (!e) return null
   const [n, unit] = e
-  if (unit === 'd') return n === 7 ? 'saptamanal' : `${n} zile` // ro
-  return n === 1 ? 'lunar' : n === 3 ? 'trimestrial' : n === 12 ? 'anual' : `${n} luni` // ro
+  if (unit === 'd') return n === 7 ? 'weekly' : `${n} days`
+  return n === 1 ? 'monthly' : n === 3 ? 'quarterly' : n === 12 ? 'yearly' : `${n} months`
 }
 
 const KIND_WORDS: Record<string, CalKind> = {
-  abonament: 'abonament', subscription: 'abonament',
-  plata: 'plata', plată: 'plata', payment: 'plata',
-  nastere: 'nastere', naștere: 'nastere', 'zi de nastere': 'nastere', 'zi de naștere': 'nastere', birthday: 'nastere', // ro
-  eveniment: 'eveniment', event: 'eveniment',
+  subscription: 'subscription', abonament: 'subscription',
+  payment: 'payment', plata: 'payment', plată: 'payment',
+  birthday: 'birthday', nastere: 'birthday', naștere: 'birthday', 'zi de nastere': 'birthday', 'zi de naștere': 'birthday', // ro
+  event: 'event', eveniment: 'event',
 }
 export const readKind = (v: unknown): CalKind | undefined => (typeof v === 'string' && Object.hasOwn(KIND_WORDS, v.trim().toLowerCase()) ? KIND_WORDS[v.trim().toLowerCase()] : undefined)
 /** Doar ce se plătește se bifează și se adună. */
-export const payable = (e: Pick<Entry, 'kind'>) => e.kind === 'abonament' || e.kind === 'plata'
+export const payable = (e: Pick<Entry, 'kind'>) => e.kind === 'subscription' || e.kind === 'payment'
 
 /** `12`, `12.5`, `"12,50"`, `"1.234,50"`. */
 function amount(v: unknown) {
@@ -93,31 +94,35 @@ function amount(v: unknown) {
   return /^\d+(\.\d+)?$/.test(plain) ? Number(plain) : undefined
 }
 export const isCurrency = (v: unknown): v is string => typeof v === 'string' && /^[\p{L}\p{Sc}.]{1,5}$/u.test(v)
-export const isLogo = (v: unknown): v is string => typeof v === 'string' && (/^[a-z0-9]{1,30}$/.test(v) || /^Fișiere\/[^/\\]+\.(png|jpe?g|gif|webp|avif)$/i.test(v))
+const LOGO = new RegExp(`^(?:${bothNames('file').join('|')})/[^/\\\\]+\\.(png|jpe?g|gif|webp|avif)$`, 'i')
+export const isLogo = (v: unknown): v is string => typeof v === 'string' && (/^[a-z0-9]{1,30}$/.test(v) || LOGO.test(v))
 
 export function readEntry(front: Record<string, unknown>): Entry {
   const bad: string[] = []
+  /** Numele câmpului, cum e scris în fișier. */
+  const said = (name: string) => (front[name] === undefined && front[WAS[name]] !== undefined ? WAS[name] : name)
   const take = <T>(name: string, read: (v: unknown) => T | undefined): T | undefined => {
-    const v = front[name]
+    const v = field(front, name)
     if (v === undefined || v === null || v === '') return
     const out = read(v)
-    if (out === undefined) bad.push(name)
+    if (out === undefined) bad.push(said(name))
     return out
   }
   const date = (v: unknown) => (isDate(v) ? v : undefined)
-  const kind = take('fel', readKind) ?? 'eveniment'
-  const day = take('zi', date)
-  if (!day && !bad.includes('zi')) bad.push('zi')
-  const every = parseEvery(front.repeta)
-  if (every === undefined) bad.push('repeta')
-  const list = front.platit === undefined || front.platit === null ? [] : Array.isArray(front.platit) ? front.platit : [front.platit]
+  const kind = take('kind', readKind) ?? 'event'
+  const day = take('day', date)
+  if (!day && !bad.includes(said('day'))) bad.push(said('day'))
+  const every = parseEvery(field(front, 'repeat'))
+  if (every === undefined) bad.push(said('repeat'))
+  const ticks = field(front, 'paid')
+  const list = ticks === undefined || ticks === null ? [] : Array.isArray(ticks) ? ticks : [ticks]
   const paid = list.filter(isDate)
-  if (paid.length !== list.length) bad.push('platit')
+  if (paid.length !== list.length) bad.push(said('paid'))
   return {
     kind, day, every: every ?? undefined, paid,
-    until: take('pana', date), from: take('urmarit', date), sum: take('suma', amount),
-    currency: take('moneda', (v) => (isCurrency(v) ? v : undefined)),
-    logo: take('sigla', (v) => (isLogo(v) ? v : undefined)),
+    until: take('until', date), from: take('since', date), sum: take('amount', amount),
+    currency: take('currency', (v) => (isCurrency(v) ? v : undefined)),
+    logo: take('logo', (v) => (isLogo(v) ? local(v) : undefined)),
     bad,
   }
 }
@@ -206,7 +211,7 @@ export interface Fields {
   currency?: string | null
   tag?: string | null
 }
-const NAMES: Record<keyof Fields, string> = { kind: 'fel', day: 'zi', every: 'repeta', until: 'pana', logo: 'sigla', sum: 'suma', currency: 'moneda', tag: 'tags' }
+const NAMES: Record<keyof Fields, string> = { kind: 'kind', day: 'day', every: 'repeat', until: 'until', logo: 'logo', sum: 'amount', currency: 'currency', tag: 'tags' }
 
 /** Din ce s-a cerut, rândurile de antet. Aruncă `Error` cu o propoziție pentru om. */
 export function frontFields(f: Fields): Record<string, unknown> {
@@ -216,7 +221,7 @@ export function frontFields(f: Fields): Record<string, unknown> {
     if (!Object.hasOwn(NAMES, k) || v === undefined) continue
     const name = NAMES[k]
     if (v === null || v === '') { out[name] = null; continue }
-    if (k === 'kind') out[name] = readKind(v) ?? wrong(t(`Felul poate fi: ${KINDS.join(', ')}.`, `The kind can be: subscription, payment, birthday, event.`))
+    if (k === 'kind') out[name] = readKind(v) ?? wrong(t('Felul poate fi: abonament, plata, nastere, eveniment.', 'The kind can be: subscription, payment, birthday, event.'))
     else if (k === 'day' || k === 'until') out[name] = isDate(v) ? v : wrong(t('Data se scrie AAAA-LL-ZZ, de exemplu 2026-01-31.', 'Write the date as YYYY-MM-DD, for example 2026-01-31.'))
     else if (k === 'every') {
       const e = parseEvery(v)
@@ -235,7 +240,7 @@ const FRONT = /^---\r?\n([\s\S]*?\r?\n)?---(\r?\n|$)/
 /** Notița unei intrări noi. */
 export function entryNote(front: Record<string, unknown>) {
   const doc = new Document(Object.fromEntries(Object.entries(front).filter(([, v]) => v !== null && v !== undefined)))
-  for (const k of ['tags', 'platit']) { const node = doc.get(k, true) as { flow?: boolean } | undefined; if (node) node.flow = true }
+  for (const k of ['tags', 'paid']) { const node = doc.get(k, true) as { flow?: boolean } | undefined; if (node) node.flow = true }
   return `---\n${doc.toString(STYLE)}---\n`
 }
 
@@ -246,6 +251,9 @@ export function setFields(text: string, change: Record<string, unknown>): string
   if (doc.errors.length || (doc.contents && !isMap(doc.contents))) return null
   if (!doc.contents) doc.contents = doc.createNode({}) as never
   for (const [k, v] of Object.entries(change)) {
+    // Un rând cu numele vechi îl primește pe cel nou, pe același loc.
+    const old = (doc.contents as { items: { key: unknown }[] }).items.find((p) => String(p.key) === WAS[k])
+    if (old && doc.has(k)) doc.delete(WAS[k]); else if (old) old.key = doc.createNode(k)
     if (v === null || v === undefined) { doc.delete(k); continue }
     const node = doc.createNode(v) as { flow?: boolean }
     if (Array.isArray(v)) node.flow = true
@@ -297,7 +305,7 @@ export function ics(items: Filed[], now = new Date()) {
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Thinkfold//Calendar//EN', 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].filter(Boolean).map(fold).join('\r\n') + '\r\n'
 }
 
-export const kindLabel = (k: CalKind) => ({ abonament: t('Abonament', 'Subscription'), plata: t('Plată', 'Payment'), nastere: t('Zi de naștere', 'Birthday'), eveniment: t('Eveniment', 'Event') })[k]
+export const kindLabel = (k: CalKind) => ({ subscription: t('Abonament', 'Subscription'), payment: t('Plată', 'Payment'), birthday: t('Zi de naștere', 'Birthday'), event: t('Eveniment', 'Event') })[k]
 export function everyLabel(e: Every | undefined) {
   if (!e) return t('o dată', 'once')
   const [n, unit] = e

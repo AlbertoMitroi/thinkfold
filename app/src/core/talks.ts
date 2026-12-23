@@ -169,6 +169,6 @@ export function talkNote(c: Conversation): { name: string; text: string; secrets
   const name = clean(`${day} ${title}`, 110)
   const body = hush(c.turns.map((t) => `## ${t.who === 'eu' ? tr('Eu', 'Me') : SOURCES[c.source]}\n\n${quiet(t.text)}`).join('\n\n') + '\n')
   const tags = [tr('conversație', 'chat'), c.source, slug(c.project)].filter((t) => t && isTag(t))
-  const front = [`id: ${JSON.stringify(c.id)}`, `sursa: ${c.source}`, `proiect: ${JSON.stringify(c.project)}`, `de_la: ${first ?? ''}`, `pana_la: ${end ?? ''}`, `tags: ${JSON.stringify(tags)}`]
+  const front = [`id: ${JSON.stringify(c.id)}`, `source: ${c.source}`, `project: ${JSON.stringify(c.project)}`, `from: ${first ?? ''}`, `to: ${end ?? ''}`, `tags: ${JSON.stringify(tags)}`]
   return { name: nameProblem(name) ? `${day} ${tr('Conversație', 'Conversation')}` : name, text: `---\n${front.join('\n')}\n---\n\n${body.text}`, secrets: body.found, at: Date.parse(end ?? '') || Date.now() }
 }

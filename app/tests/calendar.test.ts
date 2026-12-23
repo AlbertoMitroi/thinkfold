@@ -8,7 +8,7 @@ import { today } from '../src/core/doc'
 import { ALIASES, LOGOS } from '../src/ui/calendar/logos'
 import { findLogo } from '../src/ui/calendar/tile'
 
-const e = (over: Partial<Entry>): Entry => ({ kind: 'abonament', paid: [], bad: [], ...over })
+const e = (over: Partial<Entry>): Entry => ({ kind: 'subscription', paid: [], bad: [], ...over })
 
 describe('repetarea', () => {
   it('31 cade pe ultima zi în lunile scurte și revine la 31', () => {
@@ -41,7 +41,7 @@ describe('repetarea', () => {
     expect(occurrences(e({ day: '2026-02-01' }), '2026-02-02', '2026-03-01')).toEqual([])
   })
   it('cuvintele de repetare, în ambele limbi', () => {
-    for (const [words, want] of [['lunar', 'lunar'], ['Monthly', 'lunar'], ['săptămânal', 'saptamanal'], ['yearly', 'anual'], ['10 days', '10 zile'], ['2 luni', '2 luni'], ['1 an', 'anual'], ['2 weeks', '14 zile'], ['o-data', null]] as const)
+    for (const [words, want] of [['monthly', 'monthly'], ['Monthly', 'monthly'], ['săptămânal', 'weekly'], ['yearly', 'yearly'], ['2 luni', '2 months'], ['10 zile', '10 days'], ['lunar', 'monthly'], ['anual', 'yearly'], ['1 an', 'yearly'], ['2 weeks', '14 days'], ['once', null]] as const)
       expect(writeEvery(parseEvery(words)), words).toBe(want)
     for (const bad of ['des', '0 zile', 'toString', 'constructor', 5]) expect(parseEvery(bad), String(bad)).toBeUndefined()
   })
@@ -49,25 +49,25 @@ describe('repetarea', () => {
 
 describe('antetul', () => {
   it('un câmp greșit nu strică restul', () => {
-    const got = readEntry({ fel: 'abonamnt', zi: '2026-02-30', repeta: 'des', suma: 'mult', moneda: 'RON', platit: ['2026-01-05', 'ieri'] })
-    expect(got).toMatchObject({ kind: 'eveniment', day: undefined, every: undefined, sum: undefined, currency: 'RON', paid: ['2026-01-05'] })
-    expect(got.bad.sort()).toEqual(['fel', 'platit', 'repeta', 'suma', 'zi'])
+    const got = readEntry({ kind: 'abonamnt', day: '2026-02-30', repeat: 'des', amount: 'mult', currency: 'RON', paid: ['2026-01-05', 'ieri'] })
+    expect(got).toMatchObject({ kind: 'event', day: undefined, every: undefined, sum: undefined, currency: 'RON', paid: ['2026-01-05'] })
+    expect(got.bad.sort()).toEqual(['amount', 'day', 'kind', 'paid', 'repeat'])
   })
   it('sume scrise de mână', () => {
-    expect(['12,50', '1.234,50', 7, '7.5'].map((v) => readEntry({ zi: '2026-01-01', suma: v }).sum)).toEqual([12.5, 1234.5, 7, 7.5])
+    expect(['12,50', '1.234,50', 7, '7.5'].map((v) => readEntry({ day: '2026-01-01', amount: v }).sum)).toEqual([12.5, 1234.5, 7, 7.5])
   })
   it('schimbarea unui câmp păstrează ce a scris omul', () => {
     const text = '---\n# abonamentul casei\nfel: abonament\nzi: 2026-01-05\naltceva: [a, b]\nplatit:\n  - 2026-01-05\n---\n\nVezi [[Casă]].\n'
-    const out = setFields(text, { suma: 30, pana: null })!
-    for (const line of ['# abonamentul casei', 'altceva: [a, b]', '  - 2026-01-05', 'suma: 30', 'Vezi [[Casă]].']) expect(out).toContain(line)
-    expect(setFields('---\nfel: [\n---\nx', { suma: 1 })).toBeNull()
-    expect(setFields('---\n- o listă\n---\nx', { suma: 1 })).toBeNull()
-    expect(setFields('doar text\n', { zi: '2026-01-01' })).toBe('---\nzi: 2026-01-01\n---\n\ndoar text\n')
-    expect(setFields('---\r\nzi: 2026-01-01\r\n---\r\nx\r\n', { suma: 2 })).toBe('---\r\nzi: 2026-01-01\r\nsuma: 2\r\n---\r\nx\r\n')
+    const out = setFields(text, { amount: 30, until: null })!
+    for (const line of ['# abonamentul casei', 'altceva: [a, b]', '  - 2026-01-05', 'amount: 30', 'Vezi [[Casă]].']) expect(out).toContain(line)
+    expect(setFields('---\nkind: [\n---\nx', { amount: 1 })).toBeNull()
+    expect(setFields('---\n- o listă\n---\nx', { amount: 1 })).toBeNull()
+    expect(setFields('doar text\n', { day: '2026-01-01' })).toBe('---\nday: 2026-01-01\n---\n\ndoar text\n')
+    expect(setFields('---\r\nday: 2026-01-01\r\n---\r\nx\r\n', { amount: 2 })).toBe('---\r\nday: 2026-01-01\r\namount: 2\r\n---\r\nx\r\n')
   })
   it('ce scrie formularul se citește la loc', () => {
     const text = entryNote(frontFields({ kind: 'payment', day: '2026-01-31', every: 'monthly', sum: '12,5', currency: 'EUR', tag: '#casă' }))
-    expect(text).toBe('---\nfel: plata\nzi: 2026-01-31\nrepeta: lunar\nsuma: 12.5\nmoneda: EUR\ntags: [casă]\n---\n')
+    expect(text).toBe('---\nkind: payment\nday: 2026-01-31\nrepeat: monthly\namount: 12.5\ncurrency: EUR\ntags: [casă]\n---\n')
     expect(() => frontFields({ day: '31.01.2026' })).toThrow()
     expect(() => frontFields({ currency: 'RON\nfel: x' })).toThrow()
     expect(() => frontFields({ logo: '../secret' })).toThrow()
@@ -76,9 +76,9 @@ describe('antetul', () => {
 
 describe('foaia și socotelile', () => {
   const items = [
-    { path: 'Calendar/Internet.md', name: 'Internet', cal: e({ kind: 'plata', day: '2026-01-15', every: [1, 'm'], sum: 40.1, currency: 'RON', paid: ['2026-02-15'] }) },
+    { path: 'Calendar/Internet.md', name: 'Internet', cal: e({ kind: 'payment', day: '2026-01-15', every: [1, 'm'], sum: 40.1, currency: 'RON', paid: ['2026-02-15'] }) },
     { path: 'Calendar/Muzică.md', name: 'Muzică', cal: e({ day: '2026-03-02', every: [1, 'm'], sum: 5, currency: 'EUR', from: '2026-03-01' }) },
-    { path: 'Calendar/Ana, 30; ani.md', name: 'Ana, 30; ani', cal: e({ kind: 'nastere', day: '2026-03-20', every: [12, 'm'] }) },
+    { path: 'Calendar/Ana, 30; ani.md', name: 'Ana, 30; ani', cal: e({ kind: 'birthday', day: '2026-03-20', every: [12, 'm'] }) },
   ]
   it('restanțele nu trec de ziua de la care urmărim', () => {
     expect(lateOnes(items, '2026-03-16').map((o) => `${o.it.name} ${o.day}`)).toEqual(['Internet 2026-01-15', 'Muzică 2026-03-02', 'Internet 2026-03-15'])
@@ -114,25 +114,25 @@ describe('în folder', () => {
   afterEach(() => fs.rm(dir, { recursive: true, force: true }))
 
   it('adaugă, bifează, schimbă și oprește', async () => {
-    const { path: p } = await v.addEntry('Netflix', { kind: 'abonament', day: '2020-01-31', every: 'lunar', sum: 10, currency: 'EUR' })
+    const { path: p } = await v.addEntry('Netflix', { kind: 'subscription', day: '2020-01-31', every: 'monthly', sum: 10, currency: 'EUR' })
     expect(p).toBe('Calendar/Netflix.md')
-    expect(await get(p)).toContain(`urmarit: ${today().slice(0, 8)}01`)
+    expect(await get(p)).toContain(`since: ${today().slice(0, 8)}01`)
     await v.tick(p, '2020-02-29', true)
     await v.tick(p, '2020-01-31', true)
-    expect(await get(p)).toContain('platit: [2020-01-31, 2020-02-29]')
+    expect(await get(p)).toContain('paid: [2020-01-31, 2020-02-29]')
     await expect(v.tick(p, '2020-02-28', true)).rejects.toMatchObject({ status: 400 })
     await v.tick(p, '2020-01-31', false)
     await v.editEntry(p, { sum: 12, until: '2020-06-30' })
-    expect(await get(p)).toMatch(/suma: 12[\s\S]*platit: \[2020-02-29\][\s\S]*pana: 2020-06-30/)
+    expect(await get(p)).toMatch(/amount: 12[\s\S]*paid: \[2020-02-29\][\s\S]*until: 2020-06-30/)
     const item = (await v.list()).find((i) => i.path === p)!
-    expect(item.cal).toMatchObject({ kind: 'abonament', day: '2020-01-31', sum: 12, until: '2020-06-30', paid: ['2020-02-29'], bad: [] })
+    expect(item.cal).toMatchObject({ kind: 'subscription', day: '2020-01-31', sum: 12, until: '2020-06-30', paid: ['2020-02-29'], bad: [] })
   })
   it('nu scrie peste o notiță cu același nume și nu iese din Calendar/', async () => {
     await v.create('Netflix', 'note')
     expect((await v.addEntry('Netflix', { day: '2026-01-01' })).path).toBe('Calendar/Netflix (eveniment).md')
     const { path: p } = await v.addEntry('Netflix', { day: '2026-01-02' })
     expect(p).toBe('Calendar/Netflix (eveniment 2).md')
-    await expect(v.editEntry('Notițe/Netflix.md', { sum: 1 })).rejects.toMatchObject({ status: 400 })
+    await expect(v.editEntry('Notes/Netflix.md', { sum: 1 })).rejects.toMatchObject({ status: 400 })
     await expect(v.editEntry('Calendar/Lipsă.md', { sum: 1 })).rejects.toMatchObject({ status: 404 })
     await expect(v.addEntry('a/b', { day: '2026-01-01' })).rejects.toMatchObject({ status: 400 })
     await expect(v.addEntry('Fără zi', {})).rejects.toMatchObject({ status: 400 })

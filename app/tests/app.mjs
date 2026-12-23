@@ -60,7 +60,7 @@ ctx.setDefaultTimeout(8000)
 const page = watch(await ctx.newPage())
 const mod = process.platform === 'darwin' ? 'Meta' : 'Control'
 const note = async (name, p = page) => {
-  await p.goto(`${server.url}/notite/${encodeURI(`Notițe/${name}.md`)}`)
+  await p.goto(`${server.url}/notite/${encodeURI(`Notes/${name}.md`)}`)
   await p.waitForSelector('[data-ready] .ProseMirror')
 }
 const end = async (p = page) => {
@@ -92,26 +92,26 @@ const first = {
     assert.equal((await page.goto(server.url + '/functii')).status(), 404)
   },
   'deschiderea nu scrie nimic': async () => {
-    const before = disk('Notițe/De ce uităm.md')
+    const before = disk('Notes/De ce uităm.md')
     await note('De ce uităm')
     await page.waitForSelector('.embed svg')
     await page.waitForTimeout(900)
-    assert.equal(disk('Notițe/De ce uităm.md'), before)
+    assert.equal(disk('Notes/De ce uităm.md'), before)
   },
   'ce scriu ajunge pe disc, restul rămâne neatins': async () => {
-    const before = disk('Notițe/De ce uităm.md')
+    const before = disk('Notes/De ce uităm.md')
     await end()
     await page.keyboard.press('Enter')
     await page.keyboard.type('Un rând nou, cu ș și ț.')
-    await until('rândul e pe disc', () => disk('Notițe/De ce uităm.md').includes('Un rând nou, cu ș și ț.'))
-    assert.equal(disk('Notițe/De ce uităm.md').trimEnd(), before.trimEnd() + '\n\nUn rând nou, cu ș și ț.')
+    await until('rândul e pe disc', () => disk('Notes/De ce uităm.md').includes('Un rând nou, cu ș și ț.'))
+    assert.equal(disk('Notes/De ce uităm.md').trimEnd(), before.trimEnd() + '\n\nUn rând nou, cu ș și ț.')
     await saved()
   },
   'un Enter la final nu lasă nimic în fișier': async () => {
-    const before = disk('Notițe/De ce uităm.md')
+    const before = disk('Notes/De ce uităm.md')
     await page.keyboard.press('Enter')
     await page.waitForTimeout(900)
-    assert.equal(disk('Notițe/De ce uităm.md'), before)
+    assert.equal(disk('Notes/De ce uităm.md'), before)
   },
   'legătură din listă, cu tastatura': async () => {
     await note('Pâine cu maia')
@@ -122,14 +122,14 @@ const first = {
     await page.waitForSelector('.suggest [aria-selected=true]')
     await page.keyboard.press('Enter')
     await page.keyboard.type(' azi')
-    await until('legătura e pe disc', () => disk('Notițe/Pâine cu maia.md').includes('Vezi [[Somn]] azi'))
+    await until('legătura e pe disc', () => disk('Notes/Pâine cu maia.md').includes('Vezi [[Somn]] azi'))
     await page.waitForSelector('.near a[aria-label=Somn]')
   },
   'legătura lipsă creează notița la click': async () => {
     await note('Weekend la munte')
     await page.click('.wiki.missing')
     await page.waitForURL(/rucsac/)
-    assert.ok(has('Notițe/Ce luăm în rucsac.md'))
+    assert.ok(has('Notes/Ce luăm în rucsac.md'))
     await page.waitForSelector('.panel .back >> text=Weekend la munte')
   },
   'planșă nouă din meniul /': async () => {
@@ -137,13 +137,13 @@ const first = {
     await page.locator('.ProseMirror').click()
     await page.keyboard.type('/planș')
     await page.locator('.milkdown-slash-menu li', { hasText: 'Planșă nouă' }).click()
-    await until('planșa e în notiță', () => /!\[\[Ce luăm în rucsac, planșa 1\.excalidraw\]\]/.test(disk('Notițe/Ce luăm în rucsac.md')))
-    assert.ok(has('Planșe/Ce luăm în rucsac, planșa 1.excalidraw'))
+    await until('planșa e în notiță', () => /!\[\[Ce luăm în rucsac, planșa 1\.excalidraw\]\]/.test(disk('Notes/Ce luăm în rucsac.md')))
+    assert.ok(has('Boards/Ce luăm în rucsac, planșa 1.excalidraw'))
     await page.locator('.embed').click()
     await page.waitForURL(/planse/)
   },
   'desenez, se salvează, se redeschide': async () => {
-    const f = 'Planșe/Ce luăm în rucsac, planșa 1.excalidraw'
+    const f = 'Boards/Ce luăm în rucsac, planșa 1.excalidraw'
     await page.waitForSelector('.excalidraw canvas.interactive')
     const empty = disk(f)
     await page.waitForTimeout(700)
@@ -164,7 +164,7 @@ const first = {
   },
   'schimbarea din afară apare singură': async () => {
     await note('Atenție')
-    put('Notițe/Atenție.md', 'Rescris de alt program.\n')
+    put('Notes/Atenție.md', 'Rescris de alt program.\n')
     await page.waitForSelector('.ProseMirror >> text=Rescris de alt program.')
   },
   'conflict: nu se pierde niciuna dintre variante': async () => {
@@ -172,12 +172,12 @@ const first = {
     await page.route('**/api/doc/**', (r) => (r.request().method() === 'PUT' ? setTimeout(() => r.continue(), 700) : r.continue()))
     await end()
     await page.keyboard.type(' Varianta mea.')
-    put('Notițe/Atenție.md', 'Varianta celuilalt.\n')
+    put('Notes/Atenție.md', 'Varianta celuilalt.\n')
     await page.waitForSelector('.notice')
-    assert.equal(disk('Notițe/Atenție.md'), 'Varianta celuilalt.\n')
+    assert.equal(disk('Notes/Atenție.md'), 'Varianta celuilalt.\n')
     await page.unroute('**/api/doc/**')
     await page.click('text=Păstrează-le pe amândouă')
-    await until('copia e pe disc', () => disk('Notițe/Atenție (varianta mea).md').includes('Varianta mea.'))
+    await until('copia e pe disc', () => disk('Notes/Atenție (varianta mea).md').includes('Varianta mea.'))
     await page.waitForSelector('.ProseMirror >> text=Varianta celuilalt.')
   },
   'redenumirea repară legăturile': async () => {
@@ -185,22 +185,22 @@ const first = {
     await page.fill('textarea.title', 'Somnul bun')
     await page.keyboard.press('Enter')
     await page.waitForURL(/Somnul/)
-    assert.ok(!has('Notițe/Somn.md') && has('Notițe/Somnul bun.md'))
-    assert.match(disk('Notițe/De ce uităm.md'), /\[\[Somnul bun\|somnul\]\]/)
-    assert.match(disk('Notițe/Pâine cu maia.md'), /\[\[Somnul bun\]\]/)
+    assert.ok(!has('Notes/Somn.md') && has('Notes/Somnul bun.md'))
+    assert.match(disk('Notes/De ce uităm.md'), /\[\[Somnul bun\|somnul\]\]/)
+    assert.match(disk('Notes/Pâine cu maia.md'), /\[\[Somnul bun\]\]/)
   },
   'caut în conținut și deschid': async () => {
     await page.keyboard.press(mod + '+k')
     await page.keyboard.type('cuptorul incins')
     await page.keyboard.press('Enter')
     await page.waitForURL(/maia/)
-    assert.ok(!has('Notițe/cuptorul incins.md'))
+    assert.ok(!has('Notes/cuptorul incins.md'))
   },
   'notez repede în ziua de azi': async () => {
     await page.keyboard.press(mod + '+j')
     await page.keyboard.type('O idee din mers')
     await page.keyboard.press('Enter')
-    await until('ideea e pe disc', () => readdirSync(path.join(vault, 'Zile')).some((f) => disk('Zile/' + f).includes('- O idee din mers')))
+    await until('ideea e pe disc', () => readdirSync(path.join(vault, 'Days')).some((f) => disk('Days/' + f).includes('- O idee din mers')))
     await page.click('nav >> text=Azi')
     await page.waitForSelector('.ProseMirror >> text=O idee din mers')
   },
@@ -208,7 +208,7 @@ const first = {
     await page.goto(server.url + '/acasa')
     const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64')
     await page.setInputFiles('input[type=file]', { name: 'poză.png', mimeType: 'image/png', buffer: png })
-    await until('imaginea e în folder', () => has('Fișiere') && readdirSync(path.join(vault, 'Fișiere')).length === 1)
+    await until('imaginea e în folder', () => has('Files') && readdirSync(path.join(vault, 'Files')).length === 1)
     await page.click('nav >> text=Azi')
     await until('imaginea se vede', () => page.evaluate(() => [...document.querySelectorAll('.ProseMirror img')].some((i) => i.naturalWidth === 1)))
   },
@@ -221,18 +221,18 @@ const first = {
     await page.keyboard.type(' Scris fără server.')
     await page.waitForSelector('.saved.offline')
     server = await serve(vault, PORT, ENV)
-    await until('textul ajunge pe disc', () => disk('Notițe/Repetiție.md').includes('Scris fără server.'), 9000)
+    await until('textul ajunge pe disc', () => disk('Notes/Repetiție.md').includes('Scris fără server.'), 9000)
     await saved()
   },
   'scriu și plec imediat: ultimele taste nu se pierd': async () => {
     await end()
     await page.keyboard.type(' Ultimele taste')
     await page.click('nav >> text=Harta')
-    await until('ultimele taste pe disc', () => disk('Notițe/Repetiție.md').includes('Ultimele taste'))
+    await until('ultimele taste pe disc', () => disk('Notes/Repetiție.md').includes('Ultimele taste'))
   },
   'export: fiecare format al unei notițe, cu planșa în el': async () => {
     await note('De ce uităm')
-    const before = disk('Notițe/De ce uităm.md')
+    const before = disk('Notes/De ce uităm.md')
     await exporting()
     const md = await grab('md')
     assert.equal(md.name, 'De ce uităm.md')
@@ -251,7 +251,7 @@ const first = {
     const word = unzipSync(docx.data)
     assert.match(strFromU8(word['word/document.xml']), /w:val="Title"[\s\S]*De ce uităm[\s\S]*<w:drawing>/)
     assert.deepEqual([...word['word/media/image1.png'].slice(1, 4)], [...strToU8('PNG')])
-    assert.equal(disk('Notițe/De ce uităm.md'), before)
+    assert.equal(disk('Notes/De ce uităm.md'), before)
   },
   'tipărire: documentul curat, din meniu și cu Ctrl+P': async () => {
     const got = await printing(async () => { await exporting(); await page.click('[data-way=pdf]') })
@@ -262,7 +262,7 @@ const first = {
     await until('titlul paginii revine', async () => { await page.mouse.click(5, 450); return (await page.title()) === 'De ce uităm · Thinkfold' })
   },
   'export: o planșă ca PNG, SVG, fișier și pe o pagină': async () => {
-    await page.goto(`${server.url}/planse/${encodeURI('Planșe/Curba uitării.excalidraw')}`)
+    await page.goto(`${server.url}/planse/${encodeURI('Boards/Curba uitării.excalidraw')}`)
     await page.waitForSelector('.excalidraw canvas')
     await exporting()
     assert.deepEqual([...(await grab('png')).data.subarray(1, 4)], [...strToU8('PNG')])
@@ -271,7 +271,7 @@ const first = {
     await exporting()
     const board = await grab('excalidraw')
     assert.equal(board.name, 'Curba uitării.excalidraw')
-    assert.equal(String(board.data), disk('Planșe/Curba uitării.excalidraw'))
+    assert.equal(String(board.data), disk('Boards/Curba uitării.excalidraw'))
     const got = await printing(async () => { await exporting(); await page.click('[data-way=print]') })
     assert.match(got.html, /size:A4 landscape/)
     assert.equal(got.images, 1)
@@ -281,11 +281,11 @@ const first = {
 const second = {
   'bifez de pe Acasă, direct în notiță, și mă răzgândesc': async () => {
     await page.goto(server.url + '/acasa')
-    const before = disk('Notițe/Weekend la munte.md')
+    const before = disk('Notes/Weekend la munte.md')
     await page.getByRole('checkbox', { name: 'Rezervă cabana' }).click()
-    await until('e bifată pe disc', () => disk('Notițe/Weekend la munte.md') === before.replace('[ ] Rezervă', '[x] Rezervă'))
+    await until('e bifată pe disc', () => disk('Notes/Weekend la munte.md') === before.replace('[ ] Rezervă', '[x] Rezervă'))
     await page.click('.toast button')
-    await until('e la loc', () => disk('Notițe/Weekend la munte.md') === before)
+    await until('e la loc', () => disk('Notes/Weekend la munte.md') === before)
     await page.click('nav >> text=De făcut')
     await page.fill('.add input', 'Sună la cabană')
     await page.keyboard.press('Enter')
@@ -296,7 +296,7 @@ const second = {
     await end()
     await page.keyboard.press('Enter')
     await page.keyboard.type('#Învățat și #vară/muzică')
-    await until('eticheta e curată pe disc', () => /\n#Învățat și #vară\/muzică$/.test(disk('Notițe/Repetiție.md').trimEnd()))
+    await until('eticheta e curată pe disc', () => /\n#Învățat și #vară\/muzică$/.test(disk('Notes/Repetiție.md').trimEnd()))
     assert.equal(await page.locator('.ProseMirror .tag').count(), 2)
     await page.click('.title-row + .tags >> text=#Învățat')
     await page.waitForURL(/\/notite#/)
@@ -305,11 +305,11 @@ const second = {
     await until('toate', async () => (await page.locator('.rows a').count()) > 5)
   },
   'fixez o notiță: restul fișierului rămâne la fel': async () => {
-    const before = disk('Notițe/Atenție.md')
+    const before = disk('Notes/Atenție.md')
     await note('Atenție')
     await page.click('.menu summary')
     await page.click('text=Fixează')
-    await until('e scris în antet', () => disk('Notițe/Atenție.md') === '---\nfixat: true\n---\n\n' + before)
+    await until('e scris în antet', () => disk('Notes/Atenție.md') === '---\npinned: true\n---\n\n' + before)
     await page.click('nav >> text=Notițe')
     await until('stă prima', async () => (await page.locator('.rows b').first().innerText()) === 'Atenție')
     await page.click('nav >> text=Acasă')
@@ -318,16 +318,16 @@ const second = {
     await until('titlul filei', async () => (await page.title()) === 'Atenție · Thinkfold')
     await page.click('.menu summary')
     await page.click('text=Nu mai fixa')
-    await until('antetul a dispărut', () => disk('Notițe/Atenție.md') === before)
+    await until('antetul a dispărut', () => disk('Notes/Atenție.md') === before)
   },
   'notiță nouă din șablon, și din șablonul meu': async () => {
-    put('Notițe/Rețetă.md', '#șablon\n\nPentru {{titlu}}\n\n## Ingrediente\n')
+    put('Notes/Rețetă.md', '#șablon\n\nPentru {{titlu}}\n\n## Ingrediente\n')
     await page.click('.new')
     await page.fill('.layer input[aria-label=Nume]', 'Plăcintă')
     await page.click('.options >> text=Rețetă')
     await page.click('.layer footer .btn:not(.soft)')
     await page.waitForURL(/Pl/)
-    assert.equal(disk('Notițe/Plăcintă.md'), 'Pentru Plăcintă\n\n## Ingrediente\n')
+    assert.equal(disk('Notes/Plăcintă.md'), 'Pentru Plăcintă\n\n## Ingrediente\n')
   },
   'dosare: fac unul, o notiță în el, apoi alt dosar înăuntru': async () => {
     await page.goto(server.url + '/notite')
@@ -335,24 +335,24 @@ const second = {
     await page.fill('.layer input', 'Bucătărie')
     await page.keyboard.press('Enter')
     await page.waitForSelector('h1 >> text=Bucătărie')
-    assert.ok(has('Notițe/Bucătărie'))
+    assert.ok(has('Notes/Bucătărie'))
     await page.click('.head >> text=Notiță nouă')
     await page.fill('.layer input[aria-label=Nume]', 'Supă')
     await page.keyboard.press('Enter')
-    await until('notița e în dosar', () => has('Notițe/Bucătărie/Supă.md'))
+    await until('notița e în dosar', () => has('Notes/Bucătărie/Supă.md'))
     await page.waitForSelector('.crumbs >> text=Bucătărie')
     await page.waitForSelector('.tree [aria-current=page] >> text=Supă')
     await page.click('.crumbs >> text=Bucătărie')
     await page.click('.head >> text=Dosar nou')
     await page.fill('.layer input', '1 Prăjituri')
     await page.keyboard.press('Enter')
-    await until('dosar în dosar', () => has('Notițe/Bucătărie/1 Prăjituri'))
+    await until('dosar în dosar', () => has('Notes/Bucătărie/1 Prăjituri'))
     await page.waitForSelector('h1 >> text=1 Prăjituri')
   },
   'descarc un dosar ca arhivă': async () => {
-    mkdirSync(path.join(vault, 'Notițe/De dus'), { recursive: true })
-    put('Notițe/De dus/Lista.md', '- [ ] pâine și [[Somn]]\n')
-    await page.goto(server.url + '/notite#/' + encodeURI('Notițe/De dus'))
+    mkdirSync(path.join(vault, 'Notes/De dus'), { recursive: true })
+    put('Notes/De dus/Lista.md', '- [ ] pâine și [[Somn]]\n')
+    await page.goto(server.url + '/notite#/' + encodeURI('Notes/De dus'))
     await page.waitForSelector('h1 >> text=De dus')
     await page.click('.main summary[aria-label="Mai multe despre dosar"]')
     await page.click('text=Descarcă dosarul')
@@ -361,11 +361,11 @@ const second = {
     const inside = unzipSync(zip.data)
     assert.deepEqual(Object.keys(inside), ['De dus/Lista.docx'])
     assert.match(strFromU8(unzipSync(inside['De dus/Lista.docx'])['word/document.xml']), /pâine și [\s\S]*Somn/)
-    rmSync(path.join(vault, 'Notițe/De dus'), { recursive: true })
+    rmSync(path.join(vault, 'Notes/De dus'), { recursive: true })
     await page.goto(server.url + '/notite')
   },
   'mut o notiță în care tocmai am scris: textul merge cu ea': async () => {
-    const before = disk('Notițe/Weekend la munte.md')
+    const before = disk('Notes/Weekend la munte.md')
     await note('Pâine cu maia')
     await end()
     await page.keyboard.type(' Scris chiar înainte.')
@@ -373,46 +373,46 @@ const second = {
     await page.click('.menu >> text=Mută în dosar')
     await page.keyboard.type('bucat')
     await page.keyboard.press('Enter')
-    await until('e în dosar, cu tot cu text', () => disk('Notițe/Bucătărie/Pâine cu maia.md').includes('Scris chiar înainte.'))
+    await until('e în dosar, cu tot cu text', () => disk('Notes/Bucătărie/Pâine cu maia.md').includes('Scris chiar înainte.'))
     await page.waitForURL(/Buc.*maia/)
     await page.waitForSelector('[data-ready] .ProseMirror')
     await page.waitForTimeout(500)
     assert.equal(await page.locator('.notice').count(), 0)
-    assert.ok(!has('Notițe/Pâine cu maia.md'))
-    assert.equal(disk('Notițe/Weekend la munte.md'), before)
+    assert.ok(!has('Notes/Pâine cu maia.md'))
+    assert.equal(disk('Notes/Weekend la munte.md'), before)
     await page.click('.toast button')
-    await until('Înapoi o scoate din dosar', () => has('Notițe/Pâine cu maia.md') && !has('Notițe/Bucătărie/Pâine cu maia.md'))
+    await until('Înapoi o scoate din dosar', () => has('Notes/Pâine cu maia.md') && !has('Notes/Bucătărie/Pâine cu maia.md'))
     await page.waitForURL((u) => !/Buc/.test(u.href))
   },
   'trag o notiță și un dosar cu mouse-ul': async () => {
     await page.goto(server.url + '/notite')
     await page.locator('.rows a', { hasText: 'Pâine cu maia' }).dragTo(page.locator('.dir', { hasText: 'Bucătărie' }))
-    await until('e în dosar', () => has('Notițe/Bucătărie/Pâine cu maia.md'))
+    await until('e în dosar', () => has('Notes/Bucătărie/Pâine cu maia.md'))
     await page.click('.dir')
     await page.locator('.rows a', { hasText: 'Pâine cu maia' }).dragTo(page.locator('.tree .item', { hasText: '1 Prăjituri' }))
-    await until('e în dosarul dinăuntru', () => has('Notițe/Bucătărie/1 Prăjituri/Pâine cu maia.md'))
+    await until('e în dosarul dinăuntru', () => has('Notes/Bucătărie/1 Prăjituri/Pâine cu maia.md'))
     await page.locator('.tree .item', { hasText: 'Bucătărie' }).dragTo(page.locator('.tree .item', { hasText: '1 Prăjituri' }))
     await page.waitForTimeout(300)
-    assert.ok(has('Notițe/Bucătărie/1 Prăjituri'), 'un dosar nu intră în el însuși')
+    assert.ok(has('Notes/Bucătărie/1 Prăjituri'), 'un dosar nu intră în el însuși')
   },
   'redenumesc dosarul cu notița lui deschisă, apoi îl șterg și îl pun la loc': async () => {
-    await page.goto(server.url + '/notite#/' + encodeURI('Notițe/Bucătărie'))
+    await page.goto(server.url + '/notite#/' + encodeURI('Notes/Bucătărie'))
     await page.waitForSelector('h1 >> text=Bucătărie')
     await page.click('.head .menu summary')
     await page.click('text=Redenumește')
     await page.fill('.layer input', 'Rețete')
     await page.keyboard.press('Enter')
     await page.waitForSelector('h1 >> text=Rețete')
-    assert.ok(has('Notițe/Rețete/1 Prăjituri/Pâine cu maia.md') && !has('Notițe/Bucătărie'))
+    assert.ok(has('Notes/Rețete/1 Prăjituri/Pâine cu maia.md') && !has('Notes/Bucătărie'))
     await page.fill('.head input', 'maia')
     await until('filtrul caută și în dosarele dinăuntru', async () => (await page.locator('.rows a').count()) === 1)
     await page.click('.head .menu summary')
     await page.click('text=Șterge dosarul')
     await page.click('.layer .btn.red')
-    await until('e la gunoi', () => !has('Notițe/Rețete') && has('.trash/Notițe/Rețete/Supă.md'))
+    await until('e la gunoi', () => !has('Notes/Rețete') && has('.trash/Notes/Rețete/Supă.md'))
     await page.click('.toast >> text=Pune la loc')
-    await until('e la loc', () => has('Notițe/Rețete/Supă.md') && has('Notițe/Rețete/1 Prăjituri/Pâine cu maia.md'))
-    await page.goto(server.url + '/notite#/' + encodeURI('Notițe/Nu există'))
+    await until('e la loc', () => has('Notes/Rețete/Supă.md') && has('Notes/Rețete/1 Prăjituri/Pâine cu maia.md'))
+    await page.goto(server.url + '/notite#/' + encodeURI('Notes/Nu există'))
     await page.waitForSelector('text=Dosarul nu mai e aici')
     await page.click('nav >> text=Notițe')
     await page.waitForSelector('.dir >> text=Rețete')
@@ -423,10 +423,10 @@ const second = {
     await page.goto(server.url + '/zile#2020-02-29')
     await page.waitForSelector('h1.title >> text=29 februarie 2020')
     await page.waitForSelector('[data-ready] .ProseMirror')
-    assert.ok(!has('Zile/2020-02-29.md'), 'o zi deschisă nu lasă fișier')
+    assert.ok(!has('Days/2020-02-29.md'), 'o zi deschisă nu lasă fișier')
     await page.locator('.ProseMirror').click()
     await page.keyboard.type('An bisect.')
-    await until('ziua e pe disc', () => disk('Zile/2020-02-29.md').trim() === 'An bisect.')
+    await until('ziua e pe disc', () => disk('Days/2020-02-29.md').trim() === 'An bisect.')
     await page.click('[aria-label="Ziua dinainte"]')
     await page.waitForSelector('h1.title >> text=28 februarie 2020')
   },
@@ -435,10 +435,10 @@ const second = {
     await page.click('.menu summary')
     await page.click('text=Mută la gunoi')
     await page.waitForURL(/\/notite$/)
-    assert.ok(!has('Notițe/Drum prin Japonia.md') && has('.trash/Drum prin Japonia.md'))
+    assert.ok(!has('Notes/Drum prin Japonia.md') && has('.trash/Drum prin Japonia.md'))
     await page.goto(server.url + '/gunoi')
     await page.click('text=Pune la loc')
-    await until('e înapoi', () => has('Notițe/Drum prin Japonia.md') && !has('.trash/Drum prin Japonia.md'))
+    await until('e înapoi', () => has('Notes/Drum prin Japonia.md') && !has('.trash/Drum prin Japonia.md'))
     await note('Plăcintă')
     await page.click('.menu summary')
     await page.click('text=Mută la gunoi')
@@ -458,13 +458,13 @@ const second = {
       'Vault/p.png': Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64'),
       'conversations.json': strToU8(JSON.stringify([{ uuid: 'c1', name: 'Plan de grădină', chat_messages: [{ sender: 'human', text: 'Ce plantez în martie? Cheia mea e sk-ant-api03-abcdefghijklmnopqrst', created_at: '2026-03-01T10:00:00Z' }, { sender: 'assistant', content: [{ type: 'text', text: '# Mazăre\n\n```sh\n# nu e titlu\n```' }] }] }])),
     })
-    const old = disk('Notițe/Repetiție.md')
+    const old = disk('Notes/Repetiție.md')
     await page.goto(server.url + '/setari')
     await page.setInputFiles('input[aria-label="Fișiere de adus"]', { name: 'export.zip', mimeType: 'application/zip', buffer: Buffer.from(zip) })
     await page.waitForSelector('.toast >> text=Am adus 2 notițe, o imagine și o conversație.')
-    assert.equal(disk('Notițe/Repetiție.md'), old)
-    assert.match(disk('Notițe/Idei.md'), /!\[\]\(Fi/)
-    const talk = 'Conversații/2026-03-01 Plan de grădină.md'
+    assert.equal(disk('Notes/Repetiție.md'), old)
+    assert.match(disk('Notes/Idei.md'), /!\[\]\(Fi/)
+    const talk = 'Chats/2026-03-01 Plan de grădină.md'
     assert.ok(!disk(talk).includes('sk-ant'))
     await page.click('nav >> text=Conversații')
     await page.click('.rows a')
@@ -472,15 +472,15 @@ const second = {
     await page.waitForSelector('.said pre >> text=# nu e titlu')
     await page.locator('.said', { hasText: 'Mazăre' }).getByRole('button').click()
     await page.waitForURL(/Maz/)
-    assert.match(disk('Notițe/Mazăre.md'), /Din \[\[2026-03-01 Plan de grădină\|Plan de grădină\]\]/)
+    assert.match(disk('Notes/Mazăre.md'), /Din \[\[2026-03-01 Plan de grădină\|Plan de grădină\]\]/)
     await page.goto(server.url + '/setari')
     const [file] = await Promise.all([page.waitForEvent('download'), page.click('text=Descarcă tot')])
     const all = unzipSync(readFileSync(await file.path()))
-    assert.equal(strFromU8(all['Notițe/Repetiție.md']), old)
-    assert.ok(all[talk] && Object.keys(all).some((f) => f.startsWith('Fișiere/')))
+    assert.equal(strFromU8(all['Notes/Repetiție.md']), old)
+    assert.ok(all[talk] && Object.keys(all).some((f) => f.startsWith('Files/')))
   },
   'conversațiile de pe calculator vin doar când le cer, apoi singure': async () => {
-    const talks = () => readdirSync(path.join(vault, 'Conversații')).filter((f) => f.startsWith('2026-02-03'))
+    const talks = () => readdirSync(path.join(vault, 'Chats')).filter((f) => f.startsWith('2026-02-03'))
     await page.goto(server.url + '/setari')
     await page.waitForSelector('text=Conversații de pe calculator')
     await page.waitForTimeout(1800)
@@ -499,15 +499,15 @@ const second = {
     await page.setInputFiles('input[aria-label="Documente"]', [{ name: 'Contract.pdf', mimeType: 'application/pdf', buffer: Buffer.from(pdf([['Chiria e 2400 de lei.'], ['Garantia: doua chirii.']])) }, { name: 'gol.txt', mimeType: 'text/plain', buffer: Buffer.from(' ') }])
     await page.waitForSelector('.toast.bad >> text=gol.txt: Documentul nu are text.')
     await page.waitForSelector('.src >> text=Contract.pdf')
-    assert.match(disk('Surse/Contract.pdf.md'), /### Pagina 2\n\nGarantia/)
-    assert.ok(has('Surse/Originale/Contract.pdf'))
+    assert.match(disk('Sources/Contract.pdf.md'), /### Pagina 2\n\nGarantia/)
+    assert.ok(has('Sources/Originals/Contract.pdf'))
     await page.waitForSelector('.where-to >> text=Textul ajunge la Anthropic')
     await page.fill('.ask textarea', 'doar sumele')
     await page.click('.ask >> text=Fă wiki-ul')
     await page.waitForSelector('.result >> text=2 pagini noi')
     await page.waitForSelector('.src >> text=2 pagini în wiki')
     assert.match(JSON.parse(readFileSync(claude.log, 'utf8')).prompt, /doar sumele[\s\S]*Garantia: doua chirii/)
-    assert.equal(disk('Notițe/Wiki/Chirie.md'), 'E 2400 de lei pe lună. Vezi [[Garanție]].\n\n## Surse\n\n- [[Contract.pdf]]\n')
+    assert.equal(disk('Notes/Wiki/Chirie.md'), 'E 2400 de lei pe lună. Vezi [[Garanție]].\n\n## Surse\n\n- [[Contract.pdf]]\n')
     await page.click('.src >> text=Contract.pdf')
     await page.waitForSelector('.talk >> text=Chiria e 2400 de lei.')
     const [down] = await Promise.all([page.waitForEvent('download'), page.click('text=Descarcă originalul')])
@@ -519,7 +519,7 @@ const second = {
     await page.goto(server.url + '/surse')
     await page.click('.passes >> text=Anulează')
     await page.waitForSelector('.toast >> text=Totul e ca înainte.')
-    assert.ok(!has('Notițe/Wiki/Chirie.md'))
+    assert.ok(!has('Notes/Wiki/Chirie.md'))
     await page.waitForSelector('.src >> text=nou')
     await page.goto(server.url + '/setari')
   },
@@ -569,25 +569,25 @@ const second = {
   },
   'pe telefon, un cuvânt lung nu lățește pagina, iar uneltele planșei rămân pe ecran': async () => {
     const word = 'lungime'.repeat(14)
-    put('Notițe/Cuvânt.md', `${word}\n\n#${word}\n`)
-    put('Planșe/Goală.excalidraw', JSON.stringify({ type: 'excalidraw', version: 2, elements: [], appState: {}, files: {} }))
+    put('Notes/Cuvânt.md', `${word}\n\n#${word}\n`)
+    put('Boards/Goală.excalidraw', JSON.stringify({ type: 'excalidraw', version: 2, elements: [], appState: {}, files: {} }))
     await page.setViewportSize({ width: 390, height: 844 })
     await note('Cuvânt')
     assert.ok(await page.evaluate(() => [...document.querySelectorAll('.page')].every((e) => e.scrollWidth <= e.clientWidth)), 'notița iese în lateral')
-    await page.goto(server.url + '/planse/' + encodeURI('Planșe/Goală.excalidraw'))
+    await page.goto(server.url + '/planse/' + encodeURI('Boards/Goală.excalidraw'))
     await page.waitForSelector('.board .put')
     const out = await page.evaluate(() => [...document.querySelectorAll('.board .App-toolbar, .board .put')].filter((e) => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth }).length)
     assert.equal(out, 0, 'uneltele ies din ecran')
     await page.setViewportSize({ width: 1440, height: 900 })
-    rmSync(path.join(vault, 'Planșe/Goală.excalidraw'))
-    rmSync(path.join(vault, 'Notițe/Cuvânt.md'))
+    rmSync(path.join(vault, 'Boards/Goală.excalidraw'))
+    rmSync(path.join(vault, 'Notes/Cuvânt.md'))
   },
   'harta: ținuturi, zoom, zbor la un dosar și la o notiță': async () => {
     for (const [dir, names] of [['Grădină', ['Via', 'Roșii', 'Compost', 'Răsaduri', 'Gard', 'Udat', 'Meri', 'Pruni']], ['Bucătărie', ['Zacuscă', 'Borș', 'Cozonac', 'Murături', 'Dulceață', 'Sarmale', 'Plăcintă', 'Aluat']]]) {
-      mkdirSync(path.join(vault, 'Notițe', dir), { recursive: true })
-      names.forEach((n, i) => put(`Notițe/${dir}/${n}.md`, `Despre ${n}. Vezi [[${names[(i + 1) % names.length]}]].\n`))
+      mkdirSync(path.join(vault, 'Notes', dir), { recursive: true })
+      names.forEach((n, i) => put(`Notes/${dir}/${n}.md`, `Despre ${n}. Vezi [[${names[(i + 1) % names.length]}]].\n`))
     }
-    const before = disk('Notițe/Grădină/Via.md')
+    const before = disk('Notes/Grădină/Via.md')
     await page.goto(server.url + '/harta')
     await page.waitForSelector('.map canvas[data-layout]')
     const level = () => page.getAttribute('.map', 'data-level')
@@ -627,7 +627,7 @@ const second = {
     await page.waitForTimeout(1300)
     await page.mouse.click(...await spot('Compost'))
     await page.waitForURL(/Compost/)
-    assert.equal(disk('Notițe/Grădină/Via.md'), before)
+    assert.equal(disk('Notes/Grădină/Via.md'), before)
   },
   'altă pagină web nu poate citi notițele': async () => {
     const r = await fetch(server.url + '/api/vault', { headers: { origin: 'https://exemplu.ro', 'sec-fetch-site': 'cross-site' } })

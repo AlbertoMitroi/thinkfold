@@ -7,7 +7,7 @@ import { boardText, describe, extractLinks, nameProblem, retarget, retitle, spli
 import { around, backlinks, edgesOf, matchNames, resolver } from '../src/core/graph'
 import { wikiRemark } from '../src/core/wiki-remark'
 
-const note = (name: string, text: string, mtime = 0) => describe(`Notițe/${name}.md`, text, mtime)
+const note = (name: string, text: string, mtime = 0) => describe(`Notes/${name}.md`, text, mtime)
 
 group('legături', () => {
   it('găsește ținte, alias și planșe, dar nu în cod', () => {
@@ -52,19 +52,19 @@ group('graf', () => {
     note('Somn', 'Înapoi la [[De ce uităm]].'),
     note('Repetiție', '---\naliases: [recapitulare]\n---\nx'),
     note('Chitară', 'Acorduri, [[recapitulare]].'),
-    describe('Planșe/Somn.excalidraw', JSON.stringify({ elements: [{ type: 'text', text: '[[Chitară]]' }, { type: 'text', text: '[[Somn]]', isDeleted: true }] }), 0),
+    describe('Boards/Somn.excalidraw', JSON.stringify({ elements: [{ type: 'text', text: '[[Chitară]]' }, { type: 'text', text: '[[Somn]]', isDeleted: true }] }), 0),
   ]
   it('rezolvă fără majuscule, după alias și după extensie', () => {
     const r = resolver(items)
-    expect(r('SOMN')?.path).toBe('Notițe/Somn.md')
+    expect(r('SOMN')?.path).toBe('Notes/Somn.md')
     expect(r('Somn.excalidraw')?.kind).toBe('board')
     expect(r('Recapitulare')?.name).toBe('Repetiție')
     expect(r('Lipsă')).toBeUndefined()
   })
   it('o pereche apare o singură dată, fără bucle', () => {
     expect(edgesOf(items)).toHaveLength(4)
-    expect(backlinks(items, 'Notițe/Repetiție.md').map((i) => i.name).sort()).toEqual(['Chitară', 'De ce uităm'])
-    expect(around(items, 'Notițe/De ce uităm.md').nodes.map((n) => n.name).sort()).toEqual(['Repetiție', 'Somn'])
+    expect(backlinks(items, 'Notes/Repetiție.md').map((i) => i.name).sort()).toEqual(['Chitară', 'De ce uităm'])
+    expect(around(items, 'Notes/De ce uităm.md').nodes.map((n) => n.name).sort()).toEqual(['Repetiție', 'Somn'])
   })
   it('citește textul planșei și ignoră ce e șters', () => {
     expect(items[4].links).toEqual(['Chitară'])

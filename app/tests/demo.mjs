@@ -40,7 +40,7 @@ const file = (path) => page.evaluate((p) => JSON.parse(sessionStorage.getItem('d
 
 const STEPS = {
   'antete și adrese': async () => {
-    for (const u of ['/demo', '/ro/demo', '/demo/harta', '/ro/demo/notite/Noti%C8%9Be/Somn.md', '/demo/boot.js']) {
+    for (const u of ['/demo', '/ro/demo', '/demo/harta', '/ro/demo/notite/Notes/Somn.md', '/demo/boot.js']) {
       const r = await fetch(s.url + u)
       assert.equal(r.status, 200, u)
       assert.equal(r.headers.get('x-frame-options'), 'SAMEORIGIN', u)
@@ -69,7 +69,7 @@ const STEPS = {
     await page.locator('.suggest [aria-selected=true]').waitFor()
     await page.keyboard.press('Enter')
     const day = await page.evaluate(() => [new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate()].map((n) => String(n).padStart(2, '0')).join('-'))
-    await until('textul salvat', async () => (await file(`Zile/${day}.md`))?.includes('Am scris în demo, legat de [[Somn]]'))
+    await until('textul salvat', async () => (await file(`Days/${day}.md`))?.includes('Am scris în demo, legat de [[Somn]]'))
   },
   'reîncărcarea pe o adresă internă păstrează joaca': async () => {
     await page.reload()
@@ -84,12 +84,12 @@ const STEPS = {
     await until('scris în fișier', async () => JSON.parse(await page.evaluate(() => sessionStorage.getItem('demo:vault'))).files.some((f) => String(f[1]).includes('și încă puțin')))
   },
   'redenumește, mută, repară legăturile': async () => {
-    await at('/ro/demo/notite/' + encodeURI('Notițe/Atenție.md'))
+    await at('/ro/demo/notite/' + encodeURI('Notes/Atenție.md'))
     await note.waitFor()
     await page.getByRole('textbox', { name: 'Titlu' }).fill('Atenția')
     await page.getByRole('textbox', { name: 'Titlu' }).press('Enter')
     await page.waitForURL(/Aten%C8%9Bia/)
-    await until('legătura reparată', async () => (await file('Notițe/Somn.md'))?.includes('[[Atenția]]'))
+    await until('legătura reparată', async () => (await file('Notes/Somn.md'))?.includes('[[Atenția]]'))
     await page.locator('summary[aria-label="Mai multe"]').click()
     await page.getByRole('button', { name: 'Mută în dosar' }).click()
     await page.locator('dialog').getByText('Învățat').first().click()
@@ -97,12 +97,12 @@ const STEPS = {
     await page.waitForURL(/%C3%8Env%C4%83%C8%9Bat/)
   },
   'un dosar redenumit te duce la locul nou': async () => {
-    await at('/ro/demo/notite#/' + encodeURI('Notițe/Călătorii'))
+    await at('/ro/demo/notite#/' + encodeURI('Notes/Călătorii'))
     await page.locator('.head summary').last().click()
     await page.getByRole('button', { name: 'Redenumește' }).click()
     await page.locator('dialog input').fill('Drumuri')
     await page.locator('dialog input').press('Enter')
-    await until('adresa urmează dosarul', async () => decodeURIComponent(page.url()).endsWith('/ro/demo/notite#/Notițe/Drumuri'))
+    await until('adresa urmează dosarul', async () => decodeURIComponent(page.url()).endsWith('/ro/demo/notite#/Notes/Drumuri'))
     assert.ok(await page.getByRole('heading', { name: 'Drumuri' }).isVisible())
   },
   'caută, notează repede, bifează': async () => {
@@ -115,10 +115,10 @@ const STEPS = {
     await page.locator('dialog textarea').press('Enter')
     await nav('De făcut')
     await page.locator('.todos li', { hasText: 'Rezervă cabana' }).getByRole('checkbox').click()
-    await until('bifat', async () => (await file('Notițe/Weekend la munte.md'))?.includes('- [x] Rezervă cabana'))
+    await until('bifat', async () => (await file('Notes/Weekend la munte.md'))?.includes('- [x] Rezervă cabana'))
   },
   'desenează pe planșă': async () => {
-    const path = 'Planșe/Traseu Japonia.excalidraw'
+    const path = 'Boards/Traseu Japonia.excalidraw'
     await at('/ro/demo/planse/' + encodeURI(path))
     const canvas = page.locator('.board canvas.interactive')
     await canvas.waitFor()
@@ -141,7 +141,7 @@ const STEPS = {
     }
     const [zip] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descarcă tot' }).click()])
     const files = unzipSync(readFileSync(await zip.path()))
-    assert.match(strFromU8(files['Notițe/Somn.md']), /Atenția/)
+    assert.match(strFromU8(files['Notes/Somn.md']), /Atenția/)
     await page.getByText('Întunecat').click()
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark')
     await page.reload()
@@ -165,18 +165,18 @@ const STEPS = {
     await page.getByRole('button', { name: 'Fă wiki-ul' }).click()
     await page.locator('.going-on progress').waitFor()
     await page.locator('.going-on.result h2', { hasText: 'Gata' }).waitFor({ timeout: 20_000 })
-    await until('pagina nouă', async () => (await file('Notițe/Wiki/Acorduri deschise.md'))?.includes('[[Curs de chitară.docx]]'))
+    await until('pagina nouă', async () => (await file('Notes/Wiki/Acorduri deschise.md'))?.includes('[[Curs de chitară.docx]]'))
     await page.locator('.going-on.result').getByRole('button', { name: 'Anulează' }).click()
-    await until('pagina anulată', async () => (await file('Notițe/Wiki/Acorduri deschise.md')) === null)
+    await until('pagina anulată', async () => (await file('Notes/Wiki/Acorduri deschise.md')) === null)
   },
   'gunoi și restaurare': async () => {
-    await at('/ro/demo/notite/' + encodeURI('Notițe/Somn.md'))
+    await at('/ro/demo/notite/' + encodeURI('Notes/Somn.md'))
     await note.waitFor()
     await page.locator('summary[aria-label="Mai multe"]').click()
     await page.getByRole('button', { name: 'Mută la gunoi' }).click()
     await nav('Gunoi')
     await page.locator('.binned li', { hasText: 'Somn' }).getByRole('button', { name: /Pune la loc|Restaurează/ }).click()
-    await until('pusă la loc', async () => !!(await file('Notițe/Somn.md')))
+    await until('pusă la loc', async () => !!(await file('Notes/Somn.md')))
   },
   'ia-o de la capăt': async () => {
     await page.getByRole('button', { name: 'Ia-o de la capăt' }).click()

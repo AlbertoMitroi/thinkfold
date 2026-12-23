@@ -2,7 +2,8 @@ import { type Fields, entryNote, frontFields, kindLabel, occurrences, payable, r
 import { t } from './lang'
 import { type Doc, EXT, FOLDERS, type Item, type Kind, type Todo, around, check, clip, describe, frontOf, isDay, key, kindOf, nameOf, nameProblem, plain, readable, retarget, retitle, setFront, splitDoc, today } from './doc'
 import { backlinks, resolver } from './graph'
-import { type Given, PAPERS, Unreadable, fit, plan, relink, unpack } from './import'
+import { WAS, field, originals } from './names'
+import { type Given, Unreadable, fit, plan, relink, unpack } from './import'
 import { type Conversation, talkNote } from './talks'
 import { dirName, dirOf, inDir, isDir, movable } from './tree'
 
@@ -53,7 +54,9 @@ export interface Binned { path: string; name: string; kind: Kind; mtime: number;
 /** Ce s-a întâmplat la import, în numere. */
 export interface Brought { /** Documente puse la Surse. */ sources?: number; notes: number; boards: number; images: number; talks: number; same: number; secrets: number; skipped: number; renamed: string[] }
 /** Originalul unui document stă lângă textul lui și merge cu el, și la gunoi. */
-const twin = (path: string) => path.replace(/^(\.trash\/)?Surse\/([^/]+)\.md$/, (_, bin = '', name) => bin + PAPERS + name)
+const twin = (path: string) => path.replace(/^(\.trash\/)?([^/]+)\/([^/]+)\.md$/, (all, bin = '', top, name) => (top === FOLDERS.source ? bin + originals() + name : all))
+/** Amprenta textului scris de noi, ca să știm dacă omul a schimbat ceva. */
+const PRINT = /^(?:fingerprint|amprenta): (.*)\n/m // ro
 const isBoard = (t: string) => { try { return Array.isArray(JSON.parse(t).elements) } catch { return false } }
 const base = (path: string) => path.slice(path.lastIndexOf('/') + 1)
 export const extOf = (path: string) => base(path).match(/.(\.[^.]*)$/)?.[1].toLowerCase() ?? ''
@@ -199,18 +202,18 @@ export class Vault {
     return this.locked(async () => {
       const bad = nameProblem(name)
       if (bad) throw new VaultError(400, bad)
-      const front: Record<string, unknown> = { fel: 'eveniment', zi: null, repeta: null, sigla: null, suma: null, moneda: null, pana: null, tags: null }
+      const front: Record<string, unknown> = { kind: 'event', day: null, repeat: null, logo: null, amount: null, currency: null, until: null, tags: null }
       for (const [k, v] of Object.entries(this.front(fields))) if (v !== null) front[k] = v
-      const day = front.zi as string | null
+      const day = front.day as string | null
       if (!day) throw new VaultError(400, t('Alege ziua.', 'Pick the day.'))
-      if (front.pana && String(front.pana) < day) throw new VaultError(400, t('Data de oprire e înaintea primei zile.', 'The end date is before the first day.'))
+      if (front.until && String(front.until) < day) throw new VaultError(400, t('Data de oprire e înaintea primei zile.', 'The end date is before the first day.'))
       // Bifele se urmăresc din luna asta: un abonament pus cu un an în urmă nu vine cu unsprezece restanțe.
       const month = today().slice(0, 7)
-      if ((front.fel === 'abonament' || front.fel === 'plata') && day < month) front.urmarit = `${month}-01`
+      if ((front.kind === 'subscription' || front.kind === 'payment') && day < month) front.since = `${month}-01`
       // Numele sunt unice în tot folderul: „Ana” poate fi deja o notiță, atunci ziua ei primește felul în nume.
       const clean = name.normalize('NFC').trim()
       const taken = new Set((await this.list()).filter((i) => i.kind === 'note').map((i) => i.name.toLowerCase()))
-      const kind = kindLabel(front.fel as Parameters<typeof kindLabel>[0]).toLowerCase()
+      const kind = kindLabel(front.kind as Parameters<typeof kindLabel>[0]).toLowerCase()
       let to = clean
       for (let i = 1; taken.has(to.toLowerCase()); i++) to = `${clean} (${kind}${i > 1 ? ' ' + i : ''})`
       const path = `${FOLDERS.calendar}/${to}${EXT.note}`
@@ -238,7 +241,7 @@ export class Vault {
     return this.locked(async () => {
       const path = this.entry(rel)
       const change = this.front(fields)
-      if (change.zi === null) throw new VaultError(400, t('Alege ziua.', 'Pick the day.'))
+      if (change.day === null) throw new VaultError(400, t('Alege ziua.', 'Pick the day.'))
       await this.rewrite(path, () => change)
       return { path }
     })
@@ -254,10 +257,11 @@ export class Vault {
         if (!payable(entry)) throw new VaultError(400, t('Se bifează doar abonamentele și plățile.', 'Only subscriptions and payments can be checked off.'))
         if (!occurrences(entry, day, day).length) throw new VaultError(400, t('În ziua asta nu cade nimic.', 'Nothing falls on that day.'))
         // Lista din fișier, nu cea citită: un rând scris greșit de mână nu se pierde.
-        const old: unknown[] = front.platit === undefined || front.platit === null ? [] : Array.isArray(front.platit) ? front.platit : [front.platit]
+        const was = field(front, 'paid')
+        const old: unknown[] = was === undefined || was === null ? [] : Array.isArray(was) ? was : [was]
         const next = old.filter((d) => d !== day)
         if (paid) next.push(day)
-        return { platit: next.length ? next.sort((a, b) => String(a).localeCompare(String(b))) : null }
+        return { paid: next.length ? next.sort((a, b) => String(a).localeCompare(String(b))) : null }
       })
       return { paid }
     })
@@ -444,7 +448,7 @@ export class Vault {
       const path = this.doc(rel)
       if (kindOf(path) !== 'note') throw new VaultError(400, t('Se pot fixa doar notițe.', 'Only notes can be pinned.'))
       if ((await this.disk.read(path)) === null) throw new VaultError(404, t('Fișierul nu există.', 'The file doesn’t exist.'))
-      await this.edit(path, (now) => now === null ? null : setFront(now, 'fixat', on ? 'true' : null))
+      await this.edit(path, (now) => now === null ? null : setFront(setFront(now, WAS.pinned, null), 'pinned', on ? 'true' : null))
       return { pinned: on }
     })
   }
@@ -485,14 +489,14 @@ export class Vault {
       const { name, text, secrets } = talkNote(c)
       const items = await this.list()
       const same = items.find((i) => i.talk?.id === c.id && i.talk.source === c.source)
-      const print = async (t: string) => hash(t.replace(/^amprenta: .*\n/m, ''))
-      const full = setFront(text, 'amprenta', await print(text))
+      const print = async (t: string) => hash(t.replace(PRINT, ''))
+      const full = setFront(text, 'fingerprint', await print(text))
       if (same) {
         const now = (await this.disk.read(same.path)) ?? ''
         // Limba schimbată între timp nu e o noutate, deci titlurile „Eu” și „Me” sunt totuna.
-        const flat = (s: string) => s.replace(/^amprenta: .*\n/m, '').replace(/^## Me$/gm, '## Eu')
+        const flat = (s: string) => s.replace(PRINT, '').replace(/^(sursa|proiect|de_la|pana_la):/gm, (_, k) => Object.keys(WAS).find((n) => WAS[n] === k) + ':').replace(/^## Me$/gm, '## Eu')
         if (flat(now) === flat(full)) return { path: same.path, did: 'neschimbată', secrets }
-        if (now.match(/^amprenta: (.*)$/m)?.[1] !== (await print(now))) return { path: same.path, did: 'păstrată cum ai lăsat-o', secrets }
+        if (now.match(PRINT)?.[1] !== (await print(now))) return { path: same.path, did: 'păstrată cum ai lăsat-o', secrets }
         await this.disk.write(same.path, full, now)
         return { path: same.path, did: 'adusă la zi', secrets }
       }
@@ -509,10 +513,10 @@ export class Vault {
   addSource(name: string, text: string, opts: { pages?: number; original?: Uint8Array; day: string }): Promise<{ path: string; same: boolean }> {
     return this.locked(async () => {
       const file = fit(base(name.replace(/\\/g, '/')))
-      // `Notițe.md` ar fi, ca nume, totuna cu notița „Notițe”. Celelalte își păstrează terminația: „Contract.pdf”.
+      // `Notes.md` ar fi, ca nume, totuna cu notița „Notes”. Celelalte își păstrează terminația: „Contract.pdf”.
       const [, stem, ext] = file.match(/^(.*?)(\.[a-z0-9]{1,8})?$/i)!
       const say = (n: number) => { const i = n > 1 ? ` ${n}` : ''; return /^\.(md|markdown)$/i.test(ext ?? '') ? `${stem} (${t('sursă', 'source')})${i}` : `${stem}${i}${ext ?? ''}` }
-      const full = `---\ndocument: ${JSON.stringify(file)}\nadus: ${opts.day}\n${opts.pages ? `pagini: ${opts.pages}\n` : ''}---\n\n${text.trim()}\n`
+      const full = `---\ndocument: ${JSON.stringify(file)}\nadded: ${opts.day}\n${opts.pages ? `pages: ${opts.pages}\n` : ''}---\n\n${text.trim()}\n`
       const names = new Map((await this.list()).filter((i) => i.kind === 'note').map((i) => [i.name.toLowerCase(), i]))
       // Titlurile de pagină pe care le punem noi sunt în limba de atunci: același document rămâne același și după ce se schimbă limba.
       const same = (s: string) => s.trim().replace(/^(#{2,3}) (?:Pagina|Page) (\d+)$/gm, '$1 $2').replace(/^(?:Fără text pe pagina asta|No text on this page)\.$/gm, '').replace(/^## (?:Note de subsol|Footnotes)$/gm, '##')
@@ -570,7 +574,7 @@ export class Vault {
       if (d.kind === 'note') out.notes++; else out.boards++
     }
     for (const p of papers) {
-      const to = PAPERS + p.name
+      const to = originals() + p.name
       try { if (/[\\\u0000]/.test(p.name) || (await this.disk.has(to))) out.same++; else await this.locked(() => this.disk.write(to, p.data)) } catch (e) { skip(e) }
     }
     for (const t of talks) {
@@ -645,4 +649,4 @@ ${where}
 
 ${where}
 `)
-export const FIRST = `${FOLDERS.note}/Primii pași.md` // ro
+export const first = () => `${FOLDERS.note}/${t('Primii pași', 'First steps')}.md`

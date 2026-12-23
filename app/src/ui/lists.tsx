@@ -46,7 +46,7 @@ export const Row = ({ it, where }: { it: Item; where?: boolean }) => (
   <li><Link href={href(it)} {...(movable(it.path) ? drag(it.path) : {})}><Mark it={it} size={20} /><span><b>{label(it)}</b><small>{it.excerpt || t('Goală', 'Empty')}</small></span><time>{(where && dirLabel(dirOf(it.path))) || ago(it.mtime)}</time></Link></li>
 )
 
-/** Notițele, pe dosare. După # stă un dosar (`#/Notițe/Rețete`) sau o etichetă (`#vară`). */
+/** Notițele, pe dosare. După # stă un dosar (`#/Notes/Rețete`) sau o etichetă (`#vară`). */
 export function NotesPage() {
   const { items, tree: root, ready } = useVault()
   const mark = useFragment()

@@ -1,7 +1,8 @@
 // Serverul aplicației, în pagină: aceleași adrese ca în `src/app/api`, peste un folder ținut în memorie.
 // Interfața nu știe nimic: cererile spre `/api` se opresc aici, iar ce nu trece prin `fetch` e înlocuit mai jos.
 import { today } from '../src/core/doc'
-import { type Given, PAPERS } from '../src/core/import'
+import { type Given } from '../src/core/import'
+import { originals } from '../src/core/names'
 import { t } from '../src/core/lang'
 import { isPaper } from '../src/core/sources'
 import { type Vault, VaultError } from '../src/core/vault'
@@ -92,10 +93,10 @@ export async function serve(disk: Memory) {
   api.watch = (on) => { listeners.add(on); return () => { listeners.delete(on) } }
   const names = new Map<string, string>()
   wiki.original = (path) => {
-    const at = path.replace(/^Surse\/([^/]+)\.md$/, (_, n) => PAPERS + n)
+    const at = originals() + path.replace(/^.*\/|\.md$/g, '')
     const data = disk.peek(at)
     const url = blob(data, 'application/octet-stream')
-    const name = at.slice(PAPERS.length)
+    const name = at.slice(originals().length)
     // Originalele din exemple sunt doar text, deci nu le dăm drept PDF sau Word.
     names.set(url, typeof data === 'string' ? name + '.txt' : name)
     return url

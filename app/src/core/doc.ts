@@ -1,6 +1,9 @@
 import { type Entry, readEntry } from './calendar'
 import { t } from './lang'
+import { FOLDERS, field } from './names'
 import { parse } from 'yaml'
+
+export { FOLDERS }
 
 export type Kind = 'note' | 'board'
 
@@ -38,13 +41,12 @@ export interface Doc {
   hash: string
 }
 
-export const FOLDERS = { note: 'Notițe', board: 'Planșe', day: 'Zile', file: 'Fișiere', talk: 'Conversații', source: 'Surse', calendar: 'Calendar' } as const
 export const EXT: Record<Kind, string> = { note: '.md', board: '.excalidraw' }
 
 const LINK = /(!?)\[\[([^[\]\n|]+?)(?:\\?\|([^[\]\n]*))?\]\]/g
 const FRONT = /^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/
 
-/** Ziua, ca în numele fișierelor din `Zile`. */
+/** Ziua, ca în numele fișierelor din `Days`. */
 export const today = (d = new Date()) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
 /** O zi care chiar există, scrisă AAAA-LL-ZZ. */
 export const isDay = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().startsWith(d)
@@ -247,7 +249,7 @@ export function describe(path: string, raw: string, mtime: number): Item {
     const body = splitDoc(text, name).body
     return {
       path, name, kind, mtime, links: [], aliases: [], todos: [], tags: [], pinned: false, excerpt: excerptOf(body.slice(0, 2000)),
-      source: { file: String(front.document ?? name), pages: Number(front.pagini) || 0, added: String(front.adus ?? ''), words: body.split(/\s+/).filter(Boolean).length, chars: body.length },
+      source: { file: String(front.document ?? name), pages: Number(field(front, 'pages')) || 0, added: String(field(front, 'added') ?? ''), words: body.split(/\s+/).filter(Boolean).length, chars: body.length },
     }
   }
   return {
@@ -257,9 +259,9 @@ export function describe(path: string, raw: string, mtime: number): Item {
     // O conversație e istorie: ce s-a promis acolo nu e o sarcină de azi, iar # din cod nu e o etichetă.
     todos: kind === 'note' && !talk ? todosOf(text) : [],
     tags: tagsOf(talk ? text.match(FRONT)?.[0] ?? '' : text, front),
-    pinned: front.fixat === true,
+    pinned: front.pinned === true || front.fixat === true,
     ...(kind === 'note' && path.startsWith(FOLDERS.calendar + '/') && { cal: readEntry(front) }),
-    ...(talk && { talk: { id: String(front.id ?? ''), source: String(front.sursa ?? ''), project: String(front.proiect ?? '') } }),
+    ...(talk && { talk: { id: String(front.id ?? ''), source: String(field(front, 'source') ?? ''), project: String(field(front, 'project') ?? '') } }),
     excerpt: excerptOf(kind === 'note' ? splitDoc(text, name).body : text),
   }
 }

@@ -42,16 +42,16 @@ const trip = board([
 ])
 
 const FILES = {
-  'Planșe/Curba uitării.excalidraw': curve,
-  'Planșe/Traseu Japonia.excalidraw': trip,
-  'Notițe/Somn.md': 'Noaptea, creierul așază ce a învățat ziua. Vezi [[De ce uităm]] și [[Atenție]].\n',
-  'Notițe/Atenție.md': 'Ce nu ai observat nu ai ce să ții minte. Un singur lucru odată.\n',
-  'Notițe/Repetiție.md': 'Revii la o idee exact când începi să o uiți. La fel înveți și [[Acorduri la chitară]].\n',
-  'Notițe/Acorduri la chitară.md': '- [ ] Trecerea de la Sol la Do, cinci minute\n- [x] Mi minor\n\nMerge doar cu [[Repetiție|repetiție zilnică]].\n',
-  'Notițe/Pâine cu maia.md': 'Aluatul stă peste noapte la rece, apoi intră în cuptorul încins.\n\n1. Hrănește maiaua\n2. Amestecă\n3. Lasă peste noapte\n',
-  'Notițe/Drum prin Japonia.md': 'Primăvara, cu trenul, dintr-un oraș în altul.\n\n![[Traseu Japonia.excalidraw]]\n\n- [ ] Întreabă de abonamentul de tren\n',
-  'Notițe/Weekend la munte.md': 'Mergem cu trenul. Vezi [[Ce luăm în rucsac]].\n\n- [ ] Rezervă cabana\n- [ ] Verifică vremea\n',
-  'Notițe/De ce uităm.md': 'Uităm cel mai mult **imediat după** ce am învățat ceva. Fiecare [[Repetiție|repetiție]] făcută la timp ne ajută să ținem minte mai mult.\n\n![[Curba uitării.excalidraw]]\n\nContează și [[Somn|somnul]], și cât de atenți am fost de la început: [[Atenție]].\n',
+  'Boards/Curba uitării.excalidraw': curve,
+  'Boards/Traseu Japonia.excalidraw': trip,
+  'Notes/Somn.md': 'Noaptea, creierul așază ce a învățat ziua. Vezi [[De ce uităm]] și [[Atenție]].\n',
+  'Notes/Atenție.md': 'Ce nu ai observat nu ai ce să ții minte. Un singur lucru odată.\n',
+  'Notes/Repetiție.md': 'Revii la o idee exact când începi să o uiți. La fel înveți și [[Acorduri la chitară]].\n',
+  'Notes/Acorduri la chitară.md': '- [ ] Trecerea de la Sol la Do, cinci minute\n- [x] Mi minor\n\nMerge doar cu [[Repetiție|repetiție zilnică]].\n',
+  'Notes/Pâine cu maia.md': 'Aluatul stă peste noapte la rece, apoi intră în cuptorul încins.\n\n1. Hrănește maiaua\n2. Amestecă\n3. Lasă peste noapte\n',
+  'Notes/Drum prin Japonia.md': 'Primăvara, cu trenul, dintr-un oraș în altul.\n\n![[Traseu Japonia.excalidraw]]\n\n- [ ] Întreabă de abonamentul de tren\n',
+  'Notes/Weekend la munte.md': 'Mergem cu trenul. Vezi [[Ce luăm în rucsac]].\n\n- [ ] Rezervă cabana\n- [ ] Verifică vremea\n',
+  'Notes/De ce uităm.md': 'Uităm cel mai mult **imediat după** ce am învățat ceva. Fiecare [[Repetiție|repetiție]] făcută la timp ne ajută să ținem minte mai mult.\n\n![[Curba uitării.excalidraw]]\n\nContează și [[Somn|somnul]], și cât de atenți am fost de la început: [[Atenție]].\n',
 }
 
 export function sample(dir) {

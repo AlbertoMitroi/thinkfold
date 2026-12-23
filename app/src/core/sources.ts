@@ -6,9 +6,9 @@ export const ACCEPT = ['.pdf', '.docx', '.pptx', '.html', '.htm', '.md', '.markd
 export const isPaper = (name: string) => /\.(pdf|docx|pptx|html?)$/i.test(name)
 
 /** Paginile făcute din documente stau aici, dacă omul nu are deja un dosar „Wiki”. */
-export const WIKI = `${FOLDERS.note}/Wiki`
+export const wikiHome = () => `${FOLDERS.note}/Wiki`
 export function wikiDir(dirs: string[], items: Item[] = []) {
-  const ours = dirs.find((d) => d.toLowerCase() === WIKI.toLowerCase())
+  const ours = dirs.find((d) => d.toLowerCase() === wikiHome().toLowerCase())
   if (ours) return ours
   // Mutat de om în alt dosar: un „Wiki” în care fiecare pagină are legătură spre un document. Un dosar „wiki” al omului nu e al nostru.
   const papers = new Set(items.filter((i) => i.source).map((i) => key(i.name)))

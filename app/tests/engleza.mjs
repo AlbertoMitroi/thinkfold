@@ -57,24 +57,24 @@ try {
   await open(empty)
   for (const p of PAGES) { await go(p); await check(`gol${p}`) }
   assert.equal(await page.getAttribute('html', 'lang'), 'en')
-  assert.match(readFileSync(path.join(empty, 'Notițe/First steps.md'), 'utf8'), /Write anything here/)
+  assert.match(readFileSync(path.join(empty, 'Notes/First steps.md'), 'utf8'), /Write anything here/)
   assert.match(readFileSync(path.join(empty, 'AGENTS.md'), 'utf8'), /# Thinkfold folder/)
   await server.stop()
   server = undefined
 
-  put('Notițe/Sleep.md', 'The brain sorts the day at night. See [[Attention]].\n\n#learning\n')
-  put('Notițe/Attention.md', 'One thing at a time.\n\n![[Curve.excalidraw]]\n\n- [ ] Put the phone away\n')
-  put('Notițe/Work/Trip.md', '# Plan\n\n## Where\n\nBy train. See [[Sleep]] and [[Missing]].\n')
-  put('Planșe/Curve.excalidraw', JSON.stringify({ type: 'excalidraw', version: 2, source: 'thinkfold', elements: [], appState: {}, files: {} }))
-  put(`Zile/${new Date().toLocaleDateString('sv')}.md`, 'A thought about [[Sleep]].\n')
-  put('Surse/Contract.md', '---\ndocument: "Contract.pdf"\nadus: 2026-02-03\npagini: 2\n---\n\nThe rent is paid monthly.\n')
-  put('Conversații/2026-02-03 Vines.md', '---\nid: "s1"\nsursa: claude-code\nproiect: "garden"\nde_la: 2026-02-03T10:00:00Z\npana_la: 2026-02-03T10:05:00Z\ntags: ["chat"]\n---\n\n## Eu\n\nWhen do I prune the vines?\n\n## Claude Code\n\nLate February.\n')
-  put('.trash/Notițe/Old idea.md', 'Nothing to see.\n')
+  put('Notes/Sleep.md', 'The brain sorts the day at night. See [[Attention]].\n\n#learning\n')
+  put('Notes/Attention.md', 'One thing at a time.\n\n![[Curve.excalidraw]]\n\n- [ ] Put the phone away\n')
+  put('Notes/Work/Trip.md', '# Plan\n\n## Where\n\nBy train. See [[Sleep]] and [[Missing]].\n')
+  put('Boards/Curve.excalidraw', JSON.stringify({ type: 'excalidraw', version: 2, source: 'thinkfold', elements: [], appState: {}, files: {} }))
+  put(`Days/${new Date().toLocaleDateString('sv')}.md`, 'A thought about [[Sleep]].\n')
+  put('Sources/Contract.md', '---\ndocument: "Contract.pdf"\nadus: 2026-02-03\npagini: 2\n---\n\nThe rent is paid monthly.\n')
+  put('Chats/2026-02-03 Vines.md', '---\nid: "s1"\nsursa: claude-code\nproiect: "garden"\nde_la: 2026-02-03T10:00:00Z\npana_la: 2026-02-03T10:05:00Z\ntags: ["chat"]\n---\n\n## Eu\n\nWhen do I prune the vines?\n\n## Claude Code\n\nLate February.\n')
+  put('.trash/Notes/Old idea.md', 'Nothing to see.\n')
 
   for (const [width, scheme] of SHOTS ? [[1440, 'light'], [390, 'light'], [1440, 'dark'], [390, 'dark']] : [[1440, 'light'], [390, 'light']]) {
     await open(vault, width, scheme)
     const tag = `${width}-${scheme}`
-    for (const p of [...PAGES, '/azi', '/notite/Noti%C8%9Be/Attention.md', '/notite/Noti%C8%9Be/Work/Trip.md', '/planse/Plan%C8%99e/Curve.excalidraw', '/notite/Surse/Contract.md', '/notite/Conversa%C8%9Bii/2026-02-03%20Vines.md', '/notite/Noti%C8%9Be/Nope.md', '/no-such-page']) {
+    for (const p of [...PAGES, '/azi', '/notite/Notes/Attention.md', '/notite/Notes/Work/Trip.md', '/planse/Boards/Curve.excalidraw', '/notite/Sources/Contract.md', '/notite/Chats/2026-02-03%20Vines.md', '/notite/Notes/Nope.md', '/no-such-page']) {
       await go(p, p === '/no-such-page' ? 'h1' : 'main')
       if (p.startsWith('/planse/')) await page.waitForSelector('.excalidraw')
       if (p === '/harta') await page.waitForSelector('canvas')
@@ -103,7 +103,7 @@ try {
       await click(item); await check(`dosar ${item}`); await close()
     }
 
-    await go('/notite/Noti%C8%9Be/Attention.md', '[data-ready] .ProseMirror')
+    await go('/notite/Notes/Attention.md', '[data-ready] .ProseMirror')
     await click('More'); await check('nota-meniu')
     await click('Move to folder'); await check('muta'); await close()
     await click('More'); await click('Pin'); await check('toast-fixata')

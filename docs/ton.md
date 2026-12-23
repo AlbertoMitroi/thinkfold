@@ -48,7 +48,7 @@ Numele din aplicație se scriu exact ca pe butoane.
 | firma asistentului | the company behind it | în loc de „furnizor”, în textele pentru oameni noi |
 | Thinkfold, MCP, Markdown, Excalidraw, Tailscale, Ollama | la fel | nume, nu se traduc |
 
-Nu se traduc: comenzile (`thinkfold …`), numele folderelor (`Notițe/`, `Zile/`, `Surse/`), numele uneltelor MCP, cheile din `policy.json`, ce e între backticks.
+Nu se traduc: comenzile (`thinkfold …`), numele folderelor (`Notes/`, `Days/`, `Sources/`), numele uneltelor MCP, cheile din `policy.json`, ce e între backticks.
 
 ## Ce evităm
 

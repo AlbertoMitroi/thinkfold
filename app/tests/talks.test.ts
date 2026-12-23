@@ -14,7 +14,7 @@ const a = (text: string) => ({ type: 'assistant', timestamp: '2026-12-23T10:01:0
 group('etichete, sarcini, antet', () => {
   it('etichetele vin din antet și din text, nu din cod, titluri sau culori', () => {
     const t = '---\ntags: [Rețete, vară]\n---\n# Titlu\n\n#retete și #casă/grădină, dar nu x#y, #123, #ff8800\n`#cod`\n'
-    expect(describe('Notițe/A.md', t, 0).tags).toEqual(['Rețete', 'vară', 'casă/grădină'])
+    expect(describe('Notes/A.md', t, 0).tags).toEqual(['Rețete', 'vară', 'casă/grădină'])
   })
   it('bifează rândul potrivit, și dacă s-a mutat', () => {
     const t = 'x\n- [ ] unu **tare**\r\n  * [ ] doi\n`- [ ] unu tare`'
@@ -24,10 +24,10 @@ group('etichete, sarcini, antet', () => {
     expect(check(check(t, { at: 1, text: 'unu tare' }, true)!, { at: 1, text: 'unu tare' }, false)).toBe(t)
   })
   it('antetul se schimbă fără să atingă restul', () => {
-    expect(setFront('text\n', 'fixat', 'true')).toBe('---\nfixat: true\n---\n\ntext\n')
-    expect(setFront('---\nfixat: true\n---\n\ntext\n', 'fixat', null)).toBe('text\n')
+    expect(setFront('text\n', 'pinned', 'true')).toBe('---\npinned: true\n---\n\ntext\n')
+    expect(setFront('---\npinned: true\n---\n\ntext\n', 'pinned', null)).toBe('text\n')
     const t = '---\naliases: ["a: b"] # notă\n---\ntext'
-    expect(setFront(setFront(t, 'fixat', 'true'), 'fixat', null)).toBe(t)
+    expect(setFront(setFront(t, 'pinned', 'true'), 'pinned', null)).toBe(t)
   })
 })
 
@@ -65,7 +65,7 @@ group('conversații', () => {
   it('notița nu strică antetul, titlurile și legăturile', () => {
     const n = talkNote({ id: 'x"y', source: 'claude', title: 'A/B: c?', project: 'Casa mea', turns: [{ who: 'eu', text: '# Mare\n[[Legătură]]', at: '2026-05-01T08:00:00Z' }] })
     expect(n.name).toBe('2026-05-01 A B c')
-    expect(describe(`Conversații/${n.name}.md`, n.text, 0)).toMatchObject({ talk: { id: 'x"y', source: 'claude', project: 'Casa mea' }, tags: ['conversație', 'claude', 'Casa-mea'], links: [], todos: [] })
+    expect(describe(`Chats/${n.name}.md`, n.text, 0)).toMatchObject({ talk: { id: 'x"y', source: 'claude', project: 'Casa mea' }, tags: ['conversație', 'claude', 'Casa-mea'], links: [], todos: [] })
   })
 })
 
@@ -78,7 +78,7 @@ group('aduse în folder', () => {
 
   it('o conversație se aduce la zi, nu se dublează și nu calcă peste ce ai scris', async () => {
     const { path: p, did } = await v.keep(talk('a'))
-    expect([p, did]).toEqual(['Conversații/2026-05-01 Test.md', 'nouă'])
+    expect([p, did]).toEqual(['Chats/2026-05-01 Test.md', 'nouă'])
     expect((await v.keep(talk('a'))).did).toBe('neschimbată')
     expect((await v.keep(talk('a', 'b'))).did).toBe('adusă la zi')
     await v.append(p, 'nota mea')
@@ -86,22 +86,22 @@ group('aduse în folder', () => {
     expect(await fs.readFile(path.join(dir, p), 'utf8')).toContain('nota mea')
   })
   it('gunoiul: înapoi la loc, chiar dacă numele s-a ocupat; golit doar la cerere', async () => {
-    await v.create('A', 'note', 'vechi'); await v.trash('Notițe/A.md'); await v.create('A', 'note', 'nou')
+    await v.create('A', 'note', 'vechi'); await v.trash('Notes/A.md'); await v.create('A', 'note', 'nou')
     const [b] = await v.bin()
     expect(b).toMatchObject({ path: '.trash/A.md', excerpt: 'vechi' })
-    expect(await v.restore(b.path)).toEqual({ path: 'Notițe/A (restaurată).md' })
-    const { trashed } = await v.trash('Conversații/2026-05-01 Test.md')
-    expect(trashed).toBe('.trash/Conversații/2026-05-01 Test.md')
-    expect((await v.restore(trashed)).path).toBe('Conversații/2026-05-01 Test.md')
-    await v.trash('Notițe/A.md')
-    await expect(v.purge('Notițe/A (restaurată).md')).rejects.toMatchObject({ status: 400 })
-    await expect(v.purge('.trash/../Notițe/A (restaurată).md')).rejects.toMatchObject({ status: 400 })
+    expect(await v.restore(b.path)).toEqual({ path: 'Notes/A (restaurată).md' })
+    const { trashed } = await v.trash('Chats/2026-05-01 Test.md')
+    expect(trashed).toBe('.trash/Chats/2026-05-01 Test.md')
+    expect((await v.restore(trashed)).path).toBe('Chats/2026-05-01 Test.md')
+    await v.trash('Notes/A.md')
+    await expect(v.purge('Notes/A (restaurată).md')).rejects.toMatchObject({ status: 400 })
+    await expect(v.purge('.trash/../Notes/A (restaurată).md')).rejects.toMatchObject({ status: 400 })
     expect(await v.purge()).toEqual({ gone: 1 })
     expect(await v.bin()).toEqual([])
   })
   it('fixează și bifează în fișier', async () => {
     await v.create('S', 'note', '- [ ] lapte\n')
-    await v.pin('Notițe/S.md', true)
+    await v.pin('Notes/S.md', true)
     const it = (await v.list()).find((i) => i.name === 'S')!
     expect(it.pinned).toBe(true)
     await v.check(it.path, it.todos[0], true)
@@ -114,9 +114,9 @@ group('aduse în folder', () => {
     const got = plan([f('N/Plan 0123456789abcdef0123456789abcdef.md'), f('a/Idee.md'), f('b/Idee.md'), f('a/poză.png'), f('.obsidian/x.json'), f('tabel.csv'), f('P.excalidraw', '{}')])
     expect(got.docs.map((d) => d.name)).toEqual(['Plan', 'Idee', 'Idee 2', 'P'])
     expect([got.images.length, got.skipped]).toEqual([1, 1])
-    const moved = new Map([['poză.png', 'Fișiere/poză-1.png']])
+    const moved = new Map([['poză.png', 'Files/poză-1.png']])
     expect(relink('![[a/poză.png|200]] ![x](../a/po%C8%9Bă.png) [Plan](N/Plan%200123456789abcdef0123456789abcdef.md) [vezi](Idee.md#a) [w](https://x.ro/a.md)', moved))
-      .toBe(`![](${encodeURI('Fișiere/poză-1.png')}) ![x](../a/po%C8%9Bă.png) [[Plan]] [[Idee|vezi]] [w](https://x.ro/a.md)`)
+      .toBe(`![](${encodeURI('Files/poză-1.png')}) ![x](../a/po%C8%9Bă.png) [[Plan]] [[Idee|vezi]] [w](https://x.ro/a.md)`)
   })
 })
 
@@ -134,13 +134,13 @@ group('import și export', () => {
     expect(await v.bring([{ path: 'x.zip', data: zip }])).toMatchObject({ notes: 0, same: 1, renamed: [] })
     const got = await v.bring([{ path: 'Unu.md', data: bytes('altceva') }, { path: '2026-01-02.md', data: bytes('zi') }, { path: 'stricat.excalidraw', data: bytes('nu') }])
     expect(got).toMatchObject({ notes: 2, skipped: 1, renamed: ['Unu (import)'] })
-    expect(await fs.readFile(path.join(dir, 'Notițe/Unu.md'), 'utf8')).toBe('vezi [[Doi]]')
-    expect(await fs.readFile(path.join(dir, 'Zile/2026-01-02.md'), 'utf8')).toBe('zi')
+    expect(await fs.readFile(path.join(dir, 'Notes/Unu.md'), 'utf8')).toBe('vezi [[Doi]]')
+    expect(await fs.readFile(path.join(dir, 'Days/2026-01-02.md'), 'utf8')).toBe('zi')
     await expect(v.bring([{ path: 'rupt.zip', data: bytes('nu e zip') }])).rejects.toMatchObject({ status: 400 })
   })
   it('imaginile ajung în Fișiere și notița le găsește', async () => {
     await v.bring([{ path: 'v/Poze.md', data: bytes('![[pisica.png]]') }, { path: 'v/pisica.png', data: bytes('x') }])
-    const text = await fs.readFile(path.join(dir, 'Notițe/Poze.md'), 'utf8')
+    const text = await fs.readFile(path.join(dir, 'Notes/Poze.md'), 'utf8')
     const at = decodeURI(text.match(/\((.+)\)/)![1])
     expect(await fs.readFile(path.join(dir, at), 'utf8')).toBe('x')
   })

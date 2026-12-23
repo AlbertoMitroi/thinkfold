@@ -15,7 +15,7 @@ const day = (d = new Date()) => d.toLocaleDateString('sv')
 const now = day()
 const broken = '---\nfel: abonament\nzi: cândva\nrepeta: lunar\n---\n\nscris de mână\n'
 put('Calendar/Stricată.md', broken)
-put('Notițe/A.md', 'x\n')
+put('Notes/A.md', 'x\n')
 
 async function until(what, ok, ms = 8000) {
   const end = Date.now() + ms
@@ -39,6 +39,8 @@ const open = async (options = {}) => {
   p.on('request', (r) => { if (!r.url().startsWith(server.url) && !/^(data|blob):/.test(r.url())) problems.push('cerere în afară: ' + r.url()) })
   await p.goto(server.url + '/zile')
   await p.locator('.month a[aria-current=date]').waitFor()
+  // Pagina vine desenată de pe server: pe un calculator lent, tastele apăsate prea devreme n-au cine să le audă.
+  await p.waitForFunction(() => Object.keys(document.querySelector('.month a[aria-current=date]') ?? {}).some((k) => k.startsWith('__react')))
   return p
 }
 
@@ -70,7 +72,7 @@ const STEPS = {
     await page.getByLabel('Suma (dacă vrei)').fill('10,50')
     await page.keyboard.press('Enter')
     await page.locator('dialog').waitFor({ state: 'detached' })
-    await until('fișierul', () => disk('Calendar/Netflix.md') === `---\nfel: abonament\nzi: ${now}\nrepeta: lunar\nsuma: 10.5\nmoneda: RON\n---\n`)
+    await until('fișierul', () => disk('Calendar/Netflix.md') === `---\nkind: subscription\nday: ${now}\nrepeat: monthly\namount: 10.5\ncurrency: RON\n---\n`)
     await today().locator('.tile svg').waitFor()
     assert.match(await today().getAttribute('aria-label'), /Netflix/)
   },
@@ -80,19 +82,19 @@ const STEPS = {
     await page.getByRole('textbox', { name: 'Nume' }).fill('Ana')
     await page.getByText('Zi de naștere', { exact: true }).click()
     await page.getByRole('button', { name: 'Adaugă', exact: true }).last().click()
-    await until('ziua de naștere', () => disk('Calendar/Ana.md').includes('repeta: anual'))
+    await until('ziua de naștere', () => disk('Calendar/Ana.md').includes('repeat: yearly'))
     await today().locator('.stack.two').waitFor()
   },
   'bifează și schimbă fără să piardă ce era scris de mână': async () => {
-    put('Calendar/Netflix.md', disk('Calendar/Netflix.md').replace('suma: 10.5', '# de pe cardul casei\nsuma: 10.5\ncont: casa') + '\nVezi [[A]].\n')
+    put('Calendar/Netflix.md', disk('Calendar/Netflix.md').replace('amount: 10.5', '# de pe cardul casei\namount: 10.5\ncont: casa') + '\nVezi [[A]].\n')
     await page.getByRole('checkbox', { name: /Plătit: Netflix/ }).first().click()
-    await until('bifa', () => disk('Calendar/Netflix.md').includes(`platit: [${now}]`))
+    await until('bifa', () => disk('Calendar/Netflix.md').includes(`paid: [${now}]`))
     await today().locator('.pill').waitFor()
     await page.getByRole('button', { name: 'Schimbă Netflix' }).first().click()
     await page.getByLabel('Suma (dacă vrei)').fill('12')
     await page.getByRole('button', { name: 'Salvează' }).click()
-    await until('suma nouă', () => disk('Calendar/Netflix.md').includes('suma: 12'))
-    for (const kept of ['# de pe cardul casei', 'cont: casa', `platit: [${now}]`, 'Vezi [[A]].']) assert.ok(disk('Calendar/Netflix.md').includes(kept), kept)
+    await until('suma nouă', () => disk('Calendar/Netflix.md').includes('amount: 12'))
+    for (const kept of ['# de pe cardul casei', 'cont: casa', `paid: [${now}]`, 'Vezi [[A]].']) assert.ok(disk('Calendar/Netflix.md').includes(kept), kept)
   },
   'la gunoi și înapoi': async () => {
     await page.getByRole('button', { name: 'Schimbă Netflix' }).first().click()
@@ -124,7 +126,7 @@ const STEPS = {
     page = await open({ reducedMotion: 'reduce' })
     const first = await month()
     await page.keyboard.press('ArrowRight')
-    assert.notEqual(await month(), first)
+    await until('luna următoare', async () => (await month()) !== first)
     assert.equal(await page.locator('.cal-ghost').count(), 0)
   },
   'pe telefon nu iese din ecran, iar ziua duce la pagina ei': async () => {

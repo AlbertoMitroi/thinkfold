@@ -6,7 +6,8 @@ import { type Lang, t } from '../core/lang'
 import { config, policy, vaultRoot } from './config'
 import { appLang } from './lang'
 import { inside, key } from './pass'
-import { Vault, VaultError, explain } from './vault'
+import { Vault, VaultError, explain, lookAt } from './vault'
+import { isOld } from '../core/names'
 
 interface Listener { tell(): void; end(): void }
 interface Store { vault: Vault; watcher?: FSWatcher; listeners: Set<Listener> }
@@ -27,6 +28,10 @@ export function store(): Store {
   }
   return g.__thinkfold
 }
+
+/** Folderul de notițe are nume vechi, românești? O pagină întreabă aici, nu cu `store()`: paginile și rutele au copii separate
+ * ale codului, iar o greșeală făcută de un Vault pornit din pagină n-ar mai fi recunoscută în rute. */
+export function oldNames() { lookAt(g.__thinkfold?.vault.root ?? vaultRoot()); return isOld() }
 
 /** Oprește serverul după ultima scriere pe disc. */
 export function quit() {

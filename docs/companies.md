@@ -56,7 +56,7 @@ The rules bind the app. Someone who is allowed to run any program can read the f
 - **Documents:** the text is read on the computer. When a wiki is built, it goes to the provider of the chosen assistant, through the person's own account, and the app says so first. The assistant starts with no tools, no file access and none of the person's MCP servers. A run starts only from the computer, not from the phone.
 - **Traces:** `~/.thinkfold/jurnal.jsonl` keeps what each assistant changed, without the text of the notes.
 - **Network:** it listens only on `127.0.0.1`. Phone access goes through Tailscale and follows your network's rules.
-- **Licenses:** `TERTI.md`, in the package, lists every library and its license text.
+- **Licenses:** `THIRD-PARTY.md`, in the package, lists every library and its license text.
 - **Threats covered and not covered:** [SECURITY.md](../SECURITY.md).
 
 What does not exist: single sign-on (SSO), central administration, certifications, support with a guaranteed response time.

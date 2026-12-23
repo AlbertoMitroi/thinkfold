@@ -13,7 +13,7 @@ const run = (root: Region, edges: Edge[], old?: Spots, tall?: boolean): Placed =
 const all = (r: Region): string[] => [...r.notes, ...r.regions.flatMap(all)]
 
 describe('teme din legături', () => {
-  const a = many('Notițe', 16), b = many('Notițe/X', 16)
+  const a = many('Notes', 16), b = many('Notes/X', 16)
   const edges = [...clique(a), ...clique(b), { a: a[0].path, b: b[0].path }]
   it('desparte două grupe legate între ele printr-un fir', () => {
     const found = communities([...a, ...b].map((i) => i.path), edges)
@@ -24,36 +24,36 @@ describe('teme din legături', () => {
     expect(communities([...ids].reverse(), [...edges].reverse())).toEqual(communities(ids, edges))
   })
   it('numește tema după eticheta comună, altfel după notița cea mai legată', () => {
-    const info = new Map(many('Notițe', 4, 'gătit').map((i) => [i.path, i]))
+    const info = new Map(many('Notes', 4, 'gătit').map((i) => [i.path, i]))
     expect(themeName([...info.keys()], info, new Map())).toBe('Gătit')
-    const plain = new Map(many('Notițe', 4).map((i) => [i.path, i]))
-    expect(themeName([...plain.keys()], plain, new Map([['Notițe/n002.md', 5]]))).toBe('n002')
+    const plain = new Map(many('Notes', 4).map((i) => [i.path, i]))
+    expect(themeName([...plain.keys()], plain, new Map([['Notes/n002.md', 5]]))).toBe('n002')
   })
 })
 
 describe('arborele de ținuturi', () => {
   it('lasă o hartă mică fără ținuturi', () => {
-    const root = group(many('Notițe/Finance', 6), [])
+    const root = group(many('Notes/Finance', 6), [])
     expect(root.regions).toEqual([])
     expect(root.notes).toHaveLength(6)
   })
   it('urmează dosarele adevărate și strânge ce nu stă în dosare după fel', () => {
-    const items = [...many('Notițe/Finance/1 Baza', 8), ...many('Notițe/Finance/2 Opțiuni', 8), note('Zile/2026-03-01.md'), note('Conversații/a.md'), note('Surse/carte.md'), note('Notițe/liberă.md')]
+    const items = [...many('Notes/Finance/1 Baza', 8), ...many('Notes/Finance/2 Opțiuni', 8), note('Days/2026-03-01.md'), note('Chats/a.md'), note('Sources/carte.md'), note('Notes/liberă.md')]
     const root = group(items, [])
-    expect(root.regions.map((r) => r.name)).toEqual(['Conversații', 'Finance', 'Surse', 'Zile'])
-    expect(root.regions[1].regions.map((r) => r.name)).toEqual(['1 Baza', '2 Opțiuni'])
-    expect(root.regions[1].size).toBe(16)
-    expect(root.notes).toEqual(['Notițe/liberă.md'])
+    expect(root.regions.map((r) => r.name)).toEqual(['Conversații', 'Zile', 'Finance', 'Surse'])
+    expect(root.regions[2].regions.map((r) => r.name)).toEqual(['1 Baza', '2 Opțiuni'])
+    expect(root.regions[2].size).toBe(16)
+    expect(root.notes).toEqual(['Notes/liberă.md'])
     expect(all(root)).toHaveLength(items.length)
   })
   it('face teme într-un dosar prea plin, fără să piardă vreo notiță', () => {
-    const a = many('Notițe/Mare', 20, 'somn'), b = many('Notițe/Mare', 40, 'pâine').slice(20)
+    const a = many('Notes/Mare', 20, 'somn'), b = many('Notes/Mare', 40, 'pâine').slice(20)
     const root = group([...a, ...b], [...clique(a), ...clique(b)])
     expect(root.regions[0].regions.map((r) => r.name).sort()).toEqual(['Pâine', 'Somn'])
     expect(new Set(all(root)).size).toBe(40)
   })
   it('împarte pe litere ce nu are legături', () => {
-    const root = group(many('Notițe', 200), [])
+    const root = group(many('Notes', 200), [])
     const parts = paths(root)
     expect(parts.size).toBe(200)
     expect(Math.max(...[...parts.values()].map((w) => w[w.length - 1].notes.length))).toBeLessThanOrEqual(90)
@@ -61,11 +61,11 @@ describe('arborele de ținuturi', () => {
 })
 
 describe('linii adunate', () => {
-  const a = many('Notițe/A', 8), b = many('Notițe/B', 8)
+  const a = many('Notes/A', 8), b = many('Notes/B', 8)
   const edges = [...clique(a), { a: a[0].path, b: b[0].path }, { a: a[1].path, b: b[1].path }]
   const root = group([...a, ...b], edges)
   it('face o singură linie între două ținuturi, cât legăturile dintre ele', () => {
-    expect(bundles(edges, paths(root))).toEqual([{ parent: '', a: 'Notițe/A', b: 'Notițe/B', n: 2 }])
+    expect(bundles(edges, paths(root))).toEqual([{ parent: '', a: 'Notes/A', b: 'Notes/B', n: 2 }])
   })
   it('păstrează doar cele mai tari legături', () => {
     const star = ['b', 'c', 'd', 'e'].flatMap((x, i) => ['b', 'c', 'd', 'e'].slice(i + 1).map((y) => ({ parent: '', a: x, b: y, n: 1 })))
@@ -74,7 +74,7 @@ describe('linii adunate', () => {
 })
 
 describe('așezarea', () => {
-  const items = [...many('Notițe/A', 14), ...many('Notițe/B', 9), note('Notițe/liberă.md')]
+  const items = [...many('Notes/A', 14), ...many('Notes/B', 9), note('Notes/liberă.md')]
   const edges = clique(items.slice(0, 5))
   const root = group(items, edges)
   const first = run(root, edges)
@@ -87,7 +87,7 @@ describe('așezarea', () => {
     expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(a.r + b.r - 1)
   })
   it('nu răstoarnă tot când apare o notiță', () => {
-    const more = [...items, note('Notițe/A/nouă.md')]
+    const more = [...items, note('Notes/A/nouă.md')]
     const next = run(group(more, edges), edges, first.spots)
     // Față de ținutul lor, cele vechi abia se mișcă.
     const rel = (p: Placed, n: string) => [p.at.get(n)!.x - p.at.get(items[0].path)!.x, p.at.get(n)!.y - p.at.get(items[0].path)!.y]
@@ -108,7 +108,7 @@ describe('niveluri și etichete', () => {
     expect(openness(50, 2, 900)).toBe(1)
   })
   it('spune nivelul și unde ești', () => {
-    const a = many('Notițe/A', 8), b = many('Notițe/B', 8)
+    const a = many('Notes/A', 8), b = many('Notes/B', 8)
     const root = group([...a, ...b], [])
     run(root, [])
     const r = root.regions[0]

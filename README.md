@@ -80,17 +80,17 @@ The text of the notes an assistant opens goes to the company that runs its model
 
 ## Where your data is
 
-Everything is in `~/Thinkfold`. The folder names are Romanian:
+Everything is in `~/Thinkfold`, as ordinary files:
 
 | Folder | What is in it |
 |---|---|
-| `Notițe/` | notes. `Notițe/Wiki/` holds the pages made from documents |
-| `Zile/` | one note per day |
+| `Notes/` | notes. `Notes/Wiki/` holds the pages made from documents |
+| `Days/` | one note per day |
 | `Calendar/` | one note per subscription, payment, birthday or event |
-| `Planșe/` | boards |
-| `Fișiere/` | images and attachments |
-| `Conversații/` | imported chats |
-| `Surse/` | the text of imported documents, with the untouched originals in `Surse/Originale/` |
+| `Boards/` | boards |
+| `Files/` | images and attachments |
+| `Chats/` | imported chats |
+| `Sources/` | the text of imported documents, with the untouched originals in `Sources/Originals/` |
 | `.trash/` | what you deleted |
 
 A folder you make in the app is a real folder. Links follow note names, so moving a note breaks nothing. You can edit the files with other programs: changes show up by themselves, and if the same file changed in two places, the app asks instead of overwriting.
@@ -125,4 +125,4 @@ The server answers only on your computer, and only to browsers you let in. What 
 
 ## License
 
-[Apache-2.0](LICENSE). The licenses of the libraries used ship in the package, in `TERTI.md`.
+[Apache-2.0](LICENSE). The licenses of the libraries used ship in the package, in `THIRD-PARTY.md`.

@@ -4,18 +4,18 @@ import { FOLDERS, today } from '../src/core/doc'
 import { lang } from '../src/core/lang'
 import type { Memory } from './disk'
 
-type Seed = [name: [ro: string, en: string], kind: 'abonament' | 'plata' | 'nastere' | 'eveniment', from: number, repeat: 'lunar' | 'anual' | '', link?: [ro: string, en: string]]
+type Seed = [name: [ro: string, en: string], kind: 'subscription' | 'payment' | 'birthday' | 'event', from: number, repeat: 'monthly' | 'yearly' | '', link?: [ro: string, en: string]]
 
 const SEEDS: Seed[] = [
-  [['Netflix', 'Netflix'], 'abonament', -9, 'lunar'],
-  [['Spotify', 'Spotify'], 'abonament', 3, 'lunar'],
-  [['iCloud+', 'iCloud+'], 'abonament', 3, 'lunar'],
-  [['Plata chiriei', 'Rent payment'], 'plata', -3, 'lunar', ['Chirie', 'Rent']],
-  [['Duolingo', 'Duolingo'], 'abonament', -15, 'anual'],
-  [['Sala', 'Gym'], 'abonament', 8, 'lunar'],
-  [['Ziua Anei', 'Ana’s birthday'], 'nastere', 5, 'anual'],
-  [['Concert', 'Concert'], 'eveniment', 12, ''],
-  [['Zbor spre Japonia', 'Flight to Japan'], 'eveniment', 20, '', ['Drum prin Japonia', 'Trip through Japan']],
+  [['Netflix', 'Netflix'], 'subscription', -9, 'monthly'],
+  [['Spotify', 'Spotify'], 'subscription', 3, 'monthly'],
+  [['iCloud+', 'iCloud+'], 'subscription', 3, 'monthly'],
+  [['Plata chiriei', 'Rent payment'], 'payment', -3, 'monthly', ['Chirie', 'Rent']],
+  [['Duolingo', 'Duolingo'], 'subscription', -15, 'yearly'],
+  [['Sala', 'Gym'], 'subscription', 8, 'monthly'],
+  [['Ziua Anei', 'Ana’s birthday'], 'birthday', 5, 'yearly'],
+  [['Concert', 'Concert'], 'event', 12, ''],
+  [['Zbor spre Japonia', 'Flight to Japan'], 'event', 20, '', ['Drum prin Japonia', 'Trip through Japan']],
 ]
 
 export function seedCalendar(disk: Memory) {
@@ -24,10 +24,10 @@ export function seedCalendar(disk: Memory) {
   // Abonamentele au început acum câteva luni și sunt bifate la zi; chiria din urmă a rămas nebifată.
   for (const [name, kind, offset, repeat, link] of SEEDS) {
     const next = addDays(now, offset)
-    const day = repeat === 'lunar' ? addMonths(next, -3) : repeat === 'anual' ? addMonths(next, -24) : next
-    const pays = kind === 'abonament' || kind === 'plata'
-    const paid = pays ? [0, 1, 2, 3, 24].map((n) => addMonths(day, n)).filter((d) => d < now && !(kind === 'plata' && d >= addDays(now, -20))) : []
-    const front = { fel: kind, zi: day, repeta: repeat || null, urmarit: pays ? addMonths(now, -1) : null, platit: paid.length ? paid : null }
+    const day = repeat === 'monthly' ? addMonths(next, -3) : repeat === 'yearly' ? addMonths(next, -24) : next
+    const pays = kind === 'subscription' || kind === 'payment'
+    const paid = pays ? [0, 1, 2, 3, 24].map((n) => addMonths(day, n)).filter((d) => d < now && !(kind === 'payment' && d >= addDays(now, -20))) : []
+    const front = { kind, day, repeat: repeat || null, since: pays ? addMonths(now, -1) : null, paid: paid.length ? paid : null }
     disk.put(`${FOLDERS.calendar}/${name[l]}.md`, entryNote(front) + (link ? `\n[[${link[l]}]]\n` : ''), Date.now() - 60 * 864e5)
   }
 }

@@ -45,7 +45,7 @@ function edit(file: string, change: (t: string) => string) {
   }
   if (next === old) return
   mkdirSync(path.dirname(file), { recursive: true })
-  if (old) copyFileSync(file, file + '.inainte-de-thinkfold')
+  if (old) copyFileSync(file, file + '.before-thinkfold')
   // Prin legătură simbolică, dacă omul își ține setările în alt loc.
   const real = existsSync(file) ? realpathSync(file) : file
   const tmp = `${real}.${process.pid}.tmp`

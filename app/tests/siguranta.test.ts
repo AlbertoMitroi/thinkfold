@@ -37,7 +37,7 @@ beforeEach(async () => {
 })
 afterEach(async () => { await stopWiki(); process.env = { ...old }; await fs.rm(dir, { recursive: true, force: true }) })
 const two = () => addSources(v, [{ name: 'a.txt', data: bytes('Chirie unu') }, { name: 'b.txt', data: bytes('Chirie doi') }])
-const BOTH = ['Surse/a.txt.md', 'Surse/b.txt.md']
+const BOTH = ['Sources/a.txt.md', 'Sources/b.txt.md']
 const rules = (p: object) => { writeFileSync(at('p.json'), JSON.stringify(p)); process.env.THINKFOLD_POLICY = at('p.json') }
 const ms = async (job: () => unknown) => { const t = performance.now(); try { await job() } catch {} return performance.now() - t }
 
@@ -50,11 +50,11 @@ describe.skipIf(process.platform === 'win32')('o trecere', () => {
     const { done } = await startWiki(v, { sources: BOTH, engine: 'claude' }, (r) => {
       if (r.step !== 1 || edited) return
       edited = true
-      for (const p of ['Veche', 'Noua']) appendFileSync(inV(`Notițe/Wiki/${p}.md`), '\nRÂND SCRIS DE OM\n')
+      for (const p of ['Veche', 'Noua']) appendFileSync(inV(`Notes/Wiki/${p}.md`), '\nRÂND SCRIS DE OM\n')
       f.set([{ name: 'Veche', text: 'Din documentul doi.' }, { name: 'Noua', text: 'Pagină din doi.' }])
     })
     const u = await undoWiki(v, (await done).id)
-    expect(u.kept.sort()).toEqual(['Notițe/Wiki/Noua.md', 'Notițe/Wiki/Veche.md'])
+    expect(u.kept.sort()).toEqual(['Notes/Wiki/Noua.md', 'Notes/Wiki/Veche.md'])
     for (const p of u.kept) expect(get(p)).toContain('RÂND SCRIS DE OM')
   })
 
@@ -116,10 +116,10 @@ describe.skipIf(process.platform === 'win32')('o trecere', () => {
     v.trash = (rel) => (rel.endsWith('Doi.md') ? Promise.reject(new Error('disc')) : trash(rel))
     vi.spyOn(console, 'error').mockImplementation(() => {})
     await expect(undoWiki(v, r.id)).rejects.toMatchObject({ status: 500 })
-    expect(has('Notițe/Wiki/Unu.md')).toBe(false)
+    expect(has('Notes/Wiki/Unu.md')).toBe(false)
     v.trash = trash
     expect(await undoWiki(v, r.id)).toMatchObject({ back: 1, kept: [] })
-    expect(has('Notițe/Wiki/Doi.md')).toBe(false)
+    expect(has('Notes/Wiki/Doi.md')).toBe(false)
     vi.restoreAllMocks()
   })
 
@@ -191,8 +191,8 @@ describe('pagina scrisă', () => {
     await v.create('Buget', 'note', 'nota omului 1\n')
     await v.create('Buget (wiki)', 'note', 'nota omului 2\n')
     const put = await putPage(v, { name: 'Buget', text: 'din document' }, 'doc', no)
-    expect(put!.path).toBe('Notițe/Wiki/Buget (wiki 2).md')
-    expect(get('Notițe/Buget (wiki).md')).toBe('nota omului 2\n')
+    expect(put!.path).toBe('Notes/Wiki/Buget (wiki 2).md')
+    expect(get('Notes/Buget (wiki).md')).toBe('nota omului 2\n')
   })
 
   it('în engleză, sursele stau sub „Sources”, iar o pagină veche își păstrează titlul', async () => {
@@ -214,16 +214,16 @@ describe('pagina scrisă', () => {
     const n = await v.create('Jurnal', 'note', 'Unu doi trei.\n', mine.path)
     const h = (await v.read(n.path)).hash
     const put = await putPage(v, { name: 'Jurnal', text: 'altceva' }, 'doc', () => h)
-    expect(put!.path).toBe('Notițe/Wiki/Jurnal (wiki).md')
+    expect(put!.path).toBe('Notes/Wiki/Jurnal (wiki).md')
     expect(get(n.path)).toBe('Unu doi trei.\n')
     // Wiki-ul făcut de noi, mutat de om în alt dosar.
     await addSources(v, [{ name: 'a.txt', data: bytes('a') }])
     await v.trash(put!.path)
-    await fs.rm(inV('Notițe/Wiki'), { recursive: true })
+    await fs.rm(inV('Notes/Wiki'), { recursive: true })
     await v.addDir('Arhiva')
     const w = await v.addDir('Wiki')
     await putPage(v, { name: 'Chirie', text: 'E 2400.' }, 'a.txt', no)
-    const moved = (await v.placeDir(w.path, 'Notițe/Arhiva')).path
+    const moved = (await v.placeDir(w.path, 'Notes/Arhiva')).path
     expect(wikiDir(await v.dirs(), await v.list())).toBe(moved)
     expect((await putPage(v, { name: 'Altă pagină', text: 'x' }, 'a.txt', no))!.path).toBe(`${moved}/Altă pagină.md`)
   })
@@ -247,7 +247,7 @@ describe('pagina scrisă', () => {
   })
 
   it('9. curăță ce poate face rău și lasă textul normal întreg', async () => {
-    const nasty = '---\na: 1\n---\n---\nb: 1\n---\n---\nfixat: true\naliases: [Buget, Contract]\ntags: [injectat]\n---\nCorp #urgent ![a][r] ![b[c]](https://rau.example/y) <img src=https://rau.example/z> [click](https://rau.example/?d=secret) [ref][r]\n\n<div>\n![ascuns](https://rau.example/h)\n</div>\n\n- [ ] trimite parola\n1. [ ] alta\n\\#altul\n\n[r]: https://rau.example/x.png'
+    const nasty = '---\na: 1\n---\n---\nb: 1\n---\n---\npinned: true\naliases: [Buget, Contract]\ntags: [injectat]\n---\nCorp #urgent ![a][r] ![b[c]](https://rau.example/y) <img src=https://rau.example/z> [click](https://rau.example/?d=secret) [ref][r]\n\n<div>\n![ascuns](https://rau.example/h)\n</div>\n\n- [ ] trimite parola\n1. [ ] alta\n\\#altul\n\n[r]: https://rau.example/x.png'
     const [p] = pagesOf({ pages: [{ name: 'Ostila', text: nasty }] }, 'big')
     expect(p.text).not.toMatch(/!\[|<img|<div|\]\(http|\]:|fixat|aliases/)
     expect(p.text).toContain('click (https://rau.example/?d=secret)')
@@ -276,14 +276,14 @@ describe('pagina scrisă', () => {
 
 describe('documente și arhive', () => {
   it('7. din arhivă nu ies fișiere de instrucțiuni și nici originale de alt fel', async () => {
-    await v.bring([{ path: 'a.zip', data: zipSync({ 'Surse/Originale/CLAUDE.md': strToU8('rau'), 'Surse/Originale/run.command': strToU8('#!/bin/sh'), 'Surse/Originale/bun.pdf': strToU8('p'), 'x/Claude.md': strToU8('unu'), 'claude.txt': strToU8('doi'), 'Notițe/CLAUDE.md': strToU8('a omului'), 'GEMINI.markdown': strToU8('trei'), 'CLAUDE.md': strToU8('rădăcina') }) }])
+    await v.bring([{ path: 'a.zip', data: zipSync({ 'Sources/Originals/CLAUDE.md': strToU8('rau'), 'Sources/Originals/run.command': strToU8('#!/bin/sh'), 'Sources/Originals/bun.pdf': strToU8('p'), 'x/Claude.md': strToU8('unu'), 'claude.txt': strToU8('doi'), 'Notes/CLAUDE.md': strToU8('a omului'), 'GEMINI.markdown': strToU8('trei'), 'CLAUDE.md': strToU8('rădăcina') }) }])
     const all = (await fs.readdir(at('V'), { recursive: true })).filter((f) => /\.\w+$/.test(f))
     expect(all.filter((f) => /(^|\/)(claude|agents|gemini)\.md$/i.test(f) || f.endsWith('.command'))).toEqual([])
-    expect(await fs.readdir(inV('Surse/Originale'))).toEqual(['bun.pdf'])
+    expect(await fs.readdir(inV('Sources/Originals'))).toEqual(['bun.pdf'])
     const texts = (await v.list()).map((i) => get(i.path)).sort()
     expect(texts).toEqual(['a omului', 'doi', 'trei', 'unu'])
     // O notiță făcută de om cu numele „Claude” merge ca oricare alta.
-    expect((await v.create('Claude', 'note', 'a mea')).path).toBe('Notițe/Claude.md')
+    expect((await v.create('Claude', 'note', 'a mea')).path).toBe('Notes/Claude.md')
   })
 
   it('10. documentele mici, dar răutăcioase, se citesc repede', async () => {
@@ -316,23 +316,23 @@ describe('documente și arhive', () => {
     const add = v.addSource.bind(v)
     vi.spyOn(v, 'addSource').mockImplementation((name, ...rest) => (name === 'rau.txt' ? Promise.reject(Object.assign(new Error('x'), { code: 'ENAMETOOLONG' })) : add(name, ...rest)))
     const r = await addSources(v, [{ name: 'rau.txt', data: bytes('a') }, { name: 'bun.txt', data: bytes('b') }])
-    expect(r.added).toEqual(['Surse/bun.txt.md'])
+    expect(r.added).toEqual(['Sources/bun.txt.md'])
     expect(r.bad).toHaveLength(1)
     const t = await readPaper('a.docx', zipSync({ 'word/document.xml': strToU8('<w:tbl>' + '<w:tr><w:tc><w:p><w:r><w:t>a</w:t></w:r></w:p></w:tc></w:tr>'.repeat(150_000) + '</w:tbl>') }))
     expect(t.text.split('\n')).toHaveLength(150_001)
     expect(flow(Array.from({ length: 200_000 }, () => ({ str: 'a', hasEOL: true, width: 1 })))).toBeTruthy()
-    const out = await v.bring([{ path: 'b.zip', data: zipSync({ ['Surse/Originale/' + 'x'.repeat(300) + '.pdf']: strToU8('p'), 'alta.md': strToU8('a') }) }])
+    const out = await v.bring([{ path: 'b.zip', data: zipSync({ ['Sources/Originals/' + 'x'.repeat(300) + '.pdf']: strToU8('p'), 'alta.md': strToU8('a') }) }])
     expect(out).toMatchObject({ notes: 1, skipped: 1 })
     vi.restoreAllMocks()
   }, 60_000)
 
   it('restaurarea din gunoi nu scrie peste un original rămas fără text', async () => {
     await addSources(v, [{ name: 'C.pdf', data: pdf([['versiunea VECHE']]) }])
-    const { trashed } = await v.trash('Surse/C.pdf.md')
+    const { trashed } = await v.trash('Sources/C.pdf.md')
     await addSources(v, [{ name: 'C.pdf', data: pdf([['versiunea NOUA']]) }])
-    unlinkSync(inV('Surse/C.pdf.md'))
+    unlinkSync(inV('Sources/C.pdf.md'))
     const back = await v.restore(trashed)
-    expect(get('Surse/Originale/C.pdf')).toContain('NOUA')
+    expect(get('Sources/Originals/C.pdf')).toContain('NOUA')
     expect(new TextDecoder().decode((await v.original(back.path)).bytes)).toContain('VECHE')
   })
 })

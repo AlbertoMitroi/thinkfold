@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { pick } from '../../core/lang'
 import { pageLang } from '../../server/page-lang'
+import { oldNames } from '../../server/store'
 import { BOOT } from '../../ui/boot'
 import { Root, inside, site } from '../../ui/root'
 import { Shell } from '../../ui/shell'
@@ -13,5 +14,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport = inside
 export default async function Layout({ children }: { children: ReactNode }) {
   const lang = await pageLang()
-  return <Root lang={lang} boot={BOOT}><Speak lang={lang}><Shell>{children}</Shell></Speak></Root>
+  return <Root lang={lang} boot={BOOT} names={oldNames() ? 'ro' : undefined}><Speak lang={lang}><Shell>{children}</Shell></Speak></Root>
 }

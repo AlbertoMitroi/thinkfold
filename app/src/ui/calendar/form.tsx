@@ -10,17 +10,17 @@ import { Dialog } from '../shell'
 import { today, useVault } from '../vault'
 import { Tile, findLogo, useLogos } from './tile'
 
-type Repeat = 'o-data' | 'saptamanal' | 'lunar' | 'trimestrial' | 'anual' | 'zile' | 'luni' // ro
+type Repeat = 'once' | 'weekly' | 'monthly' | 'quarterly' | 'yearly' | 'days' | 'months'
 const repeats = (): [Repeat, string][] => [
-  ['o-data', t('O dată', 'Once')], ['saptamanal', t('Săptămânal', 'Weekly')], ['lunar', t('Lunar', 'Monthly')], ['trimestrial', t('La trei luni', 'Every three months')],
-  ['anual', t('Anual', 'Yearly')], ['zile', t('La câteva zile', 'Every few days')], ['luni', t('La câteva luni', 'Every few months')], // ro
+  ['once', t('O dată', 'Once')], ['weekly', t('Săptămânal', 'Weekly')], ['monthly', t('Lunar', 'Monthly')], ['quarterly', t('La trei luni', 'Every three months')],
+  ['yearly', t('Anual', 'Yearly')], ['days', t('La câteva zile', 'Every few days')], ['months', t('La câteva luni', 'Every few months')],
 ]
 const split = (every: Every | undefined): [Repeat, number] => {
   const word = writeEvery(every)
-  if (!word) return ['o-data', 2]
-  return word.includes(' ') ? [every![1] === 'd' ? 'zile' : 'luni', every![0]] : [word as Repeat, 2] // ro
+  if (!word) return ['once', 2]
+  return word.includes(' ') ? [every![1] === 'd' ? 'days' : 'months', every![0]] : [word as Repeat, 2]
 }
-const USUAL: Record<CalKind, Repeat> = { abonament: 'lunar', plata: 'lunar', nastere: 'anual', eveniment: 'o-data' }
+const USUAL: Record<CalKind, Repeat> = { subscription: 'monthly', payment: 'monthly', birthday: 'yearly', event: 'once' }
 const currencyNow = () => localStorage.getItem('tf:moneda') ?? (locale().startsWith('ro') ? 'RON' : 'EUR')
 
 /** Adaugă în calendar sau schimbă o intrare (`path`). */
@@ -31,8 +31,8 @@ export function EntryForm({ path, day, close }: { path?: string; day?: string; c
   const it = path ? items.find((i) => i.path === path) : undefined
   const cal = it?.cal
   const [first] = useState(() => {
-    const [every, n] = cal ? split(cal.every) : (['lunar', 2] as const)
-    return { name: it?.name ?? '', kind: cal?.kind ?? ('abonament' as CalKind), day: cal?.day ?? day ?? today(), every, n, sum: cal?.sum === undefined ? '' : String(cal.sum), currency: cal?.currency ?? currencyNow(), until: cal?.until ?? '', tag: '', logo: cal?.logo ?? '' }
+    const [every, n] = cal ? split(cal.every) : (['monthly', 2] as const)
+    return { name: it?.name ?? '', kind: cal?.kind ?? ('subscription' as CalKind), day: cal?.day ?? day ?? today(), every, n, sum: cal?.sum === undefined ? '' : String(cal.sum), currency: cal?.currency ?? currencyNow(), until: cal?.until ?? '', tag: '', logo: cal?.logo ?? '' }
   })
   const [v, set] = useState(first)
   /** Ce a ales omul singur nu se mai schimbă după fel. */
@@ -43,7 +43,7 @@ export function EntryForm({ path, day, close }: { path?: string; day?: string; c
   const kind = (next: CalKind) => change({ kind: next, ...(!picked && { every: USUAL[next] }) })
   const bad = v.name.trim() ? nameProblem(v.name) : null
   /** „La câteva zile” sau „luni” cer și un număr. */
-  const counted = (every: Repeat) => every === 'zile' || every === 'luni' // ro
+  const counted = (every: Repeat) => every === 'days' || every === 'months'
   const fields = (of: typeof v): Fields => ({
     kind: of.kind, day: of.day || null, every: counted(of.every) ? `${of.n} ${of.every}` : of.every,
     sum: payable(of) && of.sum.trim() ? of.sum : null, currency: payable(of) && of.sum.trim() ? of.currency.trim() || null : null,
@@ -79,7 +79,7 @@ export function EntryForm({ path, day, close }: { path?: string; day?: string; c
   const stop = () => done(() => api.editEntry(it!.path, { until: stopped ? null : today() }))
 
   const guess = logos && payable(v) ? findLogo(v.name, logos) : undefined
-  const few = v.every === 'zile' ? t('La câte zile', 'How many days') : t('La câte luni', 'How many months') // ro
+  const few = v.every === 'days' ? t('La câte zile', 'How many days') : t('La câte luni', 'How many months') // ro
   return (
     <Dialog close={close} label={it ? t('Schimbă intrarea', 'Edit entry') : t('Adaugă în calendar', 'Add to the calendar')}>
       <form className="entry-form" onSubmit={submit}>

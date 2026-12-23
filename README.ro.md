@@ -66,10 +66,10 @@ Restul sunt în `thinkfold help`. Orice comandă primește `--json`.
 
 ## Fișierele tale
 
-- Stau în `~/Thinkfold`: `Notițe/`, `Zile/`, `Planșe/`, `Fișiere/`, `Conversații/`, `Surse/`, `Calendar/`.
-- Un dosar din aplicație e un folder adevărat în `Notițe/`. Legăturile merg după numele notiței, deci mutarea nu strică nimic.
+- Stau în `~/Thinkfold`: `Notes/` (notițe), `Days/` (zile), `Boards/` (planșe), `Files/` (imagini și atașamente), `Chats/` (conversații), `Sources/` (documente aduse), `Calendar/`. Numele sunt aceleași în orice limbă, ca folderul să se poată muta oriunde.
+- Un dosar din aplicație e un folder adevărat în `Notes/`. Legăturile merg după numele notiței, deci mutarea nu strică nimic.
 - Le poți deschide și cu alt program. Schimbările apar singure în Thinkfold.
-- Un document adus are textul în `Surse/` și originalul, neatins, în `Surse/Originale/`. Paginile făcute din el stau în `Notițe/Wiki/`.
+- Un document adus are textul în `Sources/` și originalul, neatins, în `Sources/Originals/`. Paginile făcute din el stau în `Notes/Wiki/`.
 - Dacă același fișier se schimbă în două locuri, aplicația întreabă. Nu suprascrie.
 - Ce ștergi ajunge în `.trash/`.
 
@@ -98,4 +98,4 @@ Cum contribui: [CONTRIBUTING.ro.md](CONTRIBUTING.ro.md). Cum e gândit: [docs/de
 
 ## Licență
 
-[Apache-2.0](LICENSE). Licențele bibliotecilor folosite sunt în pachet, în `TERTI.md`.
+[Apache-2.0](LICENSE). Licențele bibliotecilor folosite sunt în pachet, în `THIRD-PARTY.md`.

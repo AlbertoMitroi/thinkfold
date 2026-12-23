@@ -27,7 +27,7 @@
     "test:pachet": "node tests/pachet.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:app": "node tests/app.mjs && node tests/engleza.mjs && node tests/calendar.mjs",
+    "test:app": "node tests/app.mjs && node tests/engleza.mjs && node tests/calendar.mjs && node tests/vechi.mjs",
     "test:site": "node tests/site.mjs",
     "test:demo": "node tests/demo.mjs"
   },

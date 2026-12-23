@@ -19,10 +19,10 @@ export const view: Viewport = { themeColor: '#8edfff', colorScheme: 'light' }
 export const inside: Viewport = { themeColor: [{ media: '(prefers-color-scheme: light)', color: '#e3f1ff' }, { media: '(prefers-color-scheme: dark)', color: '#17283c' }], colorScheme: 'light dark' }
 
 /** `boot` e un script scurt care rulează înainte de prima desenare. */
-export function Root({ lang, boot, children }: { lang: 'en' | 'ro'; boot?: string; children: ReactNode }) {
+export function Root({ lang, boot, names, children }: { lang: 'en' | 'ro'; boot?: string; /** `ro` pentru un folder de notițe vechi, cu nume românești. */ names?: 'ro'; children: ReactNode }) {
   return (
     // `boot` și unele extensii de browser scriu atribute pe <html> înainte să pornească React. Nu e o greșeală de-a paginii.
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={lang} data-names={names} suppressHydrationWarning>
       {boot && <head><script dangerouslySetInnerHTML={{ __html: boot }} /></head>}
       <body>{children}</body>
     </html>

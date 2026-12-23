@@ -4,7 +4,7 @@ import path from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { zipSync } from 'fflate'
 import { type Fields, addDays, between, dueDay, everyLabel, ics, kindLabel, lateOnes, money, type Occurrence, readKind, totals } from '../src/core/calendar'
-import { type Item, isDay, readable, today, written } from '../src/core/doc'
+import { FOLDERS, type Item, isDay, readable, today, written } from '../src/core/doc'
 import { FORMATS, type Load, bundle, exportNote, isFormat, sizeOf } from '../src/core/export'
 import { around } from '../src/core/graph'
 import type { Given } from '../src/core/import'
@@ -56,7 +56,7 @@ const state = (s: string) => (s === 'greșeală' ? t('greșeală', 'error') : s 
 /** Imaginile de pe disc. Planșele se desenează doar în browser. */
 const pictures = (word: boolean): Load => async (r) => {
   if (r.kind !== 'image') return null
-  for (const p of [r.target, 'Fișiere/' + r.target]) { // ro
+  for (const p of [r.target, `${FOLDERS.file}/${r.target}`]) {
     const got = await vault.image(p).catch(() => null)
     const size = got && sizeOf(got.bytes)
     // Word nu arată sigur WebP, iar fără browser nu îl putem face PNG.
@@ -112,8 +112,8 @@ async function calendar(a: Args, w: string[]): Promise<Out> {
   const now = today()
   if (what === 'add') {
     const name = need(rest.join(' '), t('calendar add <nume> --day 2026-01-15', 'calendar add <name> --day 2026-01-15'))
-    const kind = a.get('kind') ?? (a.get('sum') ? 'abonament' : 'eveniment')
-    const fields: Fields = { kind, day: date(a.get('day'), '--day') ?? now, every: a.get('every') ?? (readKind(kind) === 'abonament' ? 'lunar' : readKind(kind) === 'nastere' ? 'anual' : undefined), sum: a.get('sum'), currency: a.get('currency'), until: date(a.get('until'), '--until'), tag: a.get('tag') }
+    const kind = a.get('kind') ?? (a.get('sum') ? 'subscription' : 'event')
+    const fields: Fields = { kind, day: date(a.get('day'), '--day') ?? now, every: a.get('every') ?? (readKind(kind) === 'subscription' ? 'monthly' : readKind(kind) === 'birthday' ? 'yearly' : undefined), sum: a.get('sum'), currency: a.get('currency'), until: date(a.get('until'), '--until'), tag: a.get('tag') }
     const { path: p } = await vault.addEntry(name, fields)
     return { data: { path: p }, text: t('Adăugat în calendar: ', 'Added to the calendar: ') + p }
   }

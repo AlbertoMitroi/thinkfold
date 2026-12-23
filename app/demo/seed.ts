@@ -1,6 +1,6 @@
 // Notițele de probă, în limba paginii. Numele din `[[...]]` trebuie să fie aceleași cu ale fișierelor.
 import { FOLDERS } from '../src/core/doc'
-import { PAPERS } from '../src/core/import'
+import { originals } from '../src/core/names'
 import { lang, t } from '../src/core/lang'
 import { talkNote } from '../src/core/talks'
 import type { Memory } from './disk'
@@ -17,7 +17,7 @@ type Dirs = Record<string, Record<string, string>>
 
 const RO: Dirs = {
   '': {
-    'Începe aici': '---\nfixat: true\n---\nE un demo: dă click pe orice, scrie, șterge. Nimic nu pleacă din pagina asta.\n\n- [ ] Scrie ceva într-o notiță\n- [ ] Leag-o de altă notiță: scrie [[\n- [ ] Desenează pe [[Traseu Japonia.excalidraw|planșa cu traseul]]\n- [ ] Apasă Cmd+K (pe Windows, Ctrl+K) și caută „somn”\n- [ ] Tipărește sau exportă o notiță, din meniul cu trei puncte\n- [ ] Deschide Harta și Surse\n',
+    'Începe aici': '---\npinned: true\n---\nE un demo: dă click pe orice, scrie, șterge. Nimic nu pleacă din pagina asta.\n\n- [ ] Scrie ceva într-o notiță\n- [ ] Leag-o de altă notiță: scrie [[\n- [ ] Desenează pe [[Traseu Japonia.excalidraw|planșa cu traseul]]\n- [ ] Apasă Cmd+K (pe Windows, Ctrl+K) și caută „somn”\n- [ ] Tipărește sau exportă o notiță, din meniul cu trei puncte\n- [ ] Deschide Harta și Surse\n',
     'De ce uităm': 'Uităm cel mai mult **imediat după** ce am învățat ceva. Fiecare [[Repetiție|repetiție]] făcută la timp ne ajută să ținem minte mai mult.\n\n![[Curba uitării.excalidraw]]\n\nContează și [[Somn|somnul]], și cât de atenți am fost de la început: [[Atenție]].\n\n#învățat\n',
     Somn: 'Noaptea, creierul așază ce a învățat ziua. Vezi [[De ce uităm]] și [[Atenție]].\n\n#învățat\n',
     Atenție: 'Ce nu ai observat nu ai ce să ții minte. Un singur lucru odată.\n',
@@ -35,7 +35,7 @@ const RO: Dirs = {
 
 const EN: Dirs = {
   '': {
-    'Start here': '---\nfixat: true\n---\nThis is a demo: click anything, write, delete. Nothing leaves this page.\n\n- [ ] Write something in a note\n- [ ] Link it to another note: type [[\n- [ ] Draw on the [[Japan route.excalidraw|route board]]\n- [ ] Press Cmd+K (Ctrl+K on Windows) and search for "sleep"\n- [ ] Print or export a note from the three-dot menu\n- [ ] Open the Map and Sources\n',
+    'Start here': '---\npinned: true\n---\nThis is a demo: click anything, write, delete. Nothing leaves this page.\n\n- [ ] Write something in a note\n- [ ] Link it to another note: type [[\n- [ ] Draw on the [[Japan route.excalidraw|route board]]\n- [ ] Press Cmd+K (Ctrl+K on Windows) and search for "sleep"\n- [ ] Print or export a note from the three-dot menu\n- [ ] Open the Map and Sources\n',
     'Why we forget': 'We forget the most **right after** learning something. Each [[Repetition|review]] done in time helps us keep more of it.\n\n![[Forgetting curve.excalidraw]]\n\n[[Sleep]] matters too, and how closely we paid attention in the first place: [[Attention]].\n\n#learning\n',
     Sleep: 'At night the brain sorts what it learned during the day. See [[Why we forget]] and [[Attention]].\n\n#learning\n',
     Attention: 'You can’t remember what you never noticed. One thing at a time.\n',
@@ -92,8 +92,8 @@ export function seed(disk: Memory) {
 
   for (const [name, pages, text] of papers()) {
     const mtime = ago(pages ? 2 : 0.2).getTime()
-    disk.put(`${FOLDERS.source}/${name}.md`, `---\ndocument: ${JSON.stringify(name)}\nadus: ${iso(ago(pages ? 6 : 0))}\n${pages ? `pagini: ${pages}\n` : ''}---\n\n${text}\n`, mtime)
-    disk.put(PAPERS + name, text + '\n', mtime)
+    disk.put(`${FOLDERS.source}/${name}.md`, `---\ndocument: ${JSON.stringify(name)}\nadded: ${iso(ago(pages ? 6 : 0))}\n${pages ? `pages: ${pages}\n` : ''}---\n\n${text}\n`, mtime)
+    disk.put(originals() + name, text + '\n', mtime)
   }
 
   const days: [number, string][] = en ? [

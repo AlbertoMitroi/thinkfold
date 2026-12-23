@@ -35,7 +35,7 @@ const tilt = (name: string) => ([...name].reduce((n, c) => n + c.charCodeAt(0), 
 export function Tile({ name, cal }: { name: string; cal?: Partial<Pick<Entry, 'kind' | 'logo'>> }) {
   const logos = useLogos()
   const style = { rotate: `${tilt(name)}deg` }
-  if (cal?.logo?.startsWith('Fișiere/')) return <span className="tile" style={style} aria-hidden="true"><img src={api.image(cal.logo)} alt="" draggable={false} /></span> // ro
+  if (cal?.logo?.includes('/')) return <span className="tile" style={style} aria-hidden="true"><img src={api.image(cal.logo)} alt="" draggable={false} /></span>
   // După nume ghicim doar la ce se plătește: ziua lui Claude nu primește sigla.
   const id = logos && (cal?.logo ?? (cal?.kind && payable({ kind: cal.kind }) ? findLogo(name, logos) : undefined))
   const logo = id && Object.hasOwn(logos.LOGOS, id) ? logos.LOGOS[id] : undefined

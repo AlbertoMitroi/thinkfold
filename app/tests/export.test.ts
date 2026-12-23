@@ -4,7 +4,7 @@ import { type Load, boardHtml, bundle, exportNote, safeHref, sizeOf } from '../s
 
 // Cel mai mic PNG adevărat, de 1 pe 1.
 const PNG = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='), (c) => c.charCodeAt(0))
-const load: Load = async (r) => (r.kind === 'image' && r.target === 'Fișiere/a.png' ? { data: PNG, mime: 'image/png', width: 2000, height: 1000 } : r.target === 'Plan.excalidraw' ? { data: PNG, mime: 'image/png', width: 100, height: 50 } : null)
+const load: Load = async (r) => (r.kind === 'image' && r.target === 'Files/a.png' ? { data: PNG, mime: 'image/png', width: 2000, height: 1000 } : r.target === 'Plan.excalidraw' ? { data: PNG, mime: 'image/png', width: 100, height: 50 } : null)
 const NOTE = `---
 tags: [x]
 ---
@@ -16,7 +16,7 @@ tags: [x]
 
 [r]: https://exemplu.ro/ref
 
-![1.00](Fi%C8%99iere/a.png "Sub poză")
+![1.00](Files/a.png "Sub poză")
 
 ![de departe](https://alt.site/x.png)
 
@@ -147,8 +147,8 @@ describe('export', () => {
   })
 
   it('spune ce lipsește, nu și numele unei notițe inserate', async () => {
-    const made = await exportNote('html', { name: 'n', text: '![x](Fișiere/nu.png)\n\n![[O notiță]]\n\n![[Nu.excalidraw]]\n' }, load)
-    expect(made.missing).toEqual(['Fișiere/nu.png', 'Nu.excalidraw'])
+    const made = await exportNote('html', { name: 'n', text: '![x](Files/nu.png)\n\n![[O notiță]]\n\n![[Nu.excalidraw]]\n' }, load)
+    expect(made.missing).toEqual(['Files/nu.png', 'Nu.excalidraw'])
     expect(strFromU8(made.data)).toContain('O notiță')
   })
 
@@ -167,10 +167,10 @@ describe('export', () => {
   })
 
   it('un dosar ca arhivă', async () => {
-    const files = [{ path: 'Notițe/Grădină/Via.md', text: '![](Fișiere/a.png) ![[Plan.excalidraw]]\n' }, { path: 'Notițe/Grădină/Sub/Plan.excalidraw', text: '{}' }]
-    const md = unzipSync((await bundle({ format: 'md', dir: 'Notițe/Grădină', files, load })).data)
-    expect(Object.keys(md).sort()).toEqual(['Fișiere/a.png', 'Grădină/Sub/Plan.excalidraw', 'Grădină/Via.md'])
-    const word = unzipSync((await bundle({ format: 'docx', dir: 'Notițe/Grădină', files, load, board: async () => ({ data: PNG, ext: 'svg' }) })).data)
+    const files = [{ path: 'Notes/Grădină/Via.md', text: '![](Files/a.png) ![[Plan.excalidraw]]\n' }, { path: 'Notes/Grădină/Sub/Plan.excalidraw', text: '{}' }]
+    const md = unzipSync((await bundle({ format: 'md', dir: 'Notes/Grădină', files, load })).data)
+    expect(Object.keys(md).sort()).toEqual(['Files/a.png', 'Grădină/Sub/Plan.excalidraw', 'Grădină/Via.md'])
+    const word = unzipSync((await bundle({ format: 'docx', dir: 'Notes/Grădină', files, load, board: async () => ({ data: PNG, ext: 'svg' }) })).data)
     expect(Object.keys(word).sort()).toEqual(['Grădină/Sub/Plan.svg', 'Grădină/Via.docx'])
   })
 })

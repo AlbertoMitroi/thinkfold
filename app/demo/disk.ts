@@ -1,7 +1,7 @@
 // Folderul de notițe, ținut în memorie. Regulile rămân cele din `core/vault.ts`.
 import { type Disk, IMAGES, Stale, Vault, VaultError, extOf } from '../src/core/vault'
 import { kindOf } from '../src/core/doc'
-import { PAPERS } from '../src/core/import'
+import { originals } from '../src/core/names'
 import { t } from '../src/core/lang'
 
 interface File { data: string | Uint8Array; mtime: number }
@@ -87,7 +87,7 @@ export class Memory implements Disk {
     this.changed()
   }
   async everything() {
-    const all = [...(await this.list()), ...(await this.list(true))].filter((f) => IMAGES[extOf(f.path)] || kindOf(f.path) || f.path.replace('.trash/', '').startsWith(PAPERS))
+    const all = [...(await this.list()), ...(await this.list(true))].filter((f) => IMAGES[extOf(f.path)] || kindOf(f.path) || f.path.replace('.trash/', '').startsWith(originals()))
     return Promise.all(all.map(async (f) => ({ path: f.path, mtime: f.mtime, data: (await this.bytes(f.path))! })))
   }
 }

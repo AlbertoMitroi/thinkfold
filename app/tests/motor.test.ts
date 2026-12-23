@@ -38,8 +38,8 @@ describe('mai mulți scriu deodată', () => {
   it('două instanțe pe același folder, ca aplicația și serverul MCP, nu pierd niciun rând', async () => {
     await v.create('Jurnal', 'note', 'început\n')
     const all = [v, new Vault(dir), new Vault(dir), new Vault(dir)]
-    await Promise.all(Array.from({ length: 40 }, (_, i) => all[i % 4].append('Notițe/Jurnal.md', `rând ${i}.`)))
-    const text = get('Notițe/Jurnal.md')
+    await Promise.all(Array.from({ length: 40 }, (_, i) => all[i % 4].append('Notes/Jurnal.md', `rând ${i}.`)))
+    const text = get('Notes/Jurnal.md')
     for (let i = 0; i < 40; i++) expect(text).toContain(`rând ${i}.`)
     expect(existsSync(at('.thinkfold/lock'))).toBe(false)
   })
@@ -48,8 +48,8 @@ describe('mai mulți scriu deodată', () => {
     const dead = spawn(process.execPath, ['-e', ''])
     await new Promise((ok) => dead.on('exit', ok))
     put('.thinkfold/lock', String(dead.pid))
-    await v.append('Notițe/A.md', 'doi')
-    expect(get('Notițe/A.md')).toBe('unu\n\ndoi\n')
+    await v.append('Notes/A.md', 'doi')
+    expect(get('Notes/A.md')).toBe('unu\n\ndoi\n')
   })
   it('zăvorul uitat îl scoate unul singur, chiar dacă îl văd mai mulți deodată', async () => {
     await v.create('A', 'note', 'unu\n')
@@ -57,9 +57,9 @@ describe('mai mulți scriu deodată', () => {
     await new Promise((ok) => dead.on('exit', ok))
     for (let n = 0; n < 12; n++) {
       put('.thinkfold/lock', String(dead.pid))
-      await Promise.all(Array.from({ length: 10 }, (_, i) => new Vault(dir).append('Notițe/A.md', `rând ${n}.${i};`)))
+      await Promise.all(Array.from({ length: 10 }, (_, i) => new Vault(dir).append('Notes/A.md', `rând ${n}.${i};`)))
     }
-    const text = get('Notițe/A.md')
+    const text = get('Notes/A.md')
     for (let n = 0; n < 12; n++) for (let i = 0; i < 10; i++) expect(text).toContain(`rând ${n}.${i};`)
     expect(readdirSync(at('.thinkfold')).filter((f) => f.startsWith('lock'))).toEqual([])
   })
@@ -67,35 +67,35 @@ describe('mai mulți scriu deodată', () => {
 
 describe.skipIf(!rights)('drepturi pe fișiere', () => {
   it('o notiță închisă pentru alții rămâne închisă după salvare', async () => {
-    put('Notițe/A.md', 'unu\n')
-    chmodSync(at('Notițe/A.md'), 0o600)
-    await v.append('Notițe/A.md', 'doi')
-    expect(statSync(at('Notițe/A.md')).mode & 0o777).toBe(0o600)
+    put('Notes/A.md', 'unu\n')
+    chmodSync(at('Notes/A.md'), 0o600)
+    await v.append('Notes/A.md', 'doi')
+    expect(statSync(at('Notes/A.md')).mode & 0o777).toBe(0o600)
   })
   it('o notiță doar pentru citire nu se rescrie', async () => {
-    put('Notițe/A.md', 'unu\n')
-    chmodSync(at('Notițe/A.md'), 0o400)
-    await expect(v.append('Notițe/A.md', 'doi')).rejects.toMatchObject({ status: 403 })
-    expect(get('Notițe/A.md')).toBe('unu\n')
+    put('Notes/A.md', 'unu\n')
+    chmodSync(at('Notes/A.md'), 0o400)
+    await expect(v.append('Notes/A.md', 'doi')).rejects.toMatchObject({ status: 403 })
+    expect(get('Notes/A.md')).toBe('unu\n')
   })
   it('un subfolder închis nu ascunde restul, dar oprește arhiva', async () => {
-    put('Notițe/A.md', 'unu')
-    put('Notițe/Închis/B.md', 'doi')
-    chmodSync(at('Notițe/Închis'), 0)
+    put('Notes/A.md', 'unu')
+    put('Notes/Închis/B.md', 'doi')
+    chmodSync(at('Notes/Închis'), 0)
     try {
       expect((await v.list()).map((i) => i.name)).toEqual(['A'])
-      expect(await v.dirs()).toEqual(['Notițe/Închis'])
+      expect(await v.dirs()).toEqual(['Notes/Închis'])
       await expect(v.everything()).rejects.toMatchObject({ code: 'EACCES' })
-    } finally { chmodSync(at('Notițe/Închis'), 0o755) }
+    } finally { chmodSync(at('Notes/Închis'), 0o755) }
   })
   it('o legătură într-un fișier în care nu se poate scrie nu le lasă vechi și pe celelalte', async () => {
-    put('Notițe/A.md', 'x')
-    put('Notițe/B.md', '[[A]]')
-    put('Notițe/C.md', '[[A]]')
-    chmodSync(at('Notițe/B.md'), 0o400)
-    const out = await v.rename('Notițe/A.md', 'Nou')
-    expect(out).toMatchObject({ changed: 1, left: ['Notițe/B.md'] })
-    expect(get('Notițe/C.md')).toBe('[[Nou]]')
+    put('Notes/A.md', 'x')
+    put('Notes/B.md', '[[A]]')
+    put('Notes/C.md', '[[A]]')
+    chmodSync(at('Notes/B.md'), 0o400)
+    const out = await v.rename('Notes/A.md', 'Nou')
+    expect(out).toMatchObject({ changed: 1, left: ['Notes/B.md'] })
+    expect(get('Notes/C.md')).toBe('[[Nou]]')
   })
 })
 
@@ -113,7 +113,7 @@ describe('nume', () => {
     expect(fit('a'.repeat(119) + '😀')).toBe('a'.repeat(119))
     expect(nameProblem(fit('漢'.repeat(200)))).toBeNull()
     await v.bring([{ path: 'a'.repeat(119) + '😀.md', data: bytes('unu') }])
-    put('Notițe/E.md', 'a' + '😀'.repeat(300))
+    put('Notes/E.md', 'a' + '😀'.repeat(300))
     for (const i of await v.list()) { expect(i.name).not.toMatch(lone); expect(i.excerpt).not.toMatch(lone) }
     expect((await v.search('a'))[0].snippet).not.toMatch(lone)
   })
@@ -123,11 +123,11 @@ describe('nume', () => {
 })
 
 it('arhiva cu tot, adusă înapoi într-un folder gol, își păstrează dosarele', async () => {
-  put('Notițe/Bucătărie/Prăjituri/Tartă.md', '[[Cuptor]]')
-  put('Notițe/Bucătărie/Plan.excalidraw', '{"elements":[]}')
-  put('Planșe/Liber.excalidraw', '{"elements":[]}')
-  put('Zile/2026-01-02.md', 'zi')
-  put('Notițe/Cuptor.md', 'x')
+  put('Notes/Bucătărie/Prăjituri/Tartă.md', '[[Cuptor]]')
+  put('Notes/Bucătărie/Plan.excalidraw', '{"elements":[]}')
+  put('Boards/Liber.excalidraw', '{"elements":[]}')
+  put('Days/2026-01-02.md', 'zi')
+  put('Notes/Cuptor.md', 'x')
   const all = await v.everything()
   const other = await fs.mkdtemp(path.join(os.tmpdir(), 'thinkfold-'))
   try {
@@ -151,10 +151,10 @@ it('o zi care nu există nu primește pagină', async () => {
 it('un document se găsește după numele lui, chiar dacă sursa se cheamă altfel', async () => {
   await v.create('contract', 'note', 'notița mea')
   const { path: p } = await v.addSource('contract.md', 'text', { day: '2026-01-01' })
-  expect(p).toBe('Surse/contract (sursă).md')
+  expect(p).toBe('Sources/contract (sursă).md')
   expect(byDocument(await v.list(), 'Contract').map((i) => i.path)).toEqual([p])
   await v.addSource('Act.pdf', 'text', { day: '2026-01-01' })
-  expect((await findNote(v, 'act')).it.path).toBe('Surse/Act.pdf.md')
+  expect((await findNote(v, 'act')).it.path).toBe('Sources/Act.pdf.md')
   await v.addSource('Act.docx', 'altul', { day: '2026-01-01' })
   await expect(findNote(v, 'act')).rejects.toMatchObject({ status: 409 })
 })
@@ -168,7 +168,7 @@ describe('API', () => {
     for (const b of ['null', '[]', '5', '"x"', '{', '']) expect((await run(ask({ body: b }), {})).status).toBe(400)
   })
   it('numele cu „%” ajunge neschimbat la disc', async () => {
-    expect(await pathOf({ params: Promise.resolve({ path: ['Notițe', '100% sigur %25.md'] }) })).toBe('Notițe/100% sigur %25.md')
+    expect(await pathOf({ params: Promise.resolve({ path: ['Notes', '100% sigur %25.md'] }) })).toBe('Notes/100% sigur %25.md')
   })
   it('greșelile discului au mesaj și cod, fără drumuri de pe calculator', async () => {
     for (const [code, status] of [['EACCES', 403], ['ENOSPC', 507], ['ENAMETOOLONG', 400], ['EISDIR', 409]] as const) {

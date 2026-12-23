@@ -61,7 +61,7 @@ const me = json(path.join(app, 'package.json'))
 await fs.writeFile(path.join(out, 'package.json'), JSON.stringify({
   name: 'thinkfold', version: me.version, description: me.description, type: 'module', license: me.license, homepage: 'https://thinkfold.app',
   repository: me.repository, bugs: me.bugs, keywords: me.keywords,
-  bin: { thinkfold: 'cli/thinkfold.mjs' }, engines: { node: '>=22' }, files: ['cli', 'server', 'icons', 'LICENSE', 'TERTI.md'],
+  bin: { thinkfold: 'cli/thinkfold.mjs' }, engines: { node: '>=22' }, files: ['cli', 'server', 'icons', 'LICENSE', 'THIRD-PARTY.md'],
   dependencies: deps, bundleDependencies: Object.keys(deps),
 }, null, 2) + '\n')
 
@@ -81,7 +81,7 @@ const add = (dir) => {
 }
 for (const n of [...Object.keys(me.dependencies), '@modelcontextprotocol/server', 'zod']) add(realpathSync(path.join(app, 'node_modules', n)))
 const all = [...seen].sort(([a], [b]) => a.localeCompare(b))
-await fs.writeFile(path.join(out, 'TERTI.md'), `# Biblioteci folosite\n\nThinkfold e construit pe munca altora. Aici sunt ${all.length} biblioteci și licențele lor.\n\n${all.map(([id, l]) => `## ${id}\n\nLicență: ${l.license}\n${l.text ? `\n\`\`\`\n${l.text.replaceAll('```', "'''")}\n\`\`\`\n` : ''}`).join('\n')}`)
+await fs.writeFile(path.join(out, 'THIRD-PARTY.md'), `# Third-party libraries\n\nThinkfold is built on other people’s work. Here are ${all.length} libraries and their licenses.\n\n${all.map(([id, l]) => `## ${id}\n\nLicense: ${l.license}\n${l.text ? `\n\`\`\`\n${l.text.replaceAll('```', "'''")}\n\`\`\`\n` : ''}`).join('\n')}`)
 const unsure = all.filter(([, l]) => l.license === 'necunoscută').map(([id]) => id)
 if (unsure.length) console.error(`Fără licență scrisă: ${unsure.join(', ')}`)
 const kinds = {}

@@ -1,5 +1,6 @@
-import { EXT, FOLDERS, type Kind, clip, key, nameOf, nameProblem, tooLong } from './doc'
+import { EXT, FOLDERS, type Kind, clip, frontOf, key, nameOf, nameProblem, tooLong } from './doc'
 import { t } from './lang'
+import { bothNames, field, local } from './names'
 import { ACCEPT, isOrders } from './sources'
 import { type Conversation, exported } from './talks'
 
@@ -14,8 +15,10 @@ export interface Plan {
 }
 export interface Given { path: string; data: Uint8Array }
 
-/** Aici stau documentele așa cum le-a adus omul. Textul lor e alături, în `Surse/`. */
-export const PAPERS = `${FOLDERS.source}/Originale/`
+/** Originalul unui document, într-o arhivă făcută de Thinkfold, cu nume noi sau vechi. */
+const PAPER = /(?:^|\/)(?:Sources\/Originals|Surse\/Originale)\//
+/** Un folder „Notes” sau „Notițe”, oriunde pe drum. */
+const named = (...p: ('note' | 'board')[]) => p.flatMap(bothNames).join('|')
 const PICTURE = /\.(png|jpe?g|gif|webp|avif)$/i
 const file = (p: string) => p.slice(p.lastIndexOf('/') + 1)
 /** Notion pune la sfârșitul fiecărui nume un cod de 32 de caractere. */
@@ -47,10 +50,16 @@ export class Unreadable extends Error {
   constructor(name: string, why?: string) { super(why ?? t(`Arhiva „${name}” nu s-a putut deschide.`, `The archive “${name}” couldn’t be opened.`)) }
 }
 
-/** Locul din folderul Thinkfold, când drumul îl spune: conversații, surse sau dosarele omului, ca o copie adusă înapoi să rămână așezată. */
-function placeOf(path: string, kind: Kind) {
-  const apart = kind === 'note' ? [FOLDERS.talk, FOLDERS.source].find((d) => ('/' + path).includes(`/${d}/`)) : undefined
-  return apart ?? path.match(new RegExp(`(?:^|/)((?:${FOLDERS.note}|${FOLDERS.board})(?:/[^/]+)+)/[^/]+$`))?.[1].split('/').map(fit).join('/')
+/** Locul din folderul Thinkfold, când drumul îl spune: conversații, surse, calendar sau dosarele omului, ca o copie adusă înapoi să rămână așezată. */
+function placeOf(path: string, kind: Kind, text: string) {
+  const under = (p: 'talk' | 'source' | 'calendar') => bothNames(p).some((d) => ('/' + path).includes(`/${d}/`))
+  // „Sources” sau „Chats” poate fi și folderul cuiva din altă aplicație: antetul scris de noi spune că e chiar al nostru.
+  const front = kind === 'note' && (under('talk') || under('source') || under('calendar')) ? frontOf(text) : {}
+  if (under('talk') && front.id !== undefined && field(front, 'source') !== undefined) return FOLDERS.talk
+  if (under('source') && front.document !== undefined && field(front, 'added') !== undefined) return FOLDERS.source
+  if (under('calendar') && field(front, 'kind') !== undefined && field(front, 'day') !== undefined) return FOLDERS.calendar
+  const dir = path.match(new RegExp(`(?:^|/)((?:${named('note', 'board')})(?:/[^/]+)+)/[^/]+$`))?.[1]
+  return dir && local(dir).split('/').map(fit).join('/')
 }
 
 export function plan(files: Given[]): Plan {
@@ -64,14 +73,14 @@ export function plan(files: Given[]): Plan {
     const name = file(path)
     if (name === 'conversations.json') {
       try { out.talks.push(...exported(JSON.parse(utf.decode(f.data)))) } catch { out.skipped++ }
-    } else if (path.normalize('NFC').includes(PAPERS)) {
+    } else if (PAPER.test(path.normalize('NFC'))) {
       if (ACCEPT.some((e) => name.toLowerCase().endsWith(e)) && !isOrders(name.replace(/\.[^.]*$/, ''))) out.papers.push({ name: name.normalize('NFC'), data: f.data })
       else out.skipped++
     }
     else if (PICTURE.test(name)) out.images.push({ ref: key(name), name, data: f.data })
     else if (/\.(md|markdown|txt)$/i.test(name) || name.endsWith(EXT.board)) {
-      // Regulile pentru asistenți de la rădăcina unui folder nu sunt notițe. Cele din „Notițe” sunt ale omului.
-      if (/^(AGENTS|CLAUDE)\.md$/.test(name) && !path.normalize('NFC').includes(`${FOLDERS.note}/`)) continue
+      // Regulile pentru asistenți de la rădăcina unui folder nu sunt notițe. Cele din `Notes/` sunt ale omului.
+      if (/^(AGENTS|CLAUDE)\.md$/.test(name) && !new RegExp(`(?:^|/)(?:${named('note')})/`).test(path.normalize('NFC'))) continue
       const kind: Kind = name.endsWith(EXT.board) ? 'board' : 'note'
       let stem = fit(name.replace(/\.(md|markdown|txt|excalidraw)$/i, ''))
       // Importat ca atare, ar deveni instrucțiuni pentru un asistent pornit în folder.
@@ -79,7 +88,8 @@ export function plan(files: Given[]): Plan {
       let n = stem
       for (let i = 2; used.has(kind + key(n)); i++) n = `${stem} ${i}`
       used.add(kind + key(n))
-      out.docs.push({ kind, name: nameProblem(n) ? t('Notiță adusă', 'Imported note') : n, text: utf.decode(f.data).replace(/^\ufeff/, ''), apart: placeOf(path.normalize('NFC'), kind) })
+      const text = utf.decode(f.data).replace(/^\ufeff/, '')
+      out.docs.push({ kind, name: nameProblem(n) ? t('Notiță adusă', 'Imported note') : n, text, apart: placeOf(path.normalize('NFC'), kind, text) })
     } else out.skipped++
   }
   return out

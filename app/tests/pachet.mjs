@@ -84,7 +84,7 @@ try {
     const c = JSON.parse(await fs.readFile(claude, 'utf8'))
     assert.equal(c.tema, 'alba'); assert.equal(c.mcpServers.altul.command, 'x'); assert.equal(c.mcpServers.thinkfold.args.at(-1), 'mcp')
     assert.ok(existsSync(c.mcpServers.thinkfold.command) && existsSync(c.mcpServers.thinkfold.args[0]))
-    assert.ok(existsSync(claude + '.inainte-de-thinkfold'))
+    assert.ok(existsSync(claude + '.before-thinkfold'))
     assert.match(await fs.readFile(at('.codex/config.toml'), 'utf8'), /thinkfold\.mjs/)
     assert.ok(existsSync(at('Thinkfold/AGENTS.md')))
     const s = tf(['status', '--json'])
@@ -134,15 +134,15 @@ try {
   await step('notițele, din terminal', async () => {
     tf(['new', 'Pâine', 'Se dospește peste noapte. #rețete'])
     tf(['new', 'Cuptor'], { input: 'Legat de [[Pâine]].\n' })
-    assert.match(await fs.readFile(at('Thinkfold/Notițe/Cuptor.md'), 'utf8'), /Legat de \[\[Pâine\]\]/)
+    assert.match(await fs.readFile(at('Thinkfold/Notes/Cuptor.md'), 'utf8'), /Legat de \[\[Pâine\]\]/)
     assert.equal(tf(['search', 'dospeste', '--json'])[0].name, 'Pâine')
     assert.match(tf(['links', 'pâine']), /Cuptor/)
     tf(['todo', 'cumpără', 'făină']); assert.match(tf(['todo']), /cumpără făină/)
     tf(['done', 'făină']); assert.match(tf(['todo']), /Nimic de făcut/)
     tf(['append', 'Pâine', 'Încă un rând.']); assert.match(tf(['read', 'Pâine']), /noapte[\s\S]*Încă un rând/)
-    assert.match(tf(['add', '--', '--json e un text']), /Zile/)
+    assert.match(tf(['add', '--', '--json e un text']), /Days/)
     tf(['mkdir', 'Bucătărie']); tf(['mkdir', 'Iarna', '--folder', 'Bucătărie']); tf(['move', 'Pâine', 'bucatarie / iarna'])
-    assert.ok(existsSync(at('Thinkfold/Notițe/Bucătărie/Iarna/Pâine.md'))); assert.match(tf(['folders']), /Bucătărie {2}1\n {2}Iarna {2}1/); assert.match(tf(['new', 'Supă', '--folder', 'Iarna']), /Iarna\/Supă/); tf(['move', 'Pâine', ''])
+    assert.ok(existsSync(at('Thinkfold/Notes/Bucătărie/Iarna/Pâine.md'))); assert.match(tf(['folders']), /Bucătărie {2}1\n {2}Iarna {2}1/); assert.match(tf(['new', 'Supă', '--folder', 'Iarna']), /Iarna\/Supă/); tf(['move', 'Pâine', ''])
     tf(['trash', 'Cuptor']); const gone = tf(['trash', '--json']); assert.equal(gone.length, 1); tf(['restore', gone[0].path])
     tf(['export', at('tot.zip')]); no(['export', at('tot.zip')], /există deja/)
     assert.match(tf(['import', at('tot.zip')]), /Erau deja/)
@@ -151,14 +151,14 @@ try {
   })
   await step('documentele se citesc și din pachetul instalat, iar un asistent face wiki din ele', async () => {
     await fs.writeFile(at('Contract.pdf'), pdf([['Chiria e 2400 de lei.'], ['Garantia: doua chirii.']]))
-    assert.deepEqual(tf(['sources', 'add', at('Contract.pdf'), '--json']).added, ['Surse/Contract.pdf.md'])
-    assert.match(await fs.readFile(at('Thinkfold/Surse/Contract.pdf.md'), 'utf8'), /### Pagina 2\n\nGarantia/)
+    assert.deepEqual(tf(['sources', 'add', at('Contract.pdf'), '--json']).added, ['Sources/Contract.pdf.md'])
+    assert.match(await fs.readFile(at('Thinkfold/Sources/Contract.pdf.md'), 'utf8'), /### Pagina 2\n\nGarantia/)
     // Aceeași citire, prin serverul instalat: acolo biblioteca de PDF e în alt loc.
     const edge = 'proba-de-fisier'
     const body = Buffer.concat([Buffer.from(`--${edge}\r\nContent-Disposition: form-data; name="file"; filename="Manual.pdf"\r\nContent-Type: application/pdf\r\n\r\n`), Buffer.from(pdf([['Se verifica anual.']])), Buffer.from(`\r\n--${edge}--\r\n`)])
     const sent = await ask('/api/surse', { method: 'POST', body, cookie, origin: `http://${H}`, 'content-type': `multipart/form-data; boundary=${edge}`, 'content-length': body.length })
-    assert.deepEqual(JSON.parse(sent.text), { added: ['Surse/Manual.pdf.md'], same: 0, bad: [] })
-    assert.match(await fs.readFile(at('Thinkfold/Surse/Manual.pdf.md'), 'utf8'), /Se verifica anual/)
+    assert.deepEqual(JSON.parse(sent.text), { added: ['Sources/Manual.pdf.md'], same: 0, bad: [] })
+    assert.match(await fs.readFile(at('Thinkfold/Sources/Manual.pdf.md'), 'utf8'), /Se verifica anual/)
     if (WIN) return
     const f = fakes(at('inventate'), [{ name: 'Chirie', text: 'E 2400 de lei.' }])
     const more = { PATH: at('inventate') + path.delimiter + env.PATH }
@@ -171,7 +171,7 @@ try {
     const { command, args } = JSON.parse(await fs.readFile(claude, 'utf8')).mcpServers.thinkfold
     const c = new Client({ name: 'asistent-de-proba', version: '1' })
     await c.connect(new StdioClientTransport({ command, args, env, cwd: home }))
-    await c.callTool({ name: 'creeaza', arguments: { nume: 'De la asistent', text: 'Salut.' } })
+    await c.callTool({ name: 'create', arguments: { name: 'De la asistent', text: 'Salut.' } })
     await c.close()
     assert.match((await ask('/api/vault', { cookie })).text, /De la asistent/)
     assert.match(tf(['journal']), /asistent-de-proba {2}Creează o notiță: De la asistent/)
@@ -278,7 +278,7 @@ try {
   await step('se scoate de tot, iar notițele rămân', async () => {
     tf(['uninstall', '--yes'])
     await assert.rejects(ask('/api/salut'))
-    assert.ok(existsSync(at('Thinkfold/Notițe/Pâine.md')))
+    assert.ok(existsSync(at('Thinkfold/Notes/Pâine.md')))
     for (const f of ['.thinkfold', 'Library/LaunchAgents/app.thinkfold.plist', 'Applications/Thinkfold.app', '.config/systemd/user/thinkfold.service']) assert.ok(!existsSync(at(f)), f)
     assert.deepEqual(JSON.parse(await fs.readFile(claude, 'utf8')), { mcpServers: { altul: { command: 'x' } }, tema: 'alba' })
     assert.ok(!(await fs.readFile(at('.codex/config.toml'), 'utf8')).includes('thinkfold'))
