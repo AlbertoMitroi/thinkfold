@@ -16,7 +16,7 @@ const SKIP = [
 const KEPT = /^(Notițe|Planșe|Zile|Fișiere|Surse|Conversații|Wiki|Română|Eu|nouă|adusă la zi|neschimbată|păstrată cum ai lăsat-o|greșeală|oprit|gata|merge|notiță|zi|planșă|conversație|sursă|Originale|șablon|\??tot|tf:harta|sursa:|de_la:|pana_la:)$/
 const RO = /[ăâîșțĂÂÎȘȚ]|(^|[^\p{L}-])(nu|sunt|este|pentru|din|cu|sau|care|mai|fost|dosar|notite|planse|gunoi|cauta|adauga|salvat|deschide|deschis|nimic|alege|pune|acum|azi|toate|tot|nou|sterge|muta|leaga|legat|legate|scrie|vezi|alte|alt|gol|goale|zi|luna|ce|de|la|in|un|o mie|lui|tale|ta|zile|merge|oprit|pornit|imagine|imagini|fisier|fisiere|harta|surse|sursa|adus|aduse|citite|rand|pas)($|[^\p{L}-])/iu
 
-const files = DIRS.flatMap((d) => (readdirSync(path.join(ROOT, d), { recursive: true }) as string[]).map((f) => `${d}/${f}`))
+const files = DIRS.flatMap((d) => (readdirSync(path.join(ROOT, d), { recursive: true }) as string[]).map((f) => `${d}/${f.replaceAll('\\', '/')}`))
   .filter((f) => /\.tsx?$/.test(f) && !SKIP.some((s) => f.startsWith(s)))
 
 type Node = { type: string; start: number; [k: string]: unknown }

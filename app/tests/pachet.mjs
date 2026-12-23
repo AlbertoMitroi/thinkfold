@@ -21,7 +21,7 @@ const bin = at('programe')
 const PORT = await new Promise((ok) => { const s = http.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port)) }) })
 const env = {
   PATH: [bin, path.dirname(process.execPath), ...(WIN ? [process.env.PATH] : ['/usr/bin', '/bin', '/usr/sbin', '/sbin'])].join(path.delimiter), HOME: home, USERPROFILE: home, APPDATA: at('AppData', 'Roaming'), LOCALAPPDATA: at('AppData', 'Local'),
-  THINKFOLD_USER: home, ...(WIN && { SystemRoot: process.env.SystemRoot, PATHEXT: process.env.PATHEXT, ComSpec: process.env.ComSpec, TEMP: process.env.TEMP }),
+  THINKFOLD_LANG: 'ro', THINKFOLD_USER: home, ...(WIN && { SystemRoot: process.env.SystemRoot, PATHEXT: process.env.PATHEXT, ComSpec: process.env.ComSpec, TEMP: process.env.TEMP }),
 }
 const cli = WIN ? path.join(prefix, 'node_modules', 'thinkfold', 'cli', 'thinkfold.mjs') : path.join(prefix, 'lib', 'node_modules', 'thinkfold', 'cli', 'thinkfold.mjs')
 const run = (args, { more = {}, input = '' } = {}) => spawnSync(process.execPath, [cli, ...args], { env: { ...env, ...more }, encoding: 'utf8', input, timeout: 60_000 })

@@ -5,6 +5,7 @@ next-env.d.ts
 *.tsbuildinfo
 **/public/excalidraw/
 .env*.local
+.vercel/
 .next-proba/
 .DS_Store
 *.log
