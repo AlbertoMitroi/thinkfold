@@ -31,7 +31,7 @@ thinkfold setup
 
 `--dry-run` arată ce se va schimba, fără să schimbe ceva. Nu cere drepturi de administrator.
 
-Până acum Thinkfold a fost încercat pe macOS. Pe Windows și Linux e la început.
+Fiecare schimbare e testată pe macOS, Windows și Linux. Zi de zi a fost folosit până acum doar pe macOS, așa că [spune-ne](https://github.com/AlbertoMitroi/thinkfold/issues) dacă ceva nu merge pe celelalte două.
 
 ## Ce știe
 

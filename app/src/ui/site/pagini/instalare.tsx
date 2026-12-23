@@ -136,7 +136,7 @@ export default function Install() {
             <li><div><h3>{t('Deschizi și scrii prima notiță', 'Open it and write your first note')}</h3><p>{t('Aplicația se deschide singură. Mai târziu, o redeschizi din iconița Thinkfold sau cu comanda.', 'The app opens by itself. Later, reopen it from the Thinkfold icon or with the command.')}</p></div>
               <div><Command text="thinkfold open" /></div></li>
           </ol>
-          <p className="p-note">{t(<>Până acum Thinkfold a fost încercat pe macOS. Pe Windows și Linux e la început: dacă ceva nu merge, <Link href="/contact">spune-ne</Link>.</>, <>So far Thinkfold has been tried on macOS. It is early on Windows and Linux: if something does not work, <Link href="/contact">tell us</Link>.</>)}</p>
+          <p className="p-note">{t(<>Fiecare schimbare e testată pe macOS, Windows și Linux. Zi de zi, Thinkfold a fost folosit până acum doar pe macOS: dacă ceva nu merge pe celelalte două, <Link href="/contact">spune-ne</Link>.</>, <>Every change is tested on macOS, Windows and Linux. Day to day, Thinkfold has only been used on macOS so far: if something does not work on the other two, <Link href="/contact">tell us</Link>.</>)}</p>
         </Sec>
 
         <Torn seed={14} />

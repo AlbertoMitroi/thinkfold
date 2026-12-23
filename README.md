@@ -30,7 +30,7 @@ thinkfold setup
 
 `thinkfold setup` shows its plan and asks before it starts. `thinkfold setup --dry-run` only shows the plan. No administrator rights are needed.
 
-So far Thinkfold has been tried on macOS. It is early on Windows and Linux.
+Every change is tested on macOS, Windows and Linux. Day to day, it has only been used on macOS so far, so [tell us](https://github.com/AlbertoMitroi/thinkfold/issues) if something does not work on the other two.
 
 ## What it does
 

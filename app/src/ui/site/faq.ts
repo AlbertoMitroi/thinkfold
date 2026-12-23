@@ -20,7 +20,7 @@ const RO: Group[] = [
     title: 'Instalare',
     items: [
       { q: 'Cum se instalează?', a: 'Copiezi mesajul de pe prima pagină și îl trimiți unui asistent AI care poate rula comenzi, cum ar fi Claude Code, Codex, Cursor sau OpenCode. El face restul. Dacă vrei să instalezi chiar tu, scrii în terminal `npm install -g thinkfold`, apoi `thinkfold setup`. Toți pașii sunt la [Instalare](/instalare).', home: true },
-      { q: 'Pe ce calculatoare merge?', a: 'Pe macOS, Windows și Linux. Ai nevoie de Node.js 22 sau mai nou, un program gratuit, dar nu și de drepturi de administrator. Până acum l-am încercat pe macOS. Pe Windows și Linux e la început, așa că dacă ceva nu merge, [spune-ne](/contact).' },
+      { q: 'Pe ce calculatoare merge?', a: 'Pe macOS, Windows și Linux. Ai nevoie de Node.js 22 sau mai nou, un program gratuit, dar nu și de drepturi de administrator. Fiecare schimbare e testată pe toate trei. Zi de zi l-am folosit până acum doar pe macOS, așa că dacă ceva nu merge pe Windows sau Linux, [spune-ne](/contact).' },
       { q: 'E sigur să las un asistent AI să instaleze ceva?', a: 'Depinde de pașii pe care îi urmează, iar aici îi poți citi înainte, în [install.md](/ro/install.md). Mesajul îi cere să îți spună ce face înainte să instaleze. Comanda `thinkfold setup --dry-run` arată planul fără să schimbe nimic. Dacă tot nu vrei, instalezi chiar tu, cu două comenzi.' },
       { q: 'Cum dezinstalez?', a: 'Scrii `thinkfold uninstall`, apoi `npm uninstall -g thinkfold`. Notițele nu se șterg. Folderul `~/Thinkfold` rămâne la locul lui până îl ștergi tu.' },
     ],
@@ -90,7 +90,7 @@ const EN: Group[] = [
     title: 'Installing',
     items: [
       { q: 'How do I install it?', a: 'Copy the message on the home page and send it to an AI assistant that can run commands, such as Claude Code, Codex, Cursor or OpenCode. It does the rest. If you’d rather do it yourself, type `npm install -g thinkfold` in a terminal, then `thinkfold setup`. All the steps are on the [Install](/instalare) page.', home: true },
-      { q: 'Which computers does it run on?', a: 'macOS, Windows and Linux. You need Node.js 22 or later, a free program, but no administrator rights. So far we have tried it on macOS. It’s early days on Windows and Linux, so if something doesn’t work, [tell us](/contact).' },
+      { q: 'Which computers does it run on?', a: 'macOS, Windows and Linux. You need Node.js 22 or later, a free program, but no administrator rights. Every change is tested on all three. Day to day, we have only used it on macOS so far, so if something doesn’t work on Windows or Linux, [tell us](/contact).' },
       { q: 'Is it safe to let an AI assistant install something?', a: 'That depends on the steps it follows, and here you can read them first, in [install.md](/install.md). The message asks the assistant to tell you what it will do before it installs anything. The `thinkfold setup --dry-run` command shows the plan without changing anything. If you’d still rather not, install it yourself with two commands.' },
       { q: 'How do I uninstall it?', a: 'Type `thinkfold uninstall`, then `npm uninstall -g thinkfold`. Your notes are not deleted. The `~/Thinkfold` folder stays where it is until you delete it.' },
     ],

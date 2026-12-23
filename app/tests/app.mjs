@@ -64,7 +64,8 @@ const note = async (name, p = page) => {
   await p.waitForSelector('[data-ready] .ProseMirror')
 }
 const end = async (p = page) => {
-  await p.locator('.ProseMirror').click()
+  // Fără clic: mijlocul paginii poate fi chiar planșa din notiță, iar clicul ar deschide-o.
+  await p.locator('.ProseMirror').focus()
   await p.keyboard.press(mod === 'Meta' ? 'Meta+ArrowDown' : 'Control+End')
 }
 const saved = (p = page) => p.waitForSelector('.saved.saved')
