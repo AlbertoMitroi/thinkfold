@@ -47,11 +47,11 @@ export function hold(): (() => void) | null {
 export const newer = (a: string, b: string) => a.localeCompare(b, 'en', { numeric: true }) > 0
 
 /** Unde l-a pus npm. Pentru pnpm, bun sau altul, omul folosește programul lui. */
-export function place(cli: string | undefined): { npm: string; prefix: string } {
+export function place(cli: string | undefined, win = process.platform === 'win32'): { npm: string; prefix: string } {
   if (policy().updates === false) throw new VaultError(403, t('Actualizările le face firma ta.', 'Your company handles updates.'))
-  const win = process.platform === 'win32'
   const prefix = cli?.replaceAll('\\', '/').match(win ? /^(.+)\/node_modules\/thinkfold\/cli\// : /^(.+)\/lib\/node_modules\/thinkfold\/cli\//)?.[1]
-  if (!prefix || prefix.includes('/node_modules')) throw new VaultError(409, t('Thinkfold nu a fost instalat cu `npm install -g`. Actualizează-l cu programul cu care l-ai pus.', 'Thinkfold was not installed with `npm install -g`. Update it with the tool you installed it with.'))
+  // Pe Windows, npm nu are un folder `lib` după care să fie recunoscut, dar își pune comanda chiar lângă `node_modules`. pnpm, bun sau un proiect nu fac asta.
+  if (!prefix || prefix.includes('/node_modules') || (win && !existsSync(path.join(/*turbopackIgnore: true*/ prefix, 'thinkfold.cmd')))) throw new VaultError(409, t('Thinkfold nu a fost instalat cu `npm install -g`. Actualizează-l cu programul cu care l-ai pus.', 'Thinkfold was not installed with `npm install -g`. Update it with the tool you installed it with.'))
   // Pornit de sistem, PATH-ul poate fi scurt: npm stă de obicei lângă node.
   const npm = which('npm', [path.join(/*turbopackIgnore: true*/ path.dirname(process.execPath), win ? 'npm.cmd' : 'npm')].filter((f) => existsSync(/*turbopackIgnore: true*/ f)))
   if (!npm) throw new VaultError(404, t('Nu găsesc npm.', 'I can’t find npm.'))

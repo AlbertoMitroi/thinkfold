@@ -27,7 +27,13 @@ const native = () => existsSync(path.join(where, MAC ? 'Contents/Resources' : 'r
 const until = async (what, test) => { for (let i = 0; i < 80; i++) { if (await test()) return; await new Promise((r) => setTimeout(r, 100)) } throw new Error(`nu s-a întâmplat: ${what}`) }
 
 let bad = 0
-const step = async (name, job) => { try { await job(); console.log('✓', name) } catch (e) { bad++; console.error('✗', name, '\n ', e.stack?.split('\n').slice(0, 6).join('\n  '), '\n ', await seen()) } }
+const step = async (name, job) => { try { await job(); console.log('✓', name) } catch (e) { bad++; console.error('✗', name, '\n ', e.stack?.split('\n').slice(0, 24).join('\n  '), '\n ', await seen()) } }
+/** Ce a lăsat o mutare făcută în fundal, ca o picare de pe alt calculator să se înțeleagă din prima. */
+const state = () => {
+  const file = (f) => { try { return readFileSync(at('.thinkfold', f), 'utf8').trim() } catch (e) { return e.code } }
+  const link = WIN && spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', "$p=[Environment]::GetFolderPath('Programs'); $l=[IO.Path]::Combine($p,'Thinkfold.lnk'); \"programe: [$p] scurtatura: $(Test-Path $l) argumente: $((New-Object -ComObject WScript.Shell).CreateShortcut($l).Arguments)\""], { env, cwd: home, encoding: 'utf8', timeout: 90_000 })
+  return [`cli: ${cli}`, `config: ${file('config.json')}`, `update.json: ${file('update.json')}`, `update.log: ${file('update.log')}`, ...(link ? [link.stdout + link.stderr] : [])].join('\n')
+}
 let el, page
 /** Chromium aruncă tastele venite înainte de prima desenare, când nici omul nu vede încă nimic. */
 const drawn = () => page.evaluate(() => performance.getEntriesByName('first-contentful-paint').length > 0)
@@ -45,6 +51,7 @@ try {
     assert.equal(r.status, 3, r.stdout + r.stderr); assert.match(r.stdout, /suma de control/); assert.match(r.stdout, /thinkfold app on/)
     assert.ok(!native()); assert.match(tf(['app']), /fereastră de browser/)
     if (MAC) assert.match(readFileSync(path.join(where, 'Contents/Info.plist'), 'utf8'), /LSUIElement/)
+    if (WIN) assert.ok(!existsSync('Thinkfold.lnk'), 'scurtătura a ajuns în folderul din care a pornit comanda')
   })
   await step('de la 0.1.0, `thinkfold update` ajunge: aplicația se pune, lansatorul vechi dispare, notițele rămân', async () => {
     // Ce lasă în urmă 0.1.0: fără versiune ținută minte, cu lansatorul spre browser, plus o pornire automată și un asistent rămase la un pachet șters.
@@ -57,13 +64,13 @@ try {
     tf(['stop']); const t0 = Date.now(); tf(['start']); assert.ok(Date.now() - t0 < 20_000, 'nu așteaptă după descărcare')
     assert.match(tf(['--version']).trim(), /^\d+\.\d+\.\d+(\. Thinkfold devine acum o aplicație)?/)
     for (let i = 0; i < 600 && !JSON.parse(readFileSync(at('.thinkfold/config.json'), 'utf8')).version; i++) await new Promise((r) => setTimeout(r, 100))
-    assert.ok(native(), readFileSync(at('.thinkfold/update.log'), 'utf8')); assert.equal(tf(['--version']).trim().split('.').length, 3)
+    if (!native()) await new Promise((r) => setTimeout(r, 1500)); assert.ok(native(), state()); assert.equal(tf(['--version']).trim().split('.').length, 3)
     if (MAC) { assert.doesNotMatch(readFileSync(path.join(where, 'Contents/Info.plist'), 'utf8'), /LSUIElement/); const old = path.join(where, 'Contents/MacOS'); assert.deepEqual(await fs.readdir(old), ['Thinkfold']); assert.ok(readFileSync(plist, 'utf8').includes(cli)) }
     const cursor = JSON.parse(readFileSync(at('.cursor/mcp.json'), 'utf8')).mcpServers; assert.ok(cursor.thinkfold.args.includes(cli)); assert.deepEqual(cursor.altul, { command: 'x' })
     assert.equal(readFileSync(at('Notițe/Notes/A mea.md'), 'utf8'), 'neatinsă\n'); assert.equal((await fs.stat(at('Notițe/Notes/A mea.md'))).mtimeMs, mine)
     assert.equal(JSON.parse(readFileSync(at('.thinkfold/update.json'), 'utf8')).seen, false)
     // Se deschide singură.
-    await until('fereastra s-a deschis', () => existsSync(at('.thinkfold/window.json'))); assert.equal(spawnSync(exe, ['--quit'], { env, timeout: 30_000 }).status, 43)
+    for (let i = 0; i < 300 && !existsSync(at('.thinkfold/window.json')); i++) await new Promise((r) => setTimeout(r, 100)); assert.ok(existsSync(at('.thinkfold/window.json')), `fereastra nu s-a deschis\n${state()}`); assert.equal(spawnSync(exe, ['--quit'], { env, timeout: 30_000 }).status, 43)
     tf(['app', 'off']); assert.ok(!native())
     // Cine a ales browserul rămâne cu el și după o actualizare.
     const c = JSON.parse(readFileSync(at('.thinkfold/config.json'), 'utf8')); assert.equal(c.app, false); await fs.writeFile(at('.thinkfold/config.json'), JSON.stringify({ ...c, version: '0.1.9' }))

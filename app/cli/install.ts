@@ -78,7 +78,8 @@ export const service = {
 
 const bundle = where
 const desktop = () => H('.local', 'share', 'applications', 'thinkfold.desktop')
-const START = "[IO.Path]::Combine([Environment]::GetFolderPath('Programs'),'Thinkfold.lnk')"
+// `Create`: fără el, un folder lipsă dă un text gol, iar scurtătura ar ajunge în folderul din care a pornit comanda.
+const START = "[IO.Path]::Combine([Environment]::GetFolderPath('Programs','Create'),'Thinkfold.lnk')"
 /** O aplicație făcută de noi, nu una cu același nume pusă de om. */
 const ours = () => { try { return readFileSync(path.join(bundle(), 'Contents', 'Info.plist'), 'utf8').includes('app.thinkfold.local') } catch { return false } }
 
@@ -90,8 +91,10 @@ export const shortcut = {
   mine(): boolean {
     if (!this.has()) return false
     if (native()) return mine()
+    // Compară PowerShell, nu noi: ce scrie el în consolă pierde literele din afara codului de pagină, iar calea poate avea numele omului.
+    if (process.platform === 'win32') return powershell(`if ((New-Object -ComObject WScript.Shell).CreateShortcut(${START}).Arguments.Contains(${ps(CLI)})) { exit 0 } else { exit 1 }`).ok
     let text = ''
-    try { text = process.platform === 'darwin' ? readFileSync(path.join(bundle(), 'Contents', 'MacOS', 'thinkfold'), 'utf8') : process.platform === 'win32' ? powershell(`(New-Object -ComObject WScript.Shell).CreateShortcut(${START}).Arguments`).out : readFileSync(desktop(), 'utf8') } catch {}
+    try { text = process.platform === 'darwin' ? readFileSync(path.join(bundle(), 'Contents', 'MacOS', 'thinkfold'), 'utf8') : readFileSync(desktop(), 'utf8') } catch {}
     return text.includes(CLI) && (process.platform !== 'darwin' || text.match(/THINKFOLD_HOME='([^']*)'/)?.[1] === process.env.THINKFOLD_HOME)
   },
   add() {

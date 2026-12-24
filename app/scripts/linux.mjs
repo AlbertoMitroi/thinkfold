@@ -16,7 +16,7 @@ const all = { unit: 'pnpm test', mcp: 'node tests/mcp.mjs', pachet: 'node tests/
 const times = Number(process.argv.find((a) => a.startsWith('--ori='))?.slice(6)) || 1
 const asked = process.argv.slice(2).filter((a) => !a.startsWith('--')), names = asked.length ? asked : Object.keys(all)
 for (const n of names) if (!all[n]) { console.error(`Nu știu suita „${n}”. Știu: ${Object.keys(all).join(', ')}.`); process.exit(2) }
-if (spawnSync('docker', ['info'], { stdio: 'ignore' }).status) { console.error('Docker nu e pornit.'); process.exit(2) }
+if (spawnSync('docker', ['info'], { stdio: 'ignore', timeout: 10_000, killSignal: 'SIGKILL' }).status !== 0) { console.error('Docker nu e pornit sau nu răspunde.'); process.exit(2) }
 
 // Aplicația nativă are nevoie de cutia izolată a lui Chromium, oprită implicit în Docker.
 const run = `
