@@ -1,6 +1,6 @@
 # O versiune nouă
 
-Nimic nu se publică fără acordul lui Alberto. Comenzile se rulează din `app/`, în checkout-ul principal, cu `main` la zi.
+Nimic nu se publică fără acordul lui Alberto. Comenzile se rulează din `app/`, într-un checkout curat, cu exact codul care e pe GitHub: aici, worktree-ul `lansare`. Un `.next` rămas de la o versiune veche oprește construirea.
 
 ## Numărul
 
@@ -15,8 +15,10 @@ Trei numere, după [Semantic Versioning](https://semver.org): `0.2.0` aduce ceva
 5. Pachetul se publică pe npm. Aici e nevoie de codul 2FA al lui Alberto:
 
    ```bash
-   npm publish pachet/thinkfold-<versiune>.tgz
+   npm publish ./pachet/thinkfold-<versiune>.tgz
    ```
+
+   `./` contează: fără el, npm crede că e un depozit de pe GitHub.
 
 6. `pnpm lansare` pune tag-ul `v<versiune>` și face release-ul de pe GitHub.
 
