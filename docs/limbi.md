@@ -3,7 +3,7 @@
 Româna și engleza stau în cod, pereche. Celelalte 13 (`es`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `tr`, `id`, `hi`, `ja`, `ko`, `zh`) stau în dicționare: `app/src/limbi/<cod>/<parte>.json`, cu textul englezesc drept cheie.
 
 - O traducere lipsă apare în engleză.
-- O limbă apare în meniu, în sitemap și în `hreflang` doar când e completă. Lista o scrie `pnpm limbi` în `app/src/limbi/gata.json`, iar tot el pune trimiterile în `app/site/vercel.json`.
+- O limbă apare în meniu, la întrebarea din `thinkfold setup`, în sitemap și în `hreflang` doar când e completă. Lista o scrie `pnpm limbi` în `app/src/limbi/gata.json`, iar tot el pune trimiterile în `app/site/vercel.json`.
 - O limbă începută (cu cel puțin un text) trebuie să fie completă: altfel cade `tests/limbi.test.ts`.
 
 ## Adaugi un text

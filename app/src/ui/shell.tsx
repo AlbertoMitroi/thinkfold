@@ -12,7 +12,9 @@ import { type Hit, api, href } from './api'
 import { DirField, DirLink, Tree, useGo } from './dirs'
 import { Logo } from './ink'
 import { useMod } from './look'
+import { Grip, SideButton, toggleSide, usePeek } from './side'
 import { VaultProvider, dayPath, isDay, isSource, isTalk, label, today, useVault } from './vault'
+import { Fresh, loadVersion } from './version'
 
 type Place = [to: string, text: () => string, icon: LucideIcon]
 const NAV: Place[] = [
@@ -45,18 +47,58 @@ function Frame({ children }: { children: ReactNode }) {
   const path = decodeURIComponent(usePathname())
   const [layer, setLayer] = useState<Layer>(null)
   const [seen, setSeen] = useState<string[]>([])
+  const side = useRef<HTMLElement>(null)
+  const { off, peek, call } = usePeek(side)
+
+  // Fereastra nativă are aceleași taste și în meniu. O apăsare care ajunge pe ambele drumuri contează o singură dată.
+  const last = useRef({ what: '', from: '', at: 0 })
+  const twice = (what: string, from: 'keys' | 'menu') => {
+    const was = last.current
+    last.current = { what, from, at: performance.now() }
+    return was.what === what && was.from !== from && last.current.at - was.at < 150
+  }
 
   useEffect(() => {
     const on = (e: globalThis.KeyboardEvent) => {
       if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey) return
-      const want = { k: 'find', j: 'capture' }[e.key.toLowerCase()] as Layer | undefined
+      // După loc, nu după semn: pe tastatura românească, tasta de lângă Enter scrie „â”.
+      const want = e.code === 'Backslash' ? 'side' : { k: 'find' as const, j: 'capture' as const }[e.key.toLowerCase()]
       if (!want) return
       e.preventDefault()
       e.stopPropagation()
+      if (twice(want, 'keys')) return
+      if (want === 'side') return toggleSide()
       setLayer((l) => (l === want ? null : want))
     }
     window.addEventListener('keydown', on, true)
     return () => window.removeEventListener('keydown', on, true)
+  }, [])
+
+  // Meniul ferestrei native (`cli/desktop.ts`) cere de aici o căsuță sau o pagină.
+  const router = useRouter()
+  useEffect(() => {
+    const on = (e: Event) => {
+      const what: unknown = (e as CustomEvent).detail
+      if (what === 'find' || what === 'capture' || what === 'new') { if (!twice(what, 'menu')) setLayer(what) }
+      else if (what === 'side') { if (!twice(what, 'menu')) toggleSide() }
+      else if (typeof what === 'string' && /^\/(?!\/)/.test(what)) {
+        setLayer(null)
+        // Pe aceeași pagină, Next schimbă ce e după # fără să anunțe pe nimeni.
+        const [page, mark] = what.split('#')
+        if (!mark || location.pathname !== page) router.push(what)
+        else { location.hash = ''; location.hash = mark }
+      }
+    }
+    window.addEventListener('thinkfold', on)
+    return () => window.removeEventListener('thinkfold', on)
+  }, [router])
+
+  // O versiune nouă sau ce a adus ultima: serverul știe deja și nu întreabă pe nimeni, dacă omul nu a cerut asta în Setări.
+  useEffect(() => {
+    const look = () => { if (!document.hidden) void loadVersion() }
+    look()
+    const again = setInterval(look, 6 * 60 * 60_000)
+    return () => clearInterval(again)
   }, [])
 
   const slug = path.match(/^\/(?:notite|planse)\/(.+)$/)?.[1]
@@ -79,10 +121,11 @@ function Frame({ children }: { children: ReactNode }) {
 
   return (
     <LayerCtx value={setLayer}>
-      <div className="app">
+      <div className="app" data-peek={peek ? '' : undefined}>
         {/* Buton, nu legătură: un # în adresă ar însemna alt dosar. */}
         <button className="skip" onClick={() => document.querySelector<HTMLElement>('.main')!.focus()}>{t('Sari la conținut', 'Skip to content')}</button>
-        <aside className="side">
+        <SideButton off={off} />
+        <aside className="side" id="bara" ref={side}>
           <Link href="/acasa" className="home" aria-label={t('Thinkfold, acasă', 'Thinkfold, home')}><Logo size={31} /></Link>
           <button className="btn new" onClick={() => setLayer('new')}><Plus size={19} aria-hidden="true" />{t('Nou', 'New')}</button>
           <nav aria-label={t('Secțiuni', 'Sections')}>
@@ -101,8 +144,11 @@ function Frame({ children }: { children: ReactNode }) {
             </details>
           )}
           <nav className="rest" aria-label={t('Altele', 'Other')}>{REST.map((n) => link(n))}</nav>
+          <Fresh />
           <p className="hint where" title={root}>{down ? t('Serverul nu răspunde', 'The server isn’t responding') : root}</p>
         </aside>
+        {off ? <div className="edge" {...call} /> : null}
+        {!off || peek ? <Grip /> : null}
         <main className="main" tabIndex={-1}>
           {/* Fără mesaj, o listă goală ar arăta ca notițe pierdute. */}
           {down && <p className="gone" role="alert">{t('Serverul Thinkfold nu răspunde. Verifică dacă e pornit.', 'The Thinkfold server is not responding. Check that it is running.')}</p>}

@@ -13,6 +13,9 @@ Codul e în `app/`, documentele în `docs/`, clipurile de prezentare în `videos
 - `app/src/server`: singurul loc care atinge discul. `vault.ts` scrie atomic. `store.ts` hotărăște cine are voie, `pass.ts` ține cheia și codurile, `phone.ts` vorbește cu Tailscale, `connect.ts` leagă asistenții, `config.ts` citește alegerile omului și regulile firmei. Citește `SECURITY.md` înainte să schimbi ceva aici.
 - Documentele și wiki-ul: `core/sources.ts` și `core/wiki.ts` au regulile (ce se cere unui asistent, cum se scrie o pagină fără să se piardă ce era), `server/papers.ts` citește fișierele, `server/engines.ts` pornește asistentul fără nicio unealtă, `server/wiki.ts` ține o trecere și o anulează. Textul unui document poate fi ostil: tot ce întoarce asistentul trece prin `pagesOf` și `putPage`.
 - `app/cli`: comanda `thinkfold`. `app/mcp`: uneltele pentru asistenți. Se construiesc împreună, în `app/dist`.
+- Aplicația nativă: `app/cli/native.ts` aduce Electron și o asamblează la om, `app/cli/desktop.ts` e fereastra (meniu, taste, clic dreapta), pornită din pachetul npm. Pagina află de ea din `data-shell` (`ui/boot.ts`) și primește comenzile meniului prin evenimentul `thinkfold` (`ui/shell.tsx`). Versiunea și sumele de control sunt în `app/cli/electron.json`, scris de `scripts/electron.mjs`. Verificare: `pnpm test:nativ`, după `pnpm pachet`.
+- Actualizarea: `app/cli/update.ts` (`update` aduce pachetul, `settle` pune calculatorul la punct cu codul nou), `app/src/server/update.ts` (ce spune npm, încuietoarea, starea), `app/src/ui/version.tsx` (Setări și fereastra cu pași). La o versiune nouă scrii în `app/src/core/news.ts` ce se schimbă pentru om: `pnpm pachet` se oprește fără asta. Ce trebuie mutat la om de la o versiune la alta se pune în `settle`, nu într-o comandă nouă.
+- Bara laterală: `app/src/ui/side.tsx` (ascunsă, lățită, chemată de la margine), cu alegerea în `ui/look.ts` și starea dinaintea primei desenări în `ui/boot.ts`. Verificare: `node tests/bara.mjs`, inclus în `pnpm test:app`.
 - `app/scripts/pachet.mjs`: face pachetul npm, în `app/pachet`. Nu publica fără acordul userului.
 - `app/src/app/api`: rute subțiri peste `server`.
 - `app/src/ui`: interfața. `session.ts` e salvarea unui fișier deschis, `use-document.ts` o leagă de React.
@@ -43,4 +46,4 @@ Codul e în `app/`, documentele în `docs/`, clipurile de prezentare în `videos
 - Numele unui dosar stă în adresă doar după `#`, ca să nu ajungă la server.
 - Next.js 16: citește `app/node_modules/next/dist/docs` înainte să folosești un API din memorie.
 - Lucrează în worktree propriu, sub `.claude/worktrees`, apoi adu munca pe `main`.
-- După o schimbare vizibilă: `pnpm build && pnpm test:app`, din `app/`. Pentru comandă, MCP sau server și `pnpm test:mcp`, apoi `pnpm pachet && pnpm test:pachet`. Pentru paginile publice și `pnpm build:site && pnpm test:site && pnpm test:demo`.
+- După o schimbare vizibilă: `pnpm build && pnpm test:app`, din `app/`. Pentru comandă, MCP sau server și `pnpm test:mcp`, apoi `pnpm pachet && pnpm test:pachet`. Pentru fereastra nativă și `pnpm test:nativ`. Pentru paginile publice și `pnpm build:site && pnpm test:site && pnpm test:demo`.

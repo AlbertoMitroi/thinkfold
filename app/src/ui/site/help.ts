@@ -59,7 +59,7 @@ const COMMANDS: Row[] = [
   ['thinkfold start', 'Pornește aplicația în fundal. `stop` o oprește'],
   ['thinkfold service off', 'Aplicația nu mai pornește odată cu calculatorul'],
   ['thinkfold status', 'Arată ce merge și ce nu. `doctor` verifică mai amănunțit'],
-  ['thinkfold update', 'Instalează versiunea nouă'],
+  ['thinkfold update', 'Instalează versiunea nouă. `news` arată ce s-a schimbat'],
   ['thinkfold uninstall', 'Scoate aplicația și lasă notițele la locul lor'],
 ]
 
@@ -115,7 +115,7 @@ const COMMANDS_EN: Row[] = [
   ['thinkfold start', 'Start the app in the background. `stop` stops it'],
   ['thinkfold service off', 'Don’t start the app when the computer starts'],
   ['thinkfold status', 'Show what works and what doesn’t. `doctor` checks more closely'],
-  ['thinkfold update', 'Install the new version'],
+  ['thinkfold update', 'Install the new version. `news` shows what changed'],
   ['thinkfold uninstall', 'Remove the app and leave your notes where they are'],
 ]
 

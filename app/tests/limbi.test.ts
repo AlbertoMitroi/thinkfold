@@ -6,9 +6,11 @@ import { beforeAll, expect, test } from 'vitest'
 import { TEXT } from '../demo/seed'
 // @ts-ignore scriptul e JavaScript simplu, fără tipuri
 import { KEPT as SAME, PARTS, collect, compare, plurals, vercel, wrong } from '../scripts/limbi-lib.mjs'
+import { language } from '../cli/args'
 import { CODES, LANGS } from '../src/core/lang'
 import done from '../src/limbi/gata.json'
 import { KEPT, pseudo } from '../src/limbi/pseudo'
+import { READY, listed } from '../src/limbi/ready'
 
 type Source = { en: string; forms?: Record<string, string>; max?: number }
 const ROOT = path.join(import.meta.dirname, '..')
@@ -75,6 +77,16 @@ test('verificarea prinde ce strică o pagină', () => {
   // La rusă „one” prinde și 21, deci are nevoie de număr.
   expect(wrong({ one: 'заметка', few: '{n} заметки', many: '{n} заметок', other: '{n} заметки' }, many, 'ru-RU')).toContain('one:')
   expect(plurals('ja-JP')).toEqual([{ form: 'other', one: false }])
+})
+
+test('la instalare, limba se alege cu numărul, codul sau numele ei', () => {
+  const list = listed('en', 'ro')
+  expect(list.slice(0, 3)).toEqual(['en', 'ro', 'es'])
+  expect([...list].sort()).toEqual([...READY].sort())
+  expect(listed('fr', 'en').slice(0, 2)).toEqual(['fr', 'en'])
+  for (const [said, l] of [['', 'en'], [' 2 ', 'ro'], ['RO', 'ro'], ['romana', 'ro'], ['Română', 'ro'], ['espanol', 'es'], ['id', 'id'], ['日本語', 'ja'], ['한국어', 'ko'], ['рус', 'ru']] as const) expect(language(said, list), said).toBe(l)
+  // „p” e și portugheza, și poloneza: mai întreabă.
+  for (const said of ['0', '99', 'p', 'klingon', '-1']) expect(language(said, list), said).toBeUndefined()
 })
 
 test('limba de probă trece aceeași verificare, deci păstrează tot ce trebuie păstrat', () => {

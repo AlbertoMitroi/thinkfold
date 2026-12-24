@@ -4,7 +4,7 @@ import path from 'node:path'
 import { cut, has, put } from '../core/jsonc'
 import { t as tr } from '../core/lang'
 import { VaultError } from '../core/vault'
-import { me, run, which } from './run'
+import { lost, me, run, which } from './run'
 
 /** Asistenții pe care îi știm lega singuri. Pentru restul, `thinkfold connect --print` dă comanda. */
 const H = (...p: string[]) => path.join(/*turbopackIgnore: true*/ process.env.THINKFOLD_USER || os.homedir(), ...p)
@@ -81,9 +81,9 @@ const KNOWN: Known[] = [
   { id: 'windsurf', name: 'Windsurf', here: () => existsSync(H('.codeium', 'windsurf')), ...viaFile(() => H('.codeium', 'windsurf', 'mcp_config.json'), 'mcpServers') },
 ]
 export const IDS = KNOWN.map((k) => k.id)
-export interface Tool { id: string; name: string; on: boolean; /** E legat, dar de un loc unde Thinkfold nu mai e. */ stale?: boolean; after?: string }
+export interface Tool { id: string; name: string; on: boolean; /** E legat, dar de un loc unde Thinkfold nu mai e. */ stale?: boolean; /** Locul acela nici nu mai există. */ gone?: boolean; after?: string }
 /** Ce asistenți sunt pe calculator și care sunt deja legați. */
-export const tools = (): Tool[] => KNOWN.filter((k) => k.here()).map((k) => { const t = text(k.file()); const on = k.has(t); return { id: k.id, name: k.name, on, stale: on && !current(t), after: k.after } })
+export const tools = (): Tool[] => KNOWN.filter((k) => k.here()).map((k) => { const t = text(k.file()); const on = k.has(t); return { id: k.id, name: k.name, on, stale: on && !current(t), gone: on && lost(t), after: k.after } })
 
 function known(id: string) {
   const k = KNOWN.find((x) => x.id === id)

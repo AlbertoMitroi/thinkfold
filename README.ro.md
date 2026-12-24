@@ -12,6 +12,7 @@
 
 - **Al tău.** Notițele sunt fișiere Markdown, într-un folder obișnuit. Fără cont, fără cloud, fără telemetrie.
 - **Pentru asistenți.** Claude, Codex, Cursor, OpenCode și alții caută, citesc și scriu prin MCP.
+- **Aplicație adevărată.** Are fereastra, iconița și meniul ei pe macOS, Windows și Linux. Nu e o filă de browser.
 - **Și pe telefon.** Prin rețeaua ta Tailscale, criptat, fără nimic deschis spre internet.
 - **Gratuit și open source.** Interfața e în 15 limbi: română, engleză, spaniolă, portugheză, franceză, germană, italiană, poloneză, rusă, turcă, indoneziană, hindi, japoneză, coreeană și chineză.
 
@@ -31,6 +32,10 @@ thinkfold setup
 
 `--dry-run` arată ce se va schimba, fără să schimbe ceva. Nu cere drepturi de administrator.
 
+`setup` pornește în engleză și întâi te întreabă ce limbă vrei. Fără întrebare: `thinkfold setup --lang ro`.
+
+`setup` pune și aplicația nativă, făcută cu Electron. Pentru ea descarcă o singură dată o arhivă de 121-159 MB de pe github.com, îi verifică suma de control și o pornește de probă. Dacă nu merge pe calculatorul tău, Thinkfold se deschide într-o fereastră de browser, cu aceleași notițe. Fără descărcare: `thinkfold setup --no-app`.
+
 Fiecare schimbare e testată pe macOS, Windows și Linux. Zi de zi a fost folosit până acum doar pe macOS, așa că [spune-ne](https://github.com/AlbertoMitroi/thinkfold/issues) dacă ceva nu merge pe celelalte două.
 
 ## Ce știe
@@ -49,6 +54,7 @@ Fiecare schimbare e testată pe macOS, Windows și Linux. Zi de zi a fost folosi
 | | |
 |---|---|
 | `thinkfold open` | deschide aplicația |
+| `thinkfold app on` | pune aplicația nativă; `app off` o scoate și rămâne fereastra de browser |
 | `thinkfold connect` | arată asistenții găsiți și care sunt legați |
 | `thinkfold phone on` | pornește accesul de pe telefon |
 | `thinkfold search <cuvinte>` | caută în tot |
@@ -59,7 +65,8 @@ Fiecare schimbare e testată pe macOS, Windows și Linux. Zi de zi a fost folosi
 | `thinkfold journal` | ce au schimbat asistenții |
 | `thinkfold doctor` | ce merge și ce nu |
 | `thinkfold lang es` | limba aplicației și a terminalului, după codul ei (`ro`, `en`, `fr`, `ja`…) |
-| `thinkfold update` | aduce versiunea nouă |
+| `thinkfold update` | aduce versiunea nouă; și din Setări, la Versiunea |
+| `thinkfold news` | ce s-a schimbat în fiecare versiune |
 | `thinkfold uninstall` | scoate tot, în afară de notițe |
 
 Restul sunt în `thinkfold help`. Orice comandă primește `--json`.

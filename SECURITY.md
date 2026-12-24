@@ -20,6 +20,7 @@ Do not open a public issue. Use “Report a vulnerability” in the Security tab
 | Malicious text in a document you turn into a wiki | The assistant starts with no tools, no files and no MCP, so it can only answer with text. We strip front matter, images and HTML from the answer, and links that lead outside show their address. Pages land only in the Wiki folder, do not touch your notes elsewhere, and the run can be undone. |
 | A name that would give instructions to another assistant | The wiki, the import and the MCP tools never create files called `CLAUDE.md`, `AGENTS.md` or `GEMINI.md`: they get another name or are refused. A note you name that way yourself stays as you wrote it. |
 | A phone that would use up your subscription | A wiki run starts only from the computer. From the phone you can only stop or undo it. |
+| A page that would take advantage of the native app | The window is closed off like a browser's: the page cannot reach Node, files, the camera or the microphone, and links to other sites open in your browser. The window's sign-in is kept in memory, not on disk. |
 | Malicious text that ended up in a note | The page is not allowed to send data elsewhere. Images from other sites do not load. |
 
 ## What it does not protect against
@@ -37,4 +38,4 @@ Do not open a public issue. Use “Report a vulnerability” in the Security tab
 
 ## What leaves your computer
 
-Nothing from Thinkfold unless you ask. The assistants you connect, or have read documents, send the text to their company. There is no telemetry and no automatic version check. `thinkfold update` talks to npm only when you run it.
+Nothing from Thinkfold unless you ask. The assistants you connect, or have read documents, send the text to their company. There is no telemetry. Thinkfold asks npm for a new version only when you run `thinkfold update` or press the button in Settings. It asks once a day by itself only if you tick that in Settings; the box starts unticked. The request says nothing about you or your notes, but npm sees your IP address. The app can start an update only from the computer it runs on, never from the phone. The native app is downloaded from github.com on `thinkfold setup` or `thinkfold app on`, and on `thinkfold update` only if the new version needs another Electron. The archive is used only if it has the checksum written in the package.

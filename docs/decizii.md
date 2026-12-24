@@ -18,6 +18,7 @@ Ce s-a hotărât despre Thinkfold, cu data. Ce e doar propunere e scris separat,
 - **Harta se citește ca o hartă de drumuri:** de departe se văd dosarele, de aproape notițele, iar derularea mărește. Tragi harta, nu notițele.
 - **Pagina `/second-brain`** spune istoria gândirii dincolo de creier. Engleza e limba principală, româna e la `/ro/second-brain`. Istoria are surse, iar părerea noastră e separată.
 - **Pe disc, totul în engleză**, în orice limbă a interfeței: foldere, câmpuri din antet, unelte MCP. Un folder se poate muta la altcineva sau pe alt calculator fără traduceri. Folderele făcute înainte de versiunea publică au nume românești; aplicația le recunoaște și scrie mai departe în ele, fără să redenumească nimic.
+- **Instalarea pornește în engleză și întreabă întâi de limbă**, oricare ar fi limba sistemului. Alegerea ține pentru terminal și aplicație. Lista are doar limbile complete.
 - **15 limbi.** Româna și engleza se scriu, fiecare în limba ei, și stau perechi, la locul lor (`t(...)`). Celelalte 13 sunt traduse din engleză, în `app/src/limbi`: vezi `limbi.md`. Araba așteaptă, fiindcă cere și aranjarea de la dreapta la stânga. Alegerea e în configurația locală, nu în notițe; până atunci o dau browserul (`Accept-Language`) sau sistemul. Doar paginile aplicației citesc antetele, deci se desenează la cerere; paginile publice rămân statice. Numele folderelor, adresele, formatele fișierelor și numele uneltelor MCP nu se traduc.
 - **Site-ul public stă pe Vercel**, la `thinkfold.app`, ca fișiere statice din `app/site`. Pașii sunt în `publicare.md`.
 - **Tipărirea și exportul pornesc din același document curat** (PDF, Word, HTML, Markdown, text). PDF-ul îl face fereastra de tipărire a browserului: un PDF scris de noi ar cere un font TrueType cu diacritice și un motor de pagini în pachet.
@@ -32,10 +33,22 @@ Ce s-a hotărât despre Thinkfold, cu data. Ce e doar propunere e scris separat,
 - **Siglele stau în aplicație** (simple-icons, CC0, iar cele color de pe svgl.app) și se încarcă doar în calendar. Ce nu e acolo primește o pătrățică de hârtie cu prima literă sau imaginea ta. Mărcile sunt ale proprietarilor lor.
 - **Export `.ics`, fără import deocamdată.**
 
+## Aplicația nativă
+
+- **E o aplicație de sine stătătoare**, cu iconiță în Dock, fereastră și meniu, nu o fereastră a lui Chrome.
+- **Electron, nu Tauri.** Pe aceeași planșă cu 800 de linii, pe un ecran de 120 Hz, Electron a ținut 120 de cadre pe secundă la mutare și zoom, iar WebKit, motorul lui Tauri pe Mac, 60 (24 decembrie 2026, Apple M5). Serverul e deja în Node, iar motorul de desen e același pe toate sistemele.
+- **Se asamblează pe calculatorul omului**, din arhiva oficială, cu suma de control scrisă în `app/cli/electron.json`. În ea e doar un fișier care pornește `desktop.mjs` din pachetul npm, deci o versiune nouă de Thinkfold nu o descarcă din nou.
+- **Întâi o probă, apoi înlocuirea.** Dacă nu pornește pe un calculator, rămâne fereastra de browser.
+- **Serverul rămâne separat de fereastră**, ca telefonul și asistenții să meargă și cu aplicația închisă.
+- **Tot ce se schimbă vine prin `thinkfold update`** sau prin butonul din Setări, care pornește aceeași comandă. După npm, codul nou rulează `settle` (`app/cli/update.ts`): repornește serverul, pune aplicația nativă în locul lansatorului vechi și reface legăturile rupte. Nu atinge notițele și nu schimbă ce a ales omul (`app off`, fără iconiță).
+- **De la 0.1.0 se trece la fel.** Comanda de acolo nu știe de `settle`, dar pornește serverul nou, iar el face restul în fundal.
+- **Căutarea zilnică de versiuni e oprită la început.** O pornește omul, din Setări. Altfel, Thinkfold întreabă npm doar la buton sau la comandă.
+- **Electron se ține la zi**: `pnpm add -D -E electron@<versiune>`, apoi `node scripts/electron.mjs` și `pnpm test:nativ`.
+
 ## Alese de noi, de confirmat
 
-- **Server local mic și interfață web**, cu iconiță proprie, în loc de aplicație nativă. Același cod merge pe calculator și pe telefon.
-- **Un singur pachet npm**, cu toate bibliotecile în el. Instalarea nu mai descarcă altceva.
+- **Server local mic și interfață web.** Același cod merge pe calculator și pe telefon.
+- **Un singur pachet npm**, cu toate bibliotecile în el. În plus, `setup` descarcă o dată Electron, pentru aplicația nativă. `--no-app` îl lasă deoparte.
 - **Asistentul care face wiki-ul pornește fără unelte** și răspunde doar cu text. Paginile le scrie Thinkfold, după regulile lui, iar o rulare se poate anula.
 - **Licența Apache-2.0**: permisivă, cunoscută în firme, cu acord explicit pentru patente.
 
@@ -54,5 +67,5 @@ Culorile și fonturile sunt variabile în `app/src/app/globals.css`. Ce pare des
 ## Lăsate pentru mai târziu
 
 - Inbox, spații, recapitulare, întrebări către AI în aplicație.
-- Aplicație nativă, semnată, pentru cine nu are Node.
+- Aplicația ca `.dmg`, `.exe` și `.AppImage`, semnată, pentru cine nu are Node.
 - Varianta cloud, cu conturi și criptare în browser. E întreagă pe branch-ul `cloud-arhiva`, dar nu mai e întreținută.

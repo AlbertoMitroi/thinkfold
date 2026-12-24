@@ -41,5 +41,10 @@ jobs:
         run: pnpm pachet
       - if: ${{ !cancelled() }}
         run: pnpm test:pachet
+      # Ubuntu nu lasă programele nepuse de sistem să își facă o cutie izolată. Aici o permitem, ca să încercăm aplicația; la om, Thinkfold trece singur pe fereastra de browser.
+      - if: ${{ !cancelled() && matrix.os == 'ubuntu-latest' }}
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 && xvfb-run -a pnpm test:nativ
+      - if: ${{ !cancelled() && matrix.os != 'ubuntu-latest' }}
+        run: pnpm test:nativ
       - if: ${{ !cancelled() && matrix.os == 'ubuntu-latest' }}
         run: pnpm build && pnpm test:app

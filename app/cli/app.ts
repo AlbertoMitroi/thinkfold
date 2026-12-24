@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto'
+import pkg from '../package.json'
 import { t } from '../src/core/lang'
 import { type ChildProcess, spawn } from 'node:child_process'
 import { existsSync, mkdirSync, openSync } from 'node:fs'
@@ -9,6 +10,8 @@ import { PORT, at, config, home, policy, port, setConfig, vaultRoot } from '../s
 import { code, key, proof, renew } from '../src/server/pass'
 import { phoneOff, phoneOn } from '../src/server/phone'
 import { which } from '../src/server/run'
+import { worker } from '../src/server/update'
+import { exe, has, where as native } from './native'
 
 export const HERE = fileURLToPath(import.meta.url)
 /** Fișierul comenzii, oricare bucată din ea întreabă. */
@@ -54,12 +57,30 @@ async function pick() {
   throw new Error(t('Nu găsesc niciun port liber.', 'I can’t find a free port.'))
 }
 
+/** Calculatorul e aranjat pentru altă versiune: pachetul s-a schimbat fără `thinkfold update`, sau cu cel dinainte de `settle`. */
+export function moved(): boolean {
+  if (!packed() || config().version === pkg.version) return false
+  if (existsSync(at('key'))) return true
+  // Prima pornire de aici: nu e nimic vechi de mutat.
+  setConfig({ version: pkg.version })
+  return false
+}
+/** Termină mutarea într-un proces al lui, ca nimeni să nu aștepte după o descărcare. Dacă lucrează deja cineva la ea, nu mai pornește altul. */
+export function later() {
+  if (worker()) return
+  const log = openSync(at('update.log'), 'w', 0o600)
+  const c = spawn(process.execPath, [CLI, 'settle'], { detached: true, stdio: ['ignore', log, log], windowsHide: true, cwd: home() })
+  c.on('error', () => {})
+  c.unref()
+}
+
 /** Serverul, în procesul ăsta. Așa îl pornesc și launchd sau systemd. */
 export async function serve() {
   if (!packed()) throw new Error(t('Serverul lipsește din instalare. Din repo se pornește cu `pnpm dev`.', 'The server is missing from the install. From the repo, start it with `pnpm dev`.'))
   policy()
   if ((await who()).is === 'mine') return
   const p = await pick()
+  if (moved()) later()
   key(true)
   Object.assign(process.env, { PORT: String(p), HOSTNAME: '127.0.0.1', THINKFOLD_PORT: String(p), THINKFOLD_LOCK: '1', THINKFOLD_CLI: CLI, NEXT_TELEMETRY_DISABLED: '1' })
   await import(pathToFileURL(SERVER).href)
@@ -68,8 +89,12 @@ export async function serve() {
 export async function start(): Promise<string> {
   if (!packed()) throw new Error(t('Serverul lipsește din instalare. Din repo se pornește cu `pnpm dev`.', 'The server is missing from the install. From the repo, start it with `pnpm dev`.'))
   policy()
-  if ((await who()).is === 'mine') return url()
+  const now = await who()
+  // Un server rămas de la altă versiune are fișierele schimbate sub el.
+  if (now.is === 'mine' && now.version !== pkg.version) await stop()
+  else if (now.is === 'mine') { if (moved()) later(); return url() }
   await pick()
+  const old = moved()
   key(true)
   mkdirSync(home(), { recursive: true, mode: 0o700 })
   const log = openSync(at('server.log'), 'w', 0o600)
@@ -78,7 +103,7 @@ export async function start(): Promise<string> {
   child.once('exit', () => { dead = true })
   child.unref()
   for (let i = 0; i < 150; i++) {
-    if ((await who()).is === 'mine') return url()
+    if ((await who()).is === 'mine') { if (old) later(); return url() }
     if (dead) break
     await new Promise((r) => setTimeout(r, 200))
   }
@@ -96,9 +121,14 @@ export async function stop(): Promise<boolean> {
 /** Adresa cu un cod care merge o singură dată, un minut. */
 export const entry = () => `${url()}/api/intra?c=${code(key(true)!, 60_000)}`
 
-/** Deschide aplicația în fereastra ei, când e Chrome sau Edge pe calculator. Altfel, în browserul obișnuit. */
+/** Deschide aplicația nativă. Fără ea, o fereastră de Chrome sau Edge, iar fără ele, browserul obișnuit. */
 export function show(address: string, browser: boolean) {
   const go = (file: string, args: string[]) => { const c = spawn(file, args, { detached: true, stdio: 'ignore', windowsHide: true }); c.on('error', () => {}); c.unref() }
+  if (!browser && has()) {
+    // Prin `open`, aplicația e a sistemului, nu a terminalului din care a fost chemată.
+    if (process.platform === 'darwin' && !process.env.THINKFOLD_USER) return go('/usr/bin/open', ['-a', native()])
+    return go(exe(), [])
+  }
   const app = browser ? null : chrome()
   if (app) return go(app, [`--app=${address}`, '--window-size=1280,860'])
   if (process.platform === 'darwin') go('open', [address])

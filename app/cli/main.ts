@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Comanda `thinkfold`: instalare, pornire, legătura cu asistenții, telefonul și notițele din terminal.
-import { lang, named, speak, t } from '../src/core/lang'
-import { READY } from '../src/limbi/ready'
-import { cliLang, talk } from '../src/server/lang'
+import { LANGS, type Lang, lang, named, speak, t } from '../src/core/lang'
+import { READY, listed } from '../src/limbi/ready'
+import { cliLang, systemLang, talk } from '../src/server/lang'
 import { existsSync, rmSync, statSync } from 'node:fs'
 import { createInterface } from 'node:readline/promises'
 import pkg from '../package.json'
@@ -13,14 +13,17 @@ import { journal } from '../src/server/journal'
 import { code, key, renew, short } from '../src/server/pass'
 import { phone, phoneOff, phoneOn } from '../src/server/phone'
 import { me, run, which } from '../src/server/run'
-import { CLI, entry, packed, serve, show, start, stop, url, who } from './app'
-import { type Args, Usage, agrees, parse } from './args'
+import { CLI, entry, later, moved, packed, serve, show, start, stop, url, who } from './app'
+import { type Args, Usage, agrees, language, parse } from './args'
 import { Vault } from '../src/server/vault'
-import { service, shortcut } from './install'
+import { releases } from '../src/core/news'
+import { ICONS, env, service, shortcut } from './install'
+import { busy, settle, update } from './update'
+import * as native from './native'
 import type { Out } from './notes'
 
 process.env.THINKFOLD_CLI ||= CLI
-const help = () => t('Thinkfold {version}: al doilea creier, pe calculatorul tău.\n\nInstalare\n  setup              instalează și pornește aplicația (--dry-run doar arată planul)\n  open               deschide aplicația\n  start, stop        pornește sau oprește serverul local\n  status, doctor     ce merge și ce nu\n  service on|off     pornirea odată cu calculatorul\n  lang [cod]         limba aplicației și a terminalului\n  update             trece la versiunea nouă\n  uninstall          scoate tot, în afară de notițe\n\nAsistenți\n  connect            conectează Claude, Codex, Cursor, OpenCode și alții (--all, --list, --print)\n  disconnect <id>    deconectează un asistent\n  mcp                serverul MCP, pornit de asistenți (--read-only: doar citire)\n  journal            ce au schimbat asistenții\n  talks              conversațiile din Claude Code și Codex (--write le aduce)\n\nTelefon, prin Tailscale\n  phone on|off       pornește sau oprește accesul\n  phone code         codul QR și codul scurt\n  lock               deconectează toate telefoanele și browserele\n\nNotițe\n  search <cuvinte>   read <notiță>        recent          links <notiță>\n  add <text>         new <nume> [text]    append <notiță> <text>\n  todo [text]        done <sarcină>       tags\n  folders [dosar]    mkdir <nume>         move <notiță> <dosar>\n  rename <a> <b>     trash [notiță]       restore <cale>\n  import <fișiere>   export [arhivă]\n  export <notiță|dosar> --to docx|html|md|txt   [--out <cale>] [--force]\n\nCalendar\n  calendar           ce urmează în 30 de zile și ce e nebifat (--from --to)\n  calendar add <nume> --day AAAA-LL-ZZ [--kind abonament|plata|nastere|eveniment]\n                     [--every lunar|anual|saptamanal] [--sum 10 --currency RON] [--until <zi>]\n  calendar done <nume>   bifează plata (--day <zi>, --undo)\n  calendar export [fișier.ics]\n\nDocumente\n  sources            documentele aduse și ce e deja în wiki\n  sources add <...>  aduce PDF, Word, PowerPoint, HTML, Markdown, text\n  wiki <sursă...>    un asistent face pagini din ele (--new: toate cele noi)\n                     --with claude|codex|ollama  --model <nume>  --note "..."\n  wiki undo          anulează ultima rulare\n\nPeste tot: --json pentru programe. La new și mkdir: --folder <dosar>. Instalare: --vault <folder>, --port <număr>, --yes.\nFolderul de notițe: $THINKFOLD_VAULT sau cel ales la setup.', 'Thinkfold {version}: a second brain, on your own computer.\n\nSetup\n  setup              install and start the app (--dry-run only shows the plan)\n  open               open the app\n  start, stop        start or stop the local server\n  status, doctor     what works and what does not\n  service on|off     start when the computer starts\n  lang [code]        the language of the app and the terminal\n  update             move to the new version\n  uninstall          remove everything except your notes\n\nAssistants\n  connect            connect Claude, Codex, Cursor, OpenCode and others (--all, --list, --print)\n  disconnect <id>    disconnect an assistant\n  mcp                the MCP server, started by assistants (--read-only: reading only)\n  journal            what assistants changed\n  talks              chats from Claude Code and Codex (--write imports them)\n\nPhone, over Tailscale\n  phone on|off       turn access on or off\n  phone code         the QR code and the short code\n  lock               sign out all phones and browsers\n\nNotes\n  search <words>     read <note>          recent          links <note>\n  add <text>         new <name> [text]    append <note> <text>\n  todo [text]        done <task>          tags\n  folders [folder]   mkdir <name>         move <note> <folder>\n  rename <a> <b>     trash [note]         restore <path>\n  import <files>     export [archive]\n  export <note|folder> --to docx|html|md|txt   [--out <path>] [--force]\n\nCalendar\n  calendar           the next 30 days and what is not checked off (--from --to)\n  calendar add <name> --day YYYY-MM-DD [--kind subscription|payment|birthday|event]\n                     [--every monthly|yearly|weekly] [--sum 10 --currency EUR] [--until <date>]\n  calendar done <name>   check off the payment (--day <date>, --undo)\n  calendar export [file.ics]\n\nDocuments\n  sources            the imported documents and what is already in the wiki\n  sources add <...>  import PDF, Word, PowerPoint, HTML, Markdown, text\n  wiki <source...>   an assistant makes pages from them (--new: all the new ones)\n                     --with claude|codex|ollama  --model <name>  --note "..."\n  wiki undo          undo the last run\n\nEverywhere: --json for programs. For new and mkdir: --folder <folder>. Setup: --vault <folder>, --port <number>, --yes.\nThe notes folder: $THINKFOLD_VAULT or the one chosen at setup.', { version: pkg.version })
+const help = () => t('Thinkfold {version}: al doilea creier, pe calculatorul tău.\n\nInstalare\n  setup              instalează și pornește aplicația (--dry-run doar arată planul)\n  open               deschide aplicația\n  start, stop        pornește sau oprește serverul local\n  status, doctor     ce merge și ce nu\n  app on|off         aplicația nativă, sau o fereastră de browser\n  service on|off     pornirea odată cu calculatorul\n  lang [cod]         limba aplicației și a terminalului\n  update             trece la versiunea nouă\n  news               ce e nou\n  uninstall          scoate tot, în afară de notițe\n\nAsistenți\n  connect            conectează Claude, Codex, Cursor, OpenCode și alții (--all, --list, --print)\n  disconnect <id>    deconectează un asistent\n  mcp                serverul MCP, pornit de asistenți (--read-only: doar citire)\n  journal            ce au schimbat asistenții\n  talks              conversațiile din Claude Code și Codex (--write le aduce)\n\nTelefon, prin Tailscale\n  phone on|off       pornește sau oprește accesul\n  phone code         codul QR și codul scurt\n  lock               deconectează toate telefoanele și browserele\n\nNotițe\n  search <cuvinte>   read <notiță>        recent          links <notiță>\n  add <text>         new <nume> [text]    append <notiță> <text>\n  todo [text]        done <sarcină>       tags\n  folders [dosar]    mkdir <nume>         move <notiță> <dosar>\n  rename <a> <b>     trash [notiță]       restore <cale>\n  import <fișiere>   export [arhivă]\n  export <notiță|dosar> --to docx|html|md|txt   [--out <cale>] [--force]\n\nCalendar\n  calendar           ce urmează în 30 de zile și ce e nebifat (--from --to)\n  calendar add <nume> --day AAAA-LL-ZZ [--kind abonament|plata|nastere|eveniment]\n                     [--every lunar|anual|saptamanal] [--sum 10 --currency RON] [--until <zi>]\n  calendar done <nume>   bifează plata (--day <zi>, --undo)\n  calendar export [fișier.ics]\n\nDocumente\n  sources            documentele aduse și ce e deja în wiki\n  sources add <...>  aduce PDF, Word, PowerPoint, HTML, Markdown, text\n  wiki <sursă...>    un asistent face pagini din ele (--new: toate cele noi)\n                     --with claude|codex|ollama  --model <nume>  --note "..."\n  wiki undo          anulează ultima rulare\n\nPeste tot: --json pentru programe. La new și mkdir: --folder <dosar>. Instalare: --lang <cod>, --vault <folder>, --port <număr>, --yes.\nFolderul de notițe: $THINKFOLD_VAULT sau cel ales la setup.', 'Thinkfold {version}: a second brain, on your own computer.\n\nSetup\n  setup              install and start the app (--dry-run only shows the plan)\n  open               open the app\n  start, stop        start or stop the local server\n  status, doctor     what works and what does not\n  app on|off         the native app, or a browser window\n  service on|off     start when the computer starts\n  lang [code]        the language of the app and the terminal\n  update             move to the new version\n  news               what’s new\n  uninstall          remove everything except your notes\n\nAssistants\n  connect            connect Claude, Codex, Cursor, OpenCode and others (--all, --list, --print)\n  disconnect <id>    disconnect an assistant\n  mcp                the MCP server, started by assistants (--read-only: reading only)\n  journal            what assistants changed\n  talks              chats from Claude Code and Codex (--write imports them)\n\nPhone, over Tailscale\n  phone on|off       turn access on or off\n  phone code         the QR code and the short code\n  lock               sign out all phones and browsers\n\nNotes\n  search <words>     read <note>          recent          links <note>\n  add <text>         new <name> [text]    append <note> <text>\n  todo [text]        done <task>          tags\n  folders [folder]   mkdir <name>         move <note> <folder>\n  rename <a> <b>     trash [note]         restore <path>\n  import <files>     export [archive]\n  export <note|folder> --to docx|html|md|txt   [--out <path>] [--force]\n\nCalendar\n  calendar           the next 30 days and what is not checked off (--from --to)\n  calendar add <name> --day YYYY-MM-DD [--kind subscription|payment|birthday|event]\n                     [--every monthly|yearly|weekly] [--sum 10 --currency EUR] [--until <date>]\n  calendar done <name>   check off the payment (--day <date>, --undo)\n  calendar export [file.ics]\n\nDocuments\n  sources            the imported documents and what is already in the wiki\n  sources add <...>  import PDF, Word, PowerPoint, HTML, Markdown, text\n  wiki <source...>   an assistant makes pages from them (--new: all the new ones)\n                     --with claude|codex|ollama  --model <name>  --note "..."\n  wiki undo          undo the last run\n\nEverywhere: --json for programs. For new and mkdir: --folder <folder>. Setup: --lang <code>, --vault <folder>, --port <number>, --yes.\nThe notes folder: $THINKFOLD_VAULT or the one chosen at setup.', { version: pkg.version })
 
 const { stdout, stderr, stdin } = process
 let args: Args
@@ -35,7 +38,34 @@ const connected = (name: string) => t('Conectat: {name}.', 'Connected: {name}.',
 const failed = (why: string) => t('Nu a mers: {why}', 'Failed: {why}', { why })
 const tilde = (p: string) => p.replace(process.env.HOME || '\0', '~')
 
+const tell = (percent: number) => { if (stderr.isTTY) stderr.write(`\r${t('Descarc aplicația: {percent}%', 'Downloading the app: {percent}%', { percent })}${percent === 100 ? '\n' : ''}`) }
+/** Pune aplicația nativă. Dacă cea veche era deschisă, o redeschide pe cea nouă. */
+async function putApp() {
+  const { was } = await native.add(env(), ICONS, tell)
+  setConfig({ app: undefined })
+  if (was) show(entry(), false)
+}
+const dashes = (items: string[]) => items.map((x) => `- ${x}`).join('\n')
+
+/** Întâi limba, ca omul să înțeleagă planul pe care îl aprobă. Se scrie abia după ce spune „da”. */
+async function pickLang(): Promise<Lang | undefined> {
+  const asked = args.get('lang')
+  let next = asked === undefined ? undefined : READY.find((l) => l === asked.toLowerCase())
+  if (asked !== undefined && !next) throw new Usage(t('Nu știu limba „{asked}”. Știu: {codes}.', 'I don’t know the language “{asked}”. I know: {codes}.', { asked, codes: READY.join(', ') }))
+  if (!next && READY.length > 1 && stdin.isTTY && !process.env.THINKFOLD_LANG && !args.on('yes') && !args.on('dry-run')) {
+    const list = listed(lang(), systemLang())
+    stderr.write(list.map((l, i) => `${String(i + 1).padStart(4)}  ${LANGS[l].name}\n`).join(''))
+    const rl = createInterface({ input: stdin, output: stderr })
+    while (!next) next = language(await rl.question(`${t('Scrie numărul limbii tale. Enter alege {name}:', 'Type the number of your language. Enter picks {name}:', { name: LANGS[list[0]].name })} `), list)
+    rl.close()
+    stderr.write('\n')
+  }
+  if (next) await talk(next)
+  return next
+}
+
 async function setup(): Promise<Out> {
+  const picked = await pickLang()
   const rules = policy()
   const folder = args.get('vault')
   if (folder && rules.vault && expand(folder) !== expand(rules.vault)) throw new VaultError(403, t('Firma ta ține notițele în {vault}.', 'Your company keeps the notes in {vault}.', { vault: rules.vault }))
@@ -48,11 +78,15 @@ async function setup(): Promise<Out> {
   if (bad) throw new Usage(t('Nu știu asistentul „{bad}”. Știu: {IDS}.', 'I don’t know the assistant “{bad}”. I know: {IDS}.', { bad, IDS: IDS.join(', ') }))
   const root = folder ? expand(folder) : vaultRoot()
   const names = ids.map((i) => found.find((a) => a.id === i)?.name ?? i).join(', ')
+  const heavy = args.on('no-shortcut') || args.on('no-app') ? null : native.weight()
+  const mac = process.platform === 'darwin'
   const plan = [
+    (args.on('yes') || args.on('dry-run') || !stdin.isTTY) && (picked ? t('Limba: {name}.', 'Language: {name}.', { name: named(lang(), [lang()]) }) : t('Limba e {name}. Alta se alege cu `--lang`: {codes}.', 'The language is {name}. Pick another with `--lang`: {codes}.', { name: named(lang(), [lang()]), codes: READY.join(', ') })),
     existsSync(root) ? t('Notițele stau în {root} (există deja, nu îl schimb).', 'Notes live in {root} (it exists, I won’t change it).', { root: tilde(root) }) : t('Notițele stau în {root} (îl creez).', 'Notes live in {root} (I’ll create it).', { root: tilde(root) }),
     t('Serverul pornește pe {p}, doar pentru calculatorul ăsta.', 'The server starts on {p}, for this computer only.', { p: url(Number(p) || port()) }),
     !args.on('no-service') && t('Pornește singur odată cu calculatorul.', 'It starts by itself with the computer.'),
-    !args.on('no-shortcut') && t('Pun iconița Thinkfold în {shortcut}.', 'I put the Thinkfold icon in {shortcut}.', { shortcut: tilde(shortcut.where()) }),
+    heavy !== null && (heavy ? t('Pun aplicația Thinkfold în {path}. Descarc o singură dată Electron ({mb} MB), de pe github.com.', 'I put the Thinkfold app in {path}. I download Electron once ({mb} MB), from github.com.', { path: tilde(native.where()), mb: heavy }) : t('Pun aplicația Thinkfold în {path}.', 'I put the Thinkfold app in {path}.', { path: tilde(native.where()) })),
+    !args.on('no-shortcut') && !(mac && heavy !== null) && t('Pun iconița Thinkfold în {shortcut}.', 'I put the Thinkfold icon in {shortcut}.', { shortcut: tilde(shortcut.where()) }),
     ids.length ? t('Conectez prin MCP: {names}.', 'Connecting over MCP: {names}.', { names }) : t('Nu conectez niciun asistent.', 'No assistant will be connected.'),
   ].filter((x) => x !== false)
   if (args.on('dry-run')) return { data: { plan, vault: root, connect: ids }, text: `${t('Ce ar face:', 'What it would do:')}\n${plan.map((l) => `- ${l}`).join('\n')}\n\n${t('Nu am schimbat nimic. Rulează `thinkfold setup --yes` ca să pornesc.', 'Nothing changed. Run `thinkfold setup --yes` to start.')}` }
@@ -65,8 +99,10 @@ async function setup(): Promise<Out> {
   if (moved) await stop()
   if (!rules.vault && (folder || process.env.THINKFOLD_VAULT)) setConfig({ vault: root })
   if (p) setConfig({ port: Number(p) })
-  // Doar la prima instalare (încă nu există cheia): cine are deja aplicația rămâne cu limba din browser.
-  if (!config().lang && !existsSync(at('key'))) setConfig({ lang: lang() })
+  // Fără o alegere, limba se scrie doar la prima instalare (încă nu există cheia): cine are deja aplicația rămâne cu limba din browser.
+  if (picked || (!config().lang && !existsSync(at('key')))) setConfig({ lang: lang() })
+  // Tot ce ar muta o actualizare face chiar `setup`, mai jos.
+  setConfig({ version: pkg.version, app: args.on('no-app') ? false : undefined })
   await new Vault(root).ready()
   await start()
   const did: string[] = [t('Merge pe {url}.', 'Running on {url}.', { url: url() })]
@@ -74,7 +110,9 @@ async function setup(): Promise<Out> {
   // Ce ține de sistem poate fi interzis pe un calculator de firmă. Aplicația merge și fără, deci spunem și continuăm.
   const attempt = (what: string, job: () => void) => { try { job(); did.push(what) } catch (e) { wrong.push((e as Error).message) } }
   if (!args.on('no-service')) attempt(t('Pornește odată cu calculatorul.', 'Starts with the computer.'), () => service.add())
-  if (!args.on('no-shortcut')) attempt(t('Iconița e în {shortcut}.', 'The icon is in {shortcut}.', { shortcut: tilde(shortcut.where()) }), () => shortcut.add())
+  if (heavy !== null) try { await putApp(); did.push(t('Aplicația e în {path}.', 'The app is in {path}.', { path: tilde(native.where()) })) } catch (e) { wrong.push(`${(e as Error).message} ${t('Până atunci, Thinkfold se deschide într-o fereastră de browser. Mai încerci cu `thinkfold app on`.', 'Until then, Thinkfold opens in a browser window. Try again with `thinkfold app on`.')}`) }
+  if (args.on('no-app')) attempt(t('Thinkfold se deschide într-o fereastră de browser.', 'Thinkfold opens in a browser window.'), () => native.remove())
+  if (!args.on('no-shortcut') && !(mac && native.has())) attempt(t('Iconița e în {shortcut}.', 'The icon is in {shortcut}.', { shortcut: tilde(shortcut.where()) }), () => shortcut.add())
   const after: string[] = []
   for (const id of ids) attempt(connected(found.find((a) => a.id === id)?.name ?? id), () => { const a = connect(id); if (a.after) after.push(a.after) })
   if (!args.on('no-open')) show(entry(), args.on('browser'))
@@ -109,6 +147,7 @@ async function status(deep: boolean): Promise<Out> {
     ['Node', Number(process.versions.node.split('.')[0]) >= 22, process.versions.node],
     ...(existsSync(root) && process.platform !== 'win32' ? [['Folder', null, statSync(root).mode & 0o077 ? t('îl pot citi și alte conturi de pe calculator. Îl închizi cu: chmod 700 "{root}"', 'other accounts on this computer can read it. Close it with: chmod 700 "{root}"', { root: tilde(root) }) : t('doar al tău', 'only yours')] as [string, null, string]] : []),
     [t('Pachet', 'Package'), packed(), packed() ? t('întreg', 'complete') : t('lipsește serverul', 'the server is missing')],
+    [t('Aplicație', 'App'), native.has() || null, native.has() ? tilde(native.where()) : t('se deschide într-o fereastră de browser', 'opens in a browser window')],
     [t('Iconiță', 'Icon'), shortcut.has() || null, shortcut.has() ? tilde(shortcut.where()) : t('nu e pusă', 'not added')],
     [t('Reguli', 'Rules'), null, Object.keys(rules).length ? `${JSON.stringify(rules)}` : t('niciuna ({policyFile})', 'none ({policyFile})', { policyFile: policyFile() })],
   )
@@ -123,6 +162,11 @@ const COMMANDS: Record<string, (w: string[]) => Promise<Out | void>> = {
   async stop() { const did = await stop(); return { data: { stopped: did }, text: did ? t('Oprit.', 'Stopped.') : t('Nu era pornit.', 'It was not running.') } },
   async restart() { await stop(); const u = await start(); return { data: { url: u }, text: t('Merge pe {u}.', 'Running on {u}.', { u }) } },
   async serve() { await serve() },
+  async app([to]) {
+    if (to === 'on') { await putApp(); shortcut.add() } else if (to === 'off') { setConfig({ app: false }); native.remove(); native.forget(); shortcut.add() } else if (to) throw new Usage(t('Scrie așa: thinkfold app on|off', 'Usage: thinkfold app on|off'))
+    const on = native.has()
+    return { data: { on, path: on ? native.where() : null }, text: on ? t('Aplicația e în {path}.', 'The app is in {path}.', { path: tilde(native.where()) }) : t('Thinkfold se deschide într-o fereastră de browser.', 'Thinkfold opens in a browser window.') }
+  },
   status: () => status(false),
   doctor: () => status(true),
   async service([to]) {
@@ -160,20 +204,21 @@ const COMMANDS: Record<string, (w: string[]) => Promise<Out | void>> = {
   },
   async lock() { renew(); return { data: { locked: true }, text: t('Toate browserele și telefoanele sunt deconectate. Intri din nou cu `thinkfold open`.', 'All browsers and phones are signed out. Sign back in with `thinkfold open`.') } },
   async update() {
-    if (policy().updates === false) throw new VaultError(403, t('Actualizările le face firma ta.', 'Your company handles updates.'))
-    // Doar locul în care l-a pus npm. Pentru pnpm, bun sau altul, omul folosește programul lui.
-    const prefix = CLI.replaceAll('\\', '/').match(process.platform === 'win32' ? /^(.+)\/node_modules\/thinkfold\/cli\// : /^(.+)\/lib\/node_modules\/thinkfold\/cli\//)?.[1]
-    if (!prefix || prefix.includes('/node_modules')) throw new VaultError(409, t('Thinkfold nu a fost instalat cu `npm install -g`. Actualizează-l cu programul cu care l-ai pus.', 'Thinkfold was not installed with `npm install -g`. Update it with the tool you installed it with.'))
-    const npm = which('npm')
-    if (!npm) throw new VaultError(404, t('Nu găsesc npm.', 'I can’t find npm.'))
-    const was = (await who()).is === 'mine'
-    if (was) await stop()
-    const r = run(npm, ['install', '-g', '--prefix', prefix, 'thinkfold@latest'], 10 * 60_000)
-    // Repornim oricum: dacă actualizarea nu a mers, versiunea veche e tot acolo.
-    if (was) run(process.execPath, [CLI, 'start'], 60_000)
-    if (!r.ok) throw new VaultError(502, t('npm a răspuns: {x}', 'npm replied: {x}', { x: (r.err || r.out).trim().slice(-600) }))
-    const now = run(process.execPath, [CLI, '--version']).out.trim()
-    return { data: { version: now }, text: t('Acum ai versiunea {now}.', 'You now have version {now}.', { now }) }
+    const r = await update(tell)
+    if (r.wrong.length) process.exitCode = 3
+    const now = r.was === r.version
+      ? t('Ai deja cea mai nouă versiune, {version}.', 'You already have the newest version, {version}.', { version: r.version })
+      : `${t('Acum ai versiunea {now}.', 'You now have version {now}.', { now: r.version })}${r.news.length ? `\n\n${t('Ce e nou', 'What’s new')}\n${dashes(r.news)}\n` : ''}`
+    return { data: r, text: [now, ...r.did, ...r.wrong.map((w) => failed(w))].join('\n') }
+  },
+  /** Partea de după npm, chemată de `update` și de prima pornire a unei versiuni noi. Nu e în `help`: singură nu are ce face. */
+  async settle() {
+    const r = await settle({ restart: args.on('restart'), tell })
+    return { data: r, text: r.busy ? busy() : [t('Totul e aranjat pentru versiunea {version}.', 'Everything is in place for version {version}.', { version: r.version }), ...r.did, ...r.wrong.map((w) => failed(w))].join('\n') }
+  },
+  async news() {
+    const all = releases()
+    return { data: all, text: all.map((r) => `${r.version}  ${r.day}\n${dashes(r.items)}`).join('\n\n') }
   },
   async uninstall() {
     const root = vaultRoot()
@@ -185,10 +230,12 @@ const COMMANDS: Record<string, (w: string[]) => Promise<Out | void>> = {
     if (config().phone) attempt(phoneOff)
     for (const a of tools()) if (a.on) attempt(() => { if (disconnect(a.id).on) throw new Error(t('{name} e încă conectat. Scoate „thinkfold” din setările lui.', '{name} is still connected. Remove “thinkfold” from its settings.', { name: a.name })) })
     attempt(() => service.remove())
+    attempt(() => native.remove())
+    attempt(() => native.forget())
     attempt(() => shortcut.remove())
     try { await stop() } catch (e) { wrong.push((e as Error).message) }
     // Doar fișierele noastre, pe nume: dacă omul a pus notițele în același loc, nu le atingem.
-    for (const f of ['config.json', 'key', 'server.log', 'jurnal.jsonl', 'jurnal.vechi.jsonl']) rmSync(at(f), { force: true })
+    for (const f of ['config.json', 'key', 'server.log', 'jurnal.jsonl', 'jurnal.vechi.jsonl', 'update.json', 'update.log', 'update.lock']) rmSync(at(f), { force: true })
     rmSync(at('wiki'), { recursive: true, force: true })
     try { (await import('node:fs')).rmdirSync(home()) } catch {}
     if (wrong.length) process.exitCode = 3
@@ -197,6 +244,17 @@ const COMMANDS: Record<string, (w: string[]) => Promise<Out | void>> = {
 }
 const NOTES = new Set(['search', 'read', 'recent', 'links', 'tags', 'todo', 'done', 'add', 'new', 'append', 'folders', 'mkdir', 'move', 'rename', 'trash', 'restore', 'export', 'import', 'talks', 'sources', 'wiki', 'calendar'])
 
+/**
+ * `update` din 0.1.0 pune pachetul nou, cere `--version` și scrie răspunsul în propoziția lui, „Acum ai versiunea {…}.”, apoi se oprește.
+ * E singurul loc din care mutarea poate porni când serverul era oprit și din care omul poate afla ce urmează.
+ */
+function arriving(): string {
+  if (stdout.isTTY || !existsSync(at('key')) || config().version || !moved()) return ''
+  later()
+  if (config().app === false || !shortcut.mine() || !native.weight()) return ''
+  return `. ${t('Thinkfold devine acum o aplicație a calculatorului: se descarcă ({mb} MB) și se deschide singură, în câteva minute', 'Thinkfold is now becoming an app on your computer: it downloads ({mb} MB) and opens by itself in a few minutes', { mb: native.weight()! })}`
+}
+
 async function main() {
   const l = cliLang()
   await talk(l)
@@ -204,7 +262,7 @@ async function main() {
   const [name, ...rest] = args.words
   // Uneltele pentru asistenți vorbesc doar română sau engleză.
   if (name === 'mcp' && l !== 'ro') speak('en')
-  if (args.on('version')) return void stdout.write(pkg.version + '\n')
+  if (args.on('version')) return void stdout.write(pkg.version + arriving() + '\n')
   if (!name || name === 'help' || args.on('help')) return void stdout.write(help() + '\n')
   const cmd = Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : null
   if (!cmd && !NOTES.has(name)) throw new Usage(t('Nu știu comanda „{name}”. Vezi `thinkfold help`.', 'I don’t know the command “{name}”. See `thinkfold help`.', { name }))

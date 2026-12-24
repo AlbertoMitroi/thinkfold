@@ -1,8 +1,9 @@
 'use client'
 import { lang, pick, t } from '../core/lang'
 import { Check, Copy, Smartphone } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { call } from './api'
+import { useFragment } from './look'
 import { ago, useVault } from './vault'
 import { rich } from './marks'
 
@@ -49,6 +50,11 @@ export function Phone() {
   const [at, setAt] = useState<Phone | null>(null)
   const [busy, setBusy] = useState(false)
   useEffect(() => { call<Phone>('/api/telefon').then(setAt, () => {}) }, [])
+  // Meniul ferestrei native duce direct aici, iar secțiunea apare abia după ce a răspuns serverul.
+  const wanted = useFragment() === 'telefon'
+  const here = useRef<HTMLElement>(null)
+  const there = !!at
+  useEffect(() => { if (wanted && there) here.current?.scrollIntoView({ block: 'center' }) }, [wanted, there])
   // Codul de pe ecran ține cel mult zece minute.
   useEffect(() => {
     if (!at?.on) return
@@ -63,7 +69,7 @@ export function Phone() {
     : at.on ? t('Scanează cu telefonul, cu Tailscale pornit. Apoi, din meniul browserului, alege „Adaugă pe ecranul principal”.', 'Scan with your phone, with Tailscale on. Then pick “Add to Home Screen” in the browser menu.')
     : t('Deschizi aceleași notițe de pe telefon, de oriunde, prin rețeaua ta Tailscale. Legătura e criptată și nimic nu e deschis spre internet. Calculatorul trebuie să fie pornit.', 'Open the same notes on your phone, from anywhere, over your Tailscale network. The connection is encrypted and nothing is open to the internet. Your computer has to be on.')
   return (
-    <section>
+    <section id="telefon" ref={here}>
       <div>
         <h2>{t('Pe telefon', 'On your phone')}</h2>
         {at.open && <p className="notice" role="alert">{t('Oricine de pe internet poate ajunge la adresă, prin Funnel. Oprește Funnel în Tailscale.', 'Anyone on the internet can reach this address through Funnel. Turn Funnel off in Tailscale.')}</p>}

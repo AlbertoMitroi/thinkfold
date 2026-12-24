@@ -197,7 +197,7 @@ const steps = {
   'nicio urmă din varianta cu cont și cloud': async () => {
     for (const u of pages) {
       assert.ok(!seen[u].meta.robots, `${u}: robots`)
-      assert.ok(!/firebase|fă-ți cont|ai deja cont|nu e deschisă|not open to the public|sign up|log in|1 MB/i.test(seen[u].words), u)
+      assert.ok(!/firebase|fă-ți cont|ai deja cont|nu e deschisă|not open to the public|sign up|log in|\b1 MB/i.test(seen[u].words), u)
       assert.ok(!seen[u].links.some((l) => /^\/(intra|cont|cont-nou|acasa|termeni)$/.test(l)), `${u}: link vechi`)
     }
   },

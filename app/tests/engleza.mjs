@@ -8,7 +8,7 @@ import { browser } from './browser.mjs'
 import { fakes } from './motor.mjs'
 import { serve } from './server.mjs'
 
-const PORT = (Number(process.env.THINKFOLD_TEST_PORT) || 4392) + 3
+const PORT = (Number(process.env.THINKFOLD_TEST_PORT) || 4392) + 26
 const SHOTS = process.env.SHOTS
 const RO = /[ăâîșțĂÂÎȘȚ]|(?<![\p{L}-])(nu|sunt|este|pentru|din|sau|mai|fost|dosar|notite|planse|gunoi|azi|zile|salvat|deschide|nimic|alege|pune|toate|tot|sursa|surse|gol|goala)(?![\p{L}-])/iu
 const temp = (name) => mkdtempSync(path.join(os.tmpdir(), `thinkfold-${name}-`))

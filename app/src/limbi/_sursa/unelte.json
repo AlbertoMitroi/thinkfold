@@ -20,7 +20,7 @@
   "en": "--max needs a whole number.",
   "ro": "--max cere un număr întreg.",
   "where": [
-   "cli/main.ts:152",
+   "cli/main.ts:196",
    "cli/notes.ts:27"
   ]
  },
@@ -28,7 +28,7 @@
   "en": "--port needs a number between 1024 and 65535.",
   "ro": "--port cere un număr între 1024 și 65535.",
   "where": [
-   "cli/main.ts:43"
+   "cli/main.ts:73"
   ]
  },
  "{bundle} already exists and is not ours.": {
@@ -38,7 +38,8 @@
    "{bundle}": "bundle()"
   },
   "where": [
-   "cli/install.ts:84"
+   "cli/install.ts:101",
+   "cli/native.ts:134"
   ]
  },
  "{docs}, {asks} to {reader}.": {
@@ -163,7 +164,7 @@
    "{name}": "a.name"
   },
   "where": [
-   "cli/main.ts:186"
+   "cli/main.ts:231"
   ]
  },
  "{name} isn’t installed here.": {
@@ -274,6 +275,21 @@
    "cli/notes.ts:69"
   ]
  },
+ "About Thinkfold": {
+  "en": "About Thinkfold",
+  "ro": "Despre Thinkfold",
+  "where": [
+   "cli/desktop.ts:170",
+   "src/ui/site/faq.ts"
+  ]
+ },
+ "Actual size": {
+  "en": "Actual size",
+  "ro": "Mărimea normală",
+  "where": [
+   "cli/desktop.ts:189"
+  ]
+ },
  "Added as a to do in {p}.": {
   "en": "Added as a to do in {p}.",
   "ro": "De făcut, în {p}.",
@@ -309,7 +325,7 @@
   "en": "All browsers and phones are signed out. Sign back in with `thinkfold open`.",
   "ro": "Toate browserele și telefoanele sunt deconectate. Intri din nou cu `thinkfold open`.",
   "where": [
-   "cli/main.ts:161"
+   "cli/main.ts:205"
   ]
  },
  "All documents already have wiki pages.": {
@@ -326,6 +342,13 @@
    "src/server/engines.ts:84"
   ]
  },
+ "An update is already running. Wait a little.": {
+  "en": "An update is already running. Wait a little.",
+  "ro": "O actualizare e deja în lucru. Mai așteaptă puțin.",
+  "where": [
+   "cli/update.ts:14"
+  ]
+ },
  "Another program is writing in the notes right now. Try again.": {
   "en": "Another program is writing in the notes right now. Try again.",
   "ro": "Alt program scrie acum în notițe. Mai încearcă o dată.",
@@ -337,7 +360,14 @@
   "en": "Any assistant that speaks MCP starts the server like this:",
   "ro": "Orice asistent care știe MCP pornește serverul așa:",
   "where": [
-   "cli/main.ts:139"
+   "cli/main.ts:183"
+  ]
+ },
+ "App": {
+  "en": "App",
+  "ro": "Aplicație",
+  "where": [
+   "cli/main.ts:150"
   ]
  },
  "append <note> <text>": {
@@ -352,21 +382,21 @@
   "en": "Assistants",
   "ro": "Asistenți",
   "where": [
-   "cli/main.ts:105"
+   "cli/main.ts:143"
   ]
  },
  "Assistants haven’t changed anything yet.": {
   "en": "Assistants haven’t changed anything yet.",
   "ro": "Asistenții nu au schimbat încă nimic.",
   "where": [
-   "cli/main.ts:152"
+   "cli/main.ts:196"
   ]
  },
  "At startup": {
   "en": "At startup",
   "ro": "La pornire",
   "where": [
-   "cli/main.ts:104"
+   "cli/main.ts:142"
   ]
  },
  "calendar add <name> --day 2026-01-15": {
@@ -400,7 +430,7 @@
    "{file}": "file"
   },
   "where": [
-   "src/server/config.ts:55"
+   "src/server/config.ts:61"
   ]
  },
  "Can’t read {f}, so I left it alone. Check that the file is yours, then try again.": {
@@ -445,25 +475,32 @@
    "cli/notes.ts:298"
   ]
  },
+ "Close window": {
+  "en": "Close window",
+  "ro": "Închide fereastra",
+  "where": [
+   "cli/desktop.ts:177"
+  ]
+ },
  "complete": {
   "en": "complete",
   "ro": "întreg",
   "where": [
-   "cli/main.ts:111"
+   "cli/main.ts:149"
   ]
  },
  "Connect one with `thinkfold connect <id>`, all of them with `thinkfold connect --all`. For another one: `thinkfold connect --print`.": {
   "en": "Connect one with `thinkfold connect <id>`, all of them with `thinkfold connect --all`. For another one: `thinkfold connect --print`.",
   "ro": "Conectează unul cu `thinkfold connect <id>`, pe toți cu `thinkfold connect --all`. Pentru altul: `thinkfold connect --print`.",
   "where": [
-   "cli/main.ts:142"
+   "cli/main.ts:186"
   ]
  },
  "connected": {
   "en": "connected",
   "ro": "conectat",
   "where": [
-   "cli/main.ts:105"
+   "cli/main.ts:143"
   ]
  },
  "Connected: {name}.": {
@@ -473,7 +510,7 @@
    "{name}": "name"
   },
   "where": [
-   "cli/main.ts:34"
+   "cli/main.ts:37"
   ]
  },
  "Connecting over MCP: {names}.": {
@@ -483,7 +520,17 @@
    "{names}": "names"
   },
   "where": [
-   "cli/main.ts:56"
+   "cli/main.ts:90"
+  ]
+ },
+ "Couldn’t download the app from github.com: {why}": {
+  "en": "Couldn’t download the app from github.com: {why}",
+  "ro": "Nu am putut descărca aplicația de pe github.com: {why}",
+  "marks": {
+   "{why}": "(e as Error).message"
+  },
+  "where": [
+   "cli/native.ts:63"
   ]
  },
  "Couldn’t find that run.": {
@@ -511,18 +558,26 @@
    "cli/notes.ts:224"
   ]
  },
+ "Cut": {
+  "en": "Cut",
+  "ro": "Taie",
+  "where": [
+   "cli/desktop.ts:182",
+   "cli/desktop.ts:205"
+  ]
+ },
  "Disconnected": {
   "en": "Disconnected",
   "ro": "Deconectat",
   "where": [
-   "cli/main.ts:149"
+   "cli/main.ts:193"
   ]
  },
  "Doesn’t start by itself.": {
   "en": "Doesn’t start by itself.",
   "ro": "Nu pornește singur.",
   "where": [
-   "cli/main.ts:130"
+   "cli/main.ts:174"
   ]
  },
  "done": {
@@ -546,7 +601,24 @@
    "{root}": "tilde(root)"
   },
   "where": [
-   "cli/main.ts:195"
+   "cli/main.ts:242"
+  ]
+ },
+ "Downloading the app: {percent}%": {
+  "en": "Downloading the app: {percent}%",
+  "ro": "Descarc aplicația: {percent}%",
+  "marks": {
+   "{percent}": "percent"
+  },
+  "where": [
+   "cli/main.ts:41"
+  ]
+ },
+ "Edit{@menu}": {
+  "en": "Edit{@menu}",
+  "ro": "Editare",
+  "where": [
+   "cli/desktop.ts:180"
   ]
  },
  "error": {
@@ -555,6 +627,16 @@
   "where": [
    "cli/notes.ts:54",
    "src/server/connect.ts:64"
+  ]
+ },
+ "Everything is in place for version {version}.": {
+  "en": "Everything is in place for version {version}.",
+  "ro": "Totul e aranjat pentru versiunea {version}.",
+  "marks": {
+   "{version}": "r.version"
+  },
+  "where": [
+   "cli/main.ts:217"
   ]
  },
  "export <note|folder> --to {kind}": {
@@ -575,7 +657,7 @@
    "{error}": "a.error"
   },
   "where": [
-   "cli/main.ts:144"
+   "cli/main.ts:188"
   ]
  },
  "Failed for {name}: {why}": {
@@ -596,7 +678,22 @@
    "{why}": "why"
   },
   "where": [
-   "cli/main.ts:35"
+   "cli/main.ts:38"
+  ]
+ },
+ "File": {
+  "en": "File",
+  "ro": "Fișier",
+  "where": [
+   "cli/desktop.ts:173"
+  ]
+ },
+ "Find in page": {
+  "en": "Find in page",
+  "ro": "Caută în pagină",
+  "where": [
+   "cli/desktop.ts:183",
+   "cli/desktop.ts:241"
   ]
  },
  "First install Tailscale on your computer and your phone, with the same account: https://tailscale.com/download": {
@@ -610,7 +707,36 @@
   "en": "For your phone: thinkfold phone on",
   "ro": "Pentru telefon: thinkfold phone on",
   "where": [
-   "cli/main.ts:84"
+   "cli/main.ts:122"
+  ]
+ },
+ "Full screen": {
+  "en": "Full screen",
+  "ro": "Pe tot ecranul",
+  "where": [
+   "cli/desktop.ts:190"
+  ]
+ },
+ "Help": {
+  "en": "Help",
+  "ro": "Ajutor",
+  "where": [
+   "cli/desktop.ts:193",
+   "src/ui/site/pages.ts"
+  ]
+ },
+ "Hide others": {
+  "en": "Hide others",
+  "ro": "Ascunde celelalte",
+  "where": [
+   "cli/desktop.ts:171"
+  ]
+ },
+ "Hide Thinkfold": {
+  "en": "Hide Thinkfold",
+  "ro": "Ascunde Thinkfold",
+  "where": [
+   "cli/desktop.ts:171"
   ]
  },
  "I can only read {ACCEPT}.": {
@@ -650,21 +776,28 @@
    "{path}": "path"
   },
   "where": [
-   "cli/main.ts:218"
+   "cli/main.ts:276"
   ]
  },
  "I can’t find a free port.": {
   "en": "I can’t find a free port.",
   "ro": "Nu găsesc niciun port liber.",
   "where": [
-   "cli/app.ts:54"
+   "cli/app.ts:57"
   ]
  },
  "I can’t find npm.": {
   "en": "I can’t find npm.",
   "ro": "Nu găsesc npm.",
   "where": [
-   "cli/main.ts:168"
+   "src/server/update.ts:57"
+  ]
+ },
+ "I can’t find the Thinkfold package anymore. Install it again with `npm install -g thinkfold`, then run `thinkfold setup`.": {
+  "en": "I can’t find the Thinkfold package anymore. Install it again with `npm install -g thinkfold`, then run `thinkfold setup`.",
+  "ro": "Nu mai găsesc pachetul Thinkfold. Instalează-l din nou cu `npm install -g thinkfold`, apoi rulează `thinkfold setup`.",
+  "where": [
+   "cli/native.ts:157"
   ]
  },
  "I don’t have permission to use a file in the notes folder.": {
@@ -682,7 +815,7 @@
    "{IDS}": "IDS.join(', ')"
   },
   "where": [
-   "cli/main.ts:48"
+   "cli/main.ts:78"
   ]
  },
  "I don’t know the assistant “{id}”. I know: {IDS}.": {
@@ -714,7 +847,18 @@
    "{name}": "name"
   },
   "where": [
-   "cli/main.ts:210"
+   "cli/main.ts:268"
+  ]
+ },
+ "I don’t know the language “{asked}”. I know: {codes}.": {
+  "en": "I don’t know the language “{asked}”. I know: {codes}.",
+  "ro": "Nu știu limba „{asked}”. Știu: {codes}.",
+  "marks": {
+   "{asked}": "asked",
+   "{codes}": "READY.join(', ')"
+  },
+  "where": [
+   "cli/main.ts:54"
   ]
  },
  "I don’t know the option --{name}.": {
@@ -724,7 +868,7 @@
    "{name}": "name"
   },
   "where": [
-   "cli/args.ts:19"
+   "cli/args.ts:28"
   ]
  },
  "I don’t know the source “{bad}”. I know: {HERE}.": {
@@ -745,6 +889,27 @@
    "cli/notes.ts:298"
   ]
  },
+ "I put the Thinkfold app in {path}.": {
+  "en": "I put the Thinkfold app in {path}.",
+  "ro": "Pun aplicația Thinkfold în {path}.",
+  "marks": {
+   "{path}": "tilde(native.where())"
+  },
+  "where": [
+   "cli/main.ts:88"
+  ]
+ },
+ "I put the Thinkfold app in {path}. I download Electron once ({mb} MB), from github.com.": {
+  "en": "I put the Thinkfold app in {path}. I download Electron once ({mb} MB), from github.com.",
+  "ro": "Pun aplicația Thinkfold în {path}. Descarc o singură dată Electron ({mb} MB), de pe github.com.",
+  "marks": {
+   "{path}": "tilde(native.where())",
+   "{mb}": "heavy"
+  },
+  "where": [
+   "cli/main.ts:88"
+  ]
+ },
  "I put the Thinkfold icon in {shortcut}.": {
   "en": "I put the Thinkfold icon in {shortcut}.",
   "ro": "Pun iconița Thinkfold în {shortcut}.",
@@ -752,7 +917,7 @@
    "{shortcut}": "tilde(shortcut.where())"
   },
   "where": [
-   "cli/main.ts:55"
+   "cli/main.ts:89"
   ]
  },
  "I read only PDF, Word (.docx), PowerPoint (.pptx), HTML, Markdown, text and CSV.": {
@@ -769,6 +934,16 @@
    "src/server/papers.ts:194"
   ]
  },
+ "I renewed the link to {name}.": {
+  "en": "I renewed the link to {name}.",
+  "ro": "Am refăcut legătura cu {name}.",
+  "marks": {
+   "{name}": "a.name"
+  },
+  "where": [
+   "cli/update.ts:45"
+  ]
+ },
  "I won’t overwrite a file inside the notes folder.": {
   "en": "I won’t overwrite a file inside the notes folder.",
   "ro": "Nu scriu peste un fișier din folderul de notițe.",
@@ -780,7 +955,7 @@
   "en": "Icon",
   "ro": "Iconiță",
   "where": [
-   "cli/main.ts:112"
+   "cli/main.ts:151"
   ]
  },
  "Imported: notes {notes}, boards {boards}, images {images}, chats {talks}, documents in sources {sources}. Already there: {same}. Skipped: {skipped}. Passwords and keys removed: {secrets}.": {
@@ -811,14 +986,14 @@
   "en": "It starts by itself with the computer.",
   "ro": "Pornește singur odată cu calculatorul.",
   "where": [
-   "cli/main.ts:54"
+   "cli/main.ts:87"
   ]
  },
  "It was not running.": {
   "en": "It was not running.",
   "ro": "Nu era pornit.",
   "where": [
-   "cli/main.ts:123"
+   "cli/main.ts:162"
   ]
  },
  "It’s now {path}.": {
@@ -848,14 +1023,15 @@
    "{name}": "named(lang(), [lang()])"
   },
   "where": [
-   "cli/main.ts:136"
+   "cli/main.ts:84",
+   "cli/main.ts:180"
   ]
  },
  "Last step: npm uninstall -g thinkfold": {
   "en": "Last step: npm uninstall -g thinkfold",
   "ro": "Ultimul pas: npm uninstall -g thinkfold",
   "where": [
-   "cli/main.ts:195"
+   "cli/main.ts:242"
   ]
  },
  "Left as it is, you changed it: {p}": {
@@ -915,6 +1091,13 @@
   },
   "where": [
    "src/server/find.ts:31"
+  ]
+ },
+ "Minimize": {
+  "en": "Minimize",
+  "ro": "Pune în Dock",
+  "where": [
+   "cli/desktop.ts:192"
   ]
  },
  "Missing: {what}.": {
@@ -991,14 +1174,14 @@
   "en": "no",
   "ro": "nu",
   "where": [
-   "cli/main.ts:104"
+   "cli/main.ts:142"
   ]
  },
  "No assistant will be connected.": {
   "en": "No assistant will be connected.",
   "ro": "Nu conectez niciun asistent.",
   "where": [
-   "cli/main.ts:56"
+   "cli/main.ts:90"
   ]
  },
  "No documents yet. Add one: thinkfold sources add <document>": {
@@ -1019,7 +1202,7 @@
   "en": "No known assistant on this computer.",
   "ro": "Niciun asistent cunoscut pe calculatorul ăsta.",
   "where": [
-   "cli/main.ts:142"
+   "cli/main.ts:186"
   ]
  },
  "No links yet.": {
@@ -1054,7 +1237,7 @@
   "en": "no Tailscale",
   "ro": "fără Tailscale",
   "where": [
-   "cli/main.ts:106"
+   "cli/main.ts:144"
   ]
  },
  "none ({policyFile})": {
@@ -1064,21 +1247,21 @@
    "{policyFile}": "policyFile()"
   },
   "where": [
-   "cli/main.ts:113"
+   "cli/main.ts:152"
   ]
  },
  "none found": {
   "en": "none found",
   "ro": "niciunul găsit",
   "where": [
-   "cli/main.ts:105"
+   "cli/main.ts:143"
   ]
  },
  "not added": {
   "en": "not added",
   "ro": "nu e pusă",
   "where": [
-   "cli/main.ts:112"
+   "cli/main.ts:151"
   ]
  },
  "Not checked off:": {
@@ -1092,7 +1275,7 @@
   "en": "not connected",
   "ro": "neconectat",
   "where": [
-   "cli/main.ts:105"
+   "cli/main.ts:143"
   ]
  },
  "Notes can only be opened from this computer.": {
@@ -1109,7 +1292,7 @@
    "{root}": "tilde(root)"
   },
   "where": [
-   "cli/main.ts:52"
+   "cli/main.ts:85"
   ]
  },
  "Notes live in {root} (it exists, I won’t change it).": {
@@ -1119,28 +1302,28 @@
    "{root}": "tilde(root)"
   },
   "where": [
-   "cli/main.ts:52"
+   "cli/main.ts:85"
   ]
  },
  "Nothing changed.": {
   "en": "Nothing changed.",
   "ro": "Nu am schimbat nimic.",
   "where": [
-   "cli/main.ts:62"
+   "cli/main.ts:96"
   ]
  },
  "Nothing changed. Run `thinkfold setup --yes` to start.": {
   "en": "Nothing changed. Run `thinkfold setup --yes` to start.",
   "ro": "Nu am schimbat nimic. Rulează `thinkfold setup --yes` ca să pornesc.",
   "where": [
-   "cli/main.ts:58"
+   "cli/main.ts:92"
   ]
  },
  "Nothing changed. To confirm: thinkfold uninstall --yes": {
   "en": "Nothing changed. To confirm: thinkfold uninstall --yes",
   "ro": "Nu am schimbat nimic. Pentru confirmare: thinkfold uninstall --yes",
   "where": [
-   "cli/main.ts:182"
+   "cli/main.ts:227"
   ]
  },
  "Nothing found.": {
@@ -1203,24 +1386,24 @@
   "en": "npm replied: {x}",
   "ro": "npm a răspuns: {x}",
   "marks": {
-   "{x}": "(r.err || r.out).trim().slice(-600)"
+   "{x}": "text.trim().slice(-600)"
   },
   "where": [
-   "cli/main.ts:174"
+   "src/server/update.ts:60"
   ]
  },
  "off": {
   "en": "off",
   "ro": "oprit",
   "where": [
-   "cli/main.ts:106"
+   "cli/main.ts:144"
   ]
  },
  "Off. Turn it on with `thinkfold phone on`.": {
   "en": "Off. Turn it on with `thinkfold phone on`.",
   "ro": "Oprit. Îl pornești cu `thinkfold phone on`.",
   "where": [
-   "cli/main.ts:159"
+   "cli/main.ts:203"
   ]
  },
  "old connection, run `thinkfold connect {id}`": {
@@ -1230,7 +1413,7 @@
    "{id}": "x.id"
   },
   "where": [
-   "cli/main.ts:105"
+   "cli/main.ts:143"
   ]
  },
  "Ollama isn’t answering. Check that it is running.": {
@@ -1254,14 +1437,14 @@
    "{url}": "p.url"
   },
   "where": [
-   "cli/main.ts:159"
+   "cli/main.ts:203"
   ]
  },
  "only yours": {
   "en": "only yours",
   "ro": "doar al tău",
   "where": [
-   "cli/main.ts:110"
+   "cli/main.ts:148"
   ]
  },
  "Open Thinkfold from its shortcut or with `thinkfold open`.": {
@@ -1278,7 +1461,14 @@
    "{url}": "url()"
   },
   "where": [
-   "cli/main.ts:121"
+   "cli/main.ts:160"
+  ]
+ },
+ "opens in a browser window": {
+  "en": "opens in a browser window",
+  "ro": "se deschide într-o fereastră de browser",
+  "where": [
+   "cli/main.ts:150"
   ]
  },
  "other accounts on this computer can read it. Close it with: chmod 700 \"{root}\"": {
@@ -1288,14 +1478,14 @@
    "{root}": "tilde(root)"
   },
   "where": [
-   "cli/main.ts:110"
+   "cli/main.ts:148"
   ]
  },
  "Package": {
   "en": "Package",
   "ro": "Pachet",
   "where": [
-   "cli/main.ts:111"
+   "cli/main.ts:149"
   ]
  },
  "Passwords and keys removed: {secrets}.": {
@@ -1308,11 +1498,19 @@
    "cli/notes.ts:331"
   ]
  },
+ "Paste": {
+  "en": "Paste",
+  "ro": "Lipește",
+  "where": [
+   "cli/desktop.ts:182",
+   "cli/desktop.ts:207"
+  ]
+ },
  "Phone": {
   "en": "Phone",
   "ro": "Telefon",
   "where": [
-   "cli/main.ts:106",
+   "cli/main.ts:144",
    "src/ui/site/compare.ts:51",
    "src/ui/site/faq.ts"
   ]
@@ -1345,7 +1543,7 @@
    "{port}": "port()"
   },
   "where": [
-   "cli/main.ts:102"
+   "cli/main.ts:140"
   ]
  },
  "Port {port} is used by another program.": {
@@ -1355,7 +1553,7 @@
    "{port}": "port()"
   },
   "where": [
-   "cli/app.ts:45"
+   "cli/app.ts:48"
   ]
  },
  "port {port} is used by another Thinkfold": {
@@ -1365,7 +1563,7 @@
    "{port}": "port()"
   },
   "where": [
-   "cli/main.ts:102"
+   "cli/main.ts:140"
   ]
  },
  "Ports 443, 8443 and 10443 are already in use in Tailscale. Free one of them.": {
@@ -1380,6 +1578,13 @@
   "ro": "Închide de tot Claude Desktop și deschide-l din nou.",
   "where": [
    "src/server/connect.ts:74"
+  ]
+ },
+ "Quit Thinkfold": {
+  "en": "Quit Thinkfold",
+  "ro": "Închide Thinkfold",
+  "where": [
+   "cli/desktop.ts:165"
   ]
  },
  "read <note>": {
@@ -1400,18 +1605,32 @@
    "cli/notes.ts:272"
   ]
  },
+ "Redo": {
+  "en": "Redo",
+  "ro": "Refă",
+  "where": [
+   "cli/desktop.ts:181"
+  ]
+ },
+ "Reload": {
+  "en": "Reload",
+  "ro": "Reîncarcă",
+  "where": [
+   "cli/desktop.ts:190"
+  ]
+ },
  "Remove Thinkfold? Your notes stay where they are.": {
   "en": "Remove Thinkfold? Your notes stay where they are.",
   "ro": "Scot Thinkfold? Notițele rămân unde sunt.",
   "where": [
-   "cli/main.ts:182"
+   "cli/main.ts:227"
   ]
  },
  "Restart your assistant so it sees Thinkfold. Then ask it: “What do you know about me from Thinkfold?”": {
   "en": "Restart your assistant so it sees Thinkfold. Then ask it: “What do you know about me from Thinkfold?”",
   "ro": "Pornește din nou asistentul, ca să vadă Thinkfold. Apoi întreabă-l: „Ce știi despre mine din Thinkfold?”",
   "where": [
-   "cli/main.ts:84"
+   "cli/main.ts:122"
   ]
  },
  "restore <path in the trash>": {
@@ -1435,7 +1654,7 @@
   "en": "Rules",
   "ro": "Reguli",
   "where": [
-   "cli/main.ts:113",
+   "cli/main.ts:152",
    "src/ui/site/articles/index.ts"
   ]
  },
@@ -1453,7 +1672,7 @@
    "{u}": "u"
   },
   "where": [
-   "cli/main.ts:124"
+   "cli/main.ts:163"
   ]
  },
  "Running on {u}. Open it with `thinkfold open`.": {
@@ -1463,7 +1682,7 @@
    "{u}": "u"
   },
   "where": [
-   "cli/main.ts:122"
+   "cli/main.ts:161"
   ]
  },
  "running on {url}, version {version}": {
@@ -1474,7 +1693,7 @@
    "{version}": "s.version"
   },
   "where": [
-   "cli/main.ts:102"
+   "cli/main.ts:140"
   ]
  },
  "Running on {url}.": {
@@ -1484,7 +1703,7 @@
    "{url}": "url()"
   },
   "where": [
-   "cli/main.ts:72"
+   "cli/main.ts:108"
   ]
  },
  "Save it as Word (.docx) or PDF and add it again.": {
@@ -1502,7 +1721,7 @@
    "{k}": "short(k)"
   },
   "where": [
-   "cli/main.ts:92"
+   "cli/main.ts:130"
   ]
  },
  "search <words>": {
@@ -1519,11 +1738,26 @@
    "src/server/find.ts:31"
   ]
  },
+ "Select all": {
+  "en": "Select all",
+  "ro": "Selectează tot",
+  "where": [
+   "cli/desktop.ts:182",
+   "cli/desktop.ts:207"
+  ]
+ },
+ "Show all": {
+  "en": "Show all",
+  "ro": "Arată tot",
+  "where": [
+   "cli/desktop.ts:171"
+  ]
+ },
  "Show the person what `thinkfold setup --dry-run` says, then run `thinkfold setup --yes`.": {
   "en": "Show the person what `thinkfold setup --dry-run` says, then run `thinkfold setup --yes`.",
   "ro": "Arată-i omului ce spune `thinkfold setup --dry-run`, apoi rulează `thinkfold setup --yes`.",
   "where": [
-   "cli/main.ts:60"
+   "cli/main.ts:94"
   ]
  },
  "Some pages couldn’t be restored. Try again.": {
@@ -1546,7 +1780,7 @@
   "en": "Start?",
   "ro": "Pornesc?",
   "where": [
-   "cli/main.ts:62",
+   "cli/main.ts:96",
    "cli/notes.ts:311"
   ]
  },
@@ -1554,15 +1788,15 @@
   "en": "Starts with the computer.",
   "ro": "Pornește odată cu calculatorul.",
   "where": [
-   "cli/main.ts:76",
-   "cli/main.ts:130"
+   "cli/main.ts:112",
+   "cli/main.ts:174"
   ]
  },
  "Still connected": {
   "en": "Still connected",
   "ro": "Încă conectat",
   "where": [
-   "cli/main.ts:149"
+   "cli/main.ts:193"
   ]
  },
  "Still working. Stop it first.": {
@@ -1583,14 +1817,14 @@
   "en": "Stopped.",
   "ro": "Oprit.",
   "where": [
-   "cli/main.ts:123"
+   "cli/main.ts:162"
   ]
  },
  "stopped. Start it with `thinkfold start`": {
   "en": "stopped. Start it with `thinkfold start`",
   "ro": "oprit. Pornește-l cu `thinkfold start`",
   "where": [
-   "cli/main.ts:102"
+   "cli/main.ts:140"
   ]
  },
  "systemd did not accept the autostart: {err}": {
@@ -1600,7 +1834,7 @@
    "{err}": "r.err.trim()"
   },
   "where": [
-   "cli/install.ts:59"
+   "cli/install.ts:66"
   ]
  },
  "Tailscale didn’t keep the setting.": {
@@ -1621,7 +1855,7 @@
   "en": "Tailscale is off",
   "ro": "Tailscale e oprit",
   "where": [
-   "cli/main.ts:106"
+   "cli/main.ts:144"
   ]
  },
  "Tailscale replied: {x}": {
@@ -1655,6 +1889,24 @@
    "src/server/wiki.ts:47"
   ]
  },
+ "The app archive doesn’t have the expected checksum, so I didn’t use it.": {
+  "en": "The app archive doesn’t have the expected checksum, so I didn’t use it.",
+  "ro": "Arhiva aplicației nu are suma de control așteptată, așa că nu am folosit-o.",
+  "where": [
+   "cli/native.ts:67"
+  ]
+ },
+ "The app is in {path}.": {
+  "en": "The app is in {path}.",
+  "ro": "Aplicația e în {path}.",
+  "marks": {
+   "{path}": "tilde(native.where())"
+  },
+  "where": [
+   "cli/main.ts:113",
+   "cli/main.ts:168"
+  ]
+ },
  "The assistant didn’t answer within 15 minutes.": {
   "en": "The assistant didn’t answer within 15 minutes.",
   "ro": "Asistentul nu a răspuns în 15 minute.",
@@ -1667,6 +1919,13 @@
   "ro": "Răspunsul asistentului nu s-a putut citi. Mai încearcă o dată.",
   "where": [
    "src/server/engines.ts:81"
+  ]
+ },
+ "The autostart points to the new version.": {
+  "en": "The autostart points to the new version.",
+  "ro": "Pornirea automată duce la versiunea nouă.",
+  "where": [
+   "cli/update.ts:44"
   ]
  },
  "The disk is full. Nothing was saved.": {
@@ -1736,7 +1995,7 @@
    "{x}": "at('config.json')"
   },
   "where": [
-   "src/server/config.ts:71"
+   "src/server/config.ts:77"
   ]
  },
  "The file is read only, so I left it as it is.": {
@@ -1767,7 +2026,18 @@
    "{shortcut}": "tilde(shortcut.where())"
   },
   "where": [
-   "cli/main.ts:77"
+   "cli/main.ts:115"
+  ]
+ },
+ "The language is {name}. Pick another with `--lang`: {codes}.": {
+  "en": "The language is {name}. Pick another with `--lang`: {codes}.",
+  "ro": "Limba e {name}. Alta se alege cu `--lang`: {codes}.",
+  "marks": {
+   "{name}": "named(lang(), [lang()])",
+   "{codes}": "READY.join(', ')"
+  },
+  "where": [
+   "cli/main.ts:84"
   ]
  },
  "The name is too long.": {
@@ -1777,6 +2047,16 @@
    "src/server/vault.ts:17"
   ]
  },
+ "The native app doesn’t start on this computer: {why}": {
+  "en": "The native app doesn’t start on this computer: {why}",
+  "ro": "Aplicația nativă nu pornește pe calculatorul ăsta: {why}",
+  "marks": {
+   "{why}": "(test.err || test.out).trim().split('\\n').at(-1)?.slice(0, 300) || '?'"
+  },
+  "where": [
+   "cli/native.ts:162"
+  ]
+ },
  "The option --{name} needs a value.": {
   "en": "The option --{name} needs a value.",
   "ro": "Opțiunea --{name} cere o valoare.",
@@ -1784,7 +2064,7 @@
    "{name}": "name"
   },
   "where": [
-   "cli/args.ts:22"
+   "cli/args.ts:31"
   ]
  },
  "The path leaves the notes folder.": {
@@ -1826,7 +2106,7 @@
   "en": "THE PORT IS OPEN TO THE INTERNET through Funnel. Close it in Tailscale.",
   "ro": "PORTUL E DESCHIS SPRE INTERNET prin Funnel. Închide-l în Tailscale.",
   "where": [
-   "cli/main.ts:106"
+   "cli/main.ts:144"
   ]
  },
  "The rule “{k}” in {file} does not exist.": {
@@ -1837,7 +2117,7 @@
    "{file}": "file"
   },
   "where": [
-   "src/server/config.ts:62"
+   "src/server/config.ts:68"
   ]
  },
  "The rule “{k}” in {file} has a wrong value.": {
@@ -1848,7 +2128,7 @@
    "{file}": "file"
   },
   "where": [
-   "src/server/config.ts:63"
+   "src/server/config.ts:69"
   ]
  },
  "The rules in {file} are not valid JSON.": {
@@ -1858,36 +2138,36 @@
    "{file}": "file"
   },
   "where": [
-   "src/server/config.ts:59"
+   "src/server/config.ts:65"
   ]
  },
  "The server has not stopped yet.": {
   "en": "The server has not stopped yet.",
   "ro": "Serverul încă nu s-a oprit.",
   "where": [
-   "cli/app.ts:93"
+   "cli/app.ts:118"
   ]
  },
  "the server is missing": {
   "en": "the server is missing",
   "ro": "lipsește serverul",
   "where": [
-   "cli/main.ts:111"
+   "cli/main.ts:149"
   ]
  },
  "The server is missing from the install. From the repo, start it with `pnpm dev`.": {
   "en": "The server is missing from the install. From the repo, start it with `pnpm dev`.",
   "ro": "Serverul lipsește din instalare. Din repo se pornește cu `pnpm dev`.",
   "where": [
-   "cli/app.ts:59",
-   "cli/app.ts:69"
+   "cli/app.ts:79",
+   "cli/app.ts:90"
   ]
  },
  "The server refused to stop.": {
   "en": "The server refused to stop.",
   "ro": "Serverul nu a vrut să se oprească.",
   "where": [
-   "cli/app.ts:91"
+   "cli/app.ts:116"
   ]
  },
  "The server starts on {p}, for this computer only.": {
@@ -1897,14 +2177,14 @@
    "{p}": "url(Number(p) || port())"
   },
   "where": [
-   "cli/main.ts:53"
+   "cli/main.ts:86"
   ]
  },
  "the Start menu": {
   "en": "the Start menu",
   "ro": "meniul Start",
   "where": [
-   "cli/install.ts:79"
+   "cli/install.ts:87"
   ]
  },
  "The text goes to {to}, through your account, and uses your subscription.": {
@@ -1968,6 +2248,16 @@
    "src/server/find.ts:42"
   ]
  },
+ "There is no native app for {system}.": {
+  "en": "There is no native app for {system}.",
+  "ro": "Nu există aplicație nativă pentru {system}.",
+  "marks": {
+   "{system}": "`${process.platform} ${process.arch}`"
+  },
+  "where": [
+   "cli/native.ts:48"
+  ]
+ },
  "There is nothing to undo.": {
   "en": "There is nothing to undo.",
   "ro": "Nu am ce anula.",
@@ -1982,14 +2272,21 @@
    "cli/notes.ts:124"
   ]
  },
- "Thinkfold {version}: a second brain, on your own computer.\n\nSetup\n  setup              install and start the app (--dry-run only shows the plan)\n  open               open the app\n  start, stop        start or stop the local server\n  status, doctor     what works and what does not\n  service on|off     start when the computer starts\n  lang [code]        the language of the app and the terminal\n  update             move to the new version\n  uninstall          remove everything except your notes\n\nAssistants\n  connect            connect Claude, Codex, Cursor, OpenCode and others (--all, --list, --print)\n  disconnect <id>    disconnect an assistant\n  mcp                the MCP server, started by assistants (--read-only: reading only)\n  journal            what assistants changed\n  talks              chats from Claude Code and Codex (--write imports them)\n\nPhone, over Tailscale\n  phone on|off       turn access on or off\n  phone code         the QR code and the short code\n  lock               sign out all phones and browsers\n\nNotes\n  search <words>     read <note>          recent          links <note>\n  add <text>         new <name> [text]    append <note> <text>\n  todo [text]        done <task>          tags\n  folders [folder]   mkdir <name>         move <note> <folder>\n  rename <a> <b>     trash [note]         restore <path>\n  import <files>     export [archive]\n  export <note|folder> --to docx|html|md|txt   [--out <path>] [--force]\n\nCalendar\n  calendar           the next 30 days and what is not checked off (--from --to)\n  calendar add <name> --day YYYY-MM-DD [--kind subscription|payment|birthday|event]\n                     [--every monthly|yearly|weekly] [--sum 10 --currency EUR] [--until <date>]\n  calendar done <name>   check off the payment (--day <date>, --undo)\n  calendar export [file.ics]\n\nDocuments\n  sources            the imported documents and what is already in the wiki\n  sources add <...>  import PDF, Word, PowerPoint, HTML, Markdown, text\n  wiki <source...>   an assistant makes pages from them (--new: all the new ones)\n                     --with claude|codex|ollama  --model <name>  --note \"...\"\n  wiki undo          undo the last run\n\nEverywhere: --json for programs. For new and mkdir: --folder <folder>. Setup: --vault <folder>, --port <number>, --yes.\nThe notes folder: $THINKFOLD_VAULT or the one chosen at setup.": {
-  "en": "Thinkfold {version}: a second brain, on your own computer.\n\nSetup\n  setup              install and start the app (--dry-run only shows the plan)\n  open               open the app\n  start, stop        start or stop the local server\n  status, doctor     what works and what does not\n  service on|off     start when the computer starts\n  lang [code]        the language of the app and the terminal\n  update             move to the new version\n  uninstall          remove everything except your notes\n\nAssistants\n  connect            connect Claude, Codex, Cursor, OpenCode and others (--all, --list, --print)\n  disconnect <id>    disconnect an assistant\n  mcp                the MCP server, started by assistants (--read-only: reading only)\n  journal            what assistants changed\n  talks              chats from Claude Code and Codex (--write imports them)\n\nPhone, over Tailscale\n  phone on|off       turn access on or off\n  phone code         the QR code and the short code\n  lock               sign out all phones and browsers\n\nNotes\n  search <words>     read <note>          recent          links <note>\n  add <text>         new <name> [text]    append <note> <text>\n  todo [text]        done <task>          tags\n  folders [folder]   mkdir <name>         move <note> <folder>\n  rename <a> <b>     trash [note]         restore <path>\n  import <files>     export [archive]\n  export <note|folder> --to docx|html|md|txt   [--out <path>] [--force]\n\nCalendar\n  calendar           the next 30 days and what is not checked off (--from --to)\n  calendar add <name> --day YYYY-MM-DD [--kind subscription|payment|birthday|event]\n                     [--every monthly|yearly|weekly] [--sum 10 --currency EUR] [--until <date>]\n  calendar done <name>   check off the payment (--day <date>, --undo)\n  calendar export [file.ics]\n\nDocuments\n  sources            the imported documents and what is already in the wiki\n  sources add <...>  import PDF, Word, PowerPoint, HTML, Markdown, text\n  wiki <source...>   an assistant makes pages from them (--new: all the new ones)\n                     --with claude|codex|ollama  --model <name>  --note \"...\"\n  wiki undo          undo the last run\n\nEverywhere: --json for programs. For new and mkdir: --folder <folder>. Setup: --vault <folder>, --port <number>, --yes.\nThe notes folder: $THINKFOLD_VAULT or the one chosen at setup.",
-  "ro": "Thinkfold {version}: al doilea creier, pe calculatorul tău.\n\nInstalare\n  setup              instalează și pornește aplicația (--dry-run doar arată planul)\n  open               deschide aplicația\n  start, stop        pornește sau oprește serverul local\n  status, doctor     ce merge și ce nu\n  service on|off     pornirea odată cu calculatorul\n  lang [cod]         limba aplicației și a terminalului\n  update             trece la versiunea nouă\n  uninstall          scoate tot, în afară de notițe\n\nAsistenți\n  connect            conectează Claude, Codex, Cursor, OpenCode și alții (--all, --list, --print)\n  disconnect <id>    deconectează un asistent\n  mcp                serverul MCP, pornit de asistenți (--read-only: doar citire)\n  journal            ce au schimbat asistenții\n  talks              conversațiile din Claude Code și Codex (--write le aduce)\n\nTelefon, prin Tailscale\n  phone on|off       pornește sau oprește accesul\n  phone code         codul QR și codul scurt\n  lock               deconectează toate telefoanele și browserele\n\nNotițe\n  search <cuvinte>   read <notiță>        recent          links <notiță>\n  add <text>         new <nume> [text]    append <notiță> <text>\n  todo [text]        done <sarcină>       tags\n  folders [dosar]    mkdir <nume>         move <notiță> <dosar>\n  rename <a> <b>     trash [notiță]       restore <cale>\n  import <fișiere>   export [arhivă]\n  export <notiță|dosar> --to docx|html|md|txt   [--out <cale>] [--force]\n\nCalendar\n  calendar           ce urmează în 30 de zile și ce e nebifat (--from --to)\n  calendar add <nume> --day AAAA-LL-ZZ [--kind abonament|plata|nastere|eveniment]\n                     [--every lunar|anual|saptamanal] [--sum 10 --currency RON] [--until <zi>]\n  calendar done <nume>   bifează plata (--day <zi>, --undo)\n  calendar export [fișier.ics]\n\nDocumente\n  sources            documentele aduse și ce e deja în wiki\n  sources add <...>  aduce PDF, Word, PowerPoint, HTML, Markdown, text\n  wiki <sursă...>    un asistent face pagini din ele (--new: toate cele noi)\n                     --with claude|codex|ollama  --model <nume>  --note \"...\"\n  wiki undo          anulează ultima rulare\n\nPeste tot: --json pentru programe. La new și mkdir: --folder <dosar>. Instalare: --vault <folder>, --port <număr>, --yes.\nFolderul de notițe: $THINKFOLD_VAULT sau cel ales la setup.",
+ "Thinkfold {version}: a second brain, on your own computer.\n\nSetup\n  setup              install and start the app (--dry-run only shows the plan)\n  open               open the app\n  start, stop        start or stop the local server\n  status, doctor     what works and what does not\n  app on|off         the native app, or a browser window\n  service on|off     start when the computer starts\n  lang [code]        the language of the app and the terminal\n  update             move to the new version\n  news               what’s new\n  uninstall          remove everything except your notes\n\nAssistants\n  connect            connect Claude, Codex, Cursor, OpenCode and others (--all, --list, --print)\n  disconnect <id>    disconnect an assistant\n  mcp                the MCP server, started by assistants (--read-only: reading only)\n  journal            what assistants changed\n  talks              chats from Claude Code and Codex (--write imports them)\n\nPhone, over Tailscale\n  phone on|off       turn access on or off\n  phone code         the QR code and the short code\n  lock               sign out all phones and browsers\n\nNotes\n  search <words>     read <note>          recent          links <note>\n  add <text>         new <name> [text]    append <note> <text>\n  todo [text]        done <task>          tags\n  folders [folder]   mkdir <name>         move <note> <folder>\n  rename <a> <b>     trash [note]         restore <path>\n  import <files>     export [archive]\n  export <note|folder> --to docx|html|md|txt   [--out <path>] [--force]\n\nCalendar\n  calendar           the next 30 days and what is not checked off (--from --to)\n  calendar add <name> --day YYYY-MM-DD [--kind subscription|payment|birthday|event]\n                     [--every monthly|yearly|weekly] [--sum 10 --currency EUR] [--until <date>]\n  calendar done <name>   check off the payment (--day <date>, --undo)\n  calendar export [file.ics]\n\nDocuments\n  sources            the imported documents and what is already in the wiki\n  sources add <...>  import PDF, Word, PowerPoint, HTML, Markdown, text\n  wiki <source...>   an assistant makes pages from them (--new: all the new ones)\n                     --with claude|codex|ollama  --model <name>  --note \"...\"\n  wiki undo          undo the last run\n\nEverywhere: --json for programs. For new and mkdir: --folder <folder>. Setup: --lang <code>, --vault <folder>, --port <number>, --yes.\nThe notes folder: $THINKFOLD_VAULT or the one chosen at setup.": {
+  "en": "Thinkfold {version}: a second brain, on your own computer.\n\nSetup\n  setup              install and start the app (--dry-run only shows the plan)\n  open               open the app\n  start, stop        start or stop the local server\n  status, doctor     what works and what does not\n  app on|off         the native app, or a browser window\n  service on|off     start when the computer starts\n  lang [code]        the language of the app and the terminal\n  update             move to the new version\n  news               what’s new\n  uninstall          remove everything except your notes\n\nAssistants\n  connect            connect Claude, Codex, Cursor, OpenCode and others (--all, --list, --print)\n  disconnect <id>    disconnect an assistant\n  mcp                the MCP server, started by assistants (--read-only: reading only)\n  journal            what assistants changed\n  talks              chats from Claude Code and Codex (--write imports them)\n\nPhone, over Tailscale\n  phone on|off       turn access on or off\n  phone code         the QR code and the short code\n  lock               sign out all phones and browsers\n\nNotes\n  search <words>     read <note>          recent          links <note>\n  add <text>         new <name> [text]    append <note> <text>\n  todo [text]        done <task>          tags\n  folders [folder]   mkdir <name>         move <note> <folder>\n  rename <a> <b>     trash [note]         restore <path>\n  import <files>     export [archive]\n  export <note|folder> --to docx|html|md|txt   [--out <path>] [--force]\n\nCalendar\n  calendar           the next 30 days and what is not checked off (--from --to)\n  calendar add <name> --day YYYY-MM-DD [--kind subscription|payment|birthday|event]\n                     [--every monthly|yearly|weekly] [--sum 10 --currency EUR] [--until <date>]\n  calendar done <name>   check off the payment (--day <date>, --undo)\n  calendar export [file.ics]\n\nDocuments\n  sources            the imported documents and what is already in the wiki\n  sources add <...>  import PDF, Word, PowerPoint, HTML, Markdown, text\n  wiki <source...>   an assistant makes pages from them (--new: all the new ones)\n                     --with claude|codex|ollama  --model <name>  --note \"...\"\n  wiki undo          undo the last run\n\nEverywhere: --json for programs. For new and mkdir: --folder <folder>. Setup: --lang <code>, --vault <folder>, --port <number>, --yes.\nThe notes folder: $THINKFOLD_VAULT or the one chosen at setup.",
+  "ro": "Thinkfold {version}: al doilea creier, pe calculatorul tău.\n\nInstalare\n  setup              instalează și pornește aplicația (--dry-run doar arată planul)\n  open               deschide aplicația\n  start, stop        pornește sau oprește serverul local\n  status, doctor     ce merge și ce nu\n  app on|off         aplicația nativă, sau o fereastră de browser\n  service on|off     pornirea odată cu calculatorul\n  lang [cod]         limba aplicației și a terminalului\n  update             trece la versiunea nouă\n  news               ce e nou\n  uninstall          scoate tot, în afară de notițe\n\nAsistenți\n  connect            conectează Claude, Codex, Cursor, OpenCode și alții (--all, --list, --print)\n  disconnect <id>    deconectează un asistent\n  mcp                serverul MCP, pornit de asistenți (--read-only: doar citire)\n  journal            ce au schimbat asistenții\n  talks              conversațiile din Claude Code și Codex (--write le aduce)\n\nTelefon, prin Tailscale\n  phone on|off       pornește sau oprește accesul\n  phone code         codul QR și codul scurt\n  lock               deconectează toate telefoanele și browserele\n\nNotițe\n  search <cuvinte>   read <notiță>        recent          links <notiță>\n  add <text>         new <nume> [text]    append <notiță> <text>\n  todo [text]        done <sarcină>       tags\n  folders [dosar]    mkdir <nume>         move <notiță> <dosar>\n  rename <a> <b>     trash [notiță]       restore <cale>\n  import <fișiere>   export [arhivă]\n  export <notiță|dosar> --to docx|html|md|txt   [--out <cale>] [--force]\n\nCalendar\n  calendar           ce urmează în 30 de zile și ce e nebifat (--from --to)\n  calendar add <nume> --day AAAA-LL-ZZ [--kind abonament|plata|nastere|eveniment]\n                     [--every lunar|anual|saptamanal] [--sum 10 --currency RON] [--until <zi>]\n  calendar done <nume>   bifează plata (--day <zi>, --undo)\n  calendar export [fișier.ics]\n\nDocumente\n  sources            documentele aduse și ce e deja în wiki\n  sources add <...>  aduce PDF, Word, PowerPoint, HTML, Markdown, text\n  wiki <sursă...>    un asistent face pagini din ele (--new: toate cele noi)\n                     --with claude|codex|ollama  --model <nume>  --note \"...\"\n  wiki undo          anulează ultima rulare\n\nPeste tot: --json pentru programe. La new și mkdir: --folder <dosar>. Instalare: --lang <cod>, --vault <folder>, --port <număr>, --yes.\nFolderul de notițe: $THINKFOLD_VAULT sau cel ales la setup.",
   "marks": {
    "{version}": "pkg.version"
   },
   "where": [
-   "cli/main.ts:23"
+   "cli/main.ts:26"
+  ]
+ },
+ "Thinkfold couldn’t start": {
+  "en": "Thinkfold couldn’t start",
+  "ro": "Thinkfold nu a putut porni",
+  "where": [
+   "cli/desktop.ts:83"
   ]
  },
  "Thinkfold didn’t start. The reason is in {x}.": {
@@ -1999,14 +2296,50 @@
    "{x}": "at('server.log')"
   },
   "where": [
-   "cli/app.ts:85"
+   "cli/app.ts:110",
+   "cli/desktop.ts:76"
+  ]
+ },
+ "Thinkfold help": {
+  "en": "Thinkfold help",
+  "ro": "Ajutor Thinkfold",
+  "where": [
+   "cli/desktop.ts:193"
+  ]
+ },
+ "Thinkfold is now an app on your computer: {path}.": {
+  "en": "Thinkfold is now an app on your computer: {path}.",
+  "ro": "Thinkfold e acum o aplicație a calculatorului: {path}.",
+  "marks": {
+   "{path}": "native.where().replace(process.env.HOME || '\\0', '~')"
+  },
+  "where": [
+   "cli/update.ts:42"
+  ]
+ },
+ "Thinkfold is now becoming an app on your computer: it downloads ({mb} MB) and opens by itself in a few minutes": {
+  "en": "Thinkfold is now becoming an app on your computer: it downloads ({mb} MB) and opens by itself in a few minutes",
+  "ro": "Thinkfold devine acum o aplicație a calculatorului: se descarcă ({mb} MB) și se deschide singură, în câteva minute",
+  "marks": {
+   "{mb}": "native.weight()!"
+  },
+  "where": [
+   "cli/main.ts:255"
+  ]
+ },
+ "Thinkfold opens in a browser window.": {
+  "en": "Thinkfold opens in a browser window.",
+  "ro": "Thinkfold se deschide într-o fereastră de browser.",
+  "where": [
+   "cli/main.ts:114",
+   "cli/main.ts:168"
   ]
  },
  "Thinkfold was not installed with `npm install -g`. Update it with the tool you installed it with.": {
   "en": "Thinkfold was not installed with `npm install -g`. Update it with the tool you installed it with.",
   "ro": "Thinkfold nu a fost instalat cu `npm install -g`. Actualizează-l cu programul cu care l-ai pus.",
   "where": [
-   "cli/main.ts:166"
+   "src/server/update.ts:54"
   ]
  },
  "This can only be done on the computer.": {
@@ -2069,7 +2402,7 @@
   "en": "Turn access on first: thinkfold phone on",
   "ro": "Întâi pornește accesul: thinkfold phone on",
   "where": [
-   "cli/main.ts:158"
+   "cli/main.ts:202"
   ]
  },
  "Turn on HTTPS certificates in Tailscale, at https://login.tailscale.com/admin/dns, then try again.": {
@@ -2083,7 +2416,18 @@
   "en": "turned off by your company",
   "ro": "oprit de firmă",
   "where": [
-   "cli/main.ts:106"
+   "cli/main.ts:144"
+  ]
+ },
+ "Type the number of your language. Enter picks {name}:": {
+  "en": "Type the number of your language. Enter picks {name}:",
+  "ro": "Scrie numărul limbii tale. Enter alege {name}:",
+  "marks": {
+   "{name}": "LANGS[list[0]].name"
+  },
+  "where": [
+   "cli/main.ts:59",
+   "src/ui/site/pagini/instalare.tsx:18"
   ]
  },
  "Unchecked: {name}, {day}": {
@@ -2126,11 +2470,25 @@
    "cli/notes.ts:70"
   ]
  },
+ "Until then, Thinkfold opens in a browser window. Try again with `thinkfold app on`.": {
+  "en": "Until then, Thinkfold opens in a browser window. Try again with `thinkfold app on`.",
+  "ro": "Până atunci, Thinkfold se deschide într-o fereastră de browser. Mai încerci cu `thinkfold app on`.",
+  "where": [
+   "cli/main.ts:113"
+  ]
+ },
  "Usage:": {
   "en": "Usage:",
   "ro": "Scrie așa:",
   "where": [
    "cli/notes.ts:28"
+  ]
+ },
+ "Usage: thinkfold app on|off": {
+  "en": "Usage: thinkfold app on|off",
+  "ro": "Scrie așa: thinkfold app on|off",
+  "where": [
+   "cli/main.ts:166"
   ]
  },
  "Usage: thinkfold calendar [add|done|export]": {
@@ -2144,7 +2502,7 @@
   "en": "Usage: thinkfold disconnect <id>",
   "ro": "Scrie așa: thinkfold disconnect <id>",
   "where": [
-   "cli/main.ts:147"
+   "cli/main.ts:191"
   ]
  },
  "Usage: thinkfold import <file, archive or folder>": {
@@ -2161,7 +2519,7 @@
    "{codes}": "READY.join('|')"
   },
   "where": [
-   "cli/main.ts:134"
+   "cli/main.ts:178"
   ]
  },
  "Usage: thinkfold move <note> <folder>. For “no folder”, pass \"\".": {
@@ -2175,7 +2533,7 @@
   "en": "Usage: thinkfold phone on|off|code|status",
   "ro": "Scrie așa: thinkfold phone on|off|code|status",
   "where": [
-   "cli/main.ts:156"
+   "cli/main.ts:200"
   ]
  },
  "Usage: thinkfold rename <note> <new name>, in quotes if they have spaces.": {
@@ -2189,7 +2547,7 @@
   "en": "Usage: thinkfold service on|off",
   "ro": "Scrie așa: thinkfold service on|off",
   "where": [
-   "cli/main.ts:129"
+   "cli/main.ts:173"
   ]
  },
  "Usage: thinkfold sources add <document or folder>": {
@@ -2206,11 +2564,18 @@
    "cli/notes.ts:274"
   ]
  },
+ "View{@menu}": {
+  "en": "View{@menu}",
+  "ro": "Vizualizare",
+  "where": [
+   "cli/desktop.ts:185"
+  ]
+ },
  "What it would do:": {
   "en": "What it would do:",
   "ro": "Ce ar face:",
   "where": [
-   "cli/main.ts:58"
+   "cli/main.ts:92"
   ]
  },
  "Wiki page updated, from {source}": {
@@ -2223,6 +2588,13 @@
    "src/server/wiki.ts:138"
   ]
  },
+ "Window": {
+  "en": "Window",
+  "ro": "Fereastră",
+  "where": [
+   "cli/desktop.ts:192"
+  ]
+ },
  "Windows did not accept the autostart: {err}": {
   "en": "Windows did not accept the autostart: {err}",
   "ro": "Windows nu a primit pornirea automată: {err}",
@@ -2230,7 +2602,7 @@
    "{err}": "r.err.trim()"
   },
   "where": [
-   "cli/install.ts:52"
+   "cli/install.ts:59"
   ]
  },
  "Windows did not create the shortcut: {err}": {
@@ -2240,7 +2612,7 @@
    "{err}": "r.err.trim().split('\\n')[0]"
   },
   "where": [
-   "cli/install.ts:103"
+   "cli/install.ts:120"
   ]
  },
  "Written: {to}{lost}": {
@@ -2258,7 +2630,7 @@
   "en": "y/N",
   "ro": "d/N",
   "where": [
-   "cli/main.ts:30",
+   "cli/main.ts:33",
    "cli/notes.ts:52"
   ]
  },
@@ -2267,25 +2639,35 @@
   "ro": "D/n",
   "where": [
    "cli/args.ts:8",
-   "cli/main.ts:30"
+   "cli/main.ts:33"
   ]
  },
  "yes": {
   "en": "yes",
   "ro": "da",
   "where": [
-   "cli/main.ts:104",
+   "cli/main.ts:142",
    "src/ui/site/articles/index.ts"
+  ]
+ },
+ "You already have the newest version, {version}.": {
+  "en": "You already have the newest version, {version}.",
+  "ro": "Ai deja cea mai nouă versiune, {version}.",
+  "marks": {
+   "{version}": "r.version"
+  },
+  "where": [
+   "cli/main.ts:210"
   ]
  },
  "You now have version {now}.": {
   "en": "You now have version {now}.",
   "ro": "Acum ai versiunea {now}.",
   "marks": {
-   "{now}": "now"
+   "{now}": "r.version"
   },
   "where": [
-   "cli/main.ts:176"
+   "cli/main.ts:211"
   ]
  },
  "Your company doesn’t allow documents to reach {name}.": {
@@ -2302,7 +2684,7 @@
   "en": "Your company handles updates.",
   "ro": "Actualizările le face firma ta.",
   "where": [
-   "cli/main.ts:163"
+   "src/server/update.ts:51"
   ]
  },
  "Your company keeps the notes in {vault}.": {
@@ -2312,7 +2694,7 @@
    "{vault}": "rules.vault"
   },
   "where": [
-   "cli/main.ts:41"
+   "cli/main.ts:71"
   ]
  },
  "Your notes are ordinary files in your own folder. You can open them with any other program.": {
@@ -2329,7 +2711,14 @@
    "{message}": "(e as Error).message"
   },
   "where": [
-   "cli/app.ts:51"
+   "cli/app.ts:54"
+  ]
+ },
+ "Zoom{@window}": {
+  "en": "Zoom{@window}",
+  "ro": "Potrivește mărimea",
+  "where": [
+   "cli/desktop.ts:192"
   ]
  }
 }

@@ -23,7 +23,9 @@ function line(s: string, list: boolean) {
   return `${head}⟦${parts.map((p, i) => (i % 2 ? p : swap(p))).join('')} ${more.trim()}⟧${tail}`
 }
 
-export function pseudo(s: string): string {
+export function pseudo(key: string): string {
+  // Semnul de context (`Edit{@menu}`) ține de cheie, nu de text.
+  const s = key.replace(/\{@[^}]*\}/g, '')
   const front = s.match(/^---\n[\s\S]*?\n---\n/)?.[0] ?? ''
   const list = LIST.test(s)
   return front + s.slice(front.length).split('\n').map((l) => line(l, list)).join('\n')

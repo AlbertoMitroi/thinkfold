@@ -2,7 +2,7 @@
 
 Pagina asta e pentru un asistent AI care poate rula comenzi pe calculatorul omului. Dacă tu ești omul, poți urma aceiași pași. In English: https://thinkfold.app/install.md
 
-Thinkfold e un al doilea creier local: notițe Markdown într-un folder de pe calculator, o aplicație care le deschide în browser și un server MCP prin care asistenții lucrează cu ele. E gratuit și open source: https://github.com/AlbertoMitroi/thinkfold
+Thinkfold e un al doilea creier local: notițe Markdown într-un folder de pe calculator, o aplicație care le deschide și un server MCP prin care asistenții lucrează cu ele. E gratuit și open source: https://github.com/AlbertoMitroi/thinkfold
 
 ## Reguli pentru asistent
 
@@ -36,15 +36,17 @@ Atunci comanda e `~/.local/bin/thinkfold`.
 ## 3. Arată planul, apoi pune-l în funcțiune
 
 ```bash
-thinkfold setup --dry-run
+thinkfold setup --dry-run --lang <cod>
 ```
 
-Arată-i omului rezultatul. Spune unde vor sta notițele, că aplicația va porni odată cu calculatorul și ce asistenți vor fi legați. Spune și că textul notițelor deschise de un asistent ajunge la firma care îl face.
+`--lang` e limba aplicației și a terminalului. Pune limba în care îți scrie omul, dacă e în lista asta: `en`, `ro`, `es`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `tr`, `id`, `hi`, `ja`, `ko`, `zh`. Fără `--lang`, e engleza.
+
+Arată-i omului rezultatul. Spune în ce limbă va fi aplicația, unde vor sta notițele, că aplicația va porni odată cu calculatorul, cât se descarcă de pe github.com pentru aplicația nativă și ce asistenți vor fi legați. Spune și că textul notițelor deschise de un asistent ajunge la firma care îl face.
 
 După ce e de acord:
 
 ```bash
-thinkfold setup --yes
+thinkfold setup --yes --lang <cod>
 ```
 
 Dacă vrea altceva:
@@ -52,7 +54,8 @@ Dacă vrea altceva:
 - alt folder: `--vault "<folder>"`
 - doar unii asistenți: `--connect claude-code,codex`, sau `--connect none`
 - fără pornire automată: `--no-service`
-- fără iconiță: `--no-shortcut`
+- fără aplicația nativă și fără descărcarea ei: `--no-app` (Thinkfold se deschide într-o fereastră de browser)
+- fără aplicație și fără iconiță: `--no-shortcut`
 
 Codul de ieșire 3 înseamnă că aplicația merge, dar un pas opțional nu. Rezultatul spune care.
 

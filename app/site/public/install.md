@@ -2,7 +2,7 @@
 
 This page is for an AI assistant that can run commands on the person's computer. If you are the person, you can follow the same steps. În română: https://thinkfold.app/ro/install.md
 
-Thinkfold is a local second brain: Markdown notes in a folder on the computer, an app that opens them in the browser, and an MCP server through which assistants work with them. It is free and open source: https://github.com/AlbertoMitroi/thinkfold
+Thinkfold is a local second brain: Markdown notes in a folder on the computer, an app that opens them, and an MCP server through which assistants work with them. It is free and open source: https://github.com/AlbertoMitroi/thinkfold
 
 ## Rules for the assistant
 
@@ -36,15 +36,17 @@ The command is then `~/.local/bin/thinkfold`.
 ## 3. Show the plan, then set it up
 
 ```bash
-thinkfold setup --dry-run
+thinkfold setup --dry-run --lang <code>
 ```
 
-Show the person the output. Say where the notes will live, that the app will start with the computer, and which assistants will be connected. Also say that the text of the notes an assistant opens reaches the company that makes it.
+`--lang` is the language of the app and the terminal. Use the one the person writes to you in, if it is on this list: `en`, `ro`, `es`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `tr`, `id`, `hi`, `ja`, `ko`, `zh`. Without `--lang`, it is English.
+
+Show the person the output. Say which language the app will be in, where the notes will live, that the app will start with the computer, how much is downloaded from github.com for the native app, and which assistants will be connected. Also say that the text of the notes an assistant opens reaches the company that makes it.
 
 Once they agree:
 
 ```bash
-thinkfold setup --yes
+thinkfold setup --yes --lang <code>
 ```
 
 If they want something else:
@@ -52,7 +54,8 @@ If they want something else:
 - another folder: `--vault "<folder>"`
 - only some assistants: `--connect claude-code,codex`, or `--connect none`
 - no autostart: `--no-service`
-- no icon: `--no-shortcut`
+- no native app and no download for it: `--no-app` (Thinkfold opens in a browser window)
+- no app and no icon: `--no-shortcut`
 
 Exit code 3 means the app works but an optional step failed. The output says which one.
 

@@ -4,7 +4,8 @@ import { KEY } from './boot'
 
 export type Theme = 'auto' | 'light' | 'dark'
 export type Size = 'mic' | 'normal' | 'mare'
-export interface Look { theme: Theme; size: Size }
+/** `side`: bara din stânga, ascunsă. `wide`: cât a lățit-o omul. */
+export interface Look { theme: Theme; size: Size; side?: 'off'; wide?: number }
 const START: Look = { theme: 'auto', size: 'normal' }
 
 
@@ -15,12 +16,16 @@ const get = (): Look => {
 }
 const listeners = new Set<() => void>()
 function apply() {
-  const { theme, size } = get()
+  const { theme, size, side, wide } = get()
   const d = document.documentElement.dataset
+  if (side) d.side = side
+  else delete d.side
+  document.documentElement.style.setProperty('--side-w', wide ? wide + 'px' : null)
   d.theme = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'
   d.size = size
   listeners.forEach((l) => l())
 }
+export const getLook = get
 export function setLook(next: Partial<Look>) {
   look = { ...get(), ...next }
   localStorage.setItem(KEY, JSON.stringify(look))

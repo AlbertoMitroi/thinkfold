@@ -9,6 +9,8 @@ The Romanian version is in [firme.md](firme.md).
 - The package is a single file, `thinkfold-<version>.tgz`. It contains every library, so it installs without internet too: `npm install -g ./thinkfold-<version>.tgz`.
 - It needs Node 22 or later. It does not need admin rights.
 - For each person: `thinkfold setup --yes --no-open`. Exit code 0 means everything worked, 3 means the app works but an optional step did not (for example, starting with the computer is blocked).
+- The language is English unless you say otherwise: `thinkfold setup --yes --no-open --lang es`. Each person can change it later in Settings.
+- `setup` downloads the native app (Electron) from github.com, once. Without internet, give it the archive from disk: `THINKFOLD_ELECTRON=<path>/electron-v<version>-<system>.zip thinkfold setup --yes --no-open`. The version and the checksums are in `app/cli/electron.json`, and an archive with another checksum is refused. With `--no-app` nothing is downloaded and Thinkfold opens in a browser window.
 - `thinkfold status --json` and `thinkfold doctor --json` can be read by a management tool.
 
 ## Rules
@@ -39,7 +41,7 @@ Put a `policy.json` file where people cannot change it:
 | `conversations` | `false` turns off importing conversations from Claude Code and Codex. |
 | `mcp` | `full`, `read` (assistants can only read) or `off`. |
 | `engines` | Who may read documents when a wiki is built from them: `claude`, `codex`, `ollama`. `[]` turns off the button and the command, `["ollama"]` keeps the text on the computer (Ollama's cloud models are refused). Without this rule all are allowed, unless `mcp` is `off`. |
-| `updates` | `false` turns off `thinkfold update`. |
+| `updates` | `false` turns off updates: `thinkfold update`, the button in Settings and the daily check. |
 
 - `engines` does not cover MCP: an assistant connected over MCP can read the documents even with `engines: []`. To stop that too, set `"mcp": "off"`.
 - The rules win over the person's own choices.

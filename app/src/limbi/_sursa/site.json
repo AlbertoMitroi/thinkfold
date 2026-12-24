@@ -90,18 +90,25 @@
    "src/ui/site/help.ts"
   ]
  },
- "- Notes live in ~/Thinkfold (I will create it).\n- The server starts on http://127.0.0.1:4310, for this computer only.\n- It starts by itself with the computer.\n- I put the Thinkfold icon in ~/Applications/Thinkfold.app.\n- I connect over MCP: Claude Code, Codex.": {
-  "en": "- Notes live in ~/Thinkfold (I will create it).\n- The server starts on http://127.0.0.1:4310, for this computer only.\n- It starts by itself with the computer.\n- I put the Thinkfold icon in ~/Applications/Thinkfold.app.\n- I connect over MCP: Claude Code, Codex.",
-  "ro": "- Notițele stau în ~/Thinkfold (îl creez).\n- Serverul pornește pe http://127.0.0.1:4310, doar pentru calculatorul ăsta.\n- Pornește singur odată cu calculatorul.\n- Pun iconița Thinkfold în ~/Applications/Thinkfold.app.\n- Leg prin MCP: Claude Code, Codex.",
+ "- Notes live in ~/Thinkfold (I will create it).\n- The server starts on http://127.0.0.1:4310, for this computer only.\n- It starts by itself with the computer.\n- I put the Thinkfold app in ~/Applications/Thinkfold.app. I download Electron once (121 MB), from github.com.\n- I connect over MCP: Claude Code, Codex.": {
+  "en": "- Notes live in ~/Thinkfold (I will create it).\n- The server starts on http://127.0.0.1:4310, for this computer only.\n- It starts by itself with the computer.\n- I put the Thinkfold app in ~/Applications/Thinkfold.app. I download Electron once (121 MB), from github.com.\n- I connect over MCP: Claude Code, Codex.",
+  "ro": "- Notițele stau în ~/Thinkfold (îl creez).\n- Serverul pornește pe http://127.0.0.1:4310, doar pentru calculatorul ăsta.\n- Pornește singur odată cu calculatorul.\n- Pun aplicația Thinkfold în ~/Applications/Thinkfold.app. Descarc o singură dată Electron (121 MB), de pe github.com.\n- Leg prin MCP: Claude Code, Codex.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:15"
+   "src/ui/site/pagini/instalare.tsx:19"
+  ]
+ },
+ "--lang es": {
+  "en": "--lang es",
+  "ro": "--lang ro",
+  "where": [
+   "src/ui/site/pagini/instalare.tsx:87"
   ]
  },
  "--port <number>": {
   "en": "--port <number>",
   "ro": "--port <număr>",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:85"
+   "src/ui/site/pagini/instalare.tsx:93"
   ]
  },
  ", then ": {
@@ -132,7 +139,7 @@
   "en": "“command not found: node” or the version is below 22",
   "ro": "„command not found: node” sau versiunea e mai mică de 22",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:155"
+   "src/ui/site/pagini/instalare.tsx:163"
   ]
  },
  "“Keep this conversation.”": {
@@ -202,7 +209,7 @@
   "en": "“What do you know about me from Thinkfold?”",
   "ro": "„Ce știi despre mine din Thinkfold?”",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:107"
+   "src/ui/site/pagini/instalare.tsx:115"
   ]
  },
  "[[neuroscience-course]]": {
@@ -226,6 +233,18 @@
    "src/ui/site/help.ts"
   ]
  },
+ "{LANGUAGE}\n\n{PLAN}\nStart? [Y/n]\n\n{DONE}": {
+  "en": "{LANGUAGE}\n\n{PLAN}\nStart? [Y/n]\n\n{DONE}",
+  "ro": "{LANGUAGE}\n\n{PLAN}\nPornesc? [D/n]\n\n{DONE}",
+  "marks": {
+   "{LANGUAGE}": "LANGUAGE()",
+   "{PLAN}": "PLAN()",
+   "{DONE}": "DONE()"
+  },
+  "where": [
+   "src/ui/site/pagini/instalare.tsx:144"
+  ]
+ },
  "{LICENSE} license": {
   "en": "{LICENSE} license",
   "ro": "Licența {LICENSE}",
@@ -234,17 +253,6 @@
   },
   "where": [
    "src/ui/site/home.tsx:287"
-  ]
- },
- "{PLAN}\nStart? [Y/n]\n\n{DONE}": {
-  "en": "{PLAN}\nStart? [Y/n]\n\n{DONE}",
-  "ro": "{PLAN}\nPornesc? [D/n]\n\n{DONE}",
-  "marks": {
-   "{PLAN}": "PLAN()",
-   "{DONE}": "DONE()"
-  },
-  "where": [
-   "src/ui/site/pagini/instalare.tsx:136"
   ]
  },
  "{title}, drawn by hand": {
@@ -327,11 +335,11 @@
    "src/ui/site/legal.ts"
   ]
  },
- "**Adds the Thinkfold icon** next to your other apps.": {
-  "en": "**Adds the Thinkfold icon** next to your other apps.",
-  "ro": "**Pune iconița** Thinkfold lângă celelalte aplicații ale tale.",
+ "**Adds the Thinkfold app** next to your other apps.": {
+  "en": "**Adds the Thinkfold app** next to your other apps.",
+  "ro": "**Pune aplicația** Thinkfold lângă celelalte aplicații ale tale.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:66"
+   "src/ui/site/pagini/instalare.tsx:72"
   ]
  },
  "**All of them:** copy the `~/Thinkfold` folder, because they are ordinary files. Or press “Download everything” in **Settings** to get a `.zip` archive with your notes, boards, images and whatever is in Trash.": {
@@ -362,6 +370,13 @@
    "src/ui/site/pagini/securitate.tsx:30"
   ]
  },
+ "**Asks which language** you want Thinkfold in, shows you the plan and asks before it starts.": {
+  "en": "**Asks which language** you want Thinkfold in, shows you the plan and asks before it starts.",
+  "ro": "**Te întreabă în ce limbă** vrei Thinkfold, îți arată planul și te întreabă dacă pornește.",
+  "where": [
+   "src/ui/site/pagini/instalare.tsx:72"
+  ]
+ },
  "**bold**": {
   "en": "**bold**",
   "ro": "**gras**",
@@ -373,7 +388,7 @@
   "en": "**Connects over MCP** the assistants it finds on your computer.",
   "ro": "**Leagă prin MCP** asistenții pe care îi găsește pe calculator.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:66"
+   "src/ui/site/pagini/instalare.tsx:72"
   ]
  },
  "**From ChatGPT and Claude:** ask for the export from your account there and import the archive. Each chat becomes a note.": {
@@ -436,7 +451,7 @@
   "en": "**Makes the folder** `~/Thinkfold`. If it already exists, it leaves it as it is.",
   "ro": "**Face folderul** `~/Thinkfold`. Dacă există deja, îl lasă cum e.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:66"
+   "src/ui/site/pagini/instalare.tsx:72"
   ]
  },
  "**Malicious text in a document:** the assistant that builds the wiki starts with no tools and no files. We strip images and HTML from its answer, and the run can be undone.": {
@@ -460,9 +475,9 @@
    "src/ui/site/help.ts"
   ]
  },
- "**npm:** when you install or update, your computer downloads the app from npm, which sees your IP address.": {
-  "en": "**npm:** when you install or update, your computer downloads the app from npm, which sees your IP address.",
-  "ro": "**npm:** când instalezi sau actualizezi, calculatorul tău descarcă aplicația de la npm, care îți vede adresa IP.",
+ "**npm:** when you install, check for a new version or update, your computer talks to npm, which sees your IP address. It does so once a day by itself only if you tick that in Settings.": {
+  "en": "**npm:** when you install, check for a new version or update, your computer talks to npm, which sees your IP address. It does so once a day by itself only if you tick that in Settings.",
+  "ro": "**npm:** când instalezi, cauți o versiune nouă sau actualizezi, calculatorul tău vorbește cu npm, care îți vede adresa IP. O dată pe zi, singur, doar dacă bifezi asta în Setări.",
   "where": [
    "src/ui/site/legal.ts"
   ]
@@ -479,13 +494,6 @@
   "ro": "**PowerShell spune că nu poate rula scripturi:** deschide „Command Prompt” și scrie acolo aceeași comandă.",
   "where": [
    "src/ui/site/help.ts"
-  ]
- },
- "**Shows you the plan** and asks before it starts.": {
-  "en": "**Shows you the plan** and asks before it starts.",
-  "ro": "**Îți arată planul** și te întreabă dacă pornește.",
-  "where": [
-   "src/ui/site/pagini/instalare.tsx:66"
   ]
  },
  "**Someone else in your Tailscale network:** only the account that turned access on gets in, and only with a code that lasts ten minutes at most.": {
@@ -506,7 +514,7 @@
   "en": "**Starts the app**, for this computer only, and from now on together with it.",
   "ro": "**Pornește aplicația**, doar pentru calculatorul ăsta, și de acum odată cu el.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:66"
+   "src/ui/site/pagini/instalare.tsx:72"
   ]
  },
  "**Tailscale:** if you use Thinkfold on your phone, it sees the names of your devices, their IP addresses and which ones connect to each other. [It can’t read what goes through the connection](https://tailscale.com/security).": {
@@ -614,13 +622,6 @@
    "src/ui/site/pagini/firme.tsx:79"
   ]
  },
- "`false` turns off `thinkfold update`, so you choose the version.": {
-  "en": "`false` turns off `thinkfold update`, so you choose the version.",
-  "ro": "`false` oprește `thinkfold update`, ca versiunea să o alegeți voi.",
-  "where": [
-   "src/ui/site/pagini/firme.tsx:14"
-  ]
- },
  "`false` turns off access from the phone.": {
   "en": "`false` turns off access from the phone.",
   "ro": "`false` oprește accesul de pe telefon.",
@@ -631,6 +632,13 @@
  "`false` turns off importing conversations from Claude Code and Codex.": {
   "en": "`false` turns off importing conversations from Claude Code and Codex.",
   "ro": "`false` oprește importul conversațiilor din Claude Code și Codex.",
+  "where": [
+   "src/ui/site/pagini/firme.tsx:14"
+  ]
+ },
+ "`false` turns off updates in the terminal and in the app, so you choose the version.": {
+  "en": "`false` turns off updates in the terminal and in the app, so you choose the version.",
+  "ro": "`false` oprește actualizările din terminal și din aplicație, ca versiunea să o alegeți voi.",
   "where": [
    "src/ui/site/pagini/firme.tsx:14"
   ]
@@ -714,7 +722,7 @@
    "<2>": "<i>{c}</i>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:125"
+   "src/ui/site/pagini/instalare.tsx:133"
   ]
  },
  "<1>All terminal commands</1>, in one table.": {
@@ -744,7 +752,7 @@
    "<1>": "<Under color=\"var(--leaf)\" seed={5}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:112"
+   "src/ui/site/pagini/instalare.tsx:120"
   ]
  },
  "<1>Common problems</1> and what to do about each.": {
@@ -815,11 +823,11 @@
    "src/ui/site/help.ts"
   ]
  },
- "✓ Server      running on http://127.0.0.1:4310, version 0.2.0\n✓ Notes       ~/Thinkfold\n✓ At startup  yes\n✓ Assistants  Claude Code: connected, Codex: connected\n· Phone       off\n✓ Node        22.12.0\n· Folder      only yours\n✓ Package     complete\n✓ Icon        ~/Applications/Thinkfold.app\n· Rules       none (/Library/Application Support/Thinkfold/policy.json)": {
-  "en": "✓ Server      running on http://127.0.0.1:4310, version 0.2.0\n✓ Notes       ~/Thinkfold\n✓ At startup  yes\n✓ Assistants  Claude Code: connected, Codex: connected\n· Phone       off\n✓ Node        22.12.0\n· Folder      only yours\n✓ Package     complete\n✓ Icon        ~/Applications/Thinkfold.app\n· Rules       none (/Library/Application Support/Thinkfold/policy.json)",
-  "ro": "✓ Server      merge pe http://127.0.0.1:4310, versiunea 0.2.0\n✓ Notițe      ~/Thinkfold\n✓ La pornire  da\n✓ Asistenți   Claude Code: legat, Codex: legat\n· Telefon     oprit\n✓ Node        22.12.0\n· Folder      doar al tău\n✓ Pachet      întreg\n✓ Iconiță     ~/Applications/Thinkfold.app\n· Reguli      niciuna (/Library/Application Support/Thinkfold/policy.json)",
+ "✓ Server      running on http://127.0.0.1:4310, version 0.2.0\n✓ Notes       ~/Thinkfold\n✓ At startup  yes\n✓ Assistants  Claude Code: connected, Codex: connected\n· Phone       off\n✓ Node        22.12.0\n· Folder      only yours\n✓ Package     complete\n✓ App         ~/Applications/Thinkfold.app\n✓ Icon        ~/Applications/Thinkfold.app\n· Rules       none (/Library/Application Support/Thinkfold/policy.json)": {
+  "en": "✓ Server      running on http://127.0.0.1:4310, version 0.2.0\n✓ Notes       ~/Thinkfold\n✓ At startup  yes\n✓ Assistants  Claude Code: connected, Codex: connected\n· Phone       off\n✓ Node        22.12.0\n· Folder      only yours\n✓ Package     complete\n✓ App         ~/Applications/Thinkfold.app\n✓ Icon        ~/Applications/Thinkfold.app\n· Rules       none (/Library/Application Support/Thinkfold/policy.json)",
+  "ro": "✓ Server      merge pe http://127.0.0.1:4310, versiunea 0.2.0\n✓ Notițe      ~/Thinkfold\n✓ La pornire  da\n✓ Asistenți   Claude Code: legat, Codex: legat\n· Telefon     oprit\n✓ Node        22.12.0\n· Folder      doar al tău\n✓ Pachet      întreg\n✓ Aplicație   ~/Applications/Thinkfold.app\n✓ Iconiță     ~/Applications/Thinkfold.app\n· Reguli      niciuna (/Library/Application Support/Thinkfold/policy.json)",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:37"
+   "src/ui/site/pagini/instalare.tsx:41"
   ]
  },
  "1. Add the files": {
@@ -1041,7 +1049,7 @@
   "en": "A local port other than 4310.",
   "ro": "Alt port local decât 4310.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:85"
+   "src/ui/site/pagini/instalare.tsx:93"
   ]
  },
  "A map you zoom into": {
@@ -1093,7 +1101,7 @@
    "<1>": "<a href={`#${id('de-mana')}`}>{c}</a>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:101"
+   "src/ui/site/pagini/instalare.tsx:109"
   ]
  },
  "A program you start yourself can still read the files directly, like any other document. We cannot stop that, so what you install matters.": {
@@ -1253,13 +1261,6 @@
    "src/ui/site/knows.tsx"
   ]
  },
- "About Thinkfold": {
-  "en": "About Thinkfold",
-  "ro": "Despre Thinkfold",
-  "where": [
-   "src/ui/site/faq.ts"
-  ]
- },
  "About Thinkfold: why it exists and what it does today": {
   "en": "About Thinkfold: why it exists and what it does today",
   "ro": "Despre Thinkfold: de ce există și ce poate azi",
@@ -1337,6 +1338,13 @@
   "ro": "Aduce un document printre surse.",
   "where": [
    "src/ui/site/pagini/documente.tsx:78"
+  ]
+ },
+ "Adds neither the app nor the icon.": {
+  "en": "Adds neither the app nor the icon.",
+  "ro": "Nu pune nici aplicația, nici iconița.",
+  "where": [
+   "src/ui/site/pagini/instalare.tsx:92"
   ]
  },
  "AI assistant": {
@@ -1439,14 +1447,14 @@
   "en": "An optional step failed (exit code 3)",
   "ro": "Un pas opțional nu a mers (cod de ieșire 3)",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:159"
+   "src/ui/site/pagini/instalare.tsx:167"
   ]
  },
  "And now, _your first note._": {
   "en": "And now, _your first note._",
   "ro": "Și acum, _prima notiță._",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:174"
+   "src/ui/site/pagini/instalare.tsx:182"
   ]
  },
  "And Tailscale?": {
@@ -1622,7 +1630,7 @@
   "en": "At the end npm says how many packages it added.",
   "ro": "La sfârșit npm scrie câte pachete a adăugat.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:134"
+   "src/ui/site/pagini/instalare.tsx:142"
   ]
  },
  "At work": {
@@ -1776,7 +1784,7 @@
   "ro": "De mână",
   "where": [
    "src/ui/site/llms.ts:28",
-   "src/ui/site/pagini/instalare.tsx:96"
+   "src/ui/site/pagini/instalare.tsx:104"
   ]
  },
  "By hand, with Node 22 or later:": {
@@ -1790,7 +1798,7 @@
   "en": "C:\\Users\\you> ",
   "ro": "C:\\Users\\tu> ",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:123"
+   "src/ui/site/pagini/instalare.tsx:131"
   ]
  },
  "call the cabin": {
@@ -1955,7 +1963,7 @@
   "en": "Check Node.js",
   "ro": "Verifici Node.js",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:124"
+   "src/ui/site/pagini/instalare.tsx:132"
   ]
  },
  "Check off the task that contains the word": {
@@ -2081,7 +2089,7 @@
   "en": "Claude Code, Codex, Cursor, OpenCode or another one that can run commands.",
   "ro": "Claude Code, Codex, Cursor, OpenCode sau altul care poate rula comenzi.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:100"
+   "src/ui/site/pagini/instalare.tsx:108"
   ]
  },
  "Claude or Codex, if you ask for a wiki": {
@@ -2127,7 +2135,7 @@
    "<2>": "<code>~/.local/bin/thinkfold</code>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:157"
+   "src/ui/site/pagini/instalare.tsx:165"
   ]
  },
  "Closer": {
@@ -2206,7 +2214,7 @@
   "en": "Connects only the assistants you list. With `none`, none.",
   "ro": "Leagă doar asistenții scriși. Cu `none`, niciunul.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:82"
+   "src/ui/site/pagini/instalare.tsx:89"
   ]
  },
  "Contact": {
@@ -2263,7 +2271,7 @@
   "en": "Copy it, give it to your AI assistant, and it does the rest. Or type two commands yourself. It is free and needs no account.",
   "ro": "Îl copiezi, îl dai asistentului tău AI, iar el face restul. Sau scrii tu două comenzi. E gratuit și nu cere cont.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:92"
+   "src/ui/site/pagini/instalare.tsx:100"
   ]
  },
  "Copy the `~/Thinkfold` folder like any other, or include it in your computer’s backup. In **Settings** you can also download a `.zip` archive with everything you have.": {
@@ -2428,7 +2436,7 @@
    "<2>": "<code>~/.local/bin/thinkfold</code>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:156"
+   "src/ui/site/pagini/instalare.tsx:164"
   ]
  },
  "Do you have ads or track what I do?": {
@@ -2504,18 +2512,18 @@
    "src/ui/site/faq.ts"
   ]
  },
- "Does not add the icon.": {
-  "en": "Does not add the icon.",
-  "ro": "Nu pune iconița.",
+ "Does not download the native app. Thinkfold opens in a browser window.": {
+  "en": "Does not download the native app. Thinkfold opens in a browser window.",
+  "ro": "Nu descarcă aplicația nativă. Thinkfold se deschide într-o fereastră de browser.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:84"
+   "src/ui/site/pagini/instalare.tsx:91"
   ]
  },
  "Does not start with the computer.": {
   "en": "Does not start with the computer.",
   "ro": "Nu pornește odată cu calculatorul.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:83"
+   "src/ui/site/pagini/instalare.tsx:90"
   ]
  },
  "Don’t start the app when the computer starts": {
@@ -2638,7 +2646,7 @@
    "<1>": "<Link href=\"/contact\">{c}</Link>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:140"
+   "src/ui/site/pagini/instalare.tsx:148"
   ]
  },
  "Every day has its own note, with the date as its title. Whatever you write quickly with `⌘J` or `Ctrl J` goes into today’s. In the **Calendar**, days you wrote on are colored in, and clicking a day opens its page. You can read about the habit in [Daily notes](/blog/pagina-zilei).": {
@@ -2798,14 +2806,14 @@
    "<1>": "<code>thinkfold setup --dry-run</code>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:104"
+   "src/ui/site/pagini/instalare.tsx:112"
   ]
  },
  "First question": {
   "en": "First question",
   "ro": "Prima întrebare",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:107"
+   "src/ui/site/pagini/instalare.tsx:115"
   ]
  },
  "First run <1/>. Then look here for the message you see. More under <2>Help</2>.": {
@@ -2816,7 +2824,7 @@
    "<2>": "<Link href=\"/ajutor#probleme\">{c}</Link>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:154"
+   "src/ui/site/pagini/instalare.tsx:162"
   ]
  },
  "First, _on your computer._": {
@@ -2837,7 +2845,7 @@
   "en": "Five things, which you see before they happen.",
   "ro": "Cinci lucruri, pe care le vezi înainte să se întâmple.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:144"
+   "src/ui/site/pagini/instalare.tsx:152"
   ]
  },
  "For companies": {
@@ -3061,21 +3069,21 @@
   "en": "Get Node.js from [nodejs.org](https://nodejs.org/en/download) or with Homebrew: `brew install node`.",
   "ro": "Iei Node.js de pe [nodejs.org](https://nodejs.org/en/download) sau prin Homebrew: `brew install node`.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:61"
+   "src/ui/site/pagini/instalare.tsx:67"
   ]
  },
  "Get Node.js from [nodejs.org](https://nodejs.org/en/download), then close the terminal and open it again.": {
   "en": "Get Node.js from [nodejs.org](https://nodejs.org/en/download), then close the terminal and open it again.",
   "ro": "Iei Node.js de pe [nodejs.org](https://nodejs.org/en/download), apoi închizi și deschizi din nou terminalul.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:62"
+   "src/ui/site/pagini/instalare.tsx:68"
   ]
  },
  "Get Node.js from [nodejs.org](https://nodejs.org/en/download). The version in your distribution may be too old.": {
   "en": "Get Node.js from [nodejs.org](https://nodejs.org/en/download). The version in your distribution may be too old.",
   "ro": "Iei Node.js de pe [nodejs.org](https://nodejs.org/en/download). Versiunea din distribuție poate fi prea veche.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:63"
+   "src/ui/site/pagini/instalare.tsx:69"
   ]
  },
  "Get the LTS version from <1>nodejs.org</1>, then close the terminal and open it again.": {
@@ -3085,7 +3093,7 @@
    "<1>": "<a href=\"https://nodejs.org/en/download\" target=\"_blank\" rel=\"noreferr"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:155"
+   "src/ui/site/pagini/instalare.tsx:163"
   ]
  },
  "Give it one message and it installs and connects by itself. Then ask: “What do you know about me from Thinkfold?”": {
@@ -3128,13 +3136,6 @@
   "ro": "Titluri, tabele, căsuțe și poze, în dosare puse unul în altul.",
   "where": [
    "src/ui/site/home.tsx:66"
-  ]
- },
- "Help": {
-  "en": "Help",
-  "ro": "Ajutor",
-  "where": [
-   "src/ui/site/pages.ts"
   ]
  },
  "How <1>safe is it?</1>": {
@@ -3280,7 +3281,7 @@
   "en": "How do you check it works?",
   "ro": "Cum verifici că merge?",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:148"
+   "src/ui/site/pagini/instalare.tsx:156"
   ]
  },
  "How do you see what it <1>changed?</1>": {
@@ -3304,14 +3305,14 @@
   "en": "How do you uninstall?",
   "ro": "Cum dezinstalezi?",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:168"
+   "src/ui/site/pagini/instalare.tsx:176"
   ]
  },
  "How do you update?": {
   "en": "How do you update?",
   "ro": "Cum actualizezi?",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:167"
+   "src/ui/site/pagini/instalare.tsx:175"
   ]
  },
  "How does the To do page work?": {
@@ -3467,14 +3468,14 @@
    "<1>": "<Under color=\"var(--red)\" seed={6}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:154"
+   "src/ui/site/pagini/instalare.tsx:162"
   ]
  },
  "If it fails": {
   "en": "If it fails",
   "ro": "Dacă nu merge",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:96"
+   "src/ui/site/pagini/instalare.tsx:104"
   ]
  },
  "If npm says `EACCES`, do not put `sudo` in front. See [what to do](#{x}).": {
@@ -3484,14 +3485,14 @@
    "{x}": "id('nu-merge')"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:59"
+   "src/ui/site/pagini/instalare.tsx:65"
   ]
  },
  "If PowerShell says it cannot run scripts, open “Command Prompt” and type the same command there.": {
   "en": "If PowerShell says it cannot run scripts, open “Command Prompt” and type the same command there.",
   "ro": "Dacă PowerShell spune că nu poate rula scripturi, deschizi „Command Prompt” și scrii acolo aceeași comandă.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:62"
+   "src/ui/site/pagini/instalare.tsx:68"
   ]
  },
  "If something is missing in Tailscale, it tells you what.": {
@@ -3505,7 +3506,7 @@
   "en": "If the server is stopped, the command starts it.",
   "ro": "Dacă serverul e oprit, comanda îl pornește.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:160"
+   "src/ui/site/pagini/instalare.tsx:168"
   ]
  },
  "If you do not know where to start, write down three things on your mind today. <1>Why it helps</1>.": {
@@ -3515,7 +3516,7 @@
    "<1>": "<Link href=\"/blog/ce-e-al-doilea-creier\">{c}</Link>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:174"
+   "src/ui/site/pagini/instalare.tsx:182"
   ]
  },
  "If you do not like them, one button undoes the whole run.": {
@@ -3550,7 +3551,7 @@
   "en": "If you want it differently",
   "ro": "Dacă vrei altfel",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:146"
+   "src/ui/site/pagini/instalare.tsx:154"
   ]
  },
  "If you want nothing to leave, connect no assistant, or use one that runs a model on your computer. For a <1>wiki from documents</1>, the assistant only gets the text and returns pages: it has no tools, reads no other files and runs no commands.": {
@@ -3685,9 +3686,9 @@
    "src/ui/site/pagini/telefon.tsx:37"
   ]
  },
- "Install the new version": {
-  "en": "Install the new version",
-  "ro": "Instalează versiunea nouă",
+ "Install the new version. `news` shows what changed": {
+  "en": "Install the new version. `news` shows what changed",
+  "ro": "Instalează versiunea nouă. `news` arată ce s-a schimbat",
   "where": [
    "src/ui/site/help.ts"
   ]
@@ -3696,7 +3697,7 @@
   "en": "Install the package",
   "ro": "Instalezi pachetul",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:133"
+   "src/ui/site/pagini/instalare.tsx:141"
   ]
  },
  "Install Thinkfold on my computer, as a local app, and connect it to yourself over MCP. Read https://thinkfold.app/install.md and follow the steps there. Tell me what you are about to do before you install anything.": {
@@ -3724,7 +3725,7 @@
   "en": "Install with _one message_",
   "ro": "Instalezi cu _un mesaj_",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:92"
+   "src/ui/site/pagini/instalare.tsx:100"
   ]
  },
  "installed on the computer and the phone, with the same account.": {
@@ -3734,13 +3735,6 @@
    "src/ui/site/pagini/telefon.tsx:29"
   ]
  },
- "Installing": {
-  "en": "Installing",
-  "ro": "Instalare",
-  "where": [
-   "src/ui/site/faq.ts"
-  ]
- },
  "Installing at work? See <1>what IT needs to know</1>.": {
   "en": "Installing at work? See <1>what IT needs to know</1>.",
   "ro": "Instalezi la serviciu? Vezi <1>ce trebuie să știe IT-ul</1>.",
@@ -3748,7 +3742,7 @@
    "<1>": "<Link href=\"/firme\">{c}</Link>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:171"
+   "src/ui/site/pagini/instalare.tsx:179"
   ]
  },
  "Is it safe to let an AI assistant install something?": {
@@ -3873,7 +3867,7 @@
   "en": "It downloads one package, with everything it needs inside.",
   "ro": "Aduce un singur pachet, cu tot ce îi trebuie înăuntru.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:133"
+   "src/ui/site/pagini/instalare.tsx:141"
   ]
  },
  "it flies": {
@@ -4091,7 +4085,7 @@
   "en": "It shows the plan and asks. Press Enter to start.",
   "ro": "Îți arată planul și întreabă. Apasă Enter ca să pornești.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:135"
+   "src/ui/site/pagini/instalare.tsx:143"
   ]
  },
  "It tells your assistant where the steps are.": {
@@ -4154,7 +4148,7 @@
   "en": "Keeps the notes in another folder.",
   "ro": "Ține notițele în alt folder.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:81"
+   "src/ui/site/pagini/instalare.tsx:88"
   ]
  },
  "keys": {
@@ -4189,7 +4183,7 @@
   "en": "Last step",
   "ro": "Ultimul pas",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:169"
+   "src/ui/site/pagini/instalare.tsx:177"
   ]
  },
  "Learn": {
@@ -4752,9 +4746,9 @@
    "src/ui/site/pagini/documente.tsx:13"
   ]
  },
- "Nothing on its own: no usage tracking and no error reports. Installing and `thinkfold update` download the package through npm. Assistants, the wiki and the phone send data only if you turn them on.": {
-  "en": "Nothing on its own: no usage tracking and no error reports. Installing and `thinkfold update` download the package through npm. Assistants, the wiki and the phone send data only if you turn them on.",
-  "ro": "Singur, nimic: nu numără ce faceți și nu trimite rapoarte de erori. Instalarea și `thinkfold update` descarcă pachetul prin npm. Asistenții, wiki-ul și telefonul trimit date doar dacă le porniți.",
+ "Nothing on its own: no usage tracking and no error reports. Installing and updating download the package through npm, and the native app comes from github.com. Assistants, the wiki and the phone send data only if you turn them on.": {
+  "en": "Nothing on its own: no usage tracking and no error reports. Installing and updating download the package through npm, and the native app comes from github.com. Assistants, the wiki and the phone send data only if you turn them on.",
+  "ro": "Singur, nimic: nu numără ce faceți și nu trimite rapoarte de erori. Instalarea și actualizarea descarcă pachetul prin npm, iar aplicația nativă vine de pe github.com. Asistenții, wiki-ul și telefonul trimit date doar dacă le porniți.",
   "where": [
    "src/ui/site/pagini/firme.tsx:13"
   ]
@@ -4801,7 +4795,7 @@
    "<1>": "<code>EACCES</code>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:156"
+   "src/ui/site/pagini/instalare.tsx:164"
   ]
  },
  "Numbered list": {
@@ -5099,7 +5093,7 @@
   "en": "Only shows the plan, changes nothing.",
   "ro": "Doar arată planul, fără să schimbe nimic.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:80"
+   "src/ui/site/pagini/instalare.tsx:86"
   ]
  },
  "Only simple tables, inside the text.": {
@@ -5135,7 +5129,7 @@
   "en": "Open “Command Prompt” and type the same command there.",
   "ro": "Deschide „Command Prompt” și scrie acolo aceeași comandă.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:158"
+   "src/ui/site/pagini/instalare.tsx:166"
   ]
  },
  "Open **Settings**. Under “Language”, choose the language of the app. Under “Colors”, choose Light, Dark or Auto, which means the same as your system. You also choose the text size there: small, medium or large. The app remembers your choices separately for each browser.": {
@@ -5163,7 +5157,7 @@
   "en": "Open it and write your first note",
   "ro": "Deschizi și scrii prima notiță",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:137"
+   "src/ui/site/pagini/instalare.tsx:145"
   ]
  },
  "Open source": {
@@ -5241,14 +5235,14 @@
   "en": "Open the Start menu, type “Terminal” and hit Enter.",
   "ro": "Deschizi meniul Start, scrii „Terminal” și dai Enter.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:62"
+   "src/ui/site/pagini/instalare.tsx:68"
   ]
  },
  "Open the terminal": {
   "en": "Open the terminal",
   "ro": "Deschizi terminalul",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:122"
+   "src/ui/site/pagini/instalare.tsx:130"
   ]
  },
  "Open them in any editor, or copy them anywhere": {
@@ -5262,14 +5256,14 @@
   "en": "Open your assistant",
   "ro": "Deschizi asistentul",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:100"
+   "src/ui/site/pagini/instalare.tsx:108"
   ]
  },
  "Open your distribution’s terminal.": {
   "en": "Open your distribution’s terminal.",
   "ro": "Deschizi terminalul distribuției tale.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:63"
+   "src/ui/site/pagini/instalare.tsx:69"
   ]
  },
  "Opening a note changes nothing in it. If two places write at once, we ask you. We do not choose what gets lost.": {
@@ -5283,21 +5277,21 @@
   "en": "Operating system",
   "ro": "Sistemul de operare",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:114"
+   "src/ui/site/pagini/instalare.tsx:122"
   ]
  },
  "Option": {
   "en": "Option",
   "ro": "Opțiune",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:147"
+   "src/ui/site/pagini/instalare.tsx:155"
   ]
  },
  "Options of thinkfold setup": {
   "en": "Options of thinkfold setup",
   "ro": "Opțiunile comenzii thinkfold setup",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:147"
+   "src/ui/site/pagini/instalare.tsx:155"
   ]
  },
  "or": {
@@ -5377,7 +5371,7 @@
   "en": "Paste the message above",
   "ro": "Lipești mesajul de mai sus",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:102"
+   "src/ui/site/pagini/instalare.tsx:110"
   ]
  },
  "PDF, Word (.docx), PowerPoint (.pptx), HTML, Markdown, plain text and CSV.": {
@@ -5441,7 +5435,14 @@
   "en": "Pick your system. After that the commands are the same everywhere. You need no administrator rights.",
   "ro": "Alege sistemul tău. Apoi comenzile sunt la fel peste tot. Nu îți trebuie drepturi de administrator.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:112"
+   "src/ui/site/pagini/instalare.tsx:120"
+  ]
+ },
+ "Picks the language, without asking.": {
+  "en": "Picks the language, without asking.",
+  "ro": "Alege limba, fără să mai întrebe.",
+  "where": [
+   "src/ui/site/pagini/instalare.tsx:87"
   ]
  },
  "Pin the notes you always need to the top.": {
@@ -5499,7 +5500,7 @@
   "en": "PowerShell says it cannot run scripts",
   "ro": "PowerShell spune că nu poate rula scripturi",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:158"
+   "src/ui/site/pagini/instalare.tsx:166"
   ]
  },
  "Press **New** and choose **Board**. If you want it right inside a note, pick it from the `/` menu. You get shapes, arrows, free drawing, text and images.": {
@@ -5520,7 +5521,7 @@
   "en": "Press `⌘ Space`, type “Terminal” and hit Enter.",
   "ro": "Apeși `⌘ Spațiu`, scrii „Terminal” și dai Enter.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:61"
+   "src/ui/site/pagini/instalare.tsx:67"
   ]
  },
  "Press `⌘J` on a Mac or `Ctrl J` on Windows and Linux, type a line, hit Enter and get back to work.": {
@@ -5542,6 +5543,13 @@
   "ro": "Apeși `⌘K` sau `Ctrl K` și scrii orice cuvânt îți amintești. Caută în titluri și în text.",
   "where": [
    "src/ui/site/pagini/functii.tsx:73"
+  ]
+ },
+ "Press Check for updates in Settings or run the command. The rest happens by itself, and your notes stay untouched. The app looks on its own only if you tick that in Settings.": {
+  "en": "Press Check for updates in Settings or run the command. The rest happens by itself, and your notes stay untouched. The app looks on its own only if you tick that in Settings.",
+  "ro": "Apeși Caută o versiune nouă în Setări sau rulezi comanda. Restul se face singur, iar notițele rămân neatinse. Aplicația caută din proprie inițiativă doar dacă bifezi asta în Setări.",
+  "where": [
+   "src/ui/site/pagini/instalare.tsx:175"
   ]
  },
  "Print and export: PDF, Word, HTML, Markdown, text, board images, or the whole folder as a ZIP archive": {
@@ -5658,7 +5666,7 @@
   "en": "Quit it completely and start it again. If you installed it after Thinkfold:",
   "ro": "Închide-l de tot și pornește-l din nou. Dacă l-ai instalat după Thinkfold:",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:161"
+   "src/ui/site/pagini/instalare.tsx:169"
   ]
  },
  "Read <1>next</1>": {
@@ -5693,7 +5701,7 @@
   "en": "Read the plan and say yes",
   "ro": "Citești planul și spui da",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:104"
+   "src/ui/site/pagini/instalare.tsx:112"
   ]
  },
  "reads": {
@@ -5754,7 +5762,7 @@
   "en": "Removes the icon, the autostart and the assistant connections.",
   "ro": "Scoate iconița, pornirea automată și legăturile cu asistenții.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:168"
+   "src/ui/site/pagini/instalare.tsx:176"
   ]
  },
  "Removes the package. Your notes stay in <1/> until you delete the folder.": {
@@ -5764,7 +5772,7 @@
    "<1>": "<code>~/Thinkfold</code>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:169"
+   "src/ui/site/pagini/instalare.tsx:177"
   ]
  },
  "Rename a note and the links to it are fixed.": {
@@ -5807,7 +5815,7 @@
   "en": "Restart the assistant",
   "ro": "Repornești asistentul",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:106"
+   "src/ui/site/pagini/instalare.tsx:114"
   ]
  },
  "Review": {
@@ -5845,11 +5853,11 @@
    "src/ui/site/pagini/telefon.tsx:39"
   ]
  },
- "Running on http://127.0.0.1:4310.\nStarts with the computer.\nThe icon is in ~/Applications/Thinkfold.app.\nConnected: Claude Code.\nConnected: Codex.\nRestart your assistant so it sees Thinkfold. Then ask it: “What do you know about me from Thinkfold?”\nFor your phone: thinkfold phone on": {
-  "en": "Running on http://127.0.0.1:4310.\nStarts with the computer.\nThe icon is in ~/Applications/Thinkfold.app.\nConnected: Claude Code.\nConnected: Codex.\nRestart your assistant so it sees Thinkfold. Then ask it: “What do you know about me from Thinkfold?”\nFor your phone: thinkfold phone on",
-  "ro": "Merge pe http://127.0.0.1:4310.\nPornește odată cu calculatorul.\nIconița e în ~/Applications/Thinkfold.app.\nLegat: Claude Code.\nLegat: Codex.\nPornește din nou asistentul, ca să vadă Thinkfold. Apoi întreabă-l: „Ce știi despre mine din Thinkfold?”\nPentru telefon: thinkfold phone on",
+ "Running on http://127.0.0.1:4310.\nStarts with the computer.\nThe app is in ~/Applications/Thinkfold.app.\nConnected: Claude Code.\nConnected: Codex.\nRestart your assistant so it sees Thinkfold. Then ask it: “What do you know about me from Thinkfold?”\nFor your phone: thinkfold phone on": {
+  "en": "Running on http://127.0.0.1:4310.\nStarts with the computer.\nThe app is in ~/Applications/Thinkfold.app.\nConnected: Claude Code.\nConnected: Codex.\nRestart your assistant so it sees Thinkfold. Then ask it: “What do you know about me from Thinkfold?”\nFor your phone: thinkfold phone on",
+  "ro": "Merge pe http://127.0.0.1:4310.\nPornește odată cu calculatorul.\nAplicația e în ~/Applications/Thinkfold.app.\nLegat: Claude Code.\nLegat: Codex.\nPornește din nou asistentul, ca să vadă Thinkfold. Apoi întreabă-l: „Ce știi despre mine din Thinkfold?”\nPentru telefon: thinkfold phone on",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:24"
+   "src/ui/site/pagini/instalare.tsx:28"
   ]
  },
  "Same place, <1>in a new issue</1>. Say what you were trying to do and where you got stuck, not just which button is missing. What we already know is missing is on the <2>About</2> page.": {
@@ -6028,7 +6036,7 @@
   "en": "Set it up",
   "ro": "Îl pui în funcțiune",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:135"
+   "src/ui/site/pagini/instalare.tsx:143"
   ]
  },
  "Set it up for each person": {
@@ -6579,7 +6587,7 @@
    "<2>": "<code>Ctrl V</code>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:103"
+   "src/ui/site/pagini/instalare.tsx:111"
   ]
  },
  "The “LLM wiki” idea, a personal wiki that an assistant writes and keeps up to date, was published by Andrej Karpathy:": {
@@ -6674,9 +6682,9 @@
    "src/ui/site/pagini/securitate.tsx:119"
   ]
  },
- "The app asks the internet for no fonts, images or new versions. <1/> talks to npm only when you run it.": {
-  "en": "The app asks the internet for no fonts, images or new versions. <1/> talks to npm only when you run it.",
-  "ro": "Aplicația nu cere fonturi, imagini sau versiuni noi de pe internet. <1/> vorbește cu npm doar când îl rulezi tu.",
+ "The app asks the internet for no fonts or images. It asks npm for a new version only when you run <1/> or press the button in Settings. It asks once a day by itself only if you tick that.": {
+  "en": "The app asks the internet for no fonts or images. It asks npm for a new version only when you run <1/> or press the button in Settings. It asks once a day by itself only if you tick that.",
+  "ro": "Aplicația nu cere fonturi sau imagini de pe internet. Întreabă npm de o versiune nouă doar când rulezi <1/> sau apeși butonul din Setări. O dată pe zi, singură, doar dacă bifezi tu asta.",
   "marks": {
    "<1>": "<code>thinkfold update</code>"
   },
@@ -6688,21 +6696,14 @@
   "en": "The app did not open",
   "ro": "Nu s-a deschis aplicația",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:160"
+   "src/ui/site/pagini/instalare.tsx:168"
   ]
  },
- "The app does not update itself and does not check in the background. You run the command when you want.": {
-  "en": "The app does not update itself and does not check in the background. You run the command when you want.",
-  "ro": "Aplicația nu se actualizează singură și nu verifică pe ascuns. Rulezi comanda când vrei tu.",
+ "The app has opened by itself. The assistant sees it after a restart.": {
+  "en": "The app has opened by itself. The assistant sees it after a restart.",
+  "ro": "Aplicația s-a deschis singură. Asistentul o vede după repornire.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:167"
-  ]
- },
- "The app has opened by itself in your browser. The assistant sees it after a restart.": {
-  "en": "The app has opened by itself in your browser. The assistant sees it after a restart.",
-  "ro": "Aplicația s-a deschis singură în browser. Asistentul o vede după repornire.",
-  "where": [
-   "src/ui/site/pagini/instalare.tsx:106"
+   "src/ui/site/pagini/instalare.tsx:114"
   ]
  },
  "The app is free, at work too. Syncing and publishing to the web are paid separately.": {
@@ -6739,7 +6740,7 @@
   "en": "The app opens by itself. Later, reopen it from the Thinkfold icon or with the command.",
   "ro": "Aplicația se deschide singură. Mai târziu, o redeschizi din iconița Thinkfold sau cu comanda.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:137"
+   "src/ui/site/pagini/instalare.tsx:145"
   ]
  },
  "The app sends us nothing and needs no account. The site only remembers your language. What Vercel, GitHub, npm, Tailscale and your AI assistant still see.": {
@@ -6764,14 +6765,14 @@
    "<1>": "<code>thinkfold doctor</code>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:159"
+   "src/ui/site/pagini/instalare.tsx:167"
   ]
  },
  "The assistant does not see your notes": {
   "en": "The assistant does not see your notes",
   "ro": "Asistentul nu vede notițele",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:161"
+   "src/ui/site/pagini/instalare.tsx:169"
   ]
  },
  "The assistant reads <1>install.md</1>, a text page with the same commands as below. You can read it first too.": {
@@ -6781,7 +6782,7 @@
    "<1>": "<a href={t('/ro/install.md', '/install.md')}>{c}</a>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:102"
+   "src/ui/site/pagini/instalare.tsx:110"
   ]
  },
  "The assistant searches, links and writes what you ask. What you keep, what you believe and what you delete for good is your call.": {
@@ -7271,7 +7272,7 @@
    "<1>": "<code>thinkfold</code>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:157"
+   "src/ui/site/pagini/instalare.tsx:165"
   ]
  },
  "The terminal is the window where you give your computer typed commands. Everything you do often in the app also works from there, with the same notes. If you write scripts, add `--json`. To see the full list, type `thinkfold help`.": {
@@ -7288,7 +7289,7 @@
    "{name}": "s.name"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:123"
+   "src/ui/site/pagini/instalare.tsx:131"
   ]
  },
  "The text goes to Anthropic or OpenAI, through your account. With Ollama it stays on the computer.": {
@@ -7365,7 +7366,7 @@
   "en": "Then, the same everywhere:",
   "ro": "Apoi, la fel peste tot:",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:131"
+   "src/ui/site/pagini/instalare.tsx:139"
   ]
  },
  "There are no commands to learn. Talk to it the way you usually do.": {
@@ -8149,14 +8150,14 @@
    "<1>": "<Under color=\"var(--sun)\" seed={8}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:165"
+   "src/ui/site/pagini/instalare.tsx:173"
   ]
  },
  "Update and remove": {
   "en": "Update and remove",
   "ro": "Actualizare și ștergere",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:96"
+   "src/ui/site/pagini/instalare.tsx:104"
   ]
  },
  "updates": {
@@ -8504,7 +8505,7 @@
    "<1>": "<Under color=\"var(--marker)\" seed={7}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:144"
+   "src/ui/site/pagini/instalare.tsx:152"
   ]
  },
  "What does <1>Tailscale see?</1>": {
@@ -8695,7 +8696,7 @@
   "where": [
    "src/ui/site/llms.ts:32",
    "src/ui/site/pagini/firme.tsx:70",
-   "src/ui/site/pagini/instalare.tsx:147"
+   "src/ui/site/pagini/instalare.tsx:155"
   ]
  },
  "What it does <1>not</1> do": {
@@ -8763,7 +8764,7 @@
    "{PLAN}": "PLAN()"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:105"
+   "src/ui/site/pagini/instalare.tsx:113"
   ]
  },
  "What leaves your <1>computer?</1>": {
@@ -8794,7 +8795,7 @@
   "en": "What setup does",
   "ro": "Ce face instalarea",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:96"
+   "src/ui/site/pagini/instalare.tsx:104"
   ]
  },
  "What shortcuts are there?": {
@@ -8825,7 +8826,7 @@
   "en": "What the plan looks like (example)",
   "ro": "Planul, așa cum arată (exemplu)",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:105"
+   "src/ui/site/pagini/instalare.tsx:113"
   ]
  },
  "What the terminal shows (example)": {
@@ -8970,7 +8971,7 @@
   "en": "What you need",
   "ro": "Ce ai nevoie",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:101"
+   "src/ui/site/pagini/instalare.tsx:109"
   ]
  },
  "What you opened last is one click away.": {
@@ -8984,22 +8985,22 @@
   "en": "What you see",
   "ro": "Ce vezi",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:125"
+   "src/ui/site/pagini/instalare.tsx:133"
   ]
  },
  "What you see (example)": {
   "en": "What you see (example)",
   "ro": "Ce vezi (exemplu)",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:136",
-   "src/ui/site/pagini/instalare.tsx:150"
+   "src/ui/site/pagini/instalare.tsx:144",
+   "src/ui/site/pagini/instalare.tsx:158"
   ]
  },
  "What you send it": {
   "en": "What you send it",
   "ro": "Ce îi trimiți",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:103"
+   "src/ui/site/pagini/instalare.tsx:111"
   ]
  },
  "Whatever it reads goes to the company behind it. Without an assistant, Thinkfold works just the same.": {
@@ -9039,6 +9040,13 @@
    "src/ui/site/help.ts"
   ]
  },
+ "when you check for a new version or update the app, through npm": {
+  "en": "when you check for a new version or update the app, through npm",
+  "ro": "când cauți o versiune nouă sau actualizezi aplicația, prin npm",
+  "where": [
+   "src/ui/site/legal.ts"
+  ]
+ },
  "when you make a wiki with Claude or Codex": {
   "en": "when you make a wiki with Claude or Codex",
   "ro": "când faci un wiki cu Claude sau Codex",
@@ -9058,13 +9066,6 @@
   "ro": "Când redenumești o notiță, legăturile către ea se repară singure. O legătură punctată duce la o notiță care nu există încă. Apeși pe ea și o creezi.",
   "where": [
    "src/ui/site/help.ts"
-  ]
- },
- "when you update the app with `thinkfold update`, through npm": {
-  "en": "when you update the app with `thinkfold update`, through npm",
-  "ro": "când actualizezi aplicația cu `thinkfold update`, prin npm",
-  "where": [
-   "src/ui/site/legal.ts"
   ]
  },
  "Where are my notes?": {
@@ -9398,14 +9399,14 @@
    "<1>": "<Under color=\"var(--sun)\" seed={4}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/pagini/instalare.tsx:98"
+   "src/ui/site/pagini/instalare.tsx:106"
   ]
  },
  "With your assistant": {
   "en": "With your assistant",
   "ro": "Cu asistentul",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:96"
+   "src/ui/site/pagini/instalare.tsx:104"
   ]
  },
  "Without the local key, which sits in your account, the app will not show it your notes.": {
@@ -9751,7 +9752,7 @@
   "en": "You do not need to know what a terminal is. You need an AI assistant that can run commands on your computer.",
   "ro": "Nu trebuie să știi ce e un terminal. Ai nevoie de un asistent AI care poate rula comenzi pe calculatorul tău.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:98"
+   "src/ui/site/pagini/instalare.tsx:106"
   ]
  },
  "You do the thinking": {
@@ -9828,7 +9829,7 @@
   "en": "You need 22 or later.",
   "ro": "Trebuie 22 sau mai nou.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:124"
+   "src/ui/site/pagini/instalare.tsx:132"
   ]
  },
  "you need databases, not just notes": {
@@ -9963,7 +9964,7 @@
   "en": "you@computer",
   "ro": "tu@calculator",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:123"
+   "src/ui/site/pagini/instalare.tsx:131"
   ]
  },
  "Your AI assistant reaches your notes over MCP, right on your computer. Ask in your own words and it searches, writes and links.": {
@@ -10073,7 +10074,7 @@
   "en": "Your notes stay yours, whatever you do.",
   "ro": "Notițele rămân ale tale, orice ai face.",
   "where": [
-   "src/ui/site/pagini/instalare.tsx:165"
+   "src/ui/site/pagini/instalare.tsx:173"
   ]
  },
  "Your notes, _on your phone too_": {

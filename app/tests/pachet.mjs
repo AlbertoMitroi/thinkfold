@@ -9,6 +9,7 @@ import { Client } from '@modelcontextprotocol/client'
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import { browser } from './browser.mjs'
 import { fakes, pdf } from './motor.mjs'
+import { registry } from './registru.mjs'
 
 const WIN = process.platform === 'win32'
 const MAC = process.platform === 'darwin'
@@ -30,7 +31,7 @@ const tf = (args, o) => { const r = run(args, o); assert.equal(r.status, 0, `thi
 const no = (args, re, o) => { const r = run(args, o); assert.notEqual(r.status, 0, `thinkfold ${args.join(' ')} trebuia să refuze`); assert.match(r.stdout + r.stderr, re) }
 /** `fetch` nu lasă să schimbi Host, iar exact asta trebuie încercat. */
 const ask = (where, { method = 'GET', body, ...headers } = {}) => new Promise((ok, bad) => {
-  const q = http.request({ host: '127.0.0.1', port, path: where, method, headers }, (r) => { let t = ''; r.setEncoding('utf8').on('data', (d) => { t += d }).on('end', () => ok({ status: r.statusCode, headers: r.headers, text: t, cookie: r.headers['set-cookie']?.[0].split(';')[0] })) })
+  const q = http.request({ host: '127.0.0.1', port, path: where, method, headers, agent: false }, (r) => { let t = ''; r.setEncoding('utf8').on('data', (d) => { t += d }).on('end', () => ok({ status: r.statusCode, headers: r.headers, text: t, cookie: r.headers['set-cookie']?.[0].split(';')[0] })) })
   q.on('error', bad); q.end(body)
 })
 /** Un program inventat, pus în PATH, care ține minte cum a fost chemat. */
@@ -44,7 +45,7 @@ let bad = 0
 const step = async (name, job) => { try { await job(); console.log('✓', name) } catch (e) { bad++; console.error('✗', name, '\n ', e.stack?.split('\n').slice(0, 6).join('\n  ')) } }
 const tree = async () => (await fs.readdir(home, { recursive: true })).filter((f) => !f.startsWith('npm') && !f.startsWith('.npm')).sort()
 
-let taken
+let taken, shop
 try {
   await fs.mkdir(bin, { recursive: true })
   // THINKFOLD_FROM=thinkfold@0.1.0 încearcă pachetul publicat, adus din npm, în locul celui abia făcut.
@@ -80,8 +81,40 @@ try {
     no(['setup'], /--dry-run/)
     assert.deepEqual(await tree(), before)
   })
+  await step('până alegi o limbă vorbește engleza, oricare ar fi limba calculatorului', async () => {
+    const more = { THINKFOLD_LANG: '', LANG: 'ro_RO.UTF-8', LC_ALL: 'ro_RO.UTF-8' }, before = await tree()
+    assert.match(tf(['help'], { more }), /a second brain/)
+    const out = tf(['setup', '--dry-run'], { more }); assert.match(out, /The language is English\. Pick another with `--lang`: ro, en, es/); assert.match(out, /Nothing changed/)
+    assert.match(tf(['setup', '--dry-run', '--lang', 'ro'], { more }), /Limba: română[\s\S]*Nu am schimbat nimic/)
+    assert.match(tf(['setup', '--dry-run', '--lang', 'ES'], { more }), /español/)
+    no(['setup', '--dry-run', '--lang', 'klingon'], /I don’t know the language “klingon”/, { more })
+    assert.deepEqual(await tree(), before)
+  })
+  // Întrebarea apare doar într-un terminal adevărat, iar Node nu poate face unul: îl face Python, unde e.
+  if (!WIN && spawnSync('python3', ['--version']).status === 0) await step('în terminal întreabă întâi de limbă, apoi arată planul în ea', async () => {
+    // Python-ul de pe Mac își face un folder al lui la prima pornire: întâi îl lăsăm să îl facă.
+    spawnSync('python3', ['-c', 'import pty'], { env }); const before = await tree()
+    const py = `import os,pty,select,sys,time
+say=[a.encode() for a in sys.argv[1].split('|')]; pid,fd=pty.fork()
+if pid==0: os.execv(sys.argv[2],sys.argv[2:])
+out=b''; seen=0; end=time.time()+40
+while time.time()<end:
+    if not select.select([fd],[],[],0.2)[0]: continue
+    try: part=os.read(fd,4096)
+    except OSError: break
+    if not part: break
+    out+=part
+    if say and (b':' in out[seen:].split(b'\\n')[-1] or b'] ' in out[seen:].split(b'\\n')[-1]): seen=len(out); os.write(fd,say.pop(0)+b'\\n')
+sys.stdout.buffer.write(out)`
+    const talk = (...says) => { const r = spawnSync('python3', ['-c', py, says.join('|'), process.execPath, cli, 'setup'], { env: { ...env, THINKFOLD_LANG: '', TERM: 'dumb', PYTHONDONTWRITEBYTECODE: '1' }, encoding: 'utf8', timeout: 60_000 }); assert.equal(r.status, 0, r.stderr); return r.stdout }
+    const en = talk('', 'n'); assert.match(en, /1 {2}English[\s\S]*Română[\s\S]*简体中文[\s\S]*Enter picks English:[\s\S]*Notes live in[\s\S]*Start\? \[Y\/n\][\s\S]*Nothing changed/)
+    // Un răspuns neînțeles repetă întrebarea; numele merge și fără semne, iar după el totul e în limba aleasă.
+    const ro = talk('99', 'romana', 'n'); assert.equal(ro.match(/Enter picks English:/g).length, 2); assert.match(ro, /Notițele stau în[\s\S]*Pornesc\? \[D\/n\][\s\S]*Nu am schimbat nimic/)
+    assert.deepEqual(await tree(), before)
+  })
   await step('se pune în funcțiune, iar ce nu merge la un asistent nu oprește restul', async () => {
-    const r = run(['setup', '--yes', '--no-open', '--json', '--port', String(PORT)])
+    // Fără aplicația nativă, care s-ar descărca de pe internet: ea are testul ei, `tests/nativ.mjs`.
+    const r = run(['setup', '--yes', '--no-open', '--no-app', '--json', '--port', String(PORT)])
     assert.equal(r.status, 3, r.stderr + r.stdout)
     const d = JSON.parse(r.stdout)
     assert.equal(d.url, `http://127.0.0.1:${PORT}`); assert.equal(d.wrong.length, 1, d.wrong.join('\n')); assert.match(d.wrong[0], /nu l-am atins/)
@@ -280,6 +313,60 @@ try {
     cookie = (await ask('/api/intra?c=' + code())).cookie
     assert.equal((await ask('/api/vault', { cookie })).status, 200)
   })
+  // npm adevărat, dar cu un registru de pe calculatorul ăsta. Adresa stă în `.npmrc`, ca s-o vadă și actualizarea pornită din aplicație.
+  const real = path.join(spawnSync('npm', ['root', '-g'], { encoding: 'utf8', shell: WIN }).stdout.trim(), 'npm', 'bin', 'npm-cli.js')
+  const V = JSON.parse(await fs.readFile(path.join(app, 'package.json'), 'utf8')).version
+  const says = async () => JSON.parse((await ask('/api/salut')).text).thinkfold
+  const notes = async () => { const out = {}; for (const f of (await fs.readdir(at('Thinkfold'), { recursive: true })).sort()) { const s = statSync(at('Thinkfold', f)); if (s.isFile()) out[f] = `${s.mtimeMs} ${s.size}` } return out }
+  const update = (more) => ask('/api/actualizare', { cookie, 'sec-fetch-site': 'same-origin', ...more })
+  if (!from && existsSync(real)) {
+    shop = await registry(at('npm-registru'), path.join(app, 'pachet', 'thinkfold')); await fs.writeFile(at('.npmrc'), `registry=${shop.url}\nupdate-notifier=false\nfetch-retries=0\n`)
+    await fake('npm', `import { spawnSync } from 'node:child_process'; process.exitCode = spawnSync(process.execPath, [${JSON.stringify(real)}, ...process.argv.slice(2)], { stdio: 'inherit' }).status`)
+    await step('nu întreabă pe nimeni de versiuni până nu i se cere', async () => {
+      await shop.publish(V); const r = JSON.parse((await update()).text)
+      assert.equal(r.version, V); assert.equal(r.can, true); assert.equal(r.auto, false); assert.deepEqual(await shop.asked(), [])
+      assert.match(tf(['update']), new RegExp(`Ai deja cea mai nouă versiune, ${V.replaceAll('.', '\\.')}`)); assert.equal((await shop.asked()).length, 1)
+      assert.match(tf(['news']), /aplicație a calculatorului/)
+    })
+    await step('o descărcare stricată lasă totul cum era', async () => {
+      await shop.publish('9.0.0', { broken: true }); const before = await notes()
+      no(['update'], /npm a răspuns/); assert.equal(await says(), V); assert.match(tf(['--version']), new RegExp(`^${V}\\n$`)); assert.deepEqual(await notes(), before)
+      assert.match(JSON.parse((await update()).text).error, /npm a răspuns/); assert.ok(!existsSync(at('.thinkfold/update.lock')))
+    })
+    await step('`thinkfold update` aduce versiunea nouă, repornește și spune ce e nou', async () => {
+      await shop.publish('9.0.1'); const before = await notes(); const out = tf(['update'])
+      assert.match(out, /Acum ai versiunea 9\.0\.1\.[\s\S]*Ce e nou[\s\S]*- /); assert.equal(await says(), '9.0.1'); assert.equal(tf(['--version']).trim(), '9.0.1')
+      assert.deepEqual(await notes(), before, 'notițele nu se ating'); assert.equal((await ask('/api/vault', { cookie })).status, 200, 'intrarea rămâne bună')
+      const r = JSON.parse((await update()).text); assert.equal(r.fresh, true); assert.equal(r.step, undefined); assert.equal(r.error, undefined)
+      // `--no-app` a fost alegerea omului: o actualizare nu îi pune aplicația.
+      assert.ok(!existsSync(at('Applications/Thinkfold.app/Contents/Resources/app')))
+    })
+    await step('și din aplicație, cu butonul, iar pagina revine unde era', async () => {
+      await shop.publish('9.0.2'); const b = await browser()
+      try {
+        const page = await (await b.newContext({ locale: 'ro-RO' })).newPage(); page.setDefaultTimeout(15_000)
+        await page.goto(tf(['open', '--print']).trim()); await page.goto(`http://127.0.0.1:${port}/setari#versiune`)
+        await page.getByRole('button', { name: 'Caută o versiune nouă' }).click(); await page.waitForSelector('#versiune >> text=Versiunea 9.0.2 e gata'); assert.ok(await page.locator('#versiune .news >> nth=0 >> li').count() > 1)
+        await page.getByRole('button', { name: 'Actualizează acum' }).click(); await page.waitForSelector('.going')
+        await page.waitForSelector('.fresh >> text=Ce e nou în 9.0.2', { timeout: 90_000 }); assert.match(page.url(), /\/setari#versiune$/); assert.equal(await says(), '9.0.2')
+        await page.click('.fresh >> text=Ce e nou'); await page.waitForSelector('#noutati[open]'); await page.reload(); await page.waitForSelector('#versiune .btn'); assert.equal(await page.locator('.fresh').count(), 0)
+      } finally { await b.close() }
+      for (let i = 0; i < 50 && existsSync(at('.thinkfold/update.lock')); i++) await new Promise((r) => setTimeout(r, 100))
+      assert.ok(!existsSync(at('.thinkfold/update.lock')))
+    })
+    await step('caută singur doar dacă omul bifează, o dată pe zi', async () => {
+      const n = async () => (await shop.asked()).length, was = await n(); await update(); assert.equal(await n(), was)
+      const post = { method: 'POST', body: '{"auto":true}' }; await update(post); await update(); assert.equal(await n(), was, 'azi a întrebat deja')
+      const f = at('.thinkfold/update.json'); await fs.writeFile(f, JSON.stringify({ ...JSON.parse(await fs.readFile(f, 'utf8')), checked: Date.now() - 25 * 3600_000 })); await shop.publish('9.0.3')
+      assert.equal(JSON.parse((await update()).text).latest.version, '9.0.3'); assert.equal(await n(), was + 1); await update(); assert.equal(await n(), was + 1)
+    })
+    await step('un pachet pus de mână, cu npm, se așază singur la prima pornire', async () => {
+      const r = spawnSync(process.execPath, [real, 'install', '-g', '--prefix', prefix, 'thinkfold@9.0.3'], { env, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); assert.equal(await says(), '9.0.2')
+      tf(['start']); assert.equal(await says(), '9.0.3')
+      for (let i = 0; i < 100 && JSON.parse(await fs.readFile(at('.thinkfold/config.json'), 'utf8')).version !== '9.0.3'; i++) await new Promise((ok) => setTimeout(ok, 100))
+      assert.equal(JSON.parse(await fs.readFile(at('.thinkfold/config.json'), 'utf8')).version, '9.0.3')
+    })
+  }
   await step('se scoate de tot, iar notițele rămân', async () => {
     tf(['uninstall', '--yes'])
     await assert.rejects(ask('/api/salut'))
@@ -291,6 +378,7 @@ try {
 } finally {
   if (existsSync(cli) && run(['stop']).status) console.error('Serverul de probă nu s-a oprit, pe portul', port)
   taken?.close()
+  shop?.stop()
   await fs.rm(home, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 })
 }
 console.log(bad ? `${bad} pași au căzut.` : 'Totul merge.')

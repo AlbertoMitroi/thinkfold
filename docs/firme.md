@@ -9,6 +9,8 @@ Varianta în engleză e în [companies.md](companies.md): schimbă-le împreună
 - Pachetul e unul singur, `thinkfold-<versiune>.tgz`. Are în el toate bibliotecile, deci se instalează și fără internet: `npm install -g ./thinkfold-<versiune>.tgz`.
 - Cere Node 22 sau mai nou. Nu cere drepturi de administrator.
 - Pentru fiecare om: `thinkfold setup --yes --no-open`. Codul de ieșire 0 înseamnă că a mers tot, 3 că aplicația merge, dar un pas opțional nu (de exemplu, pornirea automată e blocată).
+- Limba e engleza dacă nu spui alta: `thinkfold setup --yes --no-open --lang ro`. Fiecare om o poate schimba apoi din Setări.
+- `setup` descarcă o dată aplicația nativă (Electron) de pe github.com. Fără internet, dă arhiva de pe disc: `THINKFOLD_ELECTRON=<cale>/electron-v<versiune>-<sistem>.zip thinkfold setup --yes --no-open`. Versiunea și sumele de control sunt în `app/cli/electron.json`, iar o arhivă cu altă sumă e refuzată. Cu `--no-app` nu se descarcă nimic și Thinkfold se deschide într-o fereastră de browser.
 - `thinkfold status --json` și `thinkfold doctor --json` se pot citi dintr-un program de administrare.
 
 ## Reguli
@@ -39,7 +41,7 @@ Pune un fișier `policy.json`, pe care oamenii să nu îl poată schimba:
 | `conversations` | `false` oprește importul conversațiilor din Claude Code și Codex. |
 | `mcp` | `full`, `read` (asistenții doar citesc) sau `off`. |
 | `engines` | Cine poate citi documentele la „Fă wiki-ul”: `claude`, `codex`, `ollama`. `[]` oprește butonul și comanda, `["ollama"]` ține textul pe calculator (modelele din cloudul Ollama sunt refuzate). Fără regulă, merg toți, în afară de `mcp: "off"`. |
-| `updates` | `false` oprește `thinkfold update`. |
+| `updates` | `false` oprește actualizările: `thinkfold update`, butonul din Setări și verificarea zilnică. |
 
 - `engines` nu atinge calea prin MCP: un asistent legat prin MCP poate citi documentele chiar cu `engines: []`. Ca să oprești și asta, pune `"mcp": "off"`.
 - Regulile câștigă în fața alegerilor omului.

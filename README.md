@@ -12,6 +12,7 @@
 
 - **Yours.** Notes are Markdown files in an ordinary folder. No account, no cloud, no telemetry.
 - **For assistants.** Claude Code, Codex, Cursor, OpenCode and others search, read and write them over MCP.
+- **A real app.** It has its own window, icon and menu on macOS, Windows and Linux. It is not a browser tab.
 - **On your phone too.** Through your own Tailscale network, encrypted, with nothing open to the internet.
 - **Free and open source.** The interface is in 15 languages: English, Romanian, Spanish, Portuguese, French, German, Italian, Polish, Russian, Turkish, Indonesian, Hindi, Japanese, Korean and Chinese.
 
@@ -29,6 +30,10 @@ thinkfold setup
 ```
 
 `thinkfold setup` shows its plan and asks before it starts. `thinkfold setup --dry-run` only shows the plan. No administrator rights are needed.
+
+`setup` starts in English and first asks which language you want. To skip the question: `thinkfold setup --lang es`.
+
+`setup` also adds the native app, made with Electron. For it, it downloads one archive of 121-159 MB from github.com, once, verifies its checksum and starts it as a trial. If it does not run on your computer, Thinkfold opens in a browser window, with the same notes. To skip the download: `thinkfold setup --no-app`.
 
 Every change is tested on macOS, Windows and Linux. Day to day, it has only been used on macOS so far, so [tell us](https://github.com/AlbertoMitroi/thinkfold/issues) if something does not work on the other two.
 
@@ -63,6 +68,7 @@ The text of the notes an assistant opens goes to the company that runs its model
 | Command | What it does |
 |---|---|
 | `thinkfold open` | open the app |
+| `thinkfold app on` | add the native app; `app off` removes it and goes back to a browser window |
 | `thinkfold connect` | which assistants were found and which are connected |
 | `thinkfold phone on` | turn on access from your phone |
 | `thinkfold search <words>` | search everything |
@@ -73,7 +79,8 @@ The text of the notes an assistant opens goes to the company that runs its model
 | `thinkfold journal` | what assistants changed |
 | `thinkfold doctor` | what works and what does not |
 | `thinkfold lang es` | the language of the app and the terminal, by its code (`en`, `ro`, `fr`, `ja`…) |
-| `thinkfold update` | get the new version |
+| `thinkfold update` | get the new version; also in Settings, under Version |
+| `thinkfold news` | what changed in each version |
 | `thinkfold uninstall` | remove everything except your notes |
 
 `thinkfold help` lists the rest. Add `--json` for scripts.

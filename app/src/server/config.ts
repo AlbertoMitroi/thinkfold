@@ -11,6 +11,12 @@ export interface Config {
   lang?: Lang
   /** Adresa din rețeaua Tailscale și cine are voie pe ea. */
   phone?: { host: string; port: number; logins: string[] }
+  /** Versiunea pentru care e aranjat calculatorul. Alta decât cea din pachet înseamnă că mai e ceva de mutat: vezi `cli/update.ts`. */
+  version?: string
+  /** Omul a ales fereastra de browser, deci o actualizare nu îi pune aplicația nativă. */
+  app?: false
+  /** Caută singur o versiune nouă, o dată pe zi. Doar dacă omul a cerut-o. */
+  check?: true
 }
 /** Regulile puse de firmă pe calculator. Au întâietate față de alegerile omului. */
 export interface Policy {

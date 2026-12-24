@@ -2,19 +2,21 @@ import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, w
 import { t } from '../src/core/lang'
 import os from 'node:os'
 import path from 'node:path'
-import { me, run } from '../src/server/run'
+import { lost, me, run } from '../src/server/run'
 import { CLI } from './app'
+import { exe, has as native, mine, where } from './native'
 
 /** Ce pune Thinkfold în sistem: pornirea odată cu calculatorul și iconița. Totul în contul omului, fără drepturi de administrator. */
 const H = (...p: string[]) => path.join(process.env.THINKFOLD_USER || os.homedir(), ...p)
-const icon = (ext: string) => path.join(path.dirname(CLI), '..', 'icons', `thinkfold.${ext}`)
+export const ICONS = path.join(path.dirname(CLI), '..', 'icons')
+const icon = (ext: string) => path.join(ICONS, `thinkfold.${ext}`)
 const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const sh = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`
 const ps = (s: string) => `'${s.replace(/'/g, "''")}'`
 const put = (file: string, text: string, mode = 0o644) => { mkdirSync(path.dirname(file), { recursive: true }); writeFileSync(file, text, { mode }); chmodSync(file, mode) }
 const RUN = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'
 /** Variabilele puse la instalare trebuie să ajungă și la pornirea automată. */
-const env = (): [string, string][] => [
+export const env = (): [string, string][] => [
   ...(process.env.THINKFOLD_HOME ? [['THINKFOLD_HOME', process.env.THINKFOLD_HOME] as [string, string]] : []),
   // La pornirea automată, sistemul dă un PATH scurt: fără el, Thinkfold nu ar mai găsi `claude`, `codex` sau `tailscale`.
   ['PATH', (process.env.PATH ?? '').split(path.delimiter).filter((d, i, all) => path.isAbsolute(d) && !/["\n]/.test(d) && existsSync(d) && all.indexOf(d) === i).join(path.delimiter)],
@@ -30,6 +32,11 @@ export const service = {
   has(): boolean {
     if (process.platform === 'win32') return run('reg', ['query', RUN, '/v', 'Thinkfold']).ok
     return existsSync(process.platform === 'darwin' ? mac() : unit())
+  },
+  /** E pusă, dar pornește un pachet care nu mai e acolo. */
+  gone(): boolean {
+    if (!this.has()) return false
+    return lost(process.platform === 'win32' ? run('reg', ['query', RUN, '/v', 'Thinkfold']).out : readFileSync(process.platform === 'darwin' ? mac() : unit(), 'utf8'))
   },
   add() {
     const cmd = me('serve')
@@ -69,18 +76,28 @@ export const service = {
   },
 }
 
-const bundle = () => H('Applications', 'Thinkfold.app')
+const bundle = where
 const desktop = () => H('.local', 'share', 'applications', 'thinkfold.desktop')
 const START = "[IO.Path]::Combine([Environment]::GetFolderPath('Programs'),'Thinkfold.lnk')"
 /** O aplicație făcută de noi, nu una cu același nume pusă de om. */
 const ours = () => { try { return readFileSync(path.join(bundle(), 'Contents', 'Info.plist'), 'utf8').includes('app.thinkfold.local') } catch { return false } }
 
+/** Iconița. Pe Mac, aplicația nativă e chiar ea; pe celelalte, scurtătura duce la aplicație, dacă e pusă. */
 export const shortcut = {
   where: () => (process.platform === 'darwin' ? bundle() : process.platform === 'win32' ? t('meniul Start', 'the Start menu') : desktop()),
   has(): boolean { return process.platform === 'darwin' ? ours() : process.platform === 'win32' ? powershell(`if (Test-Path ${START}) { exit 0 } else { exit 1 }`).ok : existsSync(desktop()) },
+  /** E a noastră și duce la pachetul ăsta, din același folder al Thinkfold. Doar pe asta o poate înlocui o actualizare. */
+  mine(): boolean {
+    if (!this.has()) return false
+    if (native()) return mine()
+    let text = ''
+    try { text = process.platform === 'darwin' ? readFileSync(path.join(bundle(), 'Contents', 'MacOS', 'thinkfold'), 'utf8') : process.platform === 'win32' ? powershell(`(New-Object -ComObject WScript.Shell).CreateShortcut(${START}).Arguments`).out : readFileSync(desktop(), 'utf8') } catch {}
+    return text.includes(CLI) && (process.platform !== 'darwin' || text.match(/THINKFOLD_HOME='([^']*)'/)?.[1] === process.env.THINKFOLD_HOME)
+  },
   add() {
-    const cmd = me('open')
+    const cmd = native() ? [exe()] : me('open')
     if (process.platform === 'darwin') {
+      if (native()) return
       if (existsSync(bundle()) && !ours()) throw new Error(t('{bundle} există deja și nu e al nostru.', '{bundle} already exists and is not ours.', { bundle: bundle() }))
       const at = (...p: string[]) => path.join(bundle(), 'Contents', ...p)
       put(at('MacOS', 'thinkfold'), `#!/bin/sh\n${env().map(([k, v]) => `export ${k}=${sh(v)}\n`).join('')}exec ${cmd.map(sh).join(' ')} >/dev/null 2>&1\n`, 0o755)
@@ -99,9 +116,9 @@ export const shortcut = {
       mkdirSync(at('Resources'), { recursive: true })
       if (existsSync(icon('icns'))) copyFileSync(icon('icns'), at('Resources', 'thinkfold.icns'))
     } else if (process.platform === 'win32') {
-      const r = powershell(`$s=(New-Object -ComObject WScript.Shell).CreateShortcut(${START}); $s.TargetPath='conhost.exe'; $s.Arguments=${ps('--headless ' + quoted(cmd))}; $s.IconLocation=${ps(icon('ico'))}; $s.Description='Thinkfold'; $s.Save()`)
+      const r = powershell(`$s=(New-Object -ComObject WScript.Shell).CreateShortcut(${START}); ${native() ? `$s.TargetPath=${ps(exe())};` : `$s.TargetPath='conhost.exe'; $s.Arguments=${ps('--headless ' + quoted(cmd))};`} $s.IconLocation=${ps(icon('ico'))}; $s.Description='Thinkfold'; $s.Save()`)
       if (!r.ok) throw new Error(t('Windows nu a făcut scurtătura: {err}', 'Windows did not create the shortcut: {err}', { err: r.err.trim().split('\n')[0] }))
-    } else put(desktop(), `[Desktop Entry]\nType=Application\nName=Thinkfold\nExec=${quoted(cmd)}\nIcon=${icon('png')}\nCategories=Office;\n`)
+    } else put(desktop(), `[Desktop Entry]\nType=Application\nName=Thinkfold\nExec=${quoted(cmd)}\nIcon=${icon('png')}\nStartupWMClass=thinkfold\nCategories=Office;\n`)
   },
   remove() {
     if (process.platform === 'darwin') { if (ours()) rmSync(bundle(), { recursive: true }) }

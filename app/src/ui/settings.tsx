@@ -14,6 +14,7 @@ import { Under } from './ink'
 import { type Size, type Theme, setLook, useLook, useMod } from './look'
 import { Bar } from './shell'
 import { useVault } from './vault'
+import { VersionPart } from './version'
 
 const joined = (l: string[]) => new Intl.ListFormat(locale(), { type: 'conjunction' }).format(l)
 const removed = (n: number) => many(n, 'O parolă sau cheie a fost scoasă din conversații.', 'parole și chei au fost scoase din conversații.', 'One password or key was removed from the chats.', 'passwords and keys were removed from the chats.')
@@ -114,7 +115,7 @@ export function Local() {
   )
 }
 
-const keys = (): [string, string][] => [['K', t('Caută în tot sau creează', 'Search everything or create')], ['J', t('Notează repede în ziua de azi', 'Jot something down on today’s page')], ['B', t('Îngroșat', 'Bold')], ['I', t('Înclinat', 'Italic')], ['Z', t('Anulează ultima schimbare', 'Undo')]]
+const keys = (): [string, string][] => [['K', t('Caută în tot sau creează', 'Search everything or create')], ['J', t('Notează repede în ziua de azi', 'Jot something down on today’s page')], ['\\', t('Arată sau ascunde bara laterală', 'Show or hide the sidebar')], ['B', t('Îngroșat', 'Bold')], ['I', t('Înclinat', 'Italic')], ['Z', t('Anulează ultima schimbare', 'Undo')]]
 
 export function SettingsPage() {
   const look = useLook()
@@ -132,6 +133,7 @@ export function SettingsPage() {
           {part(t('Limba', 'Language'), t('Meniurile, mesajele și datele. Notițele tale rămân cum le-ai scris.', 'Menus, messages and dates. Your notes stay as you wrote them.'), <Tongue set={(to) => void api.speak(to).then(() => location.reload(), fail)} />)}
           {part(t('Culori', 'Colors'), t('Automat urmează setarea dispozitivului.', 'Auto follows your device setting.'), <Choice<Theme> name={t('Culori', 'Colors')} value={look.theme} all={[['auto', t('Automat', 'Auto')], ['light', t('Deschis', 'Light')], ['dark', t('Întunecat', 'Dark')]]} set={(theme) => setLook({ theme })} />)}
           {part(t('Mărimea textului', 'Text size'), t('În notițe și în conversații.', 'In notes and chats.'), <Choice<Size> name={t('Mărimea textului', 'Text size')} value={look.size} all={[['mic', t('Mic', 'Small')], ['normal', t('Normal', 'Medium')], ['mare', t('Mare', 'Large')]]} set={(size) => setLook({ size })} />)}
+          <VersionPart />
           {part(t('Adu notițe', 'Import notes'), t('Din Obsidian, Notion sau orice folder cu fișiere Markdown (.md), ca arhivă .zip sau direct. Tot de aici aduci conversațiile exportate din ChatGPT sau Claude. Ce ai deja nu se schimbă.', 'From Obsidian, Notion, or any folder of Markdown (.md) files, as a .zip or as is. You can also import your ChatGPT or Claude export here. Nothing you already have changes.'), <><Bring /><Bring folder /></>)}
           {part(t('Ia-ți notițele cu tine', 'Take your notes with you'), t('Un fișier .zip cu notițele, planșele, imaginile și ce e în Gunoi. Se deschide și fără Thinkfold.', 'A .zip file with your notes, boards, images, and trash. You can open it without Thinkfold.'), <button className="btn soft" disabled={busy} onClick={() => void save()}><Download size={18} aria-hidden="true" />{busy ? t('O clipă...', 'One moment...') : t('Descarcă tot', 'Download everything')}</button>)}
           <Assistants />

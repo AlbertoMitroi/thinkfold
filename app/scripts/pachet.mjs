@@ -58,11 +58,18 @@ for (const slot of await fs.readdir(store)) {
 }
 
 const me = json(path.join(app, 'package.json'))
+// Ce e nou, în fiecare limbă: `thinkfold` și aplicația îl arată înainte de actualizare, din răspunsul lui npm.
+const news = {}
+for (const l of ['en', 'ro', ...json(path.join(app, 'src', 'limbi', 'gata.json'))]) {
+  const all = JSON.parse(execFileSync(process.execPath, [path.join(app, 'dist', 'thinkfold.mjs'), 'news', '--json'], { encoding: 'utf8', env: { ...process.env, THINKFOLD_LANG: l, THINKFOLD_HOME: path.join(app, 'pachet', '.acasa') } }))
+  if (all[0].version !== me.version) throw new Error(`src/core/news.ts nu spune ce e nou în ${me.version}.`)
+  news[l] = all[0].items
+}
 await fs.writeFile(path.join(out, 'package.json'), JSON.stringify({
   name: 'thinkfold', version: me.version, description: me.description, type: 'module', license: me.license, homepage: 'https://thinkfold.app',
   repository: me.repository, bugs: me.bugs, keywords: me.keywords,
   bin: { thinkfold: 'cli/thinkfold.mjs' }, engines: { node: '>=22' }, files: ['cli', 'server', 'icons', 'LICENSE', 'THIRD-PARTY.md'],
-  dependencies: deps, bundleDependencies: Object.keys(deps),
+  dependencies: deps, bundleDependencies: Object.keys(deps), news,
 }, null, 2) + '\n')
 
 // Licențele bibliotecilor din pachet, inclusiv ale celor topite în paginile construite.

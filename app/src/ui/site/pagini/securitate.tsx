@@ -126,7 +126,7 @@ export default function Security() {
         <Sec id={id('nu-facem', 'we-do-not')} wide title={rich(t('Ce nu <1>facem</1>', 'What we do <1>not do</1>'), [(c) => <Under color="var(--marker)" seed={4}>{c}</Under>])}>
           <Cards list={[
             { name: t('Telemetrie', 'Telemetry'), tint: 'blue', text: <p>{t('Nu avem și nu numărăm câți oameni folosesc aplicația.', 'We have none, and we do not count how many people use the app.')}</p> },
-            { name: t('Cereri pe ascuns', 'Quiet requests'), tint: 'green', text: <p>{rich(t('Aplicația nu cere fonturi, imagini sau versiuni noi de pe internet. <1/> vorbește cu npm doar când îl rulezi tu.', 'The app asks the internet for no fonts, images or new versions. <1/> talks to npm only when you run it.'), [() => <code>thinkfold update</code>])}</p> },
+            { name: t('Cereri pe ascuns', 'Quiet requests'), tint: 'green', text: <p>{rich(t('Aplicația nu cere fonturi sau imagini de pe internet. Întreabă npm de o versiune nouă doar când rulezi <1/> sau apeși butonul din Setări. O dată pe zi, singură, doar dacă bifezi tu asta.', 'The app asks the internet for no fonts or images. It asks npm for a new version only when you run <1/> or press the button in Settings. It asks once a day by itself only if you tick that.'), [() => <code>thinkfold update</code>])}</p> },
             { name: t('Certificări', 'Certifications'), tint: 'yellow', text: <p>{t('Nu avem certificări de securitate și nu lăsăm să se înțeleagă altceva.', 'We have no security certifications and we do not hint otherwise.')}</p> },
           ]} />
         </Sec>

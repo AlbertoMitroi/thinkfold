@@ -1,3 +1,5 @@
+import { LANGS, pick } from '../../../core/lang'
+import { listed } from '../../../limbi/ready'
 import { rich } from '../../marks'
 import { Link, id, lang, t } from '../lang'
 import { Torn, Under } from '../../ink'
@@ -12,24 +14,26 @@ import { Cards, Jump, Screen, Sec, Table } from '../piese'
 import { Rich } from '../rich'
 
 // Ce scrie terminalul, ca în `app/cli`.
+/** Întrebarea despre limbă e în engleză pe orice pagină, ca la om. Limba paginii e a doua din listă, deci răspunsul din exemplu e 2. */
+const LANGUAGE = () => `${listed('en', lang()).slice(0, 3).map((l, i) => `${String(i + 1).padStart(4)}  ${LANGS[l].name}`).join('\n')}\n   …\n${pick('en')('Scrie numărul limbii tale. Enter alege {name}:', 'Type the number of your language. Enter picks {name}:', { name: LANGS.en.name })}${lang() === 'en' ? '' : ' 2'}`
 const PLAN = () => t(`- Notițele stau în ~/Thinkfold (îl creez).
 - Serverul pornește pe http://127.0.0.1:4310, doar pentru calculatorul ăsta.
 - Pornește singur odată cu calculatorul.
-- Pun iconița Thinkfold în ~/Applications/Thinkfold.app.
+- Pun aplicația Thinkfold în ~/Applications/Thinkfold.app. Descarc o singură dată Electron (121 MB), de pe github.com.
 - Leg prin MCP: Claude Code, Codex.`, `- Notes live in ~/Thinkfold (I will create it).
 - The server starts on http://127.0.0.1:4310, for this computer only.
 - It starts by itself with the computer.
-- I put the Thinkfold icon in ~/Applications/Thinkfold.app.
+- I put the Thinkfold app in ~/Applications/Thinkfold.app. I download Electron once (121 MB), from github.com.
 - I connect over MCP: Claude Code, Codex.`)
 const DONE = () => t(`Merge pe http://127.0.0.1:4310.
 Pornește odată cu calculatorul.
-Iconița e în ~/Applications/Thinkfold.app.
+Aplicația e în ~/Applications/Thinkfold.app.
 Legat: Claude Code.
 Legat: Codex.
 Pornește din nou asistentul, ca să vadă Thinkfold. Apoi întreabă-l: „Ce știi despre mine din Thinkfold?”
 Pentru telefon: thinkfold phone on`, `Running on http://127.0.0.1:4310.
 Starts with the computer.
-The icon is in ~/Applications/Thinkfold.app.
+The app is in ~/Applications/Thinkfold.app.
 Connected: Claude Code.
 Connected: Codex.
 Restart your assistant so it sees Thinkfold. Then ask it: “What do you know about me from Thinkfold?”
@@ -42,6 +46,7 @@ const DOCTOR = () => t(`✓ Server      merge pe http://127.0.0.1:4310, versiune
 ✓ Node        22.12.0
 · Folder      doar al tău
 ✓ Pachet      întreg
+✓ Aplicație   ~/Applications/Thinkfold.app
 ✓ Iconiță     ~/Applications/Thinkfold.app
 · Reguli      niciuna (/Library/Application Support/Thinkfold/policy.json)`, `✓ Server      running on http://127.0.0.1:4310, version 0.2.0
 ✓ Notes       ~/Thinkfold
@@ -51,6 +56,7 @@ const DOCTOR = () => t(`✓ Server      merge pe http://127.0.0.1:4310, versiune
 ✓ Node        22.12.0
 · Folder      only yours
 ✓ Package     complete
+✓ App         ~/Applications/Thinkfold.app
 ✓ Icon        ~/Applications/Thinkfold.app
 · Rules       none (/Library/Application Support/Thinkfold/policy.json)`)
 
@@ -64,24 +70,26 @@ const SYSTEMS = (): { id: string; name: string; open: string; node: string; trou
   ]
 }
 const SETUP = () => t([
-  '**Îți arată planul** și te întreabă dacă pornește.',
+  '**Te întreabă în ce limbă** vrei Thinkfold, îți arată planul și te întreabă dacă pornește.',
   '**Face folderul** `~/Thinkfold`. Dacă există deja, îl lasă cum e.',
   '**Pornește aplicația**, doar pentru calculatorul ăsta, și de acum odată cu el.',
-  '**Pune iconița** Thinkfold lângă celelalte aplicații ale tale.',
+  '**Pune aplicația** Thinkfold lângă celelalte aplicații ale tale.',
   '**Leagă prin MCP** asistenții pe care îi găsește pe calculator.',
 ], [
-  '**Shows you the plan** and asks before it starts.',
+  '**Asks which language** you want Thinkfold in, shows you the plan and asks before it starts.',
   '**Makes the folder** `~/Thinkfold`. If it already exists, it leaves it as it is.',
   '**Starts the app**, for this computer only, and from now on together with it.',
-  '**Adds the Thinkfold icon** next to your other apps.',
+  '**Adds the Thinkfold app** next to your other apps.',
   '**Connects over MCP** the assistants it finds on your computer.',
 ])
 const OPTIONS = (): [string, string][] => [
   ['--dry-run', t('Doar arată planul, fără să schimbe nimic.', 'Only shows the plan, changes nothing.')],
+  [t('--lang ro', '--lang es'), t('Alege limba, fără să mai întrebe.', 'Picks the language, without asking.')],
   ['--vault <folder>', t('Ține notițele în alt folder.', 'Keeps the notes in another folder.')],
   ['--connect claude-code,codex', t('Leagă doar asistenții scriși. Cu `none`, niciunul.', 'Connects only the assistants you list. With `none`, none.')],
   ['--no-service', t('Nu pornește odată cu calculatorul.', 'Does not start with the computer.')],
-  ['--no-shortcut', t('Nu pune iconița.', 'Does not add the icon.')],
+  ['--no-app', t('Nu descarcă aplicația nativă. Thinkfold se deschide într-o fereastră de browser.', 'Does not download the native app. Thinkfold opens in a browser window.')],
+  ['--no-shortcut', t('Nu pune nici aplicația, nici iconița.', 'Adds neither the app nor the icon.')],
   [t('--port <număr>', '--port <number>'), t('Alt port local decât 4310.', 'A local port other than 4310.')],
 ]
 
@@ -103,7 +111,7 @@ export default function Install() {
               <div><Screen plain title={t('Ce îi trimiți', 'What you send it')}><p>{rich(t('Butonul „Copiază mesajul” de sus. Apoi <1/> sau <2/> și Enter.', 'The “Copy the message” button at the top. Then <1/> or <2/> and Enter.'), [() => <code>⌘V</code>, () => <code>Ctrl V</code>])}</p></Screen></div></li>
             <li><div><h3>{t('Citești planul și spui da', 'Read the plan and say yes')}</h3><p>{rich(t('Întâi rulează <1/>, care nu schimbă nimic.', 'First it runs <1/>, which changes nothing.'), [() => <code>thinkfold setup --dry-run</code>])}</p></div>
               <div><Screen title={t('Planul, așa cum arată (exemplu)', 'What the plan looks like (example)')}>{t('Ce ar face:\n{PLAN}\n\nNu am schimbat nimic.', 'What it would do:\n{PLAN}\n\nNothing changed.', { PLAN: PLAN() })}</Screen></div></li>
-            <li><div><h3>{t('Repornești asistentul', 'Restart the assistant')}</h3><p>{t('Aplicația s-a deschis singură în browser. Asistentul o vede după repornire.', 'The app has opened by itself in your browser. The assistant sees it after a restart.')}</p></div>
+            <li><div><h3>{t('Repornești asistentul', 'Restart the assistant')}</h3><p>{t('Aplicația s-a deschis singură. Asistentul o vede după repornire.', 'The app has opened by itself. The assistant sees it after a restart.')}</p></div>
               <div><Screen plain title={t('Prima întrebare', 'First question')}><p>{t('„Ce știi despre mine din Thinkfold?”', '“What do you know about me from Thinkfold?”')}</p></Screen></div></li>
           </ol>
         </Sec>
@@ -133,7 +141,7 @@ export default function Install() {
             <li><div><h3>{t('Instalezi pachetul', 'Install the package')}</h3><p>{t('Aduce un singur pachet, cu tot ce îi trebuie înăuntru.', 'It downloads one package, with everything it needs inside.')}</p></div>
               <div><div className="commands"><Command text={COMMANDS[0]} /></div><p>{t('La sfârșit npm scrie câte pachete a adăugat.', 'At the end npm says how many packages it added.')}</p></div></li>
             <li><div><h3>{t('Îl pui în funcțiune', 'Set it up')}</h3><p>{t('Îți arată planul și întreabă. Apasă Enter ca să pornești.', 'It shows the plan and asks. Press Enter to start.')}</p></div>
-              <div><Command text={COMMANDS[1]} /><Screen title={t('Ce vezi (exemplu)', 'What you see (example)')}>{t('{PLAN}\nPornesc? [D/n]\n\n{DONE}', '{PLAN}\nStart? [Y/n]\n\n{DONE}', { PLAN: PLAN(), DONE: DONE() })}</Screen></div></li>
+              <div><Command text={COMMANDS[1]} /><Screen title={t('Ce vezi (exemplu)', 'What you see (example)')}>{t('{LANGUAGE}\n\n{PLAN}\nPornesc? [D/n]\n\n{DONE}', '{LANGUAGE}\n\n{PLAN}\nStart? [Y/n]\n\n{DONE}', { LANGUAGE: LANGUAGE(), PLAN: PLAN(), DONE: DONE() })}</Screen></div></li>
             <li><div><h3>{t('Deschizi și scrii prima notiță', 'Open it and write your first note')}</h3><p>{t('Aplicația se deschide singură. Mai târziu, o redeschizi din iconița Thinkfold sau cu comanda.', 'The app opens by itself. Later, reopen it from the Thinkfold icon or with the command.')}</p></div>
               <div><Command text="thinkfold open" /></div></li>
           </ol>
@@ -164,7 +172,7 @@ export default function Install() {
         <Torn seed={20} />
         <Sec id={id('dezinstalezi')} wide title={rich(t('Actualizare și <1>ștergere</1>', 'Update and <1>remove</1>'), [(c) => <Under color="var(--sun)" seed={8}>{c}</Under>])} lead={t('Notițele rămân ale tale, orice ai face.', 'Your notes stay yours, whatever you do.')}>
           <Cards min={300} list={[
-            { name: t('Cum actualizezi?', 'How do you update?'), tint: 'blue', text: <><p>{t('Aplicația nu se actualizează singură și nu verifică pe ascuns. Rulezi comanda când vrei tu.', 'The app does not update itself and does not check in the background. You run the command when you want.')}</p><Command text="thinkfold update" /></> },
+            { name: t('Cum actualizezi?', 'How do you update?'), tint: 'blue', text: <><p>{t('Apeși Caută o versiune nouă în Setări sau rulezi comanda. Restul se face singur, iar notițele rămân neatinse. Aplicația caută din proprie inițiativă doar dacă bifezi asta în Setări.', 'Press Check for updates in Settings or run the command. The rest happens by itself, and your notes stay untouched. The app looks on its own only if you tick that in Settings.')}</p><Command text="thinkfold update" /></> },
             { name: t('Cum dezinstalezi?', 'How do you uninstall?'), tint: 'yellow', text: <><p>{t('Scoate iconița, pornirea automată și legăturile cu asistenții.', 'Removes the icon, the autostart and the assistant connections.')}</p><Command text="thinkfold uninstall" /></> },
             { name: t('Ultimul pas', 'Last step'), tint: 'green', text: <><p>{rich(t('Scoate pachetul. Notițele rămân în <1/> până ștergi tu folderul.', 'Removes the package. Your notes stay in <1/> until you delete the folder.'), [() => <code>~/Thinkfold</code>])}</p><Command text="npm uninstall -g thinkfold" /></> },
           ]} />

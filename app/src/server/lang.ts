@@ -1,8 +1,9 @@
-// Ce limbă vorbim: `THINKFOLD_LANG` pentru o rulare, apoi alegerea omului, apoi browserul sau sistemul.
+// Ce limbă vorbim: `THINKFOLD_LANG` pentru o rulare, apoi alegerea omului, apoi browserul sau sistemul. Înainte de instalare, terminalul vorbește engleza.
+import { existsSync } from 'node:fs'
 import { type Lang, fromTag, isLang, speak } from '../core/lang'
 import { load } from '../limbi'
 import { READY } from '../limbi/ready'
-import { config } from './config'
+import { at, config } from './config'
 import { run } from './run'
 
 /** `THINKFOLD_LANG` primește orice limbă, și una netradusă sau `xx`, ca s-o poți încerca. */
@@ -28,7 +29,7 @@ export function systemLang(): Lang {
 }
 /** Aplicația din browser. */
 export const appLang = (accept: string | null) => chosen() ?? (accept ? accepted(accept) : systemLang())
-/** Terminalul și serverul MCP. */
-export const cliLang = () => chosen() ?? systemLang()
+/** Terminalul și serverul MCP. Până la prima instalare (încă nu există cheia) e engleza, iar `setup` întreabă de limbă. Cine a instalat înainte de întrebarea asta rămâne cu limba sistemului. */
+export const cliLang = () => chosen() ?? (existsSync(at('key')) ? systemLang() : 'en')
 /** Vorbește limba asta de acum: îi aduce întâi dicționarul, ca niciun mesaj să nu iasă în altă limbă. */
 export async function talk(l: Lang) { await load(l); speak(l) }
