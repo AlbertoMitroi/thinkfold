@@ -34,9 +34,10 @@ export const OFFICIAL = {
 } as const
 export type OfficialId = keyof typeof OFFICIAL
 type Cell = { text: string; from?: OfficialId; best?: boolean }
+type Row = { name: string; cells: [Cell, Cell, Cell] }
 export const HEAD = ['Thinkfold', 'Obsidian', 'Notion'] as const
 
-export const ROWS = (l: Lang): { name: string; cells: [Cell, Cell, Cell] }[] => {
+export const ROWS = (l: Lang): Row[] => {
   const t = pick(l)
   return [
     { name: t('Unde stau notițele', 'Where your notes are'), cells: [{ text: t('Pe calculatorul tău, ca fișiere Markdown și Excalidraw.', 'On your computer, as Markdown and Excalidraw files.'), best: true }, { text: t('Pe dispozitivul tău, ca fișiere Markdown.', 'On your device, as Markdown files.'), from: 'o1', best: true }, { text: t('În cloud, pe serverele folosite de Notion.', 'In the cloud, on the servers Notion uses.'), from: 'n1' }] },
@@ -55,7 +56,8 @@ export const ROWS = (l: Lang): { name: string; cells: [Cell, Cell, Cell] }[] => 
     { name: t('Extensii', 'Plugins'), cells: [{ text: t('Nu există. Poți schimba codul sau poți scrie scripturi cu comenzile din terminal.', 'None. You can change the code or write scripts with the terminal commands.') }, { text: t('Multe, făcute de comunitate. Le instalezi din aplicație.', 'Many, made by the community. You install them from the app.'), from: 'o7', best: true }, { text: t('Conexiuni cu alte aplicații.', 'Connections to other apps.'), from: 'n4' }] },
     { name: t('La serviciu', 'At work'), cells: [{ text: t('Da, licența o permite. Nu oferim contract de suport.', 'Yes, the license allows it. We don’t offer a support contract.') }, { text: t('Da. Licența comercială e opțională.', 'Yes. The commercial license is optional.'), from: 'o10' }, { text: t('Da, cu planuri pentru echipe și firme.', 'Yes, with plans for teams and companies.'), from: 'n11', best: true }] },
     { name: t('Cum pleci', 'How you leave'), cells: [{ text: t('Iei folderul cu tine. Fișierele sunt deja la tine.', 'You take the folder with you. The files are already yours.'), best: true }, { text: t('Iei folderul cu tine. Fișierele sunt deja la tine.', 'You take the folder with you. The files are already yours.'), from: 'o1', best: true }, { text: t('Exporți paginile ca Markdown și CSV, HTML sau PDF.', 'You export your pages as Markdown and CSV, HTML or PDF.'), from: 'n7' }] },
-    { name: t('Interfață în română', 'Romanian interface'), cells: [{ text: t('Da. A fost scrisă întâi în română.', 'Yes. It was written in Romanian first.'), best: true }, { text: t('Da, printr-o traducere la care poate contribui oricine.', 'Yes, through a translation anyone can contribute to.'), from: 'o9' }, { text: t('Româna nu e în lista lor de limbi.', 'Romanian is not on their list of languages.'), from: 'n9' }] },
+    // Rândul are sens doar pentru cine citește în română.
+    ...(l === 'ro' ? [{ name: 'Interfață în română', cells: [{ text: 'Da. A fost scrisă întâi în română.', best: true }, { text: 'Da, printr-o traducere la care poate contribui oricine.', from: 'o9' }, { text: 'Româna nu e în lista lor de limbi.', from: 'n9' }] } satisfies Row] : []), // ro
   ]
 }
 export const CHOOSE = (l: Lang): [string, string, string[]][] => pick(l)<[string, string, string[]][]>([

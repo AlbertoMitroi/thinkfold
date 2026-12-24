@@ -1,4 +1,4 @@
-import type { Lang } from '../../core/lang'
+import { type Lang, pick } from '../../core/lang'
 
 /** Întrebările frecvente. Primul rând al răspunsului trebuie să se înțeleagă singur. */
 export type Question = { q: string; a: string; home?: boolean }
@@ -143,5 +143,6 @@ const EN: Group[] = [
     ],
   },
 ]
-export const FAQ = (l: Lang) => (l === 'en' ? EN : RO)
+export const QUESTIONS = { ro: RO, en: EN }
+export const FAQ = (l: Lang): Group[] => pick(l)(RO, EN)
 export const ALL = (l: Lang) => FAQ(l).flatMap((g) => g.items)

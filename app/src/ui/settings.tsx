@@ -1,5 +1,6 @@
 'use client'
-import { type Lang, lang, many, t } from '../core/lang'
+import { LANGS, type Lang, lang, locale, many, sentences, t } from '../core/lang'
+import { READY } from '../limbi/ready'
 import { Download, FileUp, FolderUp, MessagesSquare } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
@@ -14,7 +15,7 @@ import { type Size, type Theme, setLook, useLook, useMod } from './look'
 import { Bar } from './shell'
 import { useVault } from './vault'
 
-const joined = (l: string[]) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} ${t('și', 'and')} ${l.at(-1)}`)
+const joined = (l: string[]) => new Intl.ListFormat(locale(), { type: 'conjunction' }).format(l)
 const removed = (n: number) => many(n, 'O parolă sau cheie a fost scoasă din conversații.', 'parole și chei au fost scoase din conversații.', 'One password or key was removed from the chats.', 'passwords and keys were removed from the chats.')
 /** Ce s-a adus, pe înțelesul omului. */
 function report(b: Brought) {
@@ -25,7 +26,7 @@ function report(b: Brought) {
     b.secrets && removed(b.secrets),
     b.skipped && many(b.skipped, 'Un fișier nu s-a potrivit, deci l-am sărit.', 'fișiere nu s-au potrivit, deci le-am sărit.', 'One file didn’t fit, so it was skipped.', 'files didn’t fit, so they were skipped.'),
   ].filter(Boolean)
-  return [got.length ? t(`Am adus ${joined(got)}.`, `Imported ${joined(got)}.`) : t('Nimic nou de adus.', 'Nothing new to import.'), ...rest].join(' ')
+  return sentences([got.length ? t('Am adus {got}.', 'Imported {got}.', { got: joined(got) }) : t('Nimic nou de adus.', 'Nothing new to import.'), ...rest])
 }
 
 /** Aduce fișiere sau arhive din alte aplicații. */
@@ -71,6 +72,12 @@ function Choice<T extends string>({ name, value, all, set }: { name: string; val
   return <div className="options" role="radiogroup" aria-label={name}>{all.map(([id, text]) => <label key={id}><input type="radio" name={name} checked={value === id} onChange={() => set(id)} /><span>{text}</span></label>)}</div>
 }
 
+/** Cu două-trei limbi ajung butoanele. Cu mai multe, o listă: pe telefon se deschide cea a sistemului. */
+function Tongue({ set }: { set(to: Lang): void }) {
+  if (READY.length <= 3) return <Choice<Lang> name={t('Limba', 'Language')} value={lang()} all={READY.map((l) => [l, LANGS[l].name])} set={set} />
+  return <select className="pick" aria-label={t('Limba', 'Language')} value={lang()} onChange={(e) => set(e.target.value as Lang)}>{READY.map((l) => <option key={l} value={l} lang={LANGS[l].tag}>{LANGS[l].name}</option>)}</select>
+}
+
 /** Conversațiile pe care Claude Code și Codex le țin deja pe calculator. Vin numai după ce omul apasă. */
 export function Local() {
   const { say, fail, refresh } = useVault()
@@ -85,7 +92,7 @@ export function Local() {
       if (keep !== undefined) setAt({ ...at, always: from })
       await refresh()
       const got = joined([r.new && many(r.new, 'o conversație nouă', 'conversații noi', 'one new chat', 'new chats'), r.updated && many(r.updated, 'o conversație schimbată', 'conversații schimbate', 'one updated chat', 'updated chats')].filter(Boolean) as string[])
-      say([got ? t(`Am adus ${got}.`, `Imported ${got}.`) : t('Nimic nou de adus.', 'Nothing new to import.'), r.secrets && removed(r.secrets)].filter(Boolean).join(' '), false, { label: t('Bine', 'OK'), run: () => {} })
+      say(sentences([got ? t('Am adus {got}.', 'Imported {got}.', { got }) : t('Nimic nou de adus.', 'Nothing new to import.'), r.secrets > 0 && removed(r.secrets)]), false, { label: t('Bine', 'OK'), run: () => {} })
     } catch (e) { fail(e) }
     setBusy('')
   }
@@ -100,7 +107,7 @@ export function Local() {
       <div>
         <h2>{t('Conversații de pe calculator', 'Chats on this computer')}</h2>
         <p className="hint">{t('Mesajele tale și răspunsurile primite. Parolele și cheile recunoscute se scot. Totul rămâne pe calculatorul tău.', 'Your messages and the replies. Passwords and keys we recognize are removed. Everything stays on your computer.')}</p>
-        {at.here.map((s) => <label key={s} className="tick"><input type="checkbox" checked={at.always.includes(s)} disabled={!!busy} onChange={() => void toggle(s)} />{busy === s ? t(`Se aduce din ${SOURCES[s as Source]}...`, `Importing from ${SOURCES[s as Source]}...`) : t(`Adu mereu din ${SOURCES[s as Source]}`, `Always import from ${SOURCES[s as Source]}`)}</label>)}
+        {at.here.map((s) => <label key={s} className="tick"><input type="checkbox" checked={at.always.includes(s)} disabled={!!busy} onChange={() => void toggle(s)} />{busy === s ? t('Se aduce din {SOURCES}...', 'Importing from {SOURCES}...', { SOURCES: SOURCES[s as Source] }) : t('Adu mereu din {SOURCES}', 'Always import from {SOURCES}', { SOURCES: SOURCES[s as Source] })}</label>)}
       </div>
       <div className="acts"><button className="btn soft" disabled={!!busy} onClick={() => void go(at.here, undefined, 'tot')}><MessagesSquare size={18} aria-hidden="true" />{busy === 'tot' ? t('Se aduc...', 'Importing...') : t('Adu-le acum', 'Import now')}</button></div>
     </section>
@@ -122,7 +129,7 @@ export function SettingsPage() {
       <div className="page">
         <h1 className="mark"><Under color="var(--leaf)">{t('Setări', 'Settings')}</Under></h1>
         <div className="account settings">
-          {part(t('Limba', 'Language'), t('Meniurile, mesajele și datele. Notițele tale rămân cum le-ai scris.', 'Menus, messages and dates. Your notes stay as you wrote them.'), <Choice<Lang> name={t('Limba', 'Language')} value={lang()} all={[['ro', 'Română'], ['en', 'English']]} set={(to) => void api.speak(to).then(() => location.reload(), fail)} />)}
+          {part(t('Limba', 'Language'), t('Meniurile, mesajele și datele. Notițele tale rămân cum le-ai scris.', 'Menus, messages and dates. Your notes stay as you wrote them.'), <Tongue set={(to) => void api.speak(to).then(() => location.reload(), fail)} />)}
           {part(t('Culori', 'Colors'), t('Automat urmează setarea dispozitivului.', 'Auto follows your device setting.'), <Choice<Theme> name={t('Culori', 'Colors')} value={look.theme} all={[['auto', t('Automat', 'Auto')], ['light', t('Deschis', 'Light')], ['dark', t('Întunecat', 'Dark')]]} set={(theme) => setLook({ theme })} />)}
           {part(t('Mărimea textului', 'Text size'), t('În notițe și în conversații.', 'In notes and chats.'), <Choice<Size> name={t('Mărimea textului', 'Text size')} value={look.size} all={[['mic', t('Mic', 'Small')], ['normal', t('Normal', 'Medium')], ['mare', t('Mare', 'Large')]]} set={(size) => setLook({ size })} />)}
           {part(t('Adu notițe', 'Import notes'), t('Din Obsidian, Notion sau orice folder cu fișiere Markdown (.md), ca arhivă .zip sau direct. Tot de aici aduci conversațiile exportate din ChatGPT sau Claude. Ce ai deja nu se schimbă.', 'From Obsidian, Notion, or any folder of Markdown (.md) files, as a .zip or as is. You can also import your ChatGPT or Claude export here. Nothing you already have changes.'), <><Bring /><Bring folder /></>)}

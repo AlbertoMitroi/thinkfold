@@ -1,4 +1,4 @@
-import { t as tr } from './lang'
+import { word, words } from './words'
 import { clip, isTag, maskCode, nameProblem } from './doc'
 
 /** O conversație cu un asistent, din orice sursă, gata de pus într-o notiță. */
@@ -27,7 +27,7 @@ const KEYS: RegExp[] = [
 export function hush(text: string) {
   let found = 0
   let out = text
-  for (const k of KEYS) out = out.replace(k, () => { found++; return tr('[secret scos la import]', '[secret removed on import]') })
+  for (const k of KEYS) out = out.replace(k, () => { found++; return word('secret') })
   return { text: out, found }
 }
 
@@ -148,8 +148,8 @@ function quiet(t: string) {
   })
   return (fence ? [...rows, fence] : rows).join('\n')
 }
-/** Titlul replicilor omului, în limba de la aducere. Se recunosc amândouă. */
-const MINE = /^(Eu|Me)$/
+/** Titlul replicilor omului, în limba de la aducere. */
+const MINE = new RegExp(`^${words('me')}$`)
 /** Rândurile unei conversații păstrate, ca să fie arătată ca un dialog. */
 export function turnsOf(body: string): Turn[] {
   const out: Turn[] = []
@@ -157,7 +157,7 @@ export function turnsOf(body: string): Turn[] {
   heads.forEach((m, i) => out.push({ who: MINE.test(m[1]) ? 'eu' : 'ai', text: body.slice(m.index + m[0].length, heads[i + 1]?.index).trim() }))
   return out
 }
-const slug = (s: string) => s.replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '')
+const slug = (s: string) => s.replace(/[^\p{L}\p{M}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '')
 
 /** Notița unei conversații. Numele are data, ca să se așeze singure în ordine. */
 export function talkNote(c: Conversation): { name: string; text: string; secrets: number; at: number } {
@@ -165,10 +165,10 @@ export function talkNote(c: Conversation): { name: string; text: string; secrets
   const end = c.turns.findLast((t) => t.at)?.at ?? first
   const day = (first ?? new Date(0).toISOString()).slice(0, 10)
   const said = c.turns.find((t) => t.who === 'eu')!.text
-  const title = hush(clean(c.title, 80) || clean(said, 60) || tr('Conversație', 'Conversation')).text
+  const title = hush(clean(c.title, 80) || clean(said, 60) || word('conversation')).text
   const name = clean(`${day} ${title}`, 110)
-  const body = hush(c.turns.map((t) => `## ${t.who === 'eu' ? tr('Eu', 'Me') : SOURCES[c.source]}\n\n${quiet(t.text)}`).join('\n\n') + '\n')
-  const tags = [tr('conversație', 'chat'), c.source, slug(c.project)].filter((t) => t && isTag(t))
+  const body = hush(c.turns.map((t) => `## ${t.who === 'eu' ? word('me') : SOURCES[c.source]}\n\n${quiet(t.text)}`).join('\n\n') + '\n')
+  const tags = [word('chat'), c.source, slug(c.project)].filter((t) => t && isTag(t))
   const front = [`id: ${JSON.stringify(c.id)}`, `source: ${c.source}`, `project: ${JSON.stringify(c.project)}`, `from: ${first ?? ''}`, `to: ${end ?? ''}`, `tags: ${JSON.stringify(tags)}`]
-  return { name: nameProblem(name) ? `${day} ${tr('Conversație', 'Conversation')}` : name, text: `---\n${front.join('\n')}\n---\n\n${body.text}`, secrets: body.found, at: Date.parse(end ?? '') || Date.now() }
+  return { name: nameProblem(name) ? `${day} ${word('conversation')}` : name, text: `---\n${front.join('\n')}\n---\n\n${body.text}`, secrets: body.found, at: Date.parse(end ?? '') || Date.now() }
 }

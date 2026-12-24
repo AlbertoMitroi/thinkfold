@@ -1,5 +1,5 @@
 'use client'
-import { lang, t } from '../core/lang'
+import { lang, locale, t } from '../core/lang'
 import { Excalidraw, FONT_FAMILY, MainMenu, convertToExcalidrawElements, getNonDeletedElements, getSceneVersion, restoreElements, serializeAsJSON } from './excalidraw'
 import '@excalidraw/excalidraw/index.css'
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
@@ -79,7 +79,7 @@ export default function Board({ name, text, onText, pull }: { name: string; text
         }}
         initialData={initial}
         name={name}
-        langCode={lang() === 'en' ? 'en' : 'ro-RO'}
+        langCode={lang() === 'en' || lang() === 'xx' ? 'en' : locale()}
         autoFocus
         theme={dark ? 'dark' : 'light'}
         aiEnabled={false}

@@ -23,12 +23,15 @@ import { zettelkasten } from './zettelkasten'
 /** Articolele, în ordinea din blog. Unul nou: un fișier aici, traducerea lui în `en/`, un desen în `../art-continut.tsx` și câte un rând în liste. Vezi docs/seo.md. */
 const RO = [llmWiki, mcp, localCloud, creier, zi, legaturi, zettelkasten, uitare, desen]
 const EN = [llmWikiEn, mcpEn, localCloudEn, creierEn, ziEn, legaturiEn, zettelkastenEn, uitareEn, desenEn]
-export const ARTICLES: Record<Lang, Article[]> = { ro: RO, en: EN }
-export const article = (key: string, l: Lang) => ARTICLES[l].find((a) => a.key === key)
+export const ARTICLES: Record<'ro' | 'en', Article[]> = { ro: RO, en: EN }
+/** Articolele în limba cerută. Celelalte limbi pornesc de la engleză și îi păstrează adresele. */
+export const articles = (l: Lang): Article[] => (l === 'ro' || l === 'en' ? ARTICLES[l] : EN.map((a) => ({ ...pick(l)(a, a), sources: a.sources, next: a.next })))
+export const article = (key: string, l: Lang) => articles(l).find((a) => a.key === key)
 export const SOURCES_OF = (a: Article, l: Lang) => a.sources.map((id) => {
   const s = CITED[id]
   return { id, ...s, where: typeof s.where === 'string' ? s.where : pick(l)<string>(s.where[0], s.where[1]) }
 })
 /** Temele blogului, în ordinea din pagină. */
 export const TOPICS = { asistent: ['Cu asistentul tău AI', 'With your AI assistant'], metode: ['Cum îți iei notițe', 'How to take notes'], memorie: ['Cum ții minte', 'How memory works'] } as const
+export const topic = (key: Article['topic'], l: Lang) => pick(l)<string>(TOPICS[key][0], TOPICS[key][1])
 export type { Article }

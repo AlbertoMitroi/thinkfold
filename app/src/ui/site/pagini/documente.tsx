@@ -1,4 +1,4 @@
-import { Link, t } from '../lang'
+import { id, Link, t } from '../lang'
 import { Torn, Under } from '../../ink'
 import { BringArt, ChooseArt, DocsArt, ReadArt } from '../art-produs'
 import { Closing, Intro, Site } from '../chrome'
@@ -8,6 +8,7 @@ import { Screen, Sec, Table, Terminal, YesNo } from '../piese'
 import { Shot, has } from '../shot'
 import { Code, Start } from '../start'
 import { SOURCES } from '../../history/sources'
+import { rich } from '../../marks'
 
 const WHO = (): [string, string, string][] => t<[string, string, string][]>([
   ['Claude, prin Claude Code', 'La Anthropic, prin contul tău.', 'Consumă din abonamentul tău.'],
@@ -21,7 +22,7 @@ const WHO = (): [string, string, string][] => t<[string, string, string][]>([
 
 export default function Documents() {
   const karpathy = SOURCES.karpathy
-  const steps = t('pasi', 'steps')
+  const steps = id('pasi', 'steps')
   return (
     <Site here="/documente" close={false}>
       <Ld of={[organization(), webpage('/documente'), trail('/documente')]} />
@@ -29,7 +30,7 @@ export default function Documents() {
         <div className="doors"><a href={`#${steps}`} className="btn ink">{t('Vezi cum merge', 'See how it works')}</a><Code /></div>
       </Intro>
       <div className="paper">
-        <Sec id={steps} wide title={t(<>Trei <Under color="var(--sun)" seed={4}>pași</Under></>, <>Three <Under color="var(--sun)" seed={4}>steps</Under></>)} lead={t('Totul pornește din aplicație, de la „Surse”.', 'It all starts in the app, under “Sources”.')}>
+        <Sec id={steps} wide title={rich(t('Trei <1>pași</1>', 'Three <1>steps</1>'), [(c) => <Under color="var(--sun)" seed={4}>{c}</Under>])} lead={t('Totul pornește din aplicație, de la „Surse”.', 'It all starts in the app, under “Sources”.')}>
           <ol className="p-strip">
             <li><BringArt /><b>{t('1. Aduci fișierele', '1. Add the files')}</b><span>{t('Alegi fișiere sau un folder întreg.', 'Pick files or a whole folder.')}</span></li>
             <li><ChooseArt /><b>{t('2. Alegi cine scrie', '2. Choose who writes')}</b><span>{t('Dintre asistenții găsiți pe calculator. Poți adăuga indicații.', 'One of the assistants found on your computer. You can add instructions.')}</span></li>
@@ -39,50 +40,50 @@ export default function Documents() {
         </Sec>
 
         <Torn seed={11} />
-        <Sec id={t('ce-fisiere', 'file-types')} title={t(<>Ce fișiere <Under color="var(--leaf)" seed={5}>merg?</Under></>, <>Which files <Under color="var(--leaf)" seed={5}>work?</Under></>)} lead={t('PDF, Word (.docx), PowerPoint (.pptx), HTML, Markdown, text și CSV.', 'PDF, Word (.docx), PowerPoint (.pptx), HTML, Markdown, plain text and CSV.')}>
-          <p>{t(<>Textul se citește pe calculator. Originalul se păstrează alături, în <code>Sources/Originals/</code>, iar textul devine o sursă pe care o cauți ca pe orice notiță, în <code>Sources/</code>.</>, <>The text is read on your computer. The original is kept in <code>Sources/Originals/</code>, and the text becomes a source in <code>Sources/</code> that you search like any note.</>)}</p>
+        <Sec id={id('ce-fisiere', 'file-types')} title={rich(t('Ce fișiere <1>merg?</1>', 'Which files <1>work?</1>'), [(c) => <Under color="var(--leaf)" seed={5}>{c}</Under>])} lead={t('PDF, Word (.docx), PowerPoint (.pptx), HTML, Markdown, text și CSV.', 'PDF, Word (.docx), PowerPoint (.pptx), HTML, Markdown, plain text and CSV.')}>
+          <p>{rich(t('Textul se citește pe calculator. Originalul se păstrează alături, în <1/>, iar textul devine o sursă pe care o cauți ca pe orice notiță, în <2/>.', 'The text is read on your computer. The original is kept in <1/>, and the text becomes a source in <2/> that you search like any note.'), [() => <code>Sources/Originals/</code>, () => <code>Sources/</code>])}</p>
           <p className="p-note">{t('Un PDF scanat, care are doar imagini, nu se poate citi. Treci-l întâi printr-un program de recunoaștere a textului (OCR). Un PDF cu parolă se salvează întâi fără parolă.', 'A scanned PDF with only images cannot be read. Run it through text recognition (OCR) first. A password-protected PDF has to be saved without the password first.')}</p>
-          <p>{t(<>Un tabel Excel se salvează ca CSV, iar un <code>.doc</code> vechi ca <code>.docx</code> sau PDF. Un document poate avea cel mult 100 MB.</>, <>Save an Excel sheet as CSV, and an old <code>.doc</code> file as <code>.docx</code> or PDF. A document can be at most 100 MB.</>)}</p>
+          <p>{rich(t('Un tabel Excel se salvează ca CSV, iar un <1/> vechi ca <2/> sau PDF. Un document poate avea cel mult 100 MB.', 'Save an Excel sheet as CSV, and an old <1/> file as <2/> or PDF. A document can be at most 100 MB.'), [() => <code>.doc</code>, () => <code>.docx</code>])}</p>
         </Sec>
 
         <Torn seed={14} />
-        <Sec id={t('cine-face', 'who-writes')} wide title={t(<>Cine face wiki-ul și <Under color="var(--marker)" seed={6}>unde ajunge textul?</Under></>, <>Who builds the wiki and <Under color="var(--marker)" seed={6}>where does the text go?</Under></>)} lead={t('Înainte să pornești, Thinkfold îți arată câte cuvinte și câte cereri sunt și unde ajunge textul. Abia apoi spui da.', 'Before you start, Thinkfold shows how many words and requests there are and where the text goes. Then you say yes.')}>
+        <Sec id={id('cine-face', 'who-writes')} wide title={rich(t('Cine face wiki-ul și <1>unde ajunge textul?</1>', 'Who builds the wiki and <1>where does the text go?</1>'), [(c) => <Under color="var(--marker)" seed={6}>{c}</Under>])} lead={t('Înainte să pornești, Thinkfold îți arată câte cuvinte și câte cereri sunt și unde ajunge textul. Abia apoi spui da.', 'Before you start, Thinkfold shows how many words and requests there are and where the text goes. Then you say yes.')}>
           <Table label={t('Cine poate face wiki-ul', 'Who can build the wiki')} head={t(['Cine', 'Unde ajunge textul', 'Ce consumă'], ['Who', 'Where the text goes', 'What it uses up'])} rows={WHO()} />
           <p>{t('Alegi doar dintre cei găsiți pe calculatorul tău.', 'You can only choose among those found on your computer.')}</p>
         </Sec>
 
         <Torn seed={17} />
-        <Sec id={t('ce-primesti', 'what-you-get')} title={t(<>Ce <Under color="var(--sun)" seed={8}>primești?</Under></>, <>What do you <Under color="var(--sun)" seed={8}>get?</Under></>)} lead={t('Pagini în dosarul Wiki: scurte, câte una pe subiect, legate între ele, cu sursele la final.', 'Pages in the Wiki folder: short, one per subject, linked to each other, with sources at the end.')} aside={<p>{t('O pagină care există deja e completată. Notițele tale cu același nume nu sunt atinse.', 'A page that already exists gets added to. Your own notes with the same name are left untouched.')}</p>}>
+        <Sec id={id('ce-primesti', 'what-you-get')} title={rich(t('Ce <1>primești?</1>', 'What do you <1>get?</1>'), [(c) => <Under color="var(--sun)" seed={8}>{c}</Under>])} lead={t('Pagini în dosarul Wiki: scurte, câte una pe subiect, legate între ele, cu sursele la final.', 'Pages in the Wiki folder: short, one per subject, linked to each other, with sources at the end.')} aside={<p>{t('O pagină care există deja e completată. Notițele tale cu același nume nu sunt atinse.', 'A page that already exists gets added to. Your own notes with the same name are left untouched.')}</p>}>
           <Screen plain title={t('Wiki / Somn.md (un exemplu)', 'Wiki / Sleep.md (an example)')}>
             <div className="p-wiki">
               <h3>{t('Somn', 'Sleep')}</h3>
               <p>{t('Somnul e perioada în care creierul așază ce a învățat ziua (p. 3).', 'Sleep is when the brain settles what it learned during the day (p. 3).')}</p>
-              <ul><li>{t(<>Ține de <u>[[Memorie]]</u> și de <u>[[Atenție]]</u>.</>, <>Related to <u>[[Memory]]</u> and <u>[[Focus]]</u>.</>)}</li><li>{t('Recapitularea de a doua zi ajută mai mult decât cea de seara.', 'Reviewing the next day helps more than reviewing that evening.')}</li></ul>
+              <ul><li>{rich(t('Ține de <1>[[Memorie]]</1> și de <2>[[Atenție]]</2>.', 'Related to <1>[[Memory]]</1> and <2>[[Focus]]</2>.'), [(c) => <u>{c}</u>, (c) => <u>{c}</u>])}</li><li>{t('Recapitularea de a doua zi ajută mai mult decât cea de seara.', 'Reviewing the next day helps more than reviewing that evening.')}</li></ul>
               <h4>{t('Surse', 'Sources')}</h4>
               <ul><li><u>{t('[[curs-neurostiinte]]', '[[neuroscience-course]]')}</u></li></ul>
             </div>
           </Screen>
-          <h3 className="p-h3" id={t('anulare', 'undo')}>{t('Cum anulezi?', 'How do you undo?')}</h3>
+          <h3 className="p-h3" id={id('anulare', 'undo')}>{t('Cum anulezi?', 'How do you undo?')}</h3>
           <p>{t('Un buton pune paginile cum erau înaintea rulării. Ce ai schimbat tu între timp rămâne.', 'One button puts the pages back the way they were before the run. What you changed since then stays.')}</p>
         </Sec>
 
         <Torn seed={20} />
-        <Sec id={t('ce-poate', 'what-it-can-do')} wide title={t(<>Ce poate asistentul <Under color="var(--red)" seed={7}>și ce nu</Under></>, <>What the assistant can <Under color="var(--red)" seed={7}>and cannot do</Under></>)} lead={t('Un document poate ascunde instrucțiuni. De aceea, cel care îl citește nu are cu ce să facă rău.', 'A document can hide instructions. So whoever reads it has nothing to do harm with.')}>
+        <Sec id={id('ce-poate', 'what-it-can-do')} wide title={rich(t('Ce poate asistentul <1>și ce nu</1>', 'What the assistant can <1>and cannot do</1>'), [(c) => <Under color="var(--red)" seed={7}>{c}</Under>])} lead={t('Un document poate ascunde instrucțiuni. De aceea, cel care îl citește nu are cu ce să facă rău.', 'A document can hide instructions. So whoever reads it has nothing to do harm with.')}>
           <YesNo yes={t<[string, string[]]>(['Primește', ['Doar textul documentelor, plus din wiki ce e nevoie ca să nu dubleze pagini.', 'Indicațiile tale, dacă scrii.', 'Trimite înapoi doar pagini, iar Thinkfold le scrie.']], ['It gets', ['Only the text of the documents, plus what it needs from the wiki to avoid duplicate pages.', 'Your instructions, if you write any.', 'It only sends pages back, and Thinkfold writes them.']])} no={t<[string, string[]]>(['Nu primește', ['Unelte.', 'Alte fișiere de pe calculator.', 'Posibilitatea să ruleze comenzi.']], ['It does not get', ['Tools.', 'Other files on your computer.', 'The ability to run commands.']])} />
           <p>{t('Paginile pot totuși conține greșeli. Citește-le, mai ales cifrele și numele, și compară cu sursa.', 'The pages can still contain mistakes. Read them, especially numbers and names, and check them against the source.')}</p>
         </Sec>
 
         <Torn seed={23} />
-        <Sec id="terminal" wide title={t(<>Din terminal sau <Under color="var(--leaf)" seed={9}>din conversație</Under></>, <>From the terminal or <Under color="var(--leaf)" seed={9}>from a chat</Under></>)} lead={t('Aceleași lucruri, fără fereastră.', 'The same things, without a window.')}>
+        <Sec id="terminal" wide title={rich(t('Din terminal sau <1>din conversație</1>', 'From the terminal or <1>from a chat</1>'), [(c) => <Under color="var(--leaf)" seed={9}>{c}</Under>])} lead={t('Aceleași lucruri, fără fereastră.', 'The same things, without a window.')}>
           <Terminal list={[['thinkfold sources add contract.pdf', t('Aduce un document printre surse.', 'Adds a document to your sources.')], ['thinkfold wiki --new --with claude', t('Face pagini din toate sursele noi, cu Claude.', 'Makes pages from all new sources, with Claude.')], ['thinkfold wiki undo', t('Anulează ultima rulare.', 'Undoes the last run.')]]} />
-          <h3 className="p-h3" id={t('din-conversatie', 'from-a-chat')}>{t('Orice asistent conectat poate face la fel', 'Any connected assistant can do the same')}</h3>
-          <p>{t(<>Cursor, OpenCode, Gemini CLI și ceilalți <Link href="/asistenti">conectați prin MCP</Link> pot face pagini de wiki dintr-o conversație. Îi spui:</>, <>Cursor, OpenCode, Gemini CLI and others <Link href="/asistenti">connected over MCP</Link> can make wiki pages from a chat. Tell it:</>)}</p>
+          <h3 className="p-h3" id={id('din-conversatie', 'from-a-chat')}>{t('Orice asistent conectat poate face la fel', 'Any connected assistant can do the same')}</h3>
+          <p>{rich(t('Cursor, OpenCode, Gemini CLI și ceilalți <1>conectați prin MCP</1> pot face pagini de wiki dintr-o conversație. Îi spui:', 'Cursor, OpenCode, Gemini CLI and others <1>connected over MCP</1> can make wiki pages from a chat. Tell it:'), [(c) => <Link href="/asistenti">{c}</Link>])}</p>
           <Command text={t('Fă pagini de wiki din sursele noi', 'Make wiki pages from the new sources')} />
-          <p className="p-note">{t(<>Paginile scrise așa nu formează o rulare, deci nu au „Anulează”. Ce a schimbat asistentul vezi cu <code>thinkfold journal</code>.</>, <>Pages written this way are not a run, so they have no “Undo”. See what the assistant changed with <code>thinkfold journal</code>.</>)}</p>
+          <p className="p-note">{rich(t('Paginile scrise așa nu formează o rulare, deci nu au „Anulează”. Ce a schimbat asistentul vezi cu <1/>.', 'Pages written this way are not a run, so they have no “Undo”. See what the assistant changed with <1/>.'), [() => <code>thinkfold journal</code>])}</p>
         </Sec>
 
         <Torn seed={26} />
-        <Sec id={t('ideea', 'the-idea')} title={t(<>De unde <Under color="var(--marker)" seed={4}>vine ideea?</Under></>, <>Where does the <Under color="var(--marker)" seed={4}>idea come from?</Under></>)}>
+        <Sec id={id('ideea', 'the-idea')} title={rich(t('De unde <1>vine ideea?</1>', 'Where does the <1>idea come from?</1>'), [(c) => <Under color="var(--marker)" seed={4}>{c}</Under>])}>
           <p>{t('Ideea de „LLM wiki”, un wiki personal pe care un asistent îl scrie și îl ține la zi, a fost publicată de Andrej Karpathy:', 'The “LLM wiki” idea, a personal wiki that an assistant writes and keeps up to date, was published by Andrej Karpathy:')} <a href={karpathy.url} target="_blank" rel="noreferrer">{karpathy.title}</a>, {karpathy.where}.</p>
           <p><Link href="/second-brain" className="p-more">{t('Istoria celui de-al doilea creier', 'The history of the second brain')}</Link></p>
         </Sec>

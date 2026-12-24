@@ -1,28 +1,34 @@
 // Ce limbă vorbim: `THINKFOLD_LANG` pentru o rulare, apoi alegerea omului, apoi browserul sau sistemul.
-import type { Lang } from '../core/lang'
+import { type Lang, fromTag, isLang, speak } from '../core/lang'
+import { load } from '../limbi'
+import { READY } from '../limbi/ready'
 import { config } from './config'
 import { run } from './run'
 
-const known = (v: unknown): Lang | undefined => (v === 'ro' || v === 'en' ? v : undefined)
-/** Româna are și codul „mo”, pus de unele sisteme din Moldova. */
-const fromTag = (tag: string): Lang => (/^(ro|mo)\b/i.test(tag) ? 'ro' : 'en')
+/** `THINKFOLD_LANG` primește orice limbă, și una netradusă sau `xx`, ca s-o poți încerca. */
+const forced = (v: string | undefined): Lang | undefined => (v === undefined ? undefined : isLang(v) ? v : fromTag(v))
+/** Din setări, din browser și din sistem vin doar limbile traduse până la capăt. */
+const offered = (v: unknown): Lang | undefined => READY.find((l) => l === v)
+const tagged = (tag: string) => offered(fromTag(tag))
 
 export function chosen(): Lang | undefined {
   // Un fișier de setări stricat se anunță în altă parte; limba nu are voie să oprească mesajul despre el.
-  try { return known(process.env.THINKFOLD_LANG) ?? known(config().lang) } catch { return undefined }
+  try { return forced(process.env.THINKFOLD_LANG) ?? offered(config().lang) } catch { return undefined }
 }
 /** Prima limbă pe care o știm din `Accept-Language`, în ordinea preferinței. */
 export function accepted(header: string | null): Lang {
   const all = (header ?? '').split(',').map((part) => { const [tag, ...more] = part.trim().split(';'); return { tag, q: Number(more.join(';').match(/q=([\d.]+)/)?.[1] ?? 1) } })
-  return fromTag(all.filter((x) => x.q > 0 && /^(ro|mo|en)\b/i.test(x.tag)).sort((a, b) => b.q - a.q)[0]?.tag ?? '')
+  return all.filter((x) => x.q > 0).sort((a, b) => b.q - a.q).map((x) => tagged(x.tag)).find(Boolean) ?? 'en'
 }
 export function systemLang(): Lang {
   // Pe Mac, terminalul spune des `en_US` oricare ar fi limba sistemului.
-  if (process.platform === 'darwin') { const first = run('defaults', ['read', '-g', 'AppleLanguages'], 3000).out.match(/[a-z]{2,3}(-\w+)*/i)?.[0]; if (first) return fromTag(first) }
+  if (process.platform === 'darwin') { const first = run('defaults', ['read', '-g', 'AppleLanguages'], 3000).out.match(/[a-z]{2,3}(-\w+)*/i)?.[0]; if (first) return tagged(first) ?? 'en' }
   const env = [process.env.LC_ALL, process.env.LC_MESSAGES, process.env.LANG].find((v) => v && !/^(C|POSIX)\b/.test(v))
-  return fromTag((env ?? Intl.DateTimeFormat().resolvedOptions().locale).replace('_', '-'))
+  return tagged((env ?? Intl.DateTimeFormat().resolvedOptions().locale).replace('_', '-')) ?? 'en'
 }
 /** Aplicația din browser. */
 export const appLang = (accept: string | null) => chosen() ?? (accept ? accepted(accept) : systemLang())
 /** Terminalul și serverul MCP. */
 export const cliLang = () => chosen() ?? systemLang()
+/** Vorbește limba asta de acum: îi aduce întâi dicționarul, ca niciun mesaj să nu iasă în altă limbă. */
+export async function talk(l: Lang) { await load(l); speak(l) }

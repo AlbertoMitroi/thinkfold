@@ -1,5 +1,6 @@
 import { ACCEPT } from '../core/sources'
 import { t } from '../core/lang'
+import { word as fixed } from '../core/words'
 import { VaultError } from '../core/vault'
 
 /** Textul unui document, citit pe calculatorul omului. Nimic nu pleacă nicăieri. */
@@ -8,9 +9,9 @@ const MAX = 100 * 1024 * 1024
 /** Plafoane: un fișier mic poate desfăcea în ceva uriaș și ține serverul ocupat. O carte groasă are câteva milioane de caractere. */
 const CHARS = 8_000_000, PAGES = 2000, UNPACKED = 64 * 1024 * 1024
 const long = () => new VaultError(413, t('Documentul are prea mult text. Împarte-l în mai multe fișiere.', 'The document has too much text. Split it into several files.'))
-const manyPages = () => new VaultError(413, t(`Documentul are peste ${PAGES} de pagini. Împarte-l.`, `The document has more than ${PAGES} pages. Split it.`))
+const manyPages = () => new VaultError(413, t('Documentul are peste {PAGES} de pagini. Împarte-l.', 'The document has more than {PAGES} pages. Split it.', { PAGES }))
 const bad = (why: string) => new VaultError(415, why)
-const sheet = (n: number, text: string) => `### ${t('Pagina', 'Page')} ${n}\n\n${text || t('Fără text pe pagina asta.', 'No text on this page.')}`
+const sheet = (n: number, text: string) => `### ${fixed('page', { n })}\n\n${text || fixed('empty')}`
 
 const NAMED: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '-', mdash: '-', hellip: '...', bdquo: '„', rdquo: '”', ldquo: '“', rsquo: '’', lsquo: '‘', laquo: '«', raquo: '»', euro: '€', copy: '©', bull: '•' }
 const char = (n: number) => (n > 0 && n < 0x110000 && !(n >= 0xd800 && n < 0xe000) ? String.fromCodePoint(n) : '')
@@ -178,7 +179,7 @@ export async function readPaper(name: string, data: Uint8Array): Promise<Paper> 
     const f = await parts(data, /^word\/(document|styles|footnotes)\.xml$/).catch(broken) as Record<string, string>
     if (!f['word/document.xml']) throw bad(t('Documentul nu se poate deschide. Poate e stricat sau are parolă.', 'The document can\'t be opened. It may be damaged or have a password.'))
     const notes = f['word/footnotes.xml'] ? word(f['word/footnotes.xml'], '') : ''
-    out = { text: word(f['word/document.xml'], f['word/styles.xml'] ?? '') + (notes && `\n\n## ${t('Note de subsol', 'Footnotes')}\n\n${notes}`), pages: 0, plain: false }
+    out = { text: word(f['word/document.xml'], f['word/styles.xml'] ?? '') + (notes && `\n\n## ${fixed('footnotes')}\n\n${notes}`), pages: 0, plain: false }
   } else if (ext === '.pptx') {
     const files = await parts(data, /^ppt\/slides\/slide\d+\.xml$/).catch(broken) as Record<string, string>
     if (Object.keys(files).length > PAGES) throw manyPages()

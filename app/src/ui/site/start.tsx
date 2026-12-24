@@ -1,6 +1,6 @@
 import { ArrowRight, Play, Star } from 'lucide-react'
 import { REPO } from '../public'
-import { Link, lang, t } from './lang'
+import { demo, Link, lang, t } from './lang'
 import { stars } from './stars'
 
 /** Butonul principal al paginilor publice: duce la instalare. */
@@ -9,7 +9,7 @@ export const Start = ({ arrow = true, className = 'btn ink', long }: { arrow?: b
 
 /** Aplicația adevărată, în pagină, cu notițe de probă. Vezi `demo/`. */
 export const Demo = ({ className = 'btn paper-btn' }: { className?: string }) =>
-  <a href={t('/ro/demo', '/demo')} className={className}><Play size={18} aria-hidden="true" />{t('Încearcă demo-ul', 'Try the demo')}</a>
+  <a href={demo()} className={className}><Play size={18} aria-hidden="true" />{t('Încearcă demo-ul', 'Try the demo')}</a>
 
 /** Butonul secundar: codul, pe GitHub. */
 export const Code = ({ className = 'enter' }: { className?: string }) => <a href={REPO} className={className} target="_blank" rel="noreferrer">{t('Vezi codul', 'See the code')}</a>
@@ -22,7 +22,7 @@ export const GitHubMark = ({ size = 20 }: { size?: number }) => (
 export async function Stars({ className = 'gh' }: { className?: string }) {
   const n = await stars()
   return (
-    <a href={REPO} className={className} target="_blank" rel="noreferrer" aria-label={n ? t(`Dă o stea pe GitHub, sunt ${n}`, `Star on GitHub, ${n} so far`) : t('Dă o stea pe GitHub', 'Star on GitHub')}>
+    <a href={REPO} className={className} target="_blank" rel="noreferrer" aria-label={n ? t('Dă o stea pe GitHub, sunt {num}', 'Star on GitHub, {num} so far', { num: n }) : t('Dă o stea pe GitHub', 'Star on GitHub')}>
       <GitHubMark /><span>GitHub</span><i><Star size={15} aria-hidden="true" />{n ? new Intl.NumberFormat(lang(), { notation: 'compact' }).format(n) : t('Stea', 'Star')}</i>
     </a>
   )

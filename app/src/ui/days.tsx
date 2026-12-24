@@ -70,13 +70,13 @@ function Calendar() {
           {(ofMonth || ofYear) && (
             <dl className="totals">
               <div><dt>{monthName(month)}</dt><dd>{ofMonth || '0'}</dd></div>
-              <div><dt>{t(`Tot anul ${year}`, `All of ${year}`)}</dt><dd>{ofYear || '0'}</dd></div>
+              <div><dt>{t('Tot anul {year}', 'All of {year}', { year })}</dt><dd>{ofYear || '0'}</dd></div>
             </dl>
           )}
           {broken.length > 0 && (
             <section className="broken">
               <h2><TriangleAlert size={17} aria-hidden="true" />{t('De reparat', 'To fix')}</h2>
-              <ul>{broken.map((i) => <li key={i.path}><Link href={href(i)}>{i.name}</Link><span className="hint">{t(`câmpuri scrise greșit: ${i.cal!.bad.join(', ')}`, `badly written fields: ${i.cal!.bad.join(', ')}`)}</span></li>)}</ul>
+              <ul>{broken.map((i) => <li key={i.path}><Link href={href(i)}>{i.name}</Link><span className="hint">{t('câmpuri scrise greșit: {bad}', 'badly written fields: {bad}', { bad: i.cal!.bad.join(', ') })}</span></li>)}</ul>
             </section>
           )}
           {ready && !entries.length && <p className="hint center">{t('Pune aici abonamente, plăți, zile de naștere și evenimente.', 'Put subscriptions, payments, birthdays and events here.')}</p>}

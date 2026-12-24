@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { type Item, nameOf, splitDoc } from '../core/doc'
-import { lang, locale, many, pick, t } from '../core/lang'
+import { gap, lang, locale, many, pick, sentences, t } from '../core/lang'
 import { ACCEPT, callsFor, isPaper, pagesFrom, split, wikiDir } from '../core/sources'
 import type { Brief } from '../server/wiki'
 import { type WikiState, api, href, wiki } from './api'
@@ -16,6 +16,7 @@ import { tint } from './links'
 import { Markdown } from './markdown'
 import { Bar, Finder } from './shell'
 import { ago, label, useVault } from './vault'
+import { rich } from './marks'
 
 const num = (n: number) => n.toLocaleString(locale())
 const about = (s: NonNullable<Item['source']>) => [s.pages > 0 && many(s.pages, 'o pagină', 'pagini', 'one page', 'pages'), many(s.words, 'un cuvânt', 'cuvinte', 'one word', 'words')].filter(Boolean).join(', ')
@@ -43,7 +44,7 @@ function Take({ big, done }: { big: boolean; done(paths: string[]): void }) {
     done(got.added)
     setBusy(0)
     const read = many(got.added.length, 'un document', 'documente', 'one document', 'documents')
-    const said = [got.added.length ? t(`Am citit ${read}.`, `Read ${read}.`) : !got.bad.length && t('Nimic nou.', 'Nothing new.'), got.same > 0 && many(got.same, 'Un document era deja aici.', 'documente erau deja aici.', 'One document was already here.', 'documents were already here.')].filter(Boolean).join(' ')
+    const said = sentences([got.added.length ? t('Am citit {read}.', 'Read {read}.', { read }) : !got.bad.length && t('Nimic nou.', 'Nothing new.'), got.same > 0 && many(got.same, 'Un document era deja aici.', 'documente erau deja aici.', 'One document was already here.', 'documents were already here.')])
     if (said) say(said)
     for (const b of got.bad.slice(0, 3)) say(`${b.name}: ${b.why}`, true)
   }
@@ -51,7 +52,7 @@ function Take({ big, done }: { big: boolean; done(paths: string[]): void }) {
   return (
     <section className={over ? 'drop over' : 'drop'} onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); void go([...e.dataTransfer.files]) }}>
       <div>
-        <h2>{busy ? t(`Se citesc documentele. Rămase: ${num(busy)}`, `Reading documents. ${num(busy)} left`) : big ? t('Din ce documente vrei un wiki?', 'Which documents do you want a wiki from?') : t('Mai adaugă documente', 'Add more documents')}</h2>
+        <h2>{busy ? t('Se citesc documentele. Rămase: {busy}', 'Reading documents. {busy} left', { busy: num(busy) }) : big ? t('Din ce documente vrei un wiki?', 'Which documents do you want a wiki from?') : t('Mai adaugă documente', 'Add more documents')}</h2>
         <p>{big ? t('Contracte, manuale, cursuri, rapoarte. Trage-le aici sau alege-le, iar un asistent AI le transformă în pagini scurte, legate între ele.', 'Contracts, manuals, courses, reports. Drag them here or choose them, and an AI assistant turns them into short, linked pages.') : t('PDF, Word, PowerPoint, HTML, Markdown, text sau CSV.', 'PDF, Word, PowerPoint, HTML, Markdown, text or CSV.')}</p>
       </div>
       <button className={big ? 'btn' : 'btn soft'} disabled={!!busy} onClick={() => files.current!.click()}><FileUp size={18} aria-hidden="true" />{t('Alege documente', 'Choose documents')}</button>
@@ -66,11 +67,11 @@ const Pages = ({ paths, items }: { paths: string[]; items: Item[] }) => {
   const live = paths.flatMap((p) => items.find((i) => i.path === p) ?? [])
   return live.length ? <nav className="chips" aria-label={t('Pagini', 'Pages')}>{live.slice(0, 24).map((i) => <Link key={i.path} href={href(i)} style={{ background: tint(i) }}>{i.name}</Link>)}</nav> : null
 }
-const and = (names: string[], more: number) => t(`${names.join(', ')} și încă ${more}`, `${names.join(', ')} and ${more} more`)
-const undone = (r: { undone?: unknown }, what: string) => (r.undone ? t(`Anulat: ${what}`, `Undone: ${what}`) : what)
+const and = (names: string[], more: number) => t('{names} și încă {more}', '{names} and {more} more', { names: names.join(', '), more })
+const undone = (r: { undone?: unknown }, what: string) => (r.undone ? t('Anulat: {what}', 'Undone: {what}', { what }) : what)
 /** Ce a făcut o rulare, cu spus dacă a fost oprită. */
-const done = (r: Brief, stopped: boolean) => (stopped ? t(`${did(r)}, oprit înainte de final`, `${did(r)}, stopped before the end`) : did(r))
-const capital = (s: string) => s[0].toUpperCase() + s.slice(1)
+const done = (r: Brief, stopped: boolean) => (stopped ? t('{r}, oprit înainte de final', '{r}, stopped before the end', { r: did(r) }) : did(r))
+const capital = (s: string) => s[0].toLocaleUpperCase(locale()) + s.slice(1)
 const did = (r: Brief) => [r.made.length > 0 && many(r.made.length, 'o pagină nouă', 'pagini noi', 'one new page', 'new pages'), r.changed.length > 0 && many(r.changed.length, 'o pagină adusă la zi', 'pagini aduse la zi', 'one updated page', 'updated pages')].filter(Boolean).join(', ') || t('nicio pagină schimbată', 'no pages changed')
 
 export function SourcesPage() {
@@ -132,7 +133,7 @@ export function SourcesPage() {
     <>
       <div>
         <b>{undone(r, r.sources.length > 3 ? and(r.sources.slice(0, 3), r.sources.length - 3) : r.sources.join(', '))}</b>
-        <small>{r.name}, {ago(Date.parse(r.at))}: {r.state === 'greșeală' ? t(`s-a oprit. ${r.error}`, `it stopped. ${r.error}`) : done(r, r.state === 'oprit')}</small>
+        <small>{r.name}, {ago(Date.parse(r.at))}: {r.state === 'greșeală' ? t('s-a oprit. {error}', 'it stopped. {error}', { error: r.error }) : done(r, r.state === 'oprit')}</small>
         {!r.undone && <Pages paths={[...r.made, ...r.changed]} items={items} />}
       </div>
       {!r.undone && r.made.length + r.changed.length > 0 && <button className="btn soft" onClick={() => void undo(r.id)}><Undo2 size={17} aria-hidden="true" />{t('Anulează', 'Undo')}</button>}
@@ -147,9 +148,9 @@ export function SourcesPage() {
 
         {now && (
           <section className="going-on" aria-live="polite">
-            <div><b>{t(`${now.name} citește „${now.now}”`, `${now.name} is reading “${now.now}”`)}</b><button className="btn soft" onClick={() => void wiki.stop().then((s) => setState((o) => ({ ...o, ...s })), fail)}><Square size={15} aria-hidden="true" />{t('Oprește', 'Stop')}</button></div>
+            <div><b>{t('{name} citește „{now}”', '{name} is reading “{now}”', { name: now.name, now: now.now })}</b><button className="btn soft" onClick={() => void wiki.stop().then((s) => setState((o) => ({ ...o, ...s })), fail)}><Square size={15} aria-hidden="true" />{t('Oprește', 'Stop')}</button></div>
             <progress max={now.of || 1} value={now.step} aria-label={t('Cât s-a făcut', 'Progress')} />
-            <p className="hint">{now.of > 1 ? t(`Pasul ${Math.min(now.step + 1, now.of)} din ${now.of}. `, `Step ${Math.min(now.step + 1, now.of)} of ${now.of}. `) : ''}{t('Poți pleca de pe pagină, lucrul continuă.', 'You can leave this page, the work goes on.')} {t(`${capital(did(now))} până acum.`, `${capital(did(now))} so far.`)}</p>
+            <p className="hint">{now.of > 1 ? t('Pasul {step} din {of}. ', 'Step {step} of {of}. ', { step: Math.min(now.step + 1, now.of), of: now.of }) : ''}{rich(t('Poți pleca de pe pagină, lucrul continuă. {now} până acum.', 'You can leave this page, the work goes on. {now} so far.'), [], { now: capital(did(now)) })}</p>
             <Pages paths={[...now.made, ...now.changed]} items={items} />
           </section>
         )}
@@ -161,10 +162,10 @@ export function SourcesPage() {
             <section>
               <div className="sum"><h2>{t('Documentele tale', 'Your documents')}</h2><span className="hint">{chosen.length ? many(chosen.length, 'unul ales', 'alese', 'one selected', 'selected') : t('niciunul ales', 'none selected')}</span></div>
               <ul>
-                {notesToo.map((i) => <li key={i.path} className="src"><input type="checkbox" checked aria-label={t(`Scoate ${label(i)}`, `Remove ${label(i)}`)} onChange={() => setExtra((x) => x.filter((p) => p !== i.path))} /><Link href={href(i)}><b>{label(i)}</b><small>{t('notița ta', 'your note')}</small></Link><em className="fresh">{t('din notițe', 'from notes')}</em></li>)}
+                {notesToo.map((i) => <li key={i.path} className="src"><input type="checkbox" checked aria-label={t('Scoate {i}', 'Remove {i}', { i: label(i) })} onChange={() => setExtra((x) => x.filter((p) => p !== i.path))} /><Link href={href(i)}><b>{label(i)}</b><small>{t('notița ta', 'your note')}</small></Link><em className="fresh">{t('din notițe', 'from notes')}</em></li>)}
                 {all.map(({ i, pages }) => (
                   <li key={i.path} className="src">
-                    <input type="checkbox" checked={on(i.path, pages)} aria-label={t(`Alege ${i.name}`, `Select ${i.name}`)} onChange={() => flip(i.path, pages)} />
+                    <input type="checkbox" checked={on(i.path, pages)} aria-label={t('Alege {name}', 'Select {name}', { name: i.name })} onChange={() => flip(i.path, pages)} />
                     <Link href={href(i)}><b>{i.name}</b><small>{about(i.source!)}</small></Link>
                     <em className={pages ? undefined : 'fresh'}>{pages ? many(pages, 'o pagină în wiki', 'pagini în wiki', 'one wiki page', 'wiki pages') : t('nou', 'new')}</em>
                   </li>
@@ -182,7 +183,7 @@ export function SourcesPage() {
                 state.byRule ? <p className="hint">{t('Firma ta hotărăște cine poate citi documentele, iar niciunul dintre asistenții permiși nu e pe calculatorul ăsta.', 'Your company decides who may read the documents, and none of the allowed assistants is on this computer.')}</p> : (
                 <>
                   <p className="hint">{t('Nu am găsit niciun asistent care poate face asta de aici: Claude Code, Codex sau Ollama. Instalează unul și revino.', 'No assistant that can do this from here was found: Claude Code, Codex or Ollama. Install one and come back.')}</p>
-                  <p className="hint">{pick(lang())(<>Dacă folosești alt asistent, conectează-l din <Link className="link" href="/setari">Setări</Link> și spune-i: „Fă pagini de wiki din sursele noi din Thinkfold”.</>, <>If you use another assistant, connect it in <Link className="link" href="/setari">Settings</Link> and tell it: “Make wiki pages from the new sources in Thinkfold”.</>)}</p>
+                  <p className="hint">{rich(pick(lang())('Dacă folosești alt asistent, conectează-l din <1>Setări</1> și spune-i: „Fă pagini de wiki din sursele noi din Thinkfold”.', 'If you use another assistant, connect it in <1>Settings</1> and tell it: “Make wiki pages from the new sources in Thinkfold”.'), [(c) => <Link className="link" href="/setari">{c}</Link>])}</p>
                 </>
                 )
               ) : (
@@ -194,7 +195,7 @@ export function SourcesPage() {
                   {who.models && who.models.length > 1 && <label><b>{t('Modelul', 'Model')}</b><select className="field" value={model || who.models[0]} onChange={(e) => setModel(e.target.value)}>{who.models.map((m) => <option key={m}>{m}</option>)}</select></label>}
                   <label><b>{t('Ce te interesează', 'What you care about')}</b><textarea value={notes} maxLength={2000} placeholder={t('Opțional: termenele, sumele, cine răspunde de ce', 'Optional: deadlines, amounts, who is responsible for what')} onChange={(e) => setNotes(e.target.value)} /></label>
                   {who.note && <p className="where-to"><b>{who.note}</b></p>}
-                  <p className="where-to" hidden={!!who.note}>{who.to ? <>{pick(lang())(<><b>Textul ajunge la {who.to}</b>, prin contul tău de {who.name}, și consumă din abonamentul tău.</>, <><b>The text goes to {who.to}</b>, through your {who.name} account, and uses your subscription.</>)}</> : <>{pick(lang())(<><b>Textul rămâne pe calculator.</b> Un model de pe calculator e mai lent și greșește mai des decât unul mare.</>, <><b>The text stays on your computer.</b> A model on your computer is slower and makes more mistakes than a big one.</>)}</>} {chosen.length > 0 && `${many(words, 'Cam un cuvânt de citit.', 'cuvinte de citit, aproximativ.', 'About one word to read.', 'words to read, roughly.')} ${many(calls, 'O cerere către asistent.', 'cereri către asistent.', 'One request to the assistant.', 'requests to the assistant.')}`}</p>
+                  <p className="where-to" hidden={!!who.note}>{who.to ? <>{rich(pick(lang())('<1>Textul ajunge la {to}</1>, prin contul tău de {name}, și consumă din abonamentul tău.', '<1>The text goes to {to}</1>, through your {name} account, and uses your subscription.'), [(c) => <b>{c}</b>], { to: who.to, name: who.name })}</> : <>{rich(pick(lang())('<1>Textul rămâne pe calculator.</1> Un model de pe calculator e mai lent și greșește mai des decât unul mare.', '<1>The text stays on your computer.</1> A model on your computer is slower and makes more mistakes than a big one.'), [(c) => <b>{c}</b>])}</>}{gap()}{chosen.length > 0 && sentences([many(words, 'Cam un cuvânt de citit.', 'cuvinte de citit, aproximativ.', 'About one word to read.', 'words to read, roughly.'), many(calls, 'O cerere către asistent.', 'cereri către asistent.', 'One request to the assistant.', 'requests to the assistant.')])}</p>
                   <button className="btn" disabled={!chosen.length || busy || running}><WandSparkles size={18} aria-hidden="true" />{running ? t('Se lucrează...', 'Working...') : chosen.length ? t('Fă wiki-ul', 'Make the wiki') : t('Alege un document', 'Choose a document')}</button>
                   <p className="hint">{t('Paginile apar în dosarul Wiki, fiecare cu sursa ei. Notițele tale rămân neschimbate și poți anula tot ce a făcut atunci.', 'Pages appear in the Wiki folder, each with its source. Your notes stay as they are, and you can undo everything it did in that run.')}</p>
                 </>
@@ -216,7 +217,7 @@ export function SourcesPage() {
               <li><WandSparkles size={26} strokeWidth={1.6} aria-hidden="true" /><b>{t('Un asistent le citește', 'An assistant reads them')}</b><p>{t('Claude, Codex sau un model local, cel pe care îl ai deja. Vezi înainte unde ajunge textul.', 'Claude, Codex or a local model, whichever you already have. You see where the text goes first.')}</p></li>
               <li><Waypoints size={26} strokeWidth={1.6} aria-hidden="true" /><b>{t('Primești un wiki', 'You get a wiki')}</b><p>{t('Pagini scurte, câte una pe subiect, legate între ele, fiecare cu sursa ei.', 'Short pages, one per subject, linked together, each with its source.')}</p></li>
             </ol>
-            <p className="hint center">{pick(lang())(<>Ai deja notițe din care vrei un wiki? <button className="link" onClick={() => setFinding(true)}>Alege una</button>.</>, <>Already have notes you want a wiki from? <button className="link" onClick={() => setFinding(true)}>Pick one</button>.</>)}</p>
+            <p className="hint center">{rich(t('Ai deja notițe din care vrei un wiki? <1>Alege una</1>.', 'Already have notes you want a wiki from? <1>Pick one</1>.'), [(text) => <button className="link" onClick={() => setFinding(true)}>{text}</button>])}</p>
           </>
         )}
       </div>
@@ -255,7 +256,7 @@ export function SourcePage({ path }: { path: string }) {
           <>
             <h1 className="mark"><Under color="var(--sun)">{name}</Under></h1>
             <p className="hint">{it?.source && about(it.source)}{it?.source && isPaper(it.source.file) && <> · <a className="link" href={wiki.original(path)}><Download size={14} aria-hidden="true" /> {t('Descarcă originalul', 'Download the original')}</a></>} · <button className="link" onClick={() => setOut(true)}><Printer size={14} aria-hidden="true" /> {t('Tipărește și exportă', 'Print and export')}</button></p>
-            {pages.length > 0 ? <nav className="chips pinned" aria-label={t('Pagini de wiki din documentul ăsta', 'Wiki pages made from this document')}>{pages.map((i) => <Link key={i.path} href={href(i)} style={{ background: tint(i) }}><Library size={15} aria-hidden="true" />{i.name}</Link>)}</nav> : <p className="hint">{pick(lang())(<>Încă nu e în wiki. <Link className="link" href="/surse">Fă pagini din el</Link></>, <>Not in the wiki yet. <Link className="link" href="/surse">Make pages from it</Link></>)}</p>}
+            {pages.length > 0 ? <nav className="chips pinned" aria-label={t('Pagini de wiki din documentul ăsta', 'Wiki pages made from this document')}>{pages.map((i) => <Link key={i.path} href={href(i)} style={{ background: tint(i) }}><Library size={15} aria-hidden="true" />{i.name}</Link>)}</nav> : <p className="hint">{rich(pick(lang())('Încă nu e în wiki. <1>Fă pagini din el</1>', 'Not in the wiki yet. <1>Make pages from it</1>'), [(c) => <Link className="link" href="/surse">{c}</Link>])}</p>}
             {parts.slice(0, max).map((part, i) => <article key={i} className="said"><Markdown text={part} /></article>)}
             {out && <Export path={path} close={() => setOut(false)} />}
             {parts.length > max && <button className="btn soft all" onClick={() => setMax(max + 4)}>{t('Arată mai departe', 'Show more')}</button>}

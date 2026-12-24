@@ -6,7 +6,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { between } from '../core/calendar'
 import { type Kind, nameOf, nameProblem, splitDoc } from '../core/doc'
-import { lang, pick, t } from '../core/lang'
+import { lang, many, pick, t } from '../core/lang'
 import { dirOf, movable } from '../core/tree'
 import { api, href } from './api'
 import { DayEntries, EntryStrip } from './calendar/entries'
@@ -19,7 +19,8 @@ import { Bar } from './shell'
 import { type OpenDocument, useDocument } from './use-document'
 import { SourcePage } from './sources'
 import { TalkPage } from './talk'
-import { isDay, isSource, isTalk, label, shift, today, useVault } from './vault'
+import { isDay, isSource, isTalk, label, dayName, shift, today, useVault } from './vault'
+import { rich } from './marks'
 
 const Wait = () => <p className="hint wait">{t('Se deschide...', 'Opening...')}</p>
 const Editor = dynamic(() => import('./editor'), { ssr: false, loading: Wait })
@@ -85,8 +86,8 @@ function Title({ path, d }: { path: string; d: OpenDocument }) {
     const out = await d.settle(() => api.rename(path, next))
     busy.current = false
     if (!out) return setText(name)
-    if (out.left?.length) say(t(`Legăturile vechi au rămas în: ${out.left.join(', ')}. Nu am putut scrie acolo.`, `The old links are still in: ${out.left.join(', ')}. I couldn’t write there.`), true)
-    else if (out.changed) say(out.changed === 1 ? t('Am actualizat legătura dintr-un fișier.', 'Updated the link in one file.') : t(`Am actualizat legăturile din ${out.changed} fișiere.`, `Updated the links in ${out.changed} files.`))
+    if (out.left?.length) say(t('Legăturile vechi au rămas în: {left}. Nu am putut scrie acolo.', 'The old links are still in: {left}. I couldn’t write there.', { left: out.left.join(', ') }), true)
+    else if (out.changed) say(many(out.changed, 'Am actualizat legătura dintr-un fișier.', 'Am actualizat legăturile din {n} fișiere.', 'Updated the link in one file.', 'Updated the links in {n} files.'))
     await refresh()
     router.replace(href({ kind: path.endsWith('.md') ? 'note' : 'board', path: out.path }))
   }
@@ -179,7 +180,7 @@ export function NotePage({ path }: { path: string }) {
               <Conflict d={d} kind="note" name={name} />
               <div className="title-row">
                 <Under color="var(--marker)" seed={name.length}>
-                  {day ? <DayTitle text={name === today() ? t(`Azi, ${label({ path, name }).toLowerCase()}`, `Today, ${label({ path, name })}`) : label({ path, name })} /> : <Title path={path} d={d} />}
+                  {day ? <DayTitle text={name === today() ? t('Azi, {day}', 'Today, {day}', { day: dayName(name) }) : label({ path, name })} /> : <Title path={path} d={d} />}
                 </Under>
                 <Rays color="var(--ink)" turn={42} size={34} />
                 {day && <nav className="turn" aria-label={t('Alte zile', 'Other days')}>{([[-1, t('Ziua dinainte', 'Previous day'), ChevronLeft], [1, t('Ziua următoare', 'Next day'), ChevronRight]] as const).map(([by, text, Icon]) => <DayLink key={by} className="icon" day={shift(name, by)} aria-label={text} title={text}><Icon size={22} /></DayLink>)}</nav>}
@@ -213,7 +214,7 @@ export function BoardPage({ path }: { path: string }) {
       <div className="board-page">
         <Conflict d={d} kind="board" name={name} />
         {d.doc ? <Board key={d.doc.rev} name={name} text={d.doc.text} pull={d.pull} onText={(t) => d.session.current?.set(t)} /> : <Other d={d} back={<Link className="btn" href="/planse">{t('Vezi toate planșele', 'See all boards')}</Link>} />}
-        {d.doc && linked && <details className="float"><summary>{t('Legături', 'Links')}</summary><NearMap path={path} name={name} /><p className="hint">{pick(lang())(<>Scrie <code>[[Nume]]</code> pe planșă ca să o legi.</>, <>Type <code>[[Name]]</code> on the board to link it.</>)}</p></details>}
+        {d.doc && linked && <details className="float"><summary>{t('Legături', 'Links')}</summary><NearMap path={path} name={name} /><p className="hint">{rich(t('Scrie <1/> pe planșă ca să o legi.', 'Type <1/> on the board to link it.'), [() => <code>[[{t('Nume', 'Name')}]]</code>])}</p></details>}
       </div>
     </>
   )

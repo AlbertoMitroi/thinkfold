@@ -7,11 +7,12 @@ import { Ld, organization, trail, webpage } from '../ld'
 import { Cards, Table } from '../piese'
 import { Blocks, Rich } from '../rich'
 import { Code, Start } from '../start'
+import { rich } from '../../marks'
 
 const START = () => [
-  { name: t('Vreau să-l instalez', 'I want to install it'), tint: 'yellow' as const, text: <p>{t(<><Link href="/instalare">Un mesaj sau două comenzi</Link>, cu ce vezi la fiecare pas.</>, <><Link href="/instalare">One message or two commands</Link>, with what you see at each step.</>)}</p> },
-  { name: t('Ceva nu merge', 'Something is not working'), tint: 'red' as const, text: <p>{t(<><a href={`#${id('probleme')}`}>Problemele des întâlnite</a> și ce faci cu fiecare.</>, <><a href={`#${id('probleme')}`}>Common problems</a> and what to do about each.</>)}</p> },
-  { name: t('Vreau o comandă', 'I need a command'), tint: 'blue' as const, text: <p>{t(<><a href={`#${id('comenzi')}`}>Toate comenzile din terminal</a>, într-un tabel.</>, <><a href={`#${id('comenzi')}`}>All terminal commands</a>, in one table.</>)}</p> },
+  { name: t('Vreau să-l instalez', 'I want to install it'), tint: 'yellow' as const, text: <p>{rich(t('<1>Un mesaj sau două comenzi</1>, cu ce vezi la fiecare pas.', '<1>One message or two commands</1>, with what you see at each step.'), [(c) => <Link href="/instalare">{c}</Link>])}</p> },
+  { name: t('Ceva nu merge', 'Something is not working'), tint: 'red' as const, text: <p>{rich(t('<1>Problemele des întâlnite</1> și ce faci cu fiecare.', '<1>Common problems</1> and what to do about each.'), [(c) => <a href={`#${id('probleme')}`}>{c}</a>])}</p> },
+  { name: t('Vreau o comandă', 'I need a command'), tint: 'blue' as const, text: <p>{rich(t('<1>Toate comenzile din terminal</1>, într-un tabel.', '<1>All terminal commands</1>, in one table.'), [(c) => <a href={`#${id('comenzi')}`}>{c}</a>])}</p> },
 ]
 
 export default function Help() {
@@ -30,7 +31,7 @@ export default function Help() {
                 <Blocks of={x.body} />
                 {x.table && <Table label={x.title} head={x.table.head} rows={x.table.rows.map(([a, b]) => [
                   // O comandă se copiază dintr-un click, o scurtătură doar se citește.
-                  a.startsWith('thinkfold') ? <Command key="a" text={a} /> : a.split(t(' sau ', ' or ')).map((k, i) => <span key={k}>{i > 0 && t(' sau ', ' or ')}<code>{k}</code></span>),
+                  a.startsWith('thinkfold') ? <Command key="a" text={a} /> : a.split(id(' sau ', ' or ')).map((k, i) => <span key={k}>{i > 0 && ` ${t('sau', 'or')} `}<code>{k}</code></span>),
                   <Rich key="b">{b}</Rich>,
                 ])} />}
               </section>

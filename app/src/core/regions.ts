@@ -95,7 +95,7 @@ export function themeName(paths: string[], info: Map<string, Info>, degree: Map<
   for (const p of paths) for (const t of info.get(p)!.tags) tags.set(t, (tags.get(t) ?? 0) + 1)
   const [tag, n] = [...tags].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0] ?? ['', 0]
   if (n >= 3 && n >= paths.length * 0.6) {
-    const name = tag[0].toUpperCase() + tag.slice(1)
+    const name = tag[0].toLocaleUpperCase(locale()) + tag.slice(1)
     if (!used.has(name)) return name
   }
   const sorted = [...paths].sort((a, b) => (degree.get(b) ?? 0) - (degree.get(a) ?? 0) || (a < b ? -1 : 1))
@@ -107,7 +107,7 @@ export function themeName(paths: string[], info: Map<string, Info>, degree: Map<
 function parts(into: Region, paths: string[], info: Map<string, Info>) {
   const all = paths.map((p) => info.get(p)!).sort(byName)
   const per = Math.ceil(all.length / Math.ceil(all.length / 36))
-  const letter = (i: Info) => [...i.name][0].toUpperCase()
+  const letter = (i: Info) => [...i.name][0].toLocaleUpperCase(locale())
   for (let k = 0; k * per < all.length; k++) {
     const some = all.slice(k * per, (k + 1) * per)
     const [a, b] = [letter(some[0]), letter(some[some.length - 1])]
@@ -161,7 +161,7 @@ function themes(into: Region, paths: string[], ctx: Ctx, deep = 0): string[] {
   return []
 }
 
-const month = (n: number) => (n >= 1 && n <= 12 ? new Date(2000, n - 1, 1).toLocaleDateString(locale(), { month: 'long' }).replace(/^./, (c) => c.toUpperCase()) : '')
+const month = (n: number) => (n >= 1 && n <= 12 ? new Date(2000, n - 1, 1).toLocaleDateString(locale(), { month: 'long' }).replace(/^./, (c) => c.toLocaleUpperCase(locale())) : '')
 const apartKinds = () => [
   { folder: FOLDERS.day, kind: 'days', name: t('Zile', 'Days'), by: (i: Info) => i.path.slice(FOLDERS.day.length + 1, FOLDERS.day.length + 8), title: (k: string) => `${month(Number(k.slice(5)))} ${k.slice(0, 4)}`.trim() },
   { folder: FOLDERS.talk, kind: 'talks', name: t('Conversații', 'Chats'), by: (i: Info) => i.talk?.project ?? '', title: (k: string) => k.split('/').filter(Boolean).pop() ?? t('Altele', 'Other') },

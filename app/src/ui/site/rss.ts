@@ -1,11 +1,11 @@
 import type { Lang } from '../../core/lang'
-import { ARTICLES } from './articles'
+import { articles } from './articles'
 import { find, full } from './pages'
 
 const x = (s: string) => s.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]!)
 
 export function rss(l: Lang) {
-  const items = ARTICLES[l].map((a) => {
+  const items = articles(l).map((a) => {
     const url = full(find('/blog/' + a.key, l).path)
     return `<item><title>${x(a.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><pubDate>${new Date(a.date).toUTCString()}</pubDate><description>${x(a.answer)}</description></item>`
   })

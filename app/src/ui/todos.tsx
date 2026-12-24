@@ -7,6 +7,7 @@ import { api, href } from './api'
 import { Rays, Under } from './ink'
 import { Bar } from './shell'
 import { label, today, useVault } from './vault'
+import { rich } from './marks'
 
 /** O sarcină care se bifează direct în notița ei. */
 export function Todo({ it, todo, from }: { it: Item; todo: Task; from?: boolean }) {
@@ -46,7 +47,7 @@ export function TodosPage() {
             <ul className="todos">{i.todos.map((task) => <Todo key={task.at + task.text} it={i} todo={task} />)}</ul>
           </section>
         ))}
-        {ready && !all && <div className="empty"><Rays size={40} /><p>{pick(lang())(<>Nimic de făcut. Scrie <code>[ ]</code> la începutul unui rând, în orice notiță, și apare aici.</>, <>Nothing to do. Type <code>[ ]</code> at the start of a line in any note and it shows up here.</>)}</p></div>}
+        {ready && !all && <div className="empty"><Rays size={40} /><p>{rich(pick(lang())('Nimic de făcut. Scrie <1/> la începutul unui rând, în orice notiță, și apare aici.', 'Nothing to do. Type <1/> at the start of a line in any note and it shows up here.'), [() => <code>[ ]</code>])}</p></div>}
       </div>
     </>
   )

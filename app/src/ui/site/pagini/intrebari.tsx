@@ -5,6 +5,7 @@ import { Intro, Site } from '../chrome'
 import { ALL, FAQ } from '../faq'
 import { Ld, organization, questions, trail } from '../ld'
 import { Rich, anchor, plain } from '../rich'
+import { rich } from '../../marks'
 
 const COLORS = ['var(--sun)', 'var(--leaf)', 'var(--marker)']
 
@@ -27,8 +28,8 @@ export default function Questions() {
                 {g.items.map((x) => <details key={x.q} id={anchor(x.q)}><summary><h3>{x.q}</h3></summary><p><Rich>{x.a}</Rich></p></details>)}
               </section>
             ))}
-            <p className="none" role="status" />
-            <p className="aside">{t(<>Nu ai găsit răspunsul? Uită-te în <Link href="/ajutor">Ajutor</Link>, unde fiecare lucru e explicat pas cu pas, sau întreabă-ne <Link href="/contact">pe GitHub</Link>.</>, <>Did not find your answer? Look in <Link href="/ajutor">Help</Link>, where everything is explained step by step, or ask us <Link href="/contact">on GitHub</Link>.</>)}</p>
+            <p className="none" role="status" data-none={t('Nicio întrebare cu aceste cuvinte.', 'No question with these words.')} />
+            <p className="aside">{rich(t('Nu ai găsit răspunsul? Uită-te în <1>Ajutor</1>, unde fiecare lucru e explicat pas cu pas, sau întreabă-ne <2>pe GitHub</2>.', 'Did not find your answer? Look in <1>Help</1>, where everything is explained step by step, or ask us <2>on GitHub</2>.'), [(c) => <Link href="/ajutor">{c}</Link>, (c) => <Link href="/contact">{c}</Link>])}</p>
           </div>
         </div>
       </div>

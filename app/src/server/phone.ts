@@ -46,7 +46,7 @@ export function phoneOn(): Phone {
   const free = [443, 8443, 10443].find((n) => !serve.TCP?.[n] && !serve.AllowFunnel?.[`${p.host}:${n}`])
   if (!free) throw new VaultError(409, t('Porturile 443, 8443 și 10443 sunt deja folosite în Tailscale. Eliberează unul.', 'Ports 443, 8443 and 10443 are already in use in Tailscale. Free one of them.'))
   const r = run(bin()!, ['serve', '--bg', `--https=${free}`, `http://127.0.0.1:${port()}`], 60_000)
-  if (!r.ok) throw new VaultError(502, t(`Tailscale a răspuns: ${(r.err || r.out).trim().slice(0, 400)}`, `Tailscale replied: ${(r.err || r.out).trim().slice(0, 400)}`))
+  if (!r.ok) throw new VaultError(502, t('Tailscale a răspuns: {x}', 'Tailscale replied: {x}', { x: (r.err || r.out).trim().slice(0, 400) }))
   setConfig({ phone: { host: free === 443 ? p.host : `${p.host}:${free}`, port: free, logins: [p.login.toLowerCase()] } })
   const now = phone()
   if (now.open) { phoneOff(); throw new VaultError(409, t('Portul e deschis spre internet prin Funnel, așa că am oprit. Închide Funnel și mai încearcă.', 'The port is open to the internet through Funnel, so I stopped. Turn Funnel off and try again.')) }

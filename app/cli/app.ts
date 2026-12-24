@@ -42,13 +42,13 @@ async function pick() {
   if ((await who()).is !== 'other') return port()
   await new Promise((r) => setTimeout(r, 1000))
   if ((await who()).is !== 'other') return port()
-  if (process.env.THINKFOLD_PORT) throw new Error(t(`Portul ${port()} e folosit de alt program.`, `Port ${port()} is used by another program.`))
+  if (process.env.THINKFOLD_PORT) throw new Error(t('Portul {port} e folosit de alt program.', 'Port {port} is used by another program.', { port: port() }))
   for (let p = PORT; p < PORT + 40; p++) if (await free(p)) {
     const had = !!config().phone
     if (had) phoneOff()
     setConfig({ port: p })
     renew()
-    if (had) try { phoneOn() } catch (e) { console.error(t(`Telefonul nu mai are acces: ${(e as Error).message}`, `Your phone no longer has access: ${(e as Error).message}`)) }
+    if (had) try { phoneOn() } catch (e) { console.error(t('Telefonul nu mai are acces: {message}', 'Your phone no longer has access: {message}', { message: (e as Error).message })) }
     return p
   }
   throw new Error(t('Nu găsesc niciun port liber.', 'I can’t find a free port.'))
@@ -82,7 +82,7 @@ export async function start(): Promise<string> {
     if (dead) break
     await new Promise((r) => setTimeout(r, 200))
   }
-  throw new Error(t(`Thinkfold nu a pornit. Motivul e în ${at('server.log')}.`, `Thinkfold didn’t start. The reason is in ${at('server.log')}.`))
+  throw new Error(t('Thinkfold nu a pornit. Motivul e în {x}.', 'Thinkfold didn’t start. The reason is in {x}.', { x: at('server.log') }))
 }
 
 export async function stop(): Promise<boolean> {

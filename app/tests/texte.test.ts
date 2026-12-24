@@ -11,6 +11,8 @@ const SKIP = [
   'src/ui/site/', 'src/ui/history/', 'src/ui/start.tsx', 'src/ui/public.ts', 'src/ui/root.tsx',
   // Cererea către asistent rămâne în română: îi spune să scrie în limba documentelor.
   'src/core/wiki.ts',
+  // Codurile limbilor și regula pluralului românesc.
+  'src/core/lang.ts',
 ]
 /** Ce e pe disc sau e valoare internă rămâne în română, cu bună știință. */
 const KEPT = /^(Notițe|Planșe|Zile|Fișiere|Surse|Conversații|Wiki|Română|Eu|nouă|adusă la zi|neschimbată|păstrată cum ai lăsat-o|greșeală|oprit|gata|merge|notiță|zi|planșă|conversație|sursă|Originale|șablon|\??tot|tf:harta|sursa:|de_la:|pana_la:)$/
@@ -26,7 +28,7 @@ function leftovers(file: string) {
   const picked = new Set([...src.matchAll(/const (\w+) = pick\(/g)].map((m) => m[1]))
   const paired = (callee: Node) => {
     const name = src.slice(callee.start, callee.end as number)
-    return ['t', 'tr', 'many', 'titled'].includes(name) || picked.has(name) || name.startsWith('pick(')
+    return ['t', 'tr', 'duo', 'many', 'titled'].includes(name) || picked.has(name) || name.startsWith('pick(')
   }
   const out: string[] = []
   const walk = (n: unknown) => {

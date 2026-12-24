@@ -7,7 +7,7 @@ import { id, lang as pageLang } from '../site/lang'
 import { Code, Start } from '../site/start'
 import { Art } from './art'
 import { SOURCES, type SourceId } from './sources'
-import { type Step, TEXT } from './text'
+import { type Step, history } from './text'
 
 /** Linia punctată care leagă reperele. Se întinde pe înălțimea rândului. */
 const Rail = ({ side }: { side: number }) => <svg className="rail" viewBox="0 0 56 100" preserveAspectRatio="none" aria-hidden="true"><path d={`M28 0C${side} 30 ${side} 70 28 100`} vectorEffect="non-scaling-stroke" /></svg>
@@ -45,7 +45,7 @@ function Moment({ step, side, more, today }: { step: Step; side: number; more: s
 
 export default function History() {
   const lang = pageLang()
-  const t = TEXT[lang]
+  const t = history(lang)
   return (
     <div className="landing story">
       <Ld of={[organization(), essay('/second-brain'), trail('/second-brain')]} />

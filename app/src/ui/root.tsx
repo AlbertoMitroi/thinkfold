@@ -4,7 +4,9 @@ import '@fontsource/caveat-brush/latin.css'
 import '@fontsource/caveat-brush/latin-ext.css'
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
+import { LANGS, type Lang } from '../core/lang'
 import '../app/globals.css'
+import '../app/limbi.css'
 import './site/continut.css'
 import { SITE } from './public'
 
@@ -19,10 +21,10 @@ export const view: Viewport = { themeColor: '#8edfff', colorScheme: 'light' }
 export const inside: Viewport = { themeColor: [{ media: '(prefers-color-scheme: light)', color: '#e3f1ff' }, { media: '(prefers-color-scheme: dark)', color: '#17283c' }], colorScheme: 'light dark' }
 
 /** `boot` e un script scurt care rulează înainte de prima desenare. */
-export function Root({ lang, boot, names, children }: { lang: 'en' | 'ro'; boot?: string; /** `ro` pentru un folder de notițe vechi, cu nume românești. */ names?: 'ro'; children: ReactNode }) {
+export function Root({ lang, boot, names, children }: { lang: Lang; boot?: string; /** `ro` pentru un folder de notițe vechi, cu nume românești. */ names?: 'ro'; children: ReactNode }) {
   return (
     // `boot` și unele extensii de browser scriu atribute pe <html> înainte să pornească React. Nu e o greșeală de-a paginii.
-    <html lang={lang} data-names={names} suppressHydrationWarning>
+    <html lang={LANGS[lang].tag} data-names={names} suppressHydrationWarning>
       {boot && <head><script dangerouslySetInnerHTML={{ __html: boot }} /></head>}
       <body>{children}</body>
     </html>

@@ -1,0 +1,36 @@
+/* Alfabetele pe care scrisul de mână de bază nu le are (OFL, din @fontsource). Familiile intră în stivă doar pe
+   paginile limbii lor, deci un font se cere numai acolo. `.landing` își pune singur variabilele, de aceea apare și el. */
+@font-face { font-family: 'Brush ru'; font-display: swap; src: url('../../node_modules/@fontsource/caveat/files/caveat-cyrillic-700-normal.woff2') format('woff2'); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Brush hi'; font-display: swap; src: url('../../node_modules/@fontsource/kalam/files/kalam-devanagari-700-normal.woff2') format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: 'Brush ja'; font-display: swap; src: url('../../node_modules/@fontsource/yusei-magic/files/yusei-magic-japanese-400-normal.woff2') format('woff2'); unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+@font-face { font-family: 'Brush ko'; font-display: swap; size-adjust: 126%; src: url('../../node_modules/@fontsource/gaegu/files/gaegu-korean-700-normal.woff2') format('woff2'); unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F, U+AC00-D7FF; }
+@font-face { font-family: 'Brush zh'; font-display: swap; src: url('../../node_modules/@fontsource/zcool-kuaile/files/zcool-kuaile-chinese-simplified-400-normal.woff2') format('woff2'); unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF; }
+
+:root:lang(ru), .landing:lang(ru) { --brush: 'Caveat Brush', 'Brush ru', var(--hand); }
+:root:lang(hi), .landing:lang(hi) { --brush: 'Caveat Brush', 'Brush hi', cursive; --hand: 'Shantell Sans Variable', 'Brush hi', cursive; --text: 'Onest Variable', 'Kohinoor Devanagari', 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif; }
+:root:lang(ja), .landing:lang(ja) { --brush: 'Caveat Brush', 'Brush ja', cursive; --hand: 'Shantell Sans Variable', 'Brush ja', cursive; --text: 'Onest Variable', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans CJK JP', system-ui, sans-serif; }
+:root:lang(ko), .landing:lang(ko) { --brush: 'Caveat Brush', 'Brush ko', cursive; --hand: 'Shantell Sans Variable', 'Brush ko', cursive; --text: 'Onest Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif; }
+:root:lang(zh), .landing:lang(zh) { --brush: 'Caveat Brush', 'Brush zh', cursive; --hand: 'Shantell Sans Variable', 'Brush zh', cursive; --text: 'Onest Variable', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', system-ui, sans-serif; }
+
+/* Semnele înalte cer rânduri mai aerisite, iar spațierea dintre litere rupe bara de sus din devanagari. */
+:root:lang(hi) :is(h1, h2, h3, .mark, .when) { line-height: 1.4; }
+:root:is(:lang(ja), :lang(ko), :lang(zh)) :is(h1, h2, h3, .mark, .when) { line-height: 1.28; }
+:root:is(:lang(hi), :lang(ja), :lang(zh)) * { letter-spacing: normal; }
+/* Rupere de rând: japoneza nu lasă punctuația la început de rând, coreeana nu taie cuvintele. */
+:root:lang(ja) body { line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; }
+:root:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+/* Titlul primei pagini, pe telefon: ultimul rând („într-o singură aplicație”) rămâne întreg și în limbile unde e mai lung. */
+@media (max-width: 620px) {
+  :root:is(:lang(es), :lang(fr), :lang(id), :lang(ru)) .start .hero h1 { font-size: clamp(30px, 11vw, 72px); }
+  :root:is(:lang(ja), :lang(zh)) .start .hero h1 { font-size: clamp(27px, 8.6vw, 60px); }
+}
+/* „Installieren”, „Установить” și „インストール” sunt mai late: pe telefoanele înguste, antetul se strânge puțin. */
+@media (max-width: 420px) {
+  :root:is(:lang(de), :lang(ru), :lang(ja)) .landing .top { gap: 8px; padding-left: 12px; }
+  :root:is(:lang(de), :lang(ru), :lang(ja)) .landing .top .btn { padding-inline: 11px; font-size: 14.5px; }
+  :root:lang(ja) .landing .top .btn { padding-inline: 9px; font-size: 13px; }
+}
+/* Titlul din stânga unei secțiuni are coloană îngustă: cuvintele lungi din japoneză și coreeană ar fi tăiate la mijloc. */
+@media (min-width: 901px) { :root:is(:lang(ja), :lang(ko)) .p-sec:not(.p-wide) > header .mark { font-size: clamp(28px, 2.7vw, 38px); } }
+/* Pe telefon, raza de lângă titlu nu cere rând nou când ultimul rând e plin. */
+@media (max-width: 620px) { :root:not(:lang(ro), :lang(en)) .start .hero h1 > .rays { position: absolute; } }

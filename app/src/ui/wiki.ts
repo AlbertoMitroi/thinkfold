@@ -73,7 +73,7 @@ export function wikiPlugins(env: { current: WikiEnv }) {
           if (stamp !== drawn) return
           const hint = document.createElement('span')
           hint.className = 'hint'
-          hint.textContent = svg ? it.name : t(`${it.name}: planșă goală, dă click ca să desenezi`, `${it.name}: empty board, click to draw`)
+          hint.textContent = svg ? it.name : t('{name}: planșă goală, dă click ca să desenezi', '{name}: empty board, click to draw', { name: it.name })
           dom.replaceChildren(...(svg ? [svg] : []), hint)
         })
         return

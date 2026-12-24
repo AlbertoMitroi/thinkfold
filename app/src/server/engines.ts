@@ -82,7 +82,7 @@ export function json(text: string): unknown {
 }
 const said = (who: string, text: string) => {
   const why = text.replace(/\u001b\[[0-9;]*m/g, '').trim().split('\n').slice(-3).join(' ').slice(0, 400) || t('eroare, fără explicații', 'an error, with no explanation')
-  return new VaultError(502, t(`${who} a răspuns: ${why}`, `${who} answered: ${why}`))
+  return new VaultError(502, t('{who} a răspuns: {why}', '{who} answered: {why}', { who, why }))
 }
 
 /** Ollama de pe calculatorul ăsta. O adresă din altă parte nu se folosește: am promis că textul rămâne aici. */
@@ -150,9 +150,9 @@ export async function engines(): Promise<Engine[]> {
 export const byRule = () => { const p = policy(); return !!p.engines || p.mcp === 'off' }
 export async function engine(id: string): Promise<Known & Partial<Engine>> {
   const k = KNOWN.find((x) => x.id === id)
-  if (!k) throw new VaultError(404, t(`Nu știu asistentul „${id}”. Pot face wiki-ul: ${ENGINES.join(', ')}.`, `I don't know the assistant “${id}”. These can build the wiki: ${ENGINES.join(', ')}.`))
-  if (!allowed(id)) throw new VaultError(403, t(`Firma ta nu lasă documentele să ajungă la ${k.name}.`, `Your company doesn’t allow documents to reach ${k.name}.`))
+  if (!k) throw new VaultError(404, t('Nu știu asistentul „{id}”. Pot face wiki-ul: {ENGINES}.', 'I don\'t know the assistant “{id}”. These can build the wiki: {ENGINES}.', { id, ENGINES: ENGINES.join(', ') }))
+  if (!allowed(id)) throw new VaultError(403, t('Firma ta nu lasă documentele să ajungă la {name}.', 'Your company doesn’t allow documents to reach {name}.', { name: k.name }))
   const here = await k.here()
-  if (!here) throw new VaultError(404, id === 'ollama' ? t('Ollama nu e pornit, sau nu are niciun model care scrie.', 'Ollama isn’t running, or has no model that writes.') : t(`${k.name} nu e instalat aici.`, `${k.name} isn’t installed here.`))
+  if (!here) throw new VaultError(404, id === 'ollama' ? t('Ollama nu e pornit, sau nu are niciun model care scrie.', 'Ollama isn’t running, or has no model that writes.') : t('{name} nu e instalat aici.', '{name} isn’t installed here.', { name: k.name }))
   return { ...k, ...here }
 }

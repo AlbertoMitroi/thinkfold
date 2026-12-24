@@ -6,7 +6,7 @@ interface Prop { key: string; start: number; end: number; value: Node }
 
 function scan(t: string): Node {
   let i = 0
-  const bad = (): never => { throw new SyntaxError(tr(`JSON greșit la caracterul ${i}.`, `Bad JSON at character ${i}.`)) }
+  const bad = (): never => { throw new SyntaxError(tr('JSON greșit la caracterul {i}.', 'Bad JSON at character {i}.', { i })) }
   const skip = () => {
     for (;;) {
       while (i < t.length && /[\s\uFEFF]/.test(t[i])) i++
@@ -73,7 +73,7 @@ export function put(text: string, path: string[], value: unknown): string {
   const t = text.trim() ? text : '{}\n'
   let n = scan(t)
   let deep = 0
-  for (; deep < path.length - 1; deep++) { const p = prop(n, path[deep]); if (!p) break; if (!p.value.props) throw new SyntaxError(tr(`„${path[deep]}” nu e un obiect.`, `“${path[deep]}” is not an object.`)); n = p.value }
+  for (; deep < path.length - 1; deep++) { const p = prop(n, path[deep]); if (!p) break; if (!p.value.props) throw new SyntaxError(tr('„{path}” nu e un obiect.', '“{path}” is not an object.', { path: path[deep] })); n = p.value }
   const old = prop(n, path[deep])
   for (let i = path.length - 1; i > deep; i--) value = { [path[i]]: value }
   const step = t.match(/^([ \t]+)\S/m)?.[1] ?? '  '

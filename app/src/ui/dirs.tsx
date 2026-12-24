@@ -71,7 +71,7 @@ export function useDirs() {
       const folder = dirs.includes(path)
       if (from === inside || path === inside) return
       const out = await shift(path, folder, inside)
-      if (out) say(inside ? t(`Mutat în ${dirLabel(inside)}.`, `Moved to ${dirLabel(inside)}.`) : t('Scos din dosar.', 'Taken out of the folder.'), false, { label: t('Anulează', 'Undo'), run: () => void shift(out.path, folder, from) })
+      if (out) say(inside ? t('Mutat în {inside}.', 'Moved to {inside}.', { inside: dirLabel(inside) }) : t('Scos din dosar.', 'Taken out of the folder.'), false, { label: t('Anulează', 'Undo'), run: () => void shift(out.path, folder, from) })
     },
     async drop(dir: string) {
       const out = await act(dir, () => api.dropDir(dir), () => null)
@@ -141,7 +141,7 @@ function Branch({ d, open, toggle, here, dir }: { d: Dir; open: string[]; toggle
   return (
     <li {...drop}>
       <div className="twig">
-        <button className="twist" hidden={!some} aria-expanded={on} aria-label={`${on ? t('Strânge', 'Collapse') : t('Desfă', 'Expand')} ${d.name}`} onClick={() => toggle(d.path)}><ChevronRight size={15} /></button>
+        <button className="twist" hidden={!some} aria-expanded={on} aria-label={on ? t('Strânge {name}', 'Collapse {name}', { name: d.name }) : t('Desfă {name}', 'Expand {name}', { name: d.name })} onClick={() => toggle(d.path)}><ChevronRight size={15} /></button>
         <DirLink dir={d.path} className="item" aria-current={at ? 'page' : undefined} {...(d.path ? drag(d.path) : {})}><Icon size={17} strokeWidth={1.7} aria-hidden="true" /><span>{d.name}</span><small>{d.notes + d.boards || ''}</small></DirLink>
       </div>
       {on && some && (
@@ -215,7 +215,7 @@ function Naming({ label, start = '', hint, go, close, save }: { label: string; s
 export function NewDir({ inside, close }: { inside: string; close(): void }) {
   const { add } = useDirs()
   const go = useGo()
-  return <Naming label={t('Dosar nou', 'New folder')} hint={inside ? t(`În ${dirLabel(inside)}`, `In ${dirLabel(inside)}`) : t('Poți pune un dosar în altul', 'Folders can go inside folders')} go={t('Creează dosarul', 'Create folder')} close={close} save={(name) => void add(name, inside).then((d) => { if (d) go(d) })} />
+  return <Naming label={t('Dosar nou', 'New folder')} hint={inside ? t('În {inside}', 'In {inside}', { inside: dirLabel(inside) }) : t('Poți pune un dosar în altul', 'Folders can go inside folders')} go={t('Creează dosarul', 'Create folder')} close={close} save={(name) => void add(name, inside).then((d) => { if (d) go(d) })} />
 }
 
 function DropDir({ d, close }: { d: Dir; close(): void }) {
@@ -223,8 +223,8 @@ function DropDir({ d, close }: { d: Dir; close(): void }) {
   return (
     <Dialog close={close} label={t('Șterge dosarul', 'Delete folder')}>
       <div className="leaving">
-        <h2>{t(`Ștergi dosarul „${d.name}”?`, `Delete the folder “${d.name}”?`)}</h2>
-        <p>{d.notes + d.boards ? t(`Ce e în el (${holds(d)}) merge la gunoi. De acolo se poate pune la loc.`, `What’s inside (${holds(d)}) goes to the trash. You can restore it from there.`) : t('E gol, deci nu se pierde nimic.', 'It’s empty, so nothing is lost.')}</p>
+        <h2>{t('Ștergi dosarul „{name}”?', 'Delete the folder “{name}”?', { name: d.name })}</h2>
+        <p>{d.notes + d.boards ? t('Ce e în el ({d}) merge la gunoi. De acolo se poate pune la loc.', 'What’s inside ({d}) goes to the trash. You can restore it from there.', { d: holds(d) }) : t('E gol, deci nu se pierde nimic.', 'It’s empty, so nothing is lost.')}</p>
         <div className="acts"><button className="btn red" onClick={() => { close(); void drop(d.path) }}>{t('Șterge dosarul', 'Delete folder')}</button><button className="btn soft" autoFocus onClick={close}>{t('Renunță', 'Cancel')}</button></div>
       </div>
     </Dialog>

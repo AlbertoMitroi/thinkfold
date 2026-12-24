@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
-import type { Lang } from '../../core/lang'
+import { CODES, LANGS, type Lang, pick, render } from '../../core/lang'
+import { READY } from '../../limbi/ready'
 import { PATHS, TEXT } from '../history/text'
 import { LICENSE, SITE } from '../public'
 import { ARTICLES } from './articles'
 
-/** Toate paginile publice, în ambele limbi. De aici își iau datele titlurile, sitemap-ul, llms.txt și RSS-ul. */
+/** Toate paginile publice, în toate limbile. De aici își iau datele titlurile, sitemap-ul, llms.txt și RSS-ul. */
 export type PageInfo = {
   key: Key
   path: string
@@ -23,10 +24,10 @@ export type Key = `/${string}`
 type Words = [path: string, name: string, title: string, description: string]
 
 const DATE = '2026-12-23'
-const both = (key: Key, ro: [name: string, title: string, description: string], en: Words, date = DATE): [Key, Record<Lang, Words>, string] =>
+const both = (key: Key, ro: [name: string, title: string, description: string], en: Words, date = DATE): [Key, Record<'ro' | 'en', Words>, string] =>
   [key, { ro: [key === '/' ? '/ro' : '/ro' + key, ...ro], en }, date]
 
-const LIST: [Key, Partial<Record<Lang, Words>>, string][] = [
+const LIST: [Key, Partial<Record<'ro' | 'en', Words>>, string][] = [
   both('/', ['Acasă', 'Thinkfold: notițele tale și memoria AI, într-o singură aplicație', 'Un al doilea creier, pe calculatorul tău: scrii și desenezi în fișiere obișnuite, iar asistenții AI caută și notează tot acolo. Gratuit, open source, fără cont.'],
     ['/', 'Home', 'Thinkfold: your notes and your AI’s memory, in one app', 'A second brain on your own computer: you write and draw in ordinary files, and your AI assistants search and take notes there too. Free, open source, no account.']),
   both('/instalare', ['Instalare', 'Cum instalezi Thinkfold pe macOS, Windows și Linux', 'Trimiți un mesaj asistentului tău AI sau scrii două comenzi în terminal. Vezi ce face instalarea, cum actualizezi și cum dezinstalezi.'],
@@ -67,37 +68,52 @@ const LIST: [Key, Partial<Record<Lang, Words>>, string][] = [
     ['/contact', 'Contact', 'Contact: problems, ideas and security · Thinkfold', 'Where to tell us something doesn’t work or suggest an idea, how to report a security problem in private and what never to put in a public message.']),
 ]
 
-const made = (l: Lang): PageInfo[] => LIST.flatMap(([key, words, date]) => {
-  const w = words[l]
-  return w ? [{ key, lang: l, path: w[0], name: w[1], title: w[2], description: w[3], date, image: `${l}-${w[0].replace(/^\/(ro\/?)?/, '').replaceAll('/', '-') || (l === 'en' ? 'home' : 'acasa')}` }] : []
-})
-export const PAGES: Record<Lang, PageInfo[]> = { en: made('en'), ro: made('ro') }
-export function find(key: string, l: Lang): PageInfo {
-  const p = PAGES[l].find((x) => x.key === key)
-  if (!p) throw new Error(`Nu există pagina ${key} în ${l}.`)
-  return p
+/** Limbile din meniu, sitemap și `hreflang`. */
+export const MENU: Lang[] = READY
+/** Română și engleza au rutele lor. Celelalte se construiesc sub `/<cod>/`, plus cele cerute cu `THINKFOLD_LIMBI`. */
+export const MORE: Lang[] = ([...CODES, 'xx'] as Lang[]).filter((c) => c !== 'ro' && c !== 'en' && (MENU.includes(c) || process.env.THINKFOLD_LIMBI?.split(',').includes(c)))
+
+type Row = (typeof LIST)[number]
+/** Româna are adresele ei. Celelalte limbi pornesc de la engleză, sub `/<cod>`. */
+const side = (l: Lang) => (l === 'ro' ? 'ro' : 'en')
+const under = (path: string, l: Lang) => (l === 'ro' || l === 'en' ? path : `/${l}${path === '/' ? '' : path}`)
+function row(key: string, l: Lang): Row {
+  const found = LIST.find(([k, words]) => k === key && words[side(l)])
+  if (!found) throw new Error(`Nu există pagina ${key} în ${l}.`)
+  return found
 }
-export const pathOf = (key: Key, l: Lang) => find(key, l).path
-/** Aceeași pagină în cealaltă limbă. */
-export const twin = (key: string, l: Lang) => PAGES[l === 'en' ? 'ro' : 'en'].find((x) => x.key === key)
+export const pathOf = (key: Key, l: Lang) => under(row(key, l)[1][side(l)]![0], l)
+
+function page([key, words, date]: Row, l: Lang): PageInfo {
+  const [path, ...texts] = words[side(l)]!
+  const [name, title, description] = render(l, texts)
+  const slug = path.replace(l === 'ro' ? /^\/ro\/?/ : /^\//, '').replaceAll('/', '-')
+  return { key, lang: l, path: under(path, l), name, title, description, date, image: `${l}-${slug || (l === 'ro' ? 'acasa' : 'home')}` }
+}
+export const find = (key: string, l: Lang) => page(row(key, l), l)
+export const pages = (l: Lang) => LIST.filter(([, words]) => words[side(l)]).map((r) => page(r, l))
+/** Aceeași pagină în altă limbă, sau prima pagină a ei. */
+export const twin = (key: string, l: Lang) => pathOf(LIST.some(([k]) => k === key) ? (key as Key) : '/', l)
 export const image = (p: PageInfo) => `/og/${p.image}.jpg`
 export const full = (path: string) => SITE + (path === '/' ? '' : path)
+export const hreflang = (l: Lang) => (l === 'zh' ? 'zh-Hans' : LANGS[l].tag === 'en-XA' ? 'en-XA' : l)
 /** Variantele de limbă ale unei pagini, pentru motoarele de căutare. */
 export function langs(key: string): Record<string, string> {
-  const en = PAGES.en.find((x) => x.key === key), ro = PAGES.ro.find((x) => x.key === key)
-  return en && ro ? { en: full(en.path), ro: full(ro.path), 'x-default': full(en.path) } : {}
+  const all = MENU.filter((l) => LIST.some(([k, words]) => k === key && words[side(l)]))
+  return all.length > 1 ? { ...Object.fromEntries(all.map((l) => [hreflang(l), full(pathOf(key as Key, l))])), 'x-default': full(pathOf(key as Key, 'en')) } : {}
 }
 
 /** Antetul unei pagini: titlu, descriere, adresă canonică, limbi și imagine de distribuire. */
 export function meta(key: Key, l: Lang, more: Metadata = {}): Metadata {
   const p = find(key, l)
-  const pic = [{ url: image(p), width: 1200, height: 630, alt: l === 'en' ? `${p.title}, drawn by hand` : `${p.title}, cu un desen de mână` }]
+  const pic = [{ url: image(p), width: 1200, height: 630, alt: pick(l)('{title}, cu un desen de mână', '{title}, drawn by hand', { title: p.title }) }]
+  const locale = l === 'en' ? 'en_US' : LANGS[l].locale.replace('-', '_')
   return {
     title: { absolute: p.title },
     description: p.description,
     ...more,
     alternates: { canonical: p.path, languages: langs(key), ...(key.startsWith('/blog') && { types: { 'application/rss+xml': find('/blog', l).path + '/rss.xml' } }), ...more.alternates },
-    openGraph: { type: 'website', title: p.title, description: p.description, url: p.path, siteName: 'Thinkfold', locale: l === 'en' ? 'en_US' : 'ro_RO', images: pic, ...more.openGraph },
+    openGraph: { type: 'website', title: p.title, description: p.description, url: p.path, siteName: 'Thinkfold', locale, images: pic, ...more.openGraph },
     twitter: { card: 'summary_large_image', title: p.title, description: p.description, images: pic },
   }
 }

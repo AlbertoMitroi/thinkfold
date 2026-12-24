@@ -5,7 +5,7 @@ import { dirLabel, flat, tree } from '../core/tree'
 import { type Vault, VaultError } from '../core/vault'
 
 const bare = (s: string) => key(s).replace(/\.[a-z0-9]{1,8}$/, '')
-const several = (all: string[]) => t(`Sunt mai multe: ${all.join('; ')}.`, `There are several: ${all.join('; ')}.`)
+const several = (all: string[]) => t('Sunt mai multe: {all}.', 'There are several: {all}.', { all: all.join('; ') })
 /**
  * Sursele după numele documentului adus, cu sau fără terminație: „contract.md” stă ca notița „contract (sursă)”,
  * dar omul îi spune tot „contract”.
@@ -28,7 +28,7 @@ export async function findNote(vault: Vault, ref: string) {
   }
   if (it) return { it, items }
   const near = matchNames(items, want, 5).map((i) => i.path)
-  throw new VaultError(404, t(`Nu există „${want}”.`, `There is no “${want}”.`) + (near.length ? t(` Poate: ${near.join('; ')}.`, ` Maybe: ${near.join('; ')}.`) : t(' Caută cu alt cuvânt.', ' Search with another word.')))
+  throw new VaultError(404, t('Nu există „{want}”.', 'There is no “{want}”.', { want }) + (near.length ? ' ' + t('Poate: {near}.', 'Maybe: {near}.', { near: near.join('; ') }) : ' ' + t('Caută cu alt cuvânt.', 'Search with another word.')))
 }
 
 /** Un dosar, după drumul lui („Finance / Opțiuni”), după cale sau doar după nume, dacă e unul singur. Gol înseamnă fără dosar. */
@@ -39,5 +39,5 @@ export async function findDir(vault: Vault, ref = ''): Promise<string> {
   const hits = all.filter((d) => d.path === ref.trim().normalize('NFC') || plain(dirLabel(d.path)) === want)
   const some = hits.length ? hits : all.filter((d) => plain(d.name) === want)
   if (some.length === 1) return some[0].path
-  throw new VaultError(404, some.length ? several(some.map((d) => dirLabel(d.path))) : t(`Nu există dosarul „${ref}”.`, `There is no folder “${ref}”.`))
+  throw new VaultError(404, some.length ? several(some.map((d) => dirLabel(d.path))) : t('Nu există dosarul „{ref}”.', 'There is no folder “{ref}”.', { ref }))
 }

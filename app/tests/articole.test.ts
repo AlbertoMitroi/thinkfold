@@ -7,7 +7,7 @@ import { CHOOSE, OFFICIAL, ROWS } from '../src/ui/site/compare'
 import { ALL } from '../src/ui/site/faq'
 import { HELP } from '../src/ui/site/help'
 import { LICENCE, PRIVACY } from '../src/ui/site/legal'
-import { PAGES, find } from '../src/ui/site/pages'
+import { find, pages } from '../src/ui/site/pages'
 import { type Block, plain } from '../src/ui/site/rich'
 
 const text = (b: Block): string => (typeof b === 'string' ? b : 'h' in b ? b.h : 'sample' in b ? b.sample + ' ' + (b.caption ?? '') : 'table' in b ? b.table.flat().join(' ') : ('list' in b ? b.list : b.steps).join(' '))
@@ -33,11 +33,11 @@ test('nicio sursă fără articol și fiecare sursă din comparație e folosită
   expect(Object.keys(OFFICIAL).filter((id) => !used.has(id as keyof typeof OFFICIAL))).toEqual([])
 })
 test('fiecare pagină are nume, adresă și imagine unice', () => {
-  const all = [...PAGES.en, ...PAGES.ro]
+  const all = [...pages('en'), ...pages('ro')]
   for (const f of ['path', 'title', 'description', 'image'] as const) expect(new Set(all.map((p) => p[f])).size, f).toBe(all.length)
 })
 test('fără liniuța lungă, fără urme din varianta cloud și fără promisiuni pe care nu le putem ține', () => {
-  const all = JSON.stringify([ARTICLES, CITED, OFFICIAL, ...LANGS.map((l) => [ALL(l), HELP(l), PRIVACY(l), LICENCE(l), ROWS(l), CHOOSE(l)]), PAGES, TEXT.ro.next, TEXT.en.next])
+  const all = JSON.stringify([ARTICLES, CITED, OFFICIAL, ...LANGS.map((l) => [ALL(l), HELP(l), PRIVACY(l), LICENCE(l), ROWS(l), CHOOSE(l)]), pages('en'), pages('ro'), TEXT.ro.next, TEXT.en.next])
   expect(all).not.toMatch(/\u2014/)
   expect(all).not.toMatch(/firebase|google login|cont nou|parola contului|abonament|în curând|coming soon|100% sigur|nimeni nu are acces/i)
 })

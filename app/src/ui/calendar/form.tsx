@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { type FormEvent, useRef, useState } from 'react'
 import { type CalKind, type Every, type Fields, KINDS, kindLabel, payable, writeEvery } from '../../core/calendar'
 import { nameProblem } from '../../core/doc'
-import { locale, t } from '../../core/lang'
+import { LANGS, lang, t } from '../../core/lang'
 import { api, href } from '../api'
 import { Dialog } from '../shell'
 import { today, useVault } from '../vault'
@@ -21,7 +21,7 @@ const split = (every: Every | undefined): [Repeat, number] => {
   return word.includes(' ') ? [every![1] === 'd' ? 'days' : 'months', every![0]] : [word as Repeat, 2]
 }
 const USUAL: Record<CalKind, Repeat> = { subscription: 'monthly', payment: 'monthly', birthday: 'yearly', event: 'once' }
-const currencyNow = () => localStorage.getItem('tf:moneda') ?? (locale().startsWith('ro') ? 'RON' : 'EUR')
+const currencyNow = () => localStorage.getItem('tf:moneda') ?? LANGS[lang()].money
 
 /** Adaugă în calendar sau schimbă o intrare (`path`). */
 export function EntryForm({ path, day, close }: { path?: string; day?: string; close(): void }) {

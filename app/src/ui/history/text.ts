@@ -1,3 +1,4 @@
+import { type Lang as AnyLang, pick } from '../../core/lang'
 import type { SourceId } from './sources'
 
 export type Lang = 'en' | 'ro'
@@ -197,4 +198,6 @@ const ro: Text = {
 }
 
 export const TEXT: Record<Lang, Text> = { en, ro }
+/** Istoria în limba cerută. Celelalte limbi pornesc de la engleză. */
+export const history = (l: AnyLang) => pick(l)(ro, en)
 export const PATHS: Record<Lang, string> = { en: '/second-brain', ro: '/ro/second-brain' }

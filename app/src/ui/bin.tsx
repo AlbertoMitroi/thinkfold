@@ -1,5 +1,6 @@
 'use client'
 import { lang, many, pick, t } from '../core/lang'
+import { rich } from './marks'
 import { FileText, Spline, Undo2 } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import type { Binned } from '../core/vault'
@@ -42,7 +43,7 @@ export function BinPage() {
               <li key={b.path}>
                 <div><Icon size={20} strokeWidth={1.7} aria-hidden="true" /><span><b>{label(b)}</b><small>{b.excerpt || (b.kind === 'note' ? t('Goală', 'Empty') : t('Planșă', 'Board'))}</small></span><time title={t('Ultima schimbare', 'Last change')}>{ago(b.mtime)}</time></div>
                 <button className="btn soft" onClick={() => void back(b)}><Undo2 size={17} aria-hidden="true" />{t('Pune la loc', 'Restore')}</button>
-                <button className="link danger" aria-label={t(`Șterge definitiv ${label(b)}`, `Permanently delete ${label(b)}`)} onClick={() => setGone(b)}>{t('Șterge', 'Delete')}</button>
+                <button className="link danger" aria-label={t('Șterge definitiv {b}', 'Permanently delete {b}', { b: label(b) })} onClick={() => setGone(b)}>{t('Șterge', 'Delete')}</button>
               </li>
             )
           })}
@@ -51,7 +52,7 @@ export function BinPage() {
       </div>
       {gone && (
         <Dialog close={() => setGone(null)} label={t('Șterge definitiv', 'Delete permanently')}>
-          <div className="leaving"><h2>{gone === 'all' ? t('Golești gunoiul?', 'Empty the trash?') : t(`Ștergi „${label(gone)}”?`, `Delete “${label(gone)}”?`)}</h2><p>{gone === 'all' ? many(list!.length, 'Un fișier dispare definitiv. Nu poți anula.', 'fișiere dispar definitiv. Nu poți anula.', 'One file is permanently deleted. You can’t undo this.', 'files are permanently deleted. You can’t undo this.') : pick(lang())(<>Dispare <b>definitiv</b>. Nu poți anula.</>, <>It’s deleted <b>permanently</b>. You can’t undo this.</>)}</p></div>
+          <div className="leaving"><h2>{gone === 'all' ? t('Golești gunoiul?', 'Empty the trash?') : t('Ștergi „{gone}”?', 'Delete “{gone}”?', { gone: label(gone) })}</h2><p>{gone === 'all' ? many(list!.length, 'Un fișier dispare definitiv. Nu poți anula.', 'fișiere dispar definitiv. Nu poți anula.', 'One file is permanently deleted. You can’t undo this.', 'files are permanently deleted. You can’t undo this.') : rich(t('Dispare <1>definitiv</1>. Nu poți anula.', 'It’s deleted <1>permanently</1>. You can’t undo this.'), [(text) => <b>{text}</b>])}</p></div>
           <footer><span className="hint" /><button className="btn soft" autoFocus onClick={() => setGone(null)}>{t('Renunță', 'Cancel')}</button><button className="btn red" onClick={() => void purge()}>{t('Șterge definitiv', 'Delete permanently')}</button></footer>
         </Dialog>
       )}

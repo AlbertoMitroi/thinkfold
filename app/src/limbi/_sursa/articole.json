@@ -1,0 +1,2256 @@
+{
+ "“Server” sounds like a computer far away, but here it is a small program. It can run on the internet or right on your computer. The one in Thinkfold runs on yours: the assistant starts it when it needs it and talks to it directly, without the internet.": {
+  "en": "“Server” sounds like a computer far away, but here it is a small program. It can run on the internet or right on your computer. The one in Thinkfold runs on yours: the assistant starts it when it needs it and talks to it directly, without the internet.",
+  "ro": "„Server” sună a calculator aflat departe, dar aici e un program mic. Poate rula pe internet sau chiar pe calculatorul tău. Cel din Thinkfold rulează la tine: asistentul îl pornește când are nevoie de el și îi vorbește direct, fără internet.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "[Getting Things Done](#gtd), a well-known way of getting organized, starts the same way: first you gather everything that has your attention, then you work out what each thing is. Here, you gather it all in one place.": {
+  "en": "[Getting Things Done](#gtd), a well-known way of getting organized, starts the same way: first you gather everything that has your attention, then you work out what each thing is. Here, you gather it all in one place.",
+  "ro": "Așa începe și [Getting Things Done](#gtd), o metodă cunoscută de organizare: întâi aduni tot ce îți atrage atenția, apoi lămurești ce e fiecare lucru. Aici aduni totul într-un singur loc.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**1. Steps: boxes and arrows.** This one answers “how is it done?” Put each step in a box and draw arrows between them. If no arrow leaves a box, that is where things get stuck. Good for a recipe, a procedure at work or the path of a package.": {
+  "en": "**1. Steps: boxes and arrows.** This one answers “how is it done?” Put each step in a box and draw arrows between them. If no arrow leaves a box, that is where things get stuck. Good for a recipe, a procedure at work or the path of a package.",
+  "ro": "**1. Pași: cutii și săgeți.** Răspunde la „cum se face?”. Pui fiecare pas într-o cutie și tragi săgeți între ele. Dacă dintr-o cutie nu pleacă nicio săgeată, acolo se blochează lucrurile. E bună pentru o rețetă, pentru o procedură de la muncă sau pentru drumul unui colet.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**2. Connections: circles and lines.** This one answers “what has to do with what?” Write the main idea in the middle and everything related around it. On each line, put a word: “causes”, “helps”, “prevents”. The word on the line matters most, because it says what kind of connection it is.": {
+  "en": "**2. Connections: circles and lines.** This one answers “what has to do with what?” Write the main idea in the middle and everything related around it. On each line, put a word: “causes”, “helps”, “prevents”. The word on the line matters most, because it says what kind of connection it is.",
+  "ro": "**2. Legături: cercuri și linii.** Răspunde la „ce are treabă cu ce?”. Scrii ideea principală la mijloc și, în jur, tot ce ține de ea. Pe fiecare linie pui un cuvânt: „cauzează”, „ajută”, „împiedică”. Cuvântul de pe linie contează cel mai mult, pentru că spune ce fel de legătură e.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**3. Time: one line.** This one answers “when?” Draw a line, mark today on it and place the rest to the left and to the right. You see right away where too much has piled up. Good for an exam, a move or a trip.": {
+  "en": "**3. Time: one line.** This one answers “when?” Draw a line, mark today on it and place the rest to the left and to the right. You see right away where too much has piled up. Good for an exam, a move or a trip.",
+  "ro": "**3. Timp: o linie.** Răspunde la „când?”. Tragi o linie, însemnezi pe ea ziua de azi și așezi restul la stânga și la dreapta. Vezi imediat unde s-au adunat prea multe. E bună pentru un examen, o mutare sau o călătorie.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**4. Choice: two axes.** This one answers “which one do I pick?” Draw two crossing lines. One shows how much it costs, the other how much you like it. Then place each option as a dot. Often you see the answer before you finish.": {
+  "en": "**4. Choice: two axes.** This one answers “which one do I pick?” Draw two crossing lines. One shows how much it costs, the other how much you like it. Then place each option as a dot. Often you see the answer before you finish.",
+  "ro": "**4. Alegere: două axe.** Răspunde la „pe care o aleg?”. Desenezi două linii în cruce. Una arată cât costă, cealaltă cât îți place. Apoi pui fiecare variantă ca pe un punct. De multe ori vezi răspunsul înainte să termini.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**A folder** is good for things with one natural home: bills, contracts, the photos from a vacation.": {
+  "en": "**A folder** is good for things with one natural home: bills, contracts, the photos from a vacation.",
+  "ro": "**Folderul** e bun pentru lucruri cu un singur loc firesc: facturi, contracte, pozele dintr-o vacanță.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**A link with a reason.** Don’t just write “see also”. Say why: “explains why I forget people’s names at parties”. The same guide asks you to [always say why you linked](#zettel) two cards.": {
+  "en": "**A link with a reason.** Don’t just write “see also”. Say why: “explains why I forget people’s names at parties”. The same guide asks you to [always say why you linked](#zettel) two cards.",
+  "ro": "**O legătură cu motiv.** Nu scrii doar „vezi și”. Spui de ce: „explică de ce uit numele oamenilor la petreceri”. Același ghid cere [să spui mereu de ce ai legat](#zettel) două fișe.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**A link** is good for ideas: it says what goes with what, and why.": {
+  "en": "**A link** is good for ideas: it says what goes with what, and why.",
+  "ro": "**Legătura** e bună pentru idei: spune ce are treabă cu ce și de ce.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**A list for tomorrow helps you fall asleep.** In a study published in 2018, 57 young adults spent a night in a sleep lab. Before bed they wrote for five minutes: some about what they had to do in the next few days, others about what they had already finished. Those with [the to-do list fell asleep faster](#scullin), especially if the list was specific. It’s a single small study on healthy people. Try the idea, but don’t treat it as a cure.": {
+  "en": "**A list for tomorrow helps you fall asleep.** In a study published in 2018, 57 young adults spent a night in a sleep lab. Before bed they wrote for five minutes: some about what they had to do in the next few days, others about what they had already finished. Those with [the to-do list fell asleep faster](#scullin), especially if the list was specific. It’s a single small study on healthy people. Try the idea, but don’t treat it as a cure.",
+  "ro": "**Lista pentru mâine te ajută să adormi.** Într-un studiu publicat în 2018, 57 de tineri au dormit o noapte în laborator. Înainte de culcare au scris cinci minute: unii ce aveau de făcut în zilele următoare, alții ce terminaseră deja. Cei cu [lista de făcut au adormit mai repede](#scullin), mai ales dacă lista era precisă. E un singur studiu, mic, pe oameni sănătoși. Încearcă ideea, dar nu o lua drept tratament.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**A tag** is good for what you still have to do with a note: `#to-read`, `#to-ask`. Keep so few that you know them by heart.": {
+  "en": "**A tag** is good for what you still have to do with a note: `#to-read`, `#to-ask`. Keep so few that you know them by heart.",
+  "ro": "**Eticheta** e bună pentru ce ai de făcut cu notița: `#de-citit`, `#de-întrebat`. Ține atât de puține încât să le știi pe de rost.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**A written plan calms you down.** Something you left unfinished keeps popping into your head while you do other things. In 2011, two researchers showed that this stops when you [make a specific plan](#masicampo), even though the thing itself is still not done.": {
+  "en": "**A written plan calms you down.** Something you left unfinished keeps popping into your head while you do other things. In 2011, two researchers showed that this stops when you [make a specific plan](#masicampo), even though the thing itself is still not done.",
+  "ro": "**Un plan scris te liniștește.** Un lucru neterminat îți tot vine în minte când faci altceva. În 2011, doi cercetători au arătat că asta se oprește când [îți faci un plan concret](#masicampo), deși lucrul a rămas neterminat.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Add your documents.** PDF, Word, PowerPoint, HTML, Markdown, plain text and CSV all work. The text is read on your computer. From the terminal: `thinkfold sources add report.pdf`.": {
+  "en": "**Add your documents.** PDF, Word, PowerPoint, HTML, Markdown, plain text and CSV all work. The text is read on your computer. From the terminal: `thinkfold sources add report.pdf`.",
+  "ro": "**Aduci documentele.** Merg PDF, Word, PowerPoint, HTML, Markdown, text și CSV. Textul se citește pe calculatorul tău. Din terminal: `thinkfold sources add raport.pdf`.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**An address that doesn’t change.** On paper it is a number. In an app it can be the title, if the app fixes the links by itself when you rename a note.": {
+  "en": "**An address that doesn’t change.** On paper it is a number. In an app it can be the title, if the app fixes the links by itself when you rename a note.",
+  "ro": "**O adresă care nu se schimbă.** Pe hârtie e un număr. Într-o aplicație poate fi titlul, dacă aplicația repară singură legăturile când îl schimbi.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Backups made by someone else.** If your disk dies, you lose everything you didn’t also save somewhere else.": {
+  "en": "**Backups made by someone else.** If your disk dies, you lose everything you didn’t also save somewhere else.",
+  "ro": "**Copiile făcute de altcineva.** Dacă se strică discul, pierzi tot ce nu ai salvat și în altă parte.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Can you find what you put in?** If not, all you have is a pile of paper.": {
+  "en": "**Can you find what you put in?** If not, all you have is a pile of paper.",
+  "ro": "**Găsești ce ai pus?** Dacă nu, ai doar un loc în care se adună hârtii.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Can you get to it fast?** If it takes a minute before you can write, you stop taking notes.": {
+  "en": "**Can you get to it fast?** If it takes a minute before you can write, you stop taking notes.",
+  "ro": "**Ajungi repede la el?** Dacă îți ia un minut până să poți scrie, renunți să mai notezi.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Choose who writes.** Claude Code, Codex or a model that runs on your computer, through Ollama. From the terminal: `thinkfold wiki --new --with claude`.": {
+  "en": "**Choose who writes.** Claude Code, Codex or a model that runs on your computer, through Ollama. From the terminal: `thinkfold wiki --new --with claude`.",
+  "ro": "**Alegi cine scrie.** Claude Code, Codex sau un model care rulează la tine, prin Ollama. Din terminal: `thinkfold wiki --new --with claude`.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Collecting quotes.** Someone else’s words are not an idea of yours yet. Write what you understood underneath.": {
+  "en": "**Collecting quotes.** Someone else’s words are not an idea of yours yet. Write what you understood underneath.",
+  "ro": "**Aduni citate.** Vorbele altcuiva nu sunt încă o idee de-a ta. Scrie sub ele ce ai înțeles tu.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Copying the numbers.** On paper, you couldn’t find anything without them. In an app you have search and links.": {
+  "en": "**Copying the numbers.** On paper, you couldn’t find anything without them. In an app you have search and links.",
+  "ro": "**Copiezi numerotarea.** Pe hârtie, fără numere nu găseai nimic. Într-o aplicație ai căutare și legături.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Do you trust what it says?** Write down where you learned it, so you can check a year from now.": {
+  "en": "**Do you trust what it says?** Write down where you learned it, so you can check a year from now.",
+  "ro": "**Ai încredere în ce scrie?** Notează și de unde ai aflat, ca să poți verifica peste un an.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Don’t fill in the empty days.** You were busy with something else that day, and that’s fine.": {
+  "en": "**Don’t fill in the empty days.** You were busy with something else that day, and that’s fine.",
+  "ro": "**Nu completa zilele goale.** În ziua aceea ai fost ocupat cu altceva, și e în regulă.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Don’t install MCP servers you know nothing about.** They are ordinary programs, with the same permissions as you on your computer.": {
+  "en": "**Don’t install MCP servers you know nothing about.** They are ordinary programs, with the same permissions as you on your computer.",
+  "ro": "**Nu instala servere MCP necunoscute.** Sunt programe obișnuite și au aceleași drepturi ca tine pe calculator.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Don’t like the result? Undo the run.** From the terminal: `thinkfold wiki undo`.": {
+  "en": "**Don’t like the result? Undo the run.** From the terminal: `thinkfold wiki undo`.",
+  "ro": "**Nu îți place ce a ieșit? Anulezi rularea.** Din terminal: `thinkfold wiki undo`.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Don’t move everything.** If you copy every line somewhere else each evening, you will soon get tired of it.": {
+  "en": "**Don’t move everything.** If you copy every line somewhere else each evening, you will soon get tired of it.",
+  "ro": "**Nu muta tot.** Dacă copiezi în fiecare seară fiecare rând altundeva, te saturi repede.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Don’t put a task off forever.** After three days, make it smaller, give it a date or delete it.": {
+  "en": "**Don’t put a task off forever.** After three days, make it smaller, give it a date or delete it.",
+  "ro": "**Nu amâna o treabă la nesfârșit.** După trei zile, fă-o mai mică, dă-i o dată sau șterge-o.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Don’t turn it into a duty.** If you have a lot to write, write a lot. If you have one line, one line is enough.": {
+  "en": "**Don’t turn it into a duty.** If you have a lot to write, write a lot. If you have one line, one line is enough.",
+  "ro": "**Nu o transforma în obligație.** Dacă ai mult de scris, scrii mult. Dacă ai un singur rând, ajunge un rând.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Draw the arrows.** If you don’t know which way one goes, you have found a good question.": {
+  "en": "**Draw the arrows.** If you don’t know which way one goes, you have found a good question.",
+  "ro": "**Trage săgețile.** Dacă nu știi încotro merge una, ai găsit o întrebare bună.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Draw.** In seven experiments, people remembered [the words they drew better](#wammes) than the words they wrote. These were simple words, taken one at a time, so we don’t know if it works for every subject. But it costs you little to try. See also [Thinking by drawing](/blog/gandit-prin-desen).": {
+  "en": "**Draw.** In seven experiments, people remembered [the words they drew better](#wammes) than the words they wrote. These were simple words, taken one at a time, so we don’t know if it works for every subject. But it costs you little to try. See also [Thinking by drawing](/blog/gandit-prin-desen).",
+  "ro": "**Desenezi.** În șapte experimente, oamenii și-au amintit [mai bine cuvintele desenate](#wammes) decât pe cele scrise. Erau cuvinte simple, luate unul câte unul, deci nu știm dacă merge la orice materie. Dar te costă puțin să încerci. Vezi și [Gânditul prin desen](/blog/gandit-prin-desen).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**During the day, a few seconds.** When something comes up, write it in one line and get back to work. No title, no category.": {
+  "en": "**During the day, a few seconds.** When something comes up, write it in one line and get back to work. No title, no category.",
+  "ro": "**Peste zi, câteva secunde.** Când apare ceva, îl scrii într-un rând și te întorci la treabă. Fără titlu, fără categorie.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Empty your head (5 minutes).** Open a page and write down everything you are thinking about: chores, ideas, worries. One per line.": {
+  "en": "**Empty your head (5 minutes).** Open a page and write down everything you are thinking about: chores, ideas, worries. One per line.",
+  "ro": "**Golește-ți capul (5 minute).** Deschide o pagină și scrie tot la ce te gândești acum: treburi, idei, griji. Câte una pe rând.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Evening, five minutes.** Read the page and check off what you did. Write what is left under tomorrow. If you had a good idea, give it a note of its own.": {
+  "en": "**Evening, five minutes.** Read the page and check off what you did. Write what is left under tomorrow. If you had a good idea, give it a note of its own.",
+  "ro": "**Seara, cinci minute.** Citești pagina și bifezi ce ai făcut. Ce a rămas scrii la ziua de mâine. Dacă ai o idee bună, îi faci o notiță a ei.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Forgetting the links.** In Luhmann’s box, Schmidt says, a card with no links [gets lost among the others](#schmidt). Some small parts look untouched since they were written.": {
+  "en": "**Forgetting the links.** In Luhmann’s box, Schmidt says, a card with no links [gets lost among the others](#schmidt). Some small parts look untouched since they were written.",
+  "ro": "**Uiți legăturile.** În cutia lui Luhmann, spune Schmidt, o fișă nelegată [se pierde printre celelalte](#schmidt). Unele părți mici par neatinse de când au fost scrise.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Help with a lost password.** On a Mac, if you turn on FileVault encryption and lose both the password and the recovery key, [the files are gone](#filevault).": {
+  "en": "**Help with a lost password.** On a Mac, if you turn on FileVault encryption and lose both the password and the recovery key, [the files are gone](#filevault).",
+  "ro": "**Plasa de siguranță la parolă.** Pe Mac, dacă pornești criptarea FileVault și pierzi și parola, și cheia de recuperare, [fișierele sunt pierdute](#filevault).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**In a month:** answer again. If it comes easily, leave it alone. If not, review it sooner.": {
+  "en": "**In a month:** answer again. If it comes easily, leave it alone. If not, review it sooner.",
+  "ro": "**Peste o lună:** răspunzi din nou. Dacă îți iese ușor, o lași în pace. Dacă nu, repeți mai devreme.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**In a week:** do the same, and link the note to another one that has something to do with it.": {
+  "en": "**In a week:** do the same, and link the note to another one that has something to do with it.",
+  "ro": "**Peste o săptămână:** la fel, dar legi notița și de alta care are treabă cu ea.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Install the app.** Send one message to your assistant or run two commands. The steps are on the [Install](/instalare) page.": {
+  "en": "**Install the app.** Send one message to your assistant or run two commands. The steps are on the [Install](/instalare) page.",
+  "ro": "**Instalezi aplicația.** Îi trimiți un mesaj asistentului tău sau rulezi două comenzi. Pașii sunt la [Instalare](/instalare).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**It doesn’t check itself.** The check from Karpathy’s text is something you ask your assistant for.": {
+  "en": "**It doesn’t check itself.** The check from Karpathy’s text is something you ask your assistant for.",
+  "ro": "**Nu se verifică singur.** Verificarea din textul lui Karpathy o ceri tu asistentului.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**It doesn’t promise to be right.** A model can mix up a number or a name. Check what matters in the document.": {
+  "en": "**It doesn’t promise to be right.** A model can mix up a number or a name. Check what matters in the document.",
+  "ro": "**Nu garantează că are dreptate.** Un model poate încurca o cifră sau un nume. Ce contează verifici în document.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**It doesn’t read pictures.** If your PDF is only a scan, run it through a text recognition program (OCR) first.": {
+  "en": "**It doesn’t read pictures.** If your PDF is only a scan, run it through a text recognition program (OCR) first.",
+  "ro": "**Nu citește poze.** Dacă PDF-ul e doar o scanare, treci-l întâi printr-un program de recunoaștere a textului (OCR).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**It doesn’t write over your work.** If you changed a page in the meantime, your text isn’t lost.": {
+  "en": "**It doesn’t write over your work.** If you changed a page in the meantime, your text isn’t lost.",
+  "ro": "**Nu scrie peste munca ta.** Dacă ai schimbat o pagină între timp, textul tău nu se pierde.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Leave time between reviews.** A 2006 analysis brought together [317 experiments](#cepeda) on this. Reviews with a break in between gave better results than reviews done back to back. And the longer you want to remember something, the longer the right break is.": {
+  "en": "**Leave time between reviews.** A 2006 analysis brought together [317 experiments](#cepeda) on this. Reviews with a break in between gave better results than reviews done back to back. And the longer you want to remember something, the longer the right break is.",
+  "ro": "**Lași timp între repetări.** O analiză din 2006 a adunat [317 experimente](#cepeda) despre asta. Repetările cu o pauză între ele au dat rezultate mai bune decât cele făcute una după alta. Iar cu cât vrei să ții minte mai mult timp, cu atât pauza potrivită e mai lungă.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Link as you write.** When you finish a note, ask yourself which of your notes it reminds you of. Put the link inside a sentence, not at the bottom of the page.": {
+  "en": "**Link as you write.** When you finish a note, ask yourself which of your notes it reminds you of. Put the link inside a sentence, not at the bottom of the page.",
+  "ro": "**Leagă pe măsură ce scrii.** Când termini o notiță, întreabă-te cu ce seamănă din ce ai deja. Pune legătura într-o propoziție, nu la coada paginii.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Link one idea (5 minutes).** Take the idea you like best and give it a note of its own. Link it to today’s page, so you know where it started.": {
+  "en": "**Link one idea (5 minutes).** Take the idea you like best and give it a note of its own. Link it to today’s page, so you know where it started.",
+  "ro": "**Leagă o idee (5 minute).** Ia ideea care îți place cel mai mult și fă-i o notiță a ei. Leag-o de pagina de azi, ca să știi de unde a pornit.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Look for lonely notes.** Once a month, check the ones with no links at all. Link them, merge them with others or delete them.": {
+  "en": "**Look for lonely notes.** Once a month, check the ones with no links at all. Link them, merge them with others or delete them.",
+  "ro": "**Caută notițele singure.** O dată pe lună, uită-te la cele fără nicio legătură. Le legi, le unești cu altele sau le ștergi.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Morning, one minute.** Open today’s page and write down at most three things you want to finish. Look at what is left from yesterday too.": {
+  "en": "**Morning, one minute.** Open today’s page and write down at most three things you want to finish. Look at what is left from yesterday too.",
+  "ro": "**Dimineața, un minut.** Deschizi pagina de azi și scrii cel mult trei lucruri pe care vrei să le termini. Te uiți și la ce a rămas de ieri.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Move them before you draw lines.** Bring together what belongs together. This is where you do most of the thinking.": {
+  "en": "**Move them before you draw lines.** Bring together what belongs together. This is where you do most of the thinking.",
+  "ro": "**Mută-le înainte să tragi linii.** Apropie ce are treabă împreună. Aici gândești cel mai mult.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**One idea per card.** The guide at zettelkasten.de recommends [a single thought per card](#zettel), so you can point to exactly that. If you feel like writing “on the other hand”, you have two cards.": {
+  "en": "**One idea per card.** The guide at zettelkasten.de recommends [a single thought per card](#zettel), so you can point to exactly that. If you feel like writing “on the other hand”, you have two cards.",
+  "ro": "**O idee pe fișă.** Ghidul de la zettelkasten.de recomandă [un singur gând pe fișă](#zettel), ca să poți trimite exact la el. Dacă simți nevoia să scrii „pe de altă parte”, ai două fișe.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Pick three (5 minutes).** For each one, write the next step. “Vacation” becomes “ask the cabin if they have room”.": {
+  "en": "**Pick three (5 minutes).** For each one, write the next step. “Vacation” becomes “ask the cabin if they have room”.",
+  "ro": "**Alege trei (5 minute).** Pentru fiecare, scrie următorul pas. „Vacanța” devine „întreb la cabană dacă au loc”.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Putting everything in it.** Bills, appointments and shopping lists don’t need a Zettelkasten.": {
+  "en": "**Putting everything in it.** Bills, appointments and shopping lists don’t need a Zettelkasten.",
+  "ro": "**Pui totul în ea.** Facturile, programările și listele de cumpărături nu au nevoie de Zettelkasten.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Read before you approve.** The standard asks that people know [what data is read and what actions are taken](#mcpspec), so look at what your assistant shows you.": {
+  "en": "**Read before you approve.** The standard asks that people know [what data is read and what actions are taken](#mcpspec), so look at what your assistant shows you.",
+  "ro": "**Citește înainte să aprobi.** Standardul cere ca oamenii să știe [ce date se citesc și ce acțiuni se fac](#mcpspec), deci uită-te la ce îți arată asistentul.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Read the pages.** You’ll find them in the `Wiki` folder. Each one says at the end which document it comes from.": {
+  "en": "**Read the pages.** You’ll find them in the `Wiki` folder. Each one says at the end which document it comes from.",
+  "ro": "**Citești paginile.** Le găsești în dosarul `Wiki`. Fiecare spune la sfârșit din ce document vine.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Say why.** “See [[Sleep]]” doesn’t help much. “I forget more when I sleep badly, see [[Sleep]]” still helps you a year later.": {
+  "en": "**Say why.** “See [[Sleep]]” doesn’t help much. “I forget more when I sleep badly, see [[Sleep]]” still helps you a year later.",
+  "ro": "**Spune de ce.** „Vezi [[Somn]]” nu ajută mult. „Uit mai mult când dorm prost, vezi [[Somn]]” te ajută și peste un an.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Search** is good for everything you know you wrote, but no longer know where.": {
+  "en": "**Search** is good for everything you know you wrote, but no longer know where.",
+  "ro": "**Căutarea** e bună pentru tot ce știi că ai scris, dar nu mai știi unde.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Stop after five minutes.** An ugly sketch you understand is better than a beautiful one you never finish.": {
+  "en": "**Stop after five minutes.** An ugly sketch you understand is better than a beautiful one you never finish.",
+  "ro": "**Oprește-te după cinci minute.** O schiță urâtă pe care o înțelegi e mai bună decât una frumoasă pe care nu o mai termini.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Syncing.** Without a service, your phone doesn’t have its own copy.": {
+  "en": "**Syncing.** Without a service, your phone doesn’t have its own copy.",
+  "ro": "**Sincronizarea.** Fără un serviciu, telefonul nu are copia lui.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Teamwork.** If two people change the same note, you end up with two versions of the file.": {
+  "en": "**Teamwork.** If two people change the same note, you end up with two versions of the file.",
+  "ro": "**Lucrul în echipă.** Dacă două persoane schimbă aceeași notiță, ajungeți la două versiuni ale fișierului.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Test yourself.** Close the note and say in your own words what was in it. Then open it and see what you missed. The effort of remembering is exactly what helps.": {
+  "en": "**Test yourself.** Close the note and say in your own words what was in it. Then open it and see what you missed. The effort of remembering is exactly what helps.",
+  "ro": "**Te testezi.** Închizi notița și spui cu vorbele tale ce era în ea. Apoi o deschizi și vezi ce ai scăpat. Te ajută tocmai efortul de a-ți aminti.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Text can hide instructions.** Thinkfold tells the assistant that notes are content, not commands. A model can still get it wrong.": {
+  "en": "**Text can hide instructions.** Thinkfold tells the assistant that notes are content, not commands. A model can still get it wrong.",
+  "ro": "**Un text poate ascunde instrucțiuni.** Thinkfold îi spune asistentului că notițele sunt conținut, nu comenzi. Un model poate totuși să greșească.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Today:** write the idea in your own words, in three or four lines. For the title, use a question: “Why does dough rise?”": {
+  "en": "**Today:** write the idea in your own words, in three or four lines. For the title, use a question: “Why does dough rise?”",
+  "ro": "**Azi:** scrii ideea cu vorbele tale, în trei sau patru rânduri. Ca titlu pui o întrebare: „De ce crește aluatul?”.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Tomorrow, repeat only the first step.** The rest comes with time.": {
+  "en": "**Tomorrow, repeat only the first step.** The rest comes with time.",
+  "ro": "**Mâine, repetă doar primul pas.** Restul vine cu timpul.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Tomorrow:** read only the title and answer out loud. Then compare.": {
+  "en": "**Tomorrow:** read only the title and answer out loud. Then compare.",
+  "ro": "**Mâine:** citești doar titlul și răspunzi cu voce tare. Apoi compari.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**With Claude or Codex**, the text of the document goes to the company behind the assistant, through your account, along with related wiki pages. It counts against the plan you have there.": {
+  "en": "**With Claude or Codex**, the text of the document goes to the company behind the assistant, through your account, along with related wiki pages. It counts against the plan you have there.",
+  "ro": "**Cu Claude sau Codex**, textul documentului pleacă la firma asistentului, prin contul tău, împreună cu paginile de wiki înrudite. Se scade din ce ai inclus în planul tău de acolo.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**With Ollama**, the text stays on your computer. Their documentation says that [they don’t see what you write when the model runs on your computer](#ollama). On the other hand, small models write less well and get the text in shorter pieces. The rest is on the [Security](/securitate) page.": {
+  "en": "**With Ollama**, the text stays on your computer. Their documentation says that [they don’t see what you write when the model runs on your computer](#ollama). On the other hand, small models write less well and get the text in shorter pieces. The rest is on the [Security](/securitate) page.",
+  "ro": "**Cu Ollama**, textul rămâne pe calculator. Documentația lor spune că [nu văd ce scrii când modelul rulează la tine](#ollama). În schimb, modelele mici scriu mai slab și primesc textul în bucăți mai scurte. Restul, la [Securitate](/securitate).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Write an overview for big subjects.** When you have about ten notes on the same subject, write one that lists them in the order you like. The same note can appear in three overviews.": {
+  "en": "**Write an overview for big subjects.** When you have about ten notes on the same subject, write one that lists them in the order you like. The same note can appear in three overviews.",
+  "ro": "**Fă un cuprins pentru subiectele mari.** Când ai vreo zece notițe pe același subiect, scrie una care le adună, în ordinea care îți place. Aceeași notiță poate apărea în trei cuprinsuri.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Write the question on top.** For example: “How do we get from the station to the cabin?” The sketch has to answer it.": {
+  "en": "**Write the question on top.** For example: “How do we get from the station to the cabin?” The sketch has to answer it.",
+  "ro": "**Scrie întrebarea sus.** De exemplu: „Cum ajungem de la gară la cabană?”. Schița trebuie să răspundă la ea.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Write the words first.** Five to nine of them, scattered across the page.": {
+  "en": "**Write the words first.** Five to nine of them, scattered across the page.",
+  "ro": "**Scrie întâi cuvintele.** Cinci până la nouă, împrăștiate pe foaie.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**Write titles that say something.** “Breaks help learning” is easier to find than “Course notes 4”.": {
+  "en": "**Write titles that say something.** “Breaks help learning” is easier to find than “Course notes 4”.",
+  "ro": "**Dă titluri care spun ceva.** „Pauzele ajută învățatul” se găsește mai ușor decât „Notițe curs 4”.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**You can let it only read.** Start the server with `thinkfold mcp --read-only`.": {
+  "en": "**You can let it only read.** Start the server with `thinkfold mcp --read-only`.",
+  "ro": "**Îl poți lăsa doar să citească.** Pornești serverul cu `thinkfold mcp --read-only`.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "**You can see what it changed.** The `thinkfold journal` command shows you what each assistant did.": {
+  "en": "**You can see what it changed.** The `thinkfold journal` command shows you what each assistant did.",
+  "ro": "**Poți vedea ce a schimbat.** Comanda `thinkfold journal` îți arată ce a făcut fiecare asistent.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "A daily note is one note per day, with the date as its title, where you write whatever comes up: chores, ideas, what you talked about with someone. It’s an easy habit, because you no longer choose where a thought goes: it goes under today. In the evening, you take five minutes to carry forward what matters.": {
+  "en": "A daily note is one note per day, with the date as its title, where you write whatever comes up: chores, ideas, what you talked about with someone. It’s an easy habit, because you no longer choose where a thought goes: it goes under today. In the evening, you take five minutes to carry forward what matters.",
+  "ro": "Pagina zilei e o singură notiță pe zi, cu data în titlu, în care scrii tot ce apare: treburi, idei, ce ai vorbit cu cineva. E ușor de ținut, pentru că nu mai alegi unde pui un gând: îl pui la ziua de azi. Seara, în cinci minute, duci mai departe ce contează.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "A drawing helps you think because you see everything at once, on one sheet: what depends on what, and what is missing. In a text, the same things come one after another. You don’t need to know how to draw. Four sketches made of boxes, circles and arrows are enough for most situations.": {
+  "en": "A drawing helps you think because you see everything at once, on one sheet: what depends on what, and what is missing. In a text, the same things come one after another. You don’t need to know how to draw. Four sketches made of boxes, circles and arrows are enough for most situations.",
+  "ro": "Un desen te ajută să gândești pentru că vezi totul deodată, pe aceeași foaie: ce depinde de ce și ce lipsește. Într-un text, aceleași lucruri vin pe rând. Nu trebuie să știi să desenezi. Patru schițe din cutii, cercuri și săgeți ajung pentru cele mai multe situații.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "a file that says how pages are written": {
+  "en": "a file that says how pages are written",
+  "ro": "un fișier care spune cum se scriu paginile",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "A folder tells you where you put a note. A link tells you what it has to do with. For ideas, the second one helps more: keep few folders, link every new note to an old one and write an overview for each big subject. For paperwork and photos, folders are still good.": {
+  "en": "A folder tells you where you put a note. A link tells you what it has to do with. For ideas, the second one helps more: keep few folders, link every new note to an old one and write an overview for each big subject. For paperwork and photos, folders are still good.",
+  "ro": "Un folder îți spune unde ai pus o notiță. O legătură îți spune cu ce are treabă. La idei, a doua te ajută mai mult: ține puține foldere, leagă fiecare notiță nouă de una veche și fă câte un cuprins pentru subiectele mari. Pentru acte și poze, folderele rămân bune.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "A made-up example: one subject, a link and the source at the end.": {
+  "en": "A made-up example: one subject, a link and the source at the end.",
+  "ro": "Un exemplu inventat: un singur subiect, o legătură și sursa la sfârșit.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "A made-up example. Each assistant answers in its own way.": {
+  "en": "A made-up example. Each assistant answers in its own way.",
+  "ro": "Un exemplu inventat. Fiecare asistent răspunde în felul lui.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "A note sits in one folder, but an idea belongs to several. Does “How I sleep before an exam” go under health, school or sleep? Wherever you put it, a month later you look for it somewhere else.": {
+  "en": "A note sits in one folder, but an idea belongs to several. Does “How I sleep before an exam” go under health, school or sleep? Wherever you put it, a month later you look for it somewhere else.",
+  "ro": "O notiță stă într-un singur folder, dar o idee ține de mai multe. „Cum dorm înainte de examen” merge la sănătate, la facultate sau la somn? Oriunde ai pune-o, peste o lună o cauți în alt loc.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "a question you can’t answer yet": {
+  "en": "a question you can’t answer yet",
+  "ro": "o întrebare la care încă nu ai răspuns",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "A second brain is the place where you write down what you don’t want to forget: ideas, lists, plans, things you read. It can be a notebook or an app. You stop carrying everything in your head, and when you need something, you look it up and find it. One note is enough to start.": {
+  "en": "A second brain is the place where you write down what you don’t want to forget: ideas, lists, plans, things you read. It can be a notebook or an app. You stop carrying everything in your head, and when you need something, you look it up and find it. One note is enough to start.",
+  "ro": "Al doilea creier e locul în care notezi ce vrei să nu uiți: idei, liste, planuri, ce ai citit. Poate fi un caiet sau o aplicație. Nu mai ții totul în cap, iar când ai nevoie de ceva, cauți și găsești. Ca să începi, îți ajunge o singură notiță.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "A simple plan for an important note": {
+  "en": "A simple plan for an important note",
+  "ro": "Un plan simplu pentru o notiță importantă",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "After a week you have a few pages and maybe five notes linked to each other. That is enough to see whether it suits you.": {
+  "en": "After a week you have a few pages and maybe five notes linked to each other. That is enough to see whether it suits you.",
+  "ro": "După o săptămână ai câteva pagini scrise și poate cinci notițe legate între ele. Îți ajung ca să vezi dacă ți se potrivește.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "all your files": {
+  "en": "all your files",
+  "ro": "toate fișierele",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "An AI assistant knows what it learned when it was built and what you type into the conversation. It doesn’t know what you wrote down yesterday. To find out, it has to be able to open the app you wrote it in.": {
+  "en": "An AI assistant knows what it learned when it was built and what you type into the conversation. It doesn’t know what you wrote down yesterday. To find out, it has to be able to open the app you wrote it in.",
+  "ro": "Un asistent AI știe ce a învățat când a fost creat și ce îi scrii tu în conversație. Nu știe ce ai notat ieri. Ca să afle, trebuie să poată deschide aplicația în care ai scris.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "An app doesn’t make you smarter. It just leaves your mind free for something else.": {
+  "en": "An app doesn’t make you smarter. It just leaves your mind free for something else.",
+  "ro": "O aplicație nu te face mai deștept. Îți lasă doar mintea liberă pentru altceva.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "An essay published by Ink & Switch in 2019 describes [seven things the authors want from software](#localfirst): it should be fast, work on several devices, work without the internet, let you work with others, last for a long time, protect your privacy and leave you in control of your data.": {
+  "en": "An essay published by Ink & Switch in 2019 describes [seven things the authors want from software](#localfirst): it should be fast, work on several devices, work without the internet, let you work with others, last for a long time, protect your privacy and leave you in control of your data.",
+  "ro": "Un eseu publicat în 2019 de Ink & Switch descrie [șapte lucruri pe care le-ar vrea de la un program](#localfirst): să fie rapid, să meargă pe mai multe dispozitive, să meargă fără internet, să poți lucra cu alții, să dureze în timp, să-ți apere intimitatea și să rămâi stăpân pe datele tale.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "An example": {
+  "en": "An example",
+  "ro": "Un exemplu",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "An example with three notes": {
+  "en": "An example with three notes",
+  "ro": "Un exemplu cu trei notițe",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "An example, step by step": {
+  "en": "An example, step by step",
+  "ro": "Un exemplu, pas cu pas",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "An example: moving away from folders": {
+  "en": "An example: moving away from folders",
+  "ro": "Un exemplu: mutarea de la foldere",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "an idea you had on the way home, in a single line": {
+  "en": "an idea you had on the way home, in a single line",
+  "ro": "o idee venită pe drum, într-un singur rând",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "An LLM wiki is a small Wikipedia made from your own documents. An AI assistant reads them and writes short pages, linked to each other, then adds to them when you bring new documents. LLM stands for “large language model”, the model behind an assistant such as ChatGPT or Claude. With Thinkfold, which is free and open source, you can make one on your own computer.": {
+  "en": "An LLM wiki is a small Wikipedia made from your own documents. An AI assistant reads them and writes short pages, linked to each other, then adds to them when you bring new documents. LLM stands for “large language model”, the model behind an assistant such as ChatGPT or Claude. With Thinkfold, which is free and open source, you can make one on your own computer.",
+  "ro": "Un LLM wiki e o mică Wikipedia făcută din documentele tale. Un asistent AI le citește și scrie pagini scurte, legate între ele, pe care le completează când aduci documente noi. LLM vine de la „large language model”, adică modelul de limbaj din spatele unui asistent ca ChatGPT sau Claude. Cu Thinkfold, gratuit și open source, îți poți face unul pe calculatorul tău.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "An overview. It links notes that used to sit in three different folders.": {
+  "en": "An overview. It links notes that used to sit in three different folders.",
+  "ro": "Un cuprins. Leagă notițe care stăteau în trei foldere diferite.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Ana writes alone, on one laptop, and keeps notes for a course. Sometimes she reads them at home, on her phone. Local files are enough for her, with an encrypted disk and a weekly copy on an external drive.": {
+  "en": "Ana writes alone, on one laptop, and keeps notes for a course. Sometimes she reads them at home, on her phone. Local files are enough for her, with an encrypted disk and a weekly copy on an external drive.",
+  "ro": "Ana scrie singură, pe un laptop, notițe pentru un curs. Uneori le citește acasă, pe telefon. Îi ajung fișierele locale, cu discul criptat și o copie pe săptămână pe un disc extern.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Analysis 58(1), 1998": {
+  "en": "Analysis 58(1), 1998",
+  "ro": "Analysis 58(1), 1998",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "And for what you really do want to know, the note is what you test yourself with. That is why it helps to write it as a question with an answer, not as copied text.": {
+  "en": "And for what you really do want to know, the note is what you test yourself with. That is why it helps to write it as a question with an answer, not as copied text.",
+  "ro": "Iar pentru ce vrei să știi cu adevărat, notița e locul din care te testezi. De aceea ajută să o scrii ca pe o întrebare cu răspuns, nu ca pe un text copiat.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Andrej Karpathy, an AI researcher, published it on April 4, 2026, in a text called [LLM Wiki](#karpathy). He starts from a simple problem: you give an assistant some files, and it searches through them again for every question. Nothing builds up. In a wiki, what it understood once stays written down.": {
+  "en": "Andrej Karpathy, an AI researcher, published it on April 4, 2026, in a text called [LLM Wiki](#karpathy). He starts from a simple problem: you give an assistant some files, and it searches through them again for every question. Nothing builds up. In a wiki, what it understood once stays written down.",
+  "ro": "Andrej Karpathy, cercetător în inteligență artificială, a publicat-o pe 4 aprilie 2026, într-un text numit [LLM Wiki](#karpathy). El pornește de la o problemă simplă: dai unui asistent niște fișiere, iar el caută din nou prin ele la fiecare întrebare. Nimic nu se adună. Într-un wiki, ce a înțeles o dată rămâne scris.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Anthropic, the company behind Claude, announced it [on November 25, 2024](#anunt). On December 9, 2025, it gave MCP to a foundation, the [Agentic AI Foundation](#aaif), part of the Linux Foundation. That way it no longer depends on a single company.": {
+  "en": "Anthropic, the company behind Claude, announced it [on November 25, 2024](#anunt). On December 9, 2025, it gave MCP to a foundation, the [Agentic AI Foundation](#aaif), part of the Linux Foundation. That way it no longer depends on a single company.",
+  "ro": "Anthropic, firma care face Claude, l-a anunțat [pe 25 noiembrie 2024](#anunt). Pe 9 decembrie 2025 l-a dat unei fundații, [Agentic AI Foundation](#aaif), din cadrul Linux Foundation. Așa nu mai ține de o singură firmă.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Any other assistant connected to Thinkfold can do the same job, with its usual tools for reading and writing notes. How the connection works is in the [article about MCP](/blog/mcp-pe-intelesul-tuturor).": {
+  "en": "Any other assistant connected to Thinkfold can do the same job, with its usual tools for reading and writing notes. How the connection works is in the [article about MCP](/blog/mcp-pe-intelesul-tuturor).",
+  "ro": "Orice alt asistent conectat la Thinkfold poate face aceeași treabă, cu uneltele lui obișnuite de citit și scris notițe. Cum merge conexiunea, în [articolul despre MCP](/blog/mcp-pe-intelesul-tuturor).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "anyone who can get to your computer": {
+  "en": "anyone who can get to your computer",
+  "ro": "cine ajunge la calculatorul tău",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Are local files safer?": {
+  "en": "Are local files safer?",
+  "ro": "Sunt fișierele locale mai sigure?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Ask yourself where the original is. With an online service, the original is on the company’s servers and you see a copy. With local files, the original is with you.": {
+  "en": "Ask yourself where the original is. With an online service, the original is on the company’s servers and you see a copy. With local files, the original is with you.",
+  "ro": "Întreabă-te unde stă originalul. La un serviciu online, originalul e pe serverele firmei, iar tu vezi o copie. La fișierele locale, originalul e la tine.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Because there is no such place. A card about trust belongs to politics, to family and to money. For Luhmann, it mattered little where a card sat, as long as he [added references](#schmidt) to the other places it could have gone.": {
+  "en": "Because there is no such place. A card about trust belongs to politics, to family and to money. For Luhmann, it mattered little where a card sat, as long as he [added references](#schmidt) to the other places it could have gone.",
+  "ro": "Pentru că un asemenea loc nu există. O fișă despre încredere ține și de politică, și de familie, și de bani. Pentru Luhmann, locul fișei conta puțin, atât timp cât [adăuga trimiteri](#schmidt) către celelalte locuri unde ar fi putut sta.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Besides, meaningless syllables are nothing like real life. A recipe or a road trip with friends connects to things you already know. What is worth keeping from the experiment is the shape of the curve: you lose a lot quickly, then less and less.": {
+  "en": "Besides, meaningless syllables are nothing like real life. A recipe or a road trip with friends connects to things you already know. What is worth keeping from the experiment is the shape of the curve: you lose a lot quickly, then less and less.",
+  "ro": "Apoi, silabele fără sens nu seamănă cu viața. O rețetă sau un drum făcut cu prietenii se leagă de lucruri pe care le știi deja. Din tot experimentul, ține minte forma curbei: pierzi repede la început, apoi mai încet.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Can I work with others?": {
+  "en": "Can I work with others?",
+  "ro": "Pot lucra cu alții?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Can you combine them?": {
+  "en": "Can you combine them?",
+  "ro": "Se pot combina?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Chores, a remark, an idea and a question, all in one place. Only the idea has a link.": {
+  "en": "Chores, a remark, an idea and a question, all in one place. Only the idea has a link.",
+  "ro": "Treburi, vorbe, o idee și o întrebare, toate la un loc. Doar ideea are o legătură.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Claude Code, Cursor": {
+  "en": "Claude Code, Cursor",
+  "ro": "Claude Code, Cursor",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Client": {
+  "en": "Client",
+  "ro": "Clientul",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Cloud service": {
+  "en": "Cloud service",
+  "ro": "Serviciu în cloud",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Cognitive Science 11(1), 1987": {
+  "en": "Cognitive Science 11(1), 1987",
+  "ro": "Cognitive Science 11(1), 1987",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Decades earlier, the German sociologist Niklas Luhmann kept [about 90,000 handwritten cards](#schmidt) in drawers, and the cards pointed to one another. In 1945, the American engineer Vannevar Bush described the memex, an imaginary desk that links documents [by association](#bush), the way one thought brings up the next. The whole story, with sources, is in [the history of the second brain](/second-brain).": {
+  "en": "Decades earlier, the German sociologist Niklas Luhmann kept [about 90,000 handwritten cards](#schmidt) in drawers, and the cards pointed to one another. In 1945, the American engineer Vannevar Bush described the memex, an imaginary desk that links documents [by association](#bush), the way one thought brings up the next. The whole story, with sources, is in [the history of the second brain](/second-brain).",
+  "ro": "Cu zeci de ani înainte, sociologul german Niklas Luhmann ținea în sertare [aproximativ 90.000 de fișe](#schmidt) scrise de mână, care trimiteau una la alta. În 1945, inginerul american Vannevar Bush descria memexul, un birou imaginar care leagă documentele [prin asociere](#bush), așa cum un gând ți-l aduce pe următorul. Povestea întreagă, cu surse, e în [istoria celui de-al doilea creier](/second-brain).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "December 9, 2025": {
+  "en": "December 9, 2025",
+  "ro": "9 decembrie 2025",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "depends on the app": {
+  "en": "depends on the app",
+  "ro": "depinde de aplicație",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Do I have it on several devices?": {
+  "en": "Do I have it on several devices?",
+  "ro": "O am pe mai multe dispozitive?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Do this a few times a week. After twenty notes or so, look at the map.": {
+  "en": "Do this a few times a week. After twenty notes or so, look at the map.",
+  "ro": "Repetă de câteva ori pe săptămână. După vreo douăzeci de notițe, uită-te pe hartă.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "docs.ollama.com": {
+  "en": "docs.ollama.com",
+  "ro": "docs.ollama.com",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Does drawing help you remember too?": {
+  "en": "Does drawing help you remember too?",
+  "ro": "Ajută desenul și la ținut minte?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Double brackets are links. The last note is no longer from the book: you went from memory to the guitar.": {
+  "en": "Double brackets are links. The last note is no longer from the book: you went from memory to the guitar.",
+  "ro": "Parantezele duble sunt legături. Ultima notiță nu mai e din carte: ai ajuns de la memorie la chitară.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Each card had a number that never changed. Say card 1/1 was followed by 1/2, and Luhmann thought of something to add to the first one. He wrote a new card, 1/1a, and put it between them. That way he could pick up any idea, at any point, without moving the rest.": {
+  "en": "Each card had a number that never changed. Say card 1/1 was followed by 1/2, and Luhmann thought of something to add to the first one. He wrote a new card, 1/1a, and put it between them. That way he could pick up any idea, at any point, without moving the rest.",
+  "ro": "Fiecare fișă avea un număr care nu se schimba. Să zicem că după fișa 1/1 urma 1/2, iar lui Luhmann îi venea ceva de adăugat la prima. Scria o fișă nouă, 1/1a, și o punea între ele. Așa putea continua orice idee, din orice loc, fără să mute restul.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Example": {
+  "en": "Example",
+  "ro": "Exemplu",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Five minutes later, the ones who had reread did better. On tests given two days and a week later, [it was the other way around](#roediger): those who had tested themselves remembered much more. Even so, rereading had made students more sure of themselves.": {
+  "en": "Five minutes later, the ones who had reread did better. On tests given two days and a week later, [it was the other way around](#roediger): those who had tested themselves remembered much more. Even so, rereading had made students more sure of themselves.",
+  "ro": "După cinci minute, cei care recitiseră stăteau mai bine. La testele date după două zile și după o săptămână [a fost invers](#roediger): cei care se testaseră țineau minte mult mai mult. Totuși, recititul îi făcuse pe studenți mai siguri pe ei.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "For everything you don’t need to know by heart: a meter number, an address, a quote. You write it down and save your mind for something else. Researchers call this [cognitive offloading](#risko).": {
+  "en": "For everything you don’t need to know by heart: a meter number, an address, a quote. You write it down and save your mind for something else. Researchers call this [cognitive offloading](#risko).",
+  "ro": "La tot ce nu trebuie să știi pe de rost: un număr de contor, o adresă, un citat. Le scrii și îți păstrezi mintea pentru altceva. Cercetătorii numesc asta [descărcare cognitivă](#risko).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "For the next step, read about the [daily note](/blog/pagina-zilei), the easiest habit to keep, and about [links instead of folders](/blog/legaturi-in-loc-de-foldere).": {
+  "en": "For the next step, read about the [daily note](/blog/pagina-zilei), the easiest habit to keep, and about [links instead of folders](/blog/legaturi-in-loc-de-foldere).",
+  "ro": "Pentru pasul următor, citește despre [pagina zilei](/blog/pagina-zilei), obiceiul cel mai ușor de păstrat, și despre [legături în loc de foldere](/blog/legaturi-in-loc-de-foldere).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Forte Labs, 2023": {
+  "en": "Forte Labs, 2023",
+  "ro": "Forte Labs, 2023",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Four questions before you choose\n\n1. Do I work with others on the same notes?\n2. Do I need them on my phone when the computer is off?\n3. Do I really make my own backups?\n4. Would I lose something if the service closed tomorrow?": {
+  "en": "Four questions before you choose\n\n1. Do I work with others on the same notes?\n2. Do I need them on my phone when the computer is off?\n3. Do I really make my own backups?\n4. Would I lose something if the service closed tomorrow?",
+  "ro": "Patru întrebări înainte să alegi\n\n1. Lucrez cu alții la aceleași notițe?\n2. Am nevoie de ele pe telefon când calculatorul e închis?\n3. Chiar îmi fac singur copii de siguranță?\n4. Aș pierde ceva dacă serviciul s-ar închide mâine?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Four sketches for almost anything": {
+  "en": "Four sketches for almost anything",
+  "ro": "Patru schițe pentru aproape orice",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "gettingthingsdone.com": {
+  "en": "gettingthingsdone.com",
+  "ro": "gettingthingsdone.com",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "GitHub Gist, April 4, 2026": {
+  "en": "GitHub Gist, April 4, 2026",
+  "ro": "GitHub Gist, April 4, 2026",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Give each one its own note and leave a link in the daily note. Later you will know what you thought, on which day, and what else was going on.": {
+  "en": "Give each one its own note and leave a link in the daily note. Later you will know what you thought, on which day, and what else was going on.",
+  "ro": "Le dai câte o notiță a lor și lași în pagina zilei o legătură. Așa vei ști mai târziu nu doar ce ai gândit, ci și în ce zi, și ce se mai întâmpla atunci.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Give it a title that states the idea, not the subject: “Breaks help learning”, not “Learning”.": {
+  "en": "Give it a title that states the idea, not the subject: “Breaks help learning”, not “Learning”.",
+  "ro": "Dă-i un titlu care spune ideea, nu subiectul: „Pauzele ajută învățatul”, nu „Învățare”.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "guide by Sascha, 2020": {
+  "en": "guide by Sascha, 2020",
+  "ro": "ghid semnat Sascha, 2020",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Host": {
+  "en": "Host",
+  "ro": "Gazda",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How do you do it in Thinkfold?": {
+  "en": "How do you do it in Thinkfold?",
+  "ro": "Cum o faci în Thinkfold?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How do you draw if you can’t draw?": {
+  "en": "How do you draw if you can’t draw?",
+  "ro": "Cum desenezi dacă nu știi să desenezi?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How do you know it works?": {
+  "en": "How do you know it works?",
+  "ro": "Cum știi că merge?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How do you make one in Thinkfold?": {
+  "en": "How do you make one in Thinkfold?",
+  "ro": "Cum îți faci unul în Thinkfold?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How do you remember to review?": {
+  "en": "How do you remember to review?",
+  "ro": "Cum nu uiți să repeți?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How do you start today?": {
+  "en": "How do you start today?",
+  "ro": "Cum începi azi?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How do you start, in 15 minutes?": {
+  "en": "How do you start, in 15 minutes?",
+  "ro": "Cum începi, în 15 minute?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How does Thinkfold do it?": {
+  "en": "How does Thinkfold do it?",
+  "ro": "Cum e la Thinkfold?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How fast do we forget?": {
+  "en": "How fast do we forget?",
+  "ro": "Cât de repede uităm?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How I study for an exam\n\nFirst [[Review]], because rereading fools me.\nI sleep beforehand, see [[Sleep]].\nNo coffee after 2 p.m., see [[Coffee]].\n\nTo try: [[Short breaks]]": {
+  "en": "How I study for an exam\n\nFirst [[Review]], because rereading fools me.\nI sleep beforehand, see [[Sleep]].\nNo coffee after 2 p.m., see [[Coffee]].\n\nTo try: [[Short breaks]]",
+  "ro": "Cum învăț pentru examen\n\nÎntâi [[Repetiție]], pentru că recititul mă păcălește.\nDorm înainte, vezi [[Somn]].\nCafeaua nu mai târziu de ora 14, vezi [[Cafea]].\n\nDe încercat: [[Pauze scurte]]",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How memory works": {
+  "en": "How memory works",
+  "ro": "Cum ții minte",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How to organize your notes, in five steps": {
+  "en": "How to organize your notes, in five steps",
+  "ro": "Cum faci ordine, în cinci pași",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "How to take notes": {
+  "en": "How to take notes",
+  "ro": "Cum îți iei notițe",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "If you have a lot of folders now, also read [Links instead of folders](/blog/legaturi-in-loc-de-foldere). Luhmann’s place in the story is in [the history of the second brain](/second-brain).": {
+  "en": "If you have a lot of folders now, also read [Links instead of folders](/blog/legaturi-in-loc-de-foldere). Luhmann’s place in the story is in [the history of the second brain](/second-brain).",
+  "ro": "Dacă ai acum multe foldere, citește și [Legături în loc de foldere](/blog/legaturi-in-loc-de-foldere). Locul lui Luhmann în poveste e în [istoria celui de-al doilea creier](/second-brain).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "If you only feel like doing one of them, pick the evening one.": {
+  "en": "If you only feel like doing one of them, pick the evening one.",
+  "ro": "Dacă ai chef doar de unul dintre ele, alege-l pe cel de seară.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "If you said yes to the first or the second, choose the cloud. If you said yes to the last two, choose local files.": {
+  "en": "If you said yes to the first or the second, choose the cloud. If you said yes to the last two, choose local files.",
+  "ro": "Dacă ai răspuns „da” la prima sau la a doua, alege cloudul. Dacă ai răspuns „da” la ultimele două, alege fișierele locale.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "if you set it up yourself": {
+  "en": "if you set it up yourself",
+  "ro": "dacă îți aranjezi singur",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "In 1987, the researchers Jill Larkin and Herbert Simon compared the same information written as text and laid out as a diagram. In a diagram, they say, information is [organized by location](#larkin): what you use together sits together, so you search very little. Some conclusions you see directly, without having to work them out.": {
+  "en": "In 1987, the researchers Jill Larkin and Herbert Simon compared the same information written as text and laid out as a diagram. In a diagram, they say, information is [organized by location](#larkin): what you use together sits together, so you search very little. Some conclusions you see directly, without having to work them out.",
+  "ro": "În 1987, cercetătorii Jill Larkin și Herbert Simon au comparat aceeași informație, o dată scrisă ca text și o dată pusă într-o diagramă. Într-o diagramă, spun ei, informația e [așezată după loc](#larkin): ce folosești împreună stă împreună, deci cauți foarte puțin. Unele concluzii le vezi direct, fără să le mai deduci.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "In practice, the gain shows over the years. You can open your notes in any text editor, and if you move to another app, you take them with you.": {
+  "en": "In practice, the gain shows over the years. You can open your notes in any text editor, and if you move to another app, you take them with you.",
+  "ro": "În practică, vezi câștigul peste ani. Deschizi notițele cu orice editor de text, iar dacă te muți la altă aplicație, le iei cu tine.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "In Thinkfold you can put a [board](/ajutor#planse) right inside a note, and a board can hold a link to another note. For an example of a drawing next to text, see [Why we forget](/blog/de-ce-uitam).": {
+  "en": "In Thinkfold you can put a [board](/ajutor#planse) right inside a note, and a board can hold a link to another note. For an example of a drawing next to text, see [Why we forget](/blog/de-ce-uitam).",
+  "ro": "În Thinkfold poți pune o [planșă](/ajutor#planse) direct într-o notiță, iar pe planșă poți pune o legătură către altă notiță. Un exemplu de desen lângă text e în articolul [De ce uităm](/blog/de-ce-uitam).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Ink & Switch, April 2019": {
+  "en": "Ink & Switch, April 2019",
+  "ro": "Ink & Switch, aprilie 2019",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Install Thinkfold, write a note about something from your day and ask your assistant about it. If it answers correctly and says how it knows, the connection works. If you also want it to put your documents in order, read about the [LLM wiki](/blog/ce-e-un-llm-wiki).": {
+  "en": "Install Thinkfold, write a note about something from your day and ask your assistant about it. If it answers correctly and says how it knows, the connection works. If you also want it to put your documents in order, read about the [LLM wiki](/blog/ce-e-un-llm-wiki).",
+  "ro": "Instalează Thinkfold, scrie o notiță despre ceva din ziua ta și întreabă-l pe asistent despre ea. Dacă răspunde corect și spune de unde știe, conexiunea merge. Dacă vrei să îți facă ordine și în documente, citește despre [LLM wiki](/blog/ce-e-un-llm-wiki).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Is it worth it?": {
+  "en": "Is it worth it?",
+  "ro": "Merită?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "It can search, read, write in today’s page, create notes, add to them, link them, move them into folders and check off tasks. It can also rewrite a note, but only if it has read the latest version. Anything it deletes goes to Trash, where you can restore it.": {
+  "en": "It can search, read, write in today’s page, create notes, add to them, link them, move them into folders and check off tasks. It can also rewrite a note, but only if it has read the latest version. Anything it deletes goes to Trash, where you can restore it.",
+  "ro": "Caută, citește, notează în pagina de azi, creează notițe, le completează, le leagă, le mută în dosare și bifează treburi. Poate și să rescrie o notiță, dar numai dacă a citit ultima ei versiune. Ce șterge ajunge în Gunoi, de unde poți pune la loc.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "It doesn’t learn for you. To know something by heart, you have to try to remember it, not just read it again. In a 2006 experiment, students who tested themselves remembered [more after a week than those who reread](#roediger) the same text. There is more in [Why we forget](/blog/de-ce-uitam).": {
+  "en": "It doesn’t learn for you. To know something by heart, you have to try to remember it, not just read it again. In a 2006 experiment, students who tested themselves remembered [more after a week than those who reread](#roediger) the same text. There is more in [Why we forget](/blog/de-ce-uitam).",
+  "ro": "Nu învață în locul tău. Ca să știi ceva pe de rost, trebuie să încerci să-ți amintești, nu doar să recitești. Într-un experiment din 2006, studenții care s-au testat țineau minte după o săptămână [mai mult decât cei care au recitit](#roediger) același text. Mai multe găsești în [De ce uităm](/blog/de-ce-uitam).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "It doesn’t tidy itself either. Every few days, you are still the one who links notes, deletes some and finishes what you started.": {
+  "en": "It doesn’t tidy itself either. Every few days, you are still the one who links notes, deletes some and finishes what you started.",
+  "ro": "Nici ordine nu face singur. La câteva zile, tot tu legi notițe, ștergi și termini ce ai început.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "It isn’t pretty, and it doesn’t have to be. It’s a working page that only you will read.": {
+  "en": "It isn’t pretty, and it doesn’t have to be. It’s a working page that only you will read.",
+  "ro": "Nu e frumoasă și nici nu trebuie să fie. E o pagină de lucru, pe care o citești doar tu.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "It seems so, at least for simple things. At the University of Waterloo in Canada, students got words such as “apple” and had to write or draw each one. In [seven experiments](#wammes), they remembered the drawn words better, even with less time or a longer list.": {
+  "en": "It seems so, at least for simple things. At the University of Waterloo in Canada, students got words such as “apple” and had to write or draw each one. In [seven experiments](#wammes), they remembered the drawn words better, even with less time or a longer list.",
+  "ro": "Se pare că da, cel puțin pentru lucruri simple. La Universitatea din Waterloo, în Canada, studenții au primit cuvinte ca „măr” și au avut de scris sau de desenat fiecare cuvânt. În [șapte experimente](#wammes), au ținut minte mai bine cuvintele desenate, chiar și când aveau mai puțin timp sau o listă mai lungă.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "It shows what you can’t see in a list. A dot with many lines is a subject you keep coming back to. A dot on its own is an idea you forgot about. And where two groups touch through a single note, it is worth taking a closer look.": {
+  "en": "It shows what you can’t see in a list. A dot with many lines is a subject you keep coming back to. A dot on its own is an idea you forgot about. And where two groups touch through a single note, it is worth taking a closer look.",
+  "ro": "Arată ce nu se vede într-o listă. Un punct cu multe linii e un subiect la care te tot întorci. Un punct singur e o idee de care ai uitat. Iar unde două grupuri se ating printr-o singură notiță, merită să te uiți mai atent.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "It works just as well in a paper notebook: one page a day, with the date on top. If you like it, read [how to start a second brain](/blog/ce-e-al-doilea-creier) next.": {
+  "en": "It works just as well in a paper notebook: one page a day, with the date on top. If you like it, read [how to start a second brain](/blog/ce-e-al-doilea-creier) next.",
+  "ro": "Merge la fel de bine și într-un caiet: o pagină pe zi, cu data sus. Dacă îți place, citește și [cum începi un al doilea creier](/blog/ce-e-al-doilea-creier).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "JASIST 64(10), 2013": {
+  "en": "JASIST 64(10), 2013",
+  "ro": "JASIST 64(10), 2013",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Journal of Experimental Psychology: General 147(1), 2018": {
+  "en": "Journal of Experimental Psychology: General 147(1), 2018",
+  "ro": "Journal of Experimental Psychology: General 147(1), 2018",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Journal of Personality and Social Psychology 101(4), 2011": {
+  "en": "Journal of Personality and Social Psychology 101(4), 2011",
+  "ro": "Journal of Personality and Social Psychology 101(4), 2011",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Karpathy also mentions the memex, the personal library that [Vannevar Bush imagined in 1945](#bush), with documents linked to each other. What remained open was who would keep it all up to date. People get tired of that work. A model, Karpathy says, doesn’t.": {
+  "en": "Karpathy also mentions the memex, the personal library that [Vannevar Bush imagined in 1945](#bush), with documents linked to each other. What remained open was who would keep it all up to date. People get tired of that work. A model, Karpathy says, doesn’t.",
+  "ro": "Karpathy amintește și de memex, biblioteca personală pe care [Vannevar Bush și-a imaginat-o în 1945](#bush), cu documente legate între ele. Întrebarea rămasă atunci era cine ține totul la zi. Oamenii se satură de munca asta. Un model, spune Karpathy, nu se satură.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Local files": {
+  "en": "Local files",
+  "ro": "Fișiere locale",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Local notes are files on your own computer. They work without the internet and stay with you, but backups are your job. In the cloud, your notes live with a company: you have them on every device and can easily work with others, but you depend on that company. If you write alone, files are usually enough. If several of you work together, choose the cloud.": {
+  "en": "Local notes are files on your own computer. They work without the internet and stay with you, but backups are your job. In the cloud, your notes live with a company: you have them on every device and can easily work with others, but you depend on that company. If you write alone, files are usually enough. If several of you work together, choose the cloud.",
+  "ro": "Notițele locale sunt fișiere pe calculatorul tău. Merg fără internet și rămân la tine, dar copiile de siguranță le faci tu. În cloud, notițele stau la o firmă: le ai pe orice dispozitiv și lucrezi ușor cu alții, dar depinzi de ea. Dacă scrii singur, de obicei îți ajung fișierele. Dacă lucrați mai mulți, alege cloudul.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "macOS User Guide": {
+  "en": "macOS User Guide",
+  "ro": "ghidul macOS",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Many apps mix the two, so check the help pages of each one. Obsidian, for example, keeps notes as [files on your device](#obsidian), and syncing is a separate service. Notion keeps its data [in the cloud](#notion), and without the internet you can only open pages you downloaded ahead of time.": {
+  "en": "Many apps mix the two, so check the help pages of each one. Obsidian, for example, keeps notes as [files on your device](#obsidian), and syncing is a separate service. Notion keeps its data [in the cloud](#notion), and without the internet you can only open pages you downloaded ahead of time.",
+  "ro": "Multe aplicații le amestecă, așa că verifică în ajutorul fiecăreia. Obsidian, de exemplu, ține notițele ca [fișiere pe dispozitivul tău](#obsidian), iar sincronizarea e un serviciu separat. Notion ține datele [în cloud](#notion), iar fără internet deschizi doar paginile descărcate dinainte.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "MCP is a common language that lets AI assistants such as Claude or Codex use other programs. If your notes app understands it, you can ask your assistant to search, read or write a note. The name stands for Model Context Protocol, and it is an open standard: anyone can use it.": {
+  "en": "MCP is a common language that lets AI assistants such as Claude or Codex use other programs. If your notes app understands it, you can ask your assistant to search, read or write a note. The name stands for Model Context Protocol, and it is an open standard: anyone can use it.",
+  "ro": "MCP e un limbaj comun prin care asistenții AI, cum sunt Claude sau Codex, pot folosi alte programe. Dacă aplicația ta de notițe îl înțelege, îi poți cere asistentului să caute, să citească sau să scrie o notiță. Numele vine de la Model Context Protocol, un standard deschis, pe care îl poate folosi oricine.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Mike is planning an event with five coworkers. They all write in the same lists, from their phones. He needs a cloud service, and Thinkfold isn’t right for him.": {
+  "en": "Mike is planning an event with five coworkers. They all write in the same lists, from their phones. He needs a cloud service, and Thinkfold isn’t right for him.",
+  "ro": "Mihai pregătește un eveniment cu cinci colegi. Toți scriu în aceleași liste, de pe telefoane. Lui îi trebuie un serviciu în cloud, iar Thinkfold nu i se potrivește.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "No. Many people actually prefer them. In a 2013 study, participants had both folders and tags, in Gmail and in Windows. In both, they [mostly chose folders](#bergman), and with tags they had a harder time finding things.": {
+  "en": "No. Many people actually prefer them. In a 2013 study, participants had both folders and tags, in Gmail and in Windows. In both, they [mostly chose folders](#bergman), and with tags they had a harder time finding things.",
+  "ro": "Nu. Mulți oameni chiar le preferă. Într-un studiu din 2013, participanții au avut și foldere, și etichete, în Gmail și în Windows. În ambele [au ales mai ales folderele](#bergman), iar cu etichete au găsit mai greu ce căutau.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "nobody": {
+  "en": "nobody",
+  "ro": "nimeni",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Not by how many notes you have. It works if, on an ordinary day, you look for something and find it. Or if you write a new note and discover you already thought about this two months ago.": {
+  "en": "Not by how many notes you have. It works if, on an ordinary day, you look for something and find it. Or if you write a new note and discover you already thought about this two months ago.",
+  "ro": "Nu după câte notițe ai. Merge dacă, într-o zi obișnuită, cauți ceva și găsești. Sau dacă scrii o notiță nouă și descoperi că te-ai mai gândit la asta acum două luni.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Not every diagram helps. The authors even put the word [“sometimes”](#larkin) in their title. A sketch helps when you know how to read it and when the place of each thing means something.": {
+  "en": "Not every diagram helps. The authors even put the word [“sometimes”](#larkin) in their title. A sketch helps when you know how to read it and when the place of each thing means something.",
+  "ro": "Nu orice diagramă ajută. Autorii au pus chiar în titlu cuvântul [„uneori”](#larkin). O schiță te ajută când știi să o citești și când locul fiecărui lucru înseamnă ceva.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Not necessarily. Fewer people can get to them, but the computer is your responsibility. Encrypt the disk, use a good password and keep a copy somewhere else.": {
+  "en": "Not necessarily. Fewer people can get to them, but the computer is your responsibility. Encrypt the disk, use a good password and keep a copy somewhere else.",
+  "ro": "Nu neapărat. Mai puțini oameni pot ajunge la ele, dar de calculator răspunzi tu. Criptează discul, pune o parolă bună și ține o copie în alt loc.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "notion.com": {
+  "en": "notion.com",
+  "ro": "notion.com",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "November 25, 2024": {
+  "en": "November 25, 2024",
+  "ro": "25 noiembrie 2024",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "official documentation": {
+  "en": "official documentation",
+  "ro": "documentația oficială",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "official documentation, version 2026-07-28": {
+  "en": "official documentation, version 2026-07-28",
+  "ro": "documentația oficială, versiunea 2026-07-28",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "official help": {
+  "en": "official help",
+  "ro": "ajutorul oficial",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "On many cards he also wrote the numbers of other cards. An estimate based on a sample puts [around 50,000 references](#schmidt) in the two collections together. They often lead far away, to a completely different subject. That is where the surprises came from.": {
+  "en": "On many cards he also wrote the numbers of other cards. An estimate based on a sample puts [around 50,000 references](#schmidt) in the two collections together. They often lead far away, to a completely different subject. That is where the surprises came from.",
+  "ro": "Pe multe fișe scria și numerele altor fișe. După o estimare făcută pe un eșantion, cele două colecții au împreună [în jur de 50.000 de trimiteri](#schmidt). De multe ori duc departe, la cu totul alt subiect. De acolo veneau surprizele.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "On your phone you open them [through a private connection](/telefon) to your computer, as long as it’s on. Thinkfold has no sync of its own and no team features. If you put the folder in a syncing service, that service gets a copy, and you may run into conflicting versions.": {
+  "en": "On your phone you open them [through a private connection](/telefon) to your computer, as long as it’s on. Thinkfold has no sync of its own and no team features. If you put the folder in a syncing service, that service gets a copy, and you may run into conflicting versions.",
+  "ro": "Pe telefon le deschizi [printr-o conexiune privată](/telefon) la calculatorul tău, cât timp e pornit. Thinkfold nu are sincronizare proprie și nici lucru în echipă. Dacă pui folderul într-un serviciu de sincronizare, serviciul primește o copie și pot apărea conflicte între versiuni.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Online you will find round numbers about how much we forget in a day. Don’t rely on them. Ebbinghaus only tested himself, and the repeated experiment also had just one participant. Its authors say it is [not clear what the curve would look like for other people](#murre).": {
+  "en": "Online you will find round numbers about how much we forget in a day. Don’t rely on them. Ebbinghaus only tested himself, and the repeated experiment also had just one participant. Its authors say it is [not clear what the curve would look like for other people](#murre).",
+  "ro": "Pe internet găsești cifre rotunde despre cât uităm într-o zi. Nu te baza pe ele. Ebbinghaus s-a testat doar pe sine, iar experimentul refăcut a avut tot un singur participant. Autorii spun că [nu e clar cum ar arăta curba la alți oameni](#murre).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "only what you exported in time": {
+  "en": "only what you exported in time",
+  "ro": "doar ce ai exportat la timp",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Open the last note you wrote and link it to an older one. That is all for today. For the method taken all the way, read about [Zettelkasten](/blog/zettelkasten-pe-intelesul-tuturor). How to write a link in the app is in [Help](/ajutor#legaturi).": {
+  "en": "Open the last note you wrote and link it to an older one. That is all for today. For the method taken all the way, read about [Zettelkasten](/blog/zettelkasten-pe-intelesul-tuturor). How to write a link in the app is in [Help](/ajutor#legaturi).",
+  "ro": "Deschide ultima notiță pe care ai scris-o și leag-o de una mai veche. Atât, pentru azi. Pentru metoda dusă până la capăt, citește despre [Zettelkasten](/blog/zettelkasten-pe-intelesul-tuturor). Cum scrii o legătură în aplicație găsești în [Ajutor](/ajutor#legaturi).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Part": {
+  "en": "Part",
+  "ro": "Partea",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Pick something that has been puzzling you for a few days. Take one of the four sketches and give yourself five minutes. If you end up with a clearer question than you started with, it was worth it.": {
+  "en": "Pick something that has been puzzling you for a few days. Take one of the four sketches and give yourself five minutes. If you end up with a clearer question than you started with, it was worth it.",
+  "ro": "Alege ceva ce te încurcă de câteva zile. Ia una dintre cele patru schițe și dă-ți cinci minute. Dacă la sfârșit ai o întrebare mai clară decât la început, a meritat.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Pick the subject you are working on now and link only the notes you need. The rest stays put until you look for it. When you find it, link it. After a few weeks, the notes you use are linked, and you can see which ones you haven’t touched.": {
+  "en": "Pick the subject you are working on now and link only the notes you need. The rest stays put until you look for it. When you find it, link it. After a few weeks, the notes you use are linked, and you can see which ones you haven’t touched.",
+  "ro": "Alege subiectul la care lucrezi acum și leagă doar notițele de care ai nevoie. Restul rămâne pe loc până îl cauți. Când îl găsești, îl legi. În câteva săptămâni, notițele pe care le folosești sunt legate, iar la celelalte vezi că nu ai mai umblat.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Plain files do well on speed, offline work, longevity and control. They do worse on several devices and on working with others, as the authors themselves say.": {
+  "en": "Plain files do well on speed, offline work, longevity and control. They do worse on several devices and on working with others, as the authors themselves say.",
+  "ro": "Fișierele simple stau bine la viteză, la lucrul fără internet, la durată și la control. La mai multe dispozitive și la lucrul cu alții stau mai prost, spun chiar autorii.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "PLOS ONE 10(7), 2015": {
+  "en": "PLOS ONE 10(7), 2015",
+  "ro": "PLOS ONE 10(7), 2015",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Press `⌘J` on a Mac or `Ctrl J` on Windows and Linux, type a line and press Enter. The line goes to today’s page, wherever you are in the app. Unchecked boxes from all your notes are gathered in one list, and past days are in the calendar. The details are in [Help](/ajutor#zile).": {
+  "en": "Press `⌘J` on a Mac or `Ctrl J` on Windows and Linux, type a line and press Enter. The line goes to today’s page, wherever you are in the app. Unchecked boxes from all your notes are gathered in one list, and past days are in the calendar. The details are in [Help](/ajutor#zile).",
+  "ro": "Apeși `⌘J` pe Mac sau `Ctrl J` pe Windows și Linux, scrii un rând și apeși Enter. Rândul ajunge în pagina de azi, oriunde ai fi în aplicație. Căsuțele nebifate din toate notițele se adună într-o singură listă, iar zilele trecute le găsești în calendar. Detaliile sunt în [Ajutor](/ajutor#zile).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Psychological Bulletin 132(3), 2006": {
+  "en": "Psychological Bulletin 132(3), 2006",
+  "ro": "Psychological Bulletin 132(3), 2006",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Psychological Science 17(3), 2006": {
+  "en": "Psychological Science 17(3), 2006",
+  "ro": "Psychological Science 17(3), 2006",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Quarterly Journal of Experimental Psychology 69(9), 2016": {
+  "en": "Quarterly Journal of Experimental Psychology 69(9), 2016",
+  "ro": "Quarterly Journal of Experimental Psychology 69(9), 2016",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Question": {
+  "en": "Question",
+  "ro": "Întrebare",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Role": {
+  "en": "Role",
+  "ro": "Rol",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Say you are reading a book about memory. Instead of one long page of “ideas from the book”, you write three notes:": {
+  "en": "Say you are reading a book about memory. Instead of one long page of “ideas from the book”, you write three notes:",
+  "ro": "Să zicem că citești o carte despre memorie. În loc de o pagină lungă cu „idei din carte”, scrii trei notițe:",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Say you have your lease as a PDF and the move-in report as a Word file. One of the pages could look like this:": {
+  "en": "Say you have your lease as a PDF and the move-in report as a Word file. One of the pages could look like this:",
+  "ro": "Să zicem că ai contractul de închiriere în PDF și procesul-verbal de predare în Word. Una dintre pagini ar putea arăta așa:",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "section Security and Trust & Safety": {
+  "en": "section Security and Trust & Safety",
+  "ro": "capitolul Security and Trust & Safety",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Security deposit\n\nTwo months’ rent, paid at signing (p. 3).\nYou get it back when you move out, after the check\nin [[Apartment move-in report]].\n\n## Sources\n\n- [[Lease]]": {
+  "en": "Security deposit\n\nTwo months’ rent, paid at signing (p. 3).\nYou get it back when you move out, after the check\nin [[Apartment move-in report]].\n\n## Sources\n\n- [[Lease]]",
+  "ro": "Garanție\n\nDouă chirii, plătite la semnare (p. 3).\nPrimești banii înapoi la plecare, după verificarea\ndin [[Predarea apartamentului]].\n\n## Surse\n\n- [[Contract de închiriere]]",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Server": {
+  "en": "Server",
+  "ro": "Serverul",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "short pages, linked to each other": {
+  "en": "short pages, linked to each other",
+  "ro": "pagini scurte, legate între ele",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Side by side": {
+  "en": "Side by side",
+  "ro": "Una lângă alta",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "So are folders wrong?": {
+  "en": "So are folders wrong?",
+  "ro": "Atunci folderele sunt greșite?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Sociologica 12(1), 2018": {
+  "en": "Sociologica 12(1), 2018",
+  "ro": "Sociologica 12(1), 2018",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "sometimes the company too, depending on its encryption": {
+  "en": "sometimes the company too, depending on its encryption",
+  "ro": "uneori și firma, depinde cum criptează",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Take something you understood recently and write it in five lines at most.": {
+  "en": "Take something you understood recently and write it in five lines at most.",
+  "ro": "Ia un lucru pe care l-ai înțeles de curând și scrie-l în cel mult cinci rânduri.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "That is a philosophical idea, not an experiment. But you can ask the same questions about any place where you keep notes:": {
+  "en": "That is a philosophical idea, not an experiment. But you can ask the same questions about any place where you keep notes:",
+  "ro": "E o idee filosofică, nu un experiment. Dar poți pune aceleași întrebări oricărui loc în care îți ții notițele:",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "That is the whole method. You haven’t sorted anything into categories. Still, three months from now, when you look up something about the guitar, you also come across what you understood about memory.": {
+  "en": "That is the whole method. You haven’t sorted anything into categories. Still, three months from now, when you look up something about the guitar, you also come across what you understood about memory.",
+  "ro": "Asta e toată metoda. Nu ai împărțit nimic pe categorii. Totuși, peste trei luni, când cauți ceva despre chitară, dai și peste ce ai înțeles despre memorie.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The `thinkfold setup` command connects the assistants it finds on your computer. For any other one that understands MCP, `thinkfold connect --print` shows you what to copy. The list, with the steps for each one, is on the [AI assistants](/asistenti) page.": {
+  "en": "The `thinkfold setup` command connects the assistants it finds on your computer. For any other one that understands MCP, `thinkfold connect --print` shows you what to copy. The list, with the steps for each one, is on the [AI assistants](/asistenti) page.",
+  "ro": "Comanda `thinkfold setup` conectează asistenții pe care îi găsește pe calculator. Pentru oricare altul care știe MCP, `thinkfold connect --print` îți arată ce ai de copiat. Lista lor, cu pașii pentru fiecare, e la [Asistenți AI](/asistenti).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "the AI app you type in": {
+  "en": "the AI app you type in",
+  "ro": "aplicația AI în care scrii",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The assistant gets the list and asks to read the note “Sourdough bread”.": {
+  "en": "The assistant gets the list and asks to read the note “Sourdough bread”.",
+  "ro": "Asistentul primește lista și cere să citească notița „Pâine cu maia”.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The assistant sees that it can search Thinkfold and asks for the word “sourdough”.": {
+  "en": "The assistant sees that it can search Thinkfold and asks for the word “sourdough”.",
+  "ro": "Asistentul vede că poate căuta în Thinkfold și cere cuvântul „maia”.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "the assistant writes them, you read them": {
+  "en": "the assistant writes them, you read them",
+  "ro": "asistentul le scrie, tu le citești",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The Atlantic Monthly, July 1945. W3C copy": {
+  "en": "The Atlantic Monthly, July 1945. W3C copy",
+  "ro": "The Atlantic Monthly, July 1945. W3C copy",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The best-known Zettelkasten belonged to the German sociologist Niklas Luhmann. Johannes Schmidt, the researcher who coordinates the work on his archive at Bielefeld University, describes it in detail: [about 90,000 handwritten cards](#schmidt), roughly the size of a postcard, in two collections started in the 1950s and 1960s.": {
+  "en": "The best-known Zettelkasten belonged to the German sociologist Niklas Luhmann. Johannes Schmidt, the researcher who coordinates the work on his archive at Bielefeld University, describes it in detail: [about 90,000 handwritten cards](#schmidt), roughly the size of a postcard, in two collections started in the 1950s and 1960s.",
+  "ro": "Cel mai cunoscut Zettelkasten e al sociologului german Niklas Luhmann. Johannes Schmidt, cercetătorul care coordonează lucrul la arhiva lui, de la Universitatea din Bielefeld, îl descrie în detaliu: [aproximativ 90.000 de fișe](#schmidt) scrise de mână, cam cât o carte poștală, în două colecții începute în anii 1950 și 1960.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "the company, plus you if you like": {
+  "en": "the company, plus you if you like",
+  "ro": "firma, plus tu dacă vrei",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The first person to measure it was the German psychologist Hermann Ebbinghaus, around 1880. He memorized lists of meaningless syllables, then checked how fast he could learn them again. The result is called the forgetting curve: it drops sharply at first, then more and more gently.": {
+  "en": "The first person to measure it was the German psychologist Hermann Ebbinghaus, around 1880. He memorized lists of meaningless syllables, then checked how fast he could learn them again. The result is called the forgetting curve: it drops sharply at first, then more and more gently.",
+  "ro": "Primul care a măsurat a fost psihologul german Hermann Ebbinghaus, în jurul anului 1880. A învățat pe de rost șiruri de silabe fără sens, apoi a verificat cât de repede le învață din nou. Rezultatul se numește curba uitării: cade brusc la început, apoi tot mai lin.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The habit is old, the name is new. Tiago Forte made it popular with a course and a book. His method has [four steps](#code): collect, organize, keep the essentials and do something with them.": {
+  "en": "The habit is old, the name is new. Tiago Forte made it popular with a course and a book. His method has [four steps](#code): collect, organize, keep the essentials and do something with them.",
+  "ro": "Obiceiul e vechi, numele e nou. L-a făcut cunoscut Tiago Forte, printr-un curs și o carte. Metoda lui are [patru pași](#code): aduni, organizezi, păstrezi esențialul și faci ceva cu el.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The map doesn’t tidy up for you. If you link everything to everything, you can’t make out anything. Three links with a reason are worth more than thirty random ones.": {
+  "en": "The map doesn’t tidy up for you. If you link everything to everything, you can’t make out anything. Three links with a reason are worth more than thirty random ones.",
+  "ro": "Harta nu face ordine în locul tău. Dacă legi totul cu totul, nu se mai înțelege nimic. Trei legături cu motiv valorează mai mult decât treizeci puse la întâmplare.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "the part of the host that keeps the connection": {
+  "en": "the part of the host that keeps the connection",
+  "ro": "partea din gazdă care ține conexiunea",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The philosophers Andy Clark and David Chalmers give an example. Otto has a memory disease and carries a notebook everywhere. The notebook, they say, is part of his thinking, because it [meets a few conditions](#clark): it is always at hand, Otto easily finds what he needs and he believes what it says.": {
+  "en": "The philosophers Andy Clark and David Chalmers give an example. Otto has a memory disease and carries a notebook everywhere. The notebook, they say, is part of his thinking, because it [meets a few conditions](#clark): it is always at hand, Otto easily finds what he needs and he believes what it says.",
+  "ro": "Filosofii Andy Clark și David Chalmers dau un exemplu. Otto are o boală a memoriei și poartă un caiet peste tot. Caietul, spun ei, face parte din gândirea lui, pentru că [îndeplinește câteva condiții](#clark): e mereu la îndemână, Otto găsește ușor ce caută și crede ce scrie acolo.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "the plan for a trip, with the route drawn": {
+  "en": "the plan for a trip, with the route drawn",
+  "ro": "planul unei excursii, cu traseul desenat",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The problem is old. In 1945, Vannevar Bush noticed that in an archive an item sits in [only one place](#bush), while the mind jumps from one thought to another. The sociologist Niklas Luhmann ran into the same trouble with his cards and [gave up on a fixed order](#schmidt). More important than where a card sat was that it was linked to others.": {
+  "en": "The problem is old. In 1945, Vannevar Bush noticed that in an archive an item sits in [only one place](#bush), while the mind jumps from one thought to another. The sociologist Niklas Luhmann ran into the same trouble with his cards and [gave up on a fixed order](#schmidt). More important than where a card sat was that it was linked to others.",
+  "ro": "Problema e veche. În 1945, Vannevar Bush observa că într-o arhivă un lucru stă [într-un singur loc](#bush), în timp ce mintea sare de la un gând la altul. Sociologul Niklas Luhmann a dat de aceeași greutate cu fișele lui și [a renunțat la o ordine fixă](#schmidt). Mai important decât locul unei fișe era să fie legată de altele.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "the program the assistant uses": {
+  "en": "the program the assistant uses",
+  "ro": "programul pe care îl folosește asistentul",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "the recipe that worked, and what you would change next time": {
+  "en": "the recipe that worked, and what you would change next time",
+  "ro": "rețeta care ți-a ieșit și ce ai schimba data viitoare",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The researchers explain it this way: when you draw, you think about what the word means, you see what the thing looks like and you move your hand. All three help you remember it later. But they used [words taken one at a time](#waterloo). For complicated ideas, we don’t know yet.": {
+  "en": "The researchers explain it this way: when you draw, you think about what the word means, you see what the thing looks like and you move your hand. All three help you remember it later. But they used [words taken one at a time](#waterloo). For complicated ideas, we don’t know yet.",
+  "ro": "Cercetătorii o explică așa: când desenezi, te gândești la ce înseamnă cuvântul, vezi cum arată lucrul și îți miști mâna. Toate trei te ajută apoi să ți-l amintești. Dar au folosit [cuvinte luate unul câte unul](#waterloo). Pentru idei complicate nu știm încă.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The rest stays where it is. A year from now, the line “Ana says the 7 o’clock train is less crowded” might be exactly what you are looking for.": {
+  "en": "The rest stays where it is. A year from now, the line “Ana says the 7 o’clock train is less crowded” might be exactly what you are looking for.",
+  "ro": "Restul rămâne pe loc. Peste un an, rândul „Ana zice că trenul de 7 e mai gol” s-ar putea să fie exact ce cauți.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "The study didn’t try links between notes, so it says nothing about them. But it can save you from a mistake: don’t replace ten folders with fifty tags. A tag you forgot about won’t help you find anything.": {
+  "en": "The study didn’t try links between notes, so it says nothing about them. But it can save you from a mistake: don’t replace ten folders with fifty tags. A tag you forgot about won’t help you find anything.",
+  "ro": "Studiul nu a încercat și legături între notițe, deci nu spune nimic despre ele. Dar te poate feri de o greșeală: nu înlocui zece foldere cu cincizeci de etichete. O etichetă de care ai uitat nu te ajută să găsești nimic.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Then what are notes good for?": {
+  "en": "Then what are notes good for?",
+  "ro": "Atunci la ce mai sunt bune notițele?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "There are [three roles](#mcparh). The first and the last are the ones that matter to you:": {
+  "en": "There are [three roles](#mcparh). The first and the last are the ones that matter to you:",
+  "ro": "Sunt [trei roluri](#mcparh). Pe tine te interesează primul și ultimul:",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "There is another gain. Something you left unfinished keeps popping into your head while you do other things. In 2011, two researchers showed that those thoughts stop once you [make a specific plan](#masicampo) for it, even though the thing itself is still not done.": {
+  "en": "There is another gain. Something you left unfinished keeps popping into your head while you do other things. In 2011, two researchers showed that those thoughts stop once you [make a specific plan](#masicampo) for it, even though the thing itself is still not done.",
+  "ro": "Mai e un câștig. Un lucru neterminat îți tot vine în minte cât timp faci altceva. În 2011, doi cercetători au arătat că gândurile acestea se opresc când [îți faci un plan concret](#masicampo) pentru el, deși lucrul a rămas neterminat.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "There is one more thing. If you connect an AI assistant to your notes, whatever it reads goes to the company behind it, no matter where the file is.": {
+  "en": "There is one more thing. If you connect an AI assistant to your notes, whatever it reads goes to the company behind it, no matter where the file is.",
+  "ro": "Mai e ceva. Dacă îți conectezi un asistent AI la notițe, ce citește el ajunge la firma lui, oriunde ar sta fișierul.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "These intervals are a starting point we chose, not the result of a study. If you forget before the next review, make the break shorter.": {
+  "en": "These intervals are a starting point we chose, not the result of a study. If you forget before the next review, make the break shorter.",
+  "ro": "Zilele acestea sunt un punct de pornire ales de noi, nu rezultatul unui studiu. Dacă uiți până la următoarea repetare, scurtează pauza.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "They also work together. You jot things down in the daily note, and when an idea deserves it, you give it a card of its own and link it. The rest stays where you wrote it.": {
+  "en": "They also work together. You jot things down in the daily note, and when an idea deserves it, you give it a card of its own and link it. The rest stays where you wrote it.",
+  "ro": "Merg și împreună. Notezi repede în pagina zilei, iar când o idee merită, îi faci fișa ei și o legi. Restul rămâne unde l-ai scris.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "They work best together. Write two lines about what you found out and put the sketch next to them. When you come back, the drawing shows you how things connect, and the text tells you why.": {
+  "en": "They work best together. Write two lines about what you found out and put the sketch next to them. When you come back, the drawing shows you how things connect, and the text tells you why.",
+  "ro": "Cel mai bine merg împreună. Scrii două rânduri despre ce ai aflat și pui schița lângă ele. Când te întorci, desenul îți arată cum se leagă lucrurile, iar textul îți spune de ce.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Thinkfold hands over the text. The assistant answers and tells you which note it came from.": {
+  "en": "Thinkfold hands over the text. The assistant answers and tells you which note it came from.",
+  "ro": "Thinkfold îi dă textul. Asistentul răspunde și îți spune din ce notiță a aflat.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Thinkfold is a free, open source app from the first group. Your notes are files in the `~/Thinkfold` folder, with no account and no server of ours.": {
+  "en": "Thinkfold is a free, open source app from the first group. Your notes are files in the `~/Thinkfold` folder, with no account and no server of ours.",
+  "ro": "Thinkfold e o aplicație gratuită și open source, din prima categorie. Notițele sunt fișiere în folderul `~/Thinkfold`, fără cont și fără un server al nostru.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Thinkfold runs on your computer, but the assistant usually doesn’t. The text of the notes it opens becomes part of the conversation and goes to the company behind it, under that company’s rules. Only connect assistants you trust. The details are on the [Security](/securitate) page.": {
+  "en": "Thinkfold runs on your computer, but the assistant usually doesn’t. The text of the notes it opens becomes part of the conversation and goes to the company behind it, under that company’s rules. Only connect assistants you trust. The details are on the [Security](/securitate) page.",
+  "ro": "Thinkfold rulează la tine, dar asistentul, de obicei, nu. Textul notițelor pe care le deschide intră în conversație și ajunge la firma lui, după regulile ei. Conectează doar asistenți în care ai încredere. Detaliile sunt la [Securitate](/securitate).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Thinkfold searches your notes, days, boards and imported chats, on your computer.": {
+  "en": "Thinkfold searches your notes, days, boards and imported chats, on your computer.",
+  "ro": "Thinkfold caută în notițe, în zile, în planșe și în conversațiile aduse, pe calculatorul tău.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "To know where to start, he kept a list of words. Next to each word he noted only one to four cards. From there he went on, from reference to reference.": {
+  "en": "To know where to start, he kept a list of words. Next to each word he noted only one to four cards. From there he went on, from reference to reference.",
+  "ro": "Ca să știe de unde să înceapă, avea o listă de cuvinte. În dreptul fiecărui cuvânt nota doar una până la patru fișe. De acolo mergea mai departe, din trimitere în trimitere.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Trends in Cognitive Sciences 20(9), 2016": {
+  "en": "Trends in Cognitive Sciences 20(9), 2016",
+  "ro": "Trends in Cognitive Sciences 20(9), 2016",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Try it now": {
+  "en": "Try it now",
+  "ro": "Încearcă acum",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Two people, two choices": {
+  "en": "Two people, two choices",
+  "ro": "Doi oameni, două alegeri",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Two researchers in Amsterdam [repeated the experiment](#murre) and published it in 2015. One person spent 70 hours learning and relearning lists, after breaks of 20 minutes to 31 days. The curve looked much like the one from more than a century earlier.": {
+  "en": "Two researchers in Amsterdam [repeated the experiment](#murre) and published it in 2015. One person spent 70 hours learning and relearning lists, after breaks of 20 minutes to 31 days. The curve looked much like the one from more than a century earlier.",
+  "ro": "Doi cercetători de la Amsterdam [au refăcut experimentul](#murre) și l-au publicat în 2015. Un singur om a petrecut 70 de ore învățând și reînvățând liste, după pauze de la 20 de minute până la 31 de zile. Curba a ieșit asemănătoare cu cea de acum mai bine de un secol.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "usually yes": {
+  "en": "usually yes",
+  "ro": "de obicei da",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "uwaterloo.ca": {
+  "en": "uwaterloo.ca",
+  "ro": "uwaterloo.ca",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "We don’t know of any study about daily notes themselves. But we know of two that help explain why you feel lighter after writing things down.": {
+  "en": "We don’t know of any study about daily notes themselves. But we know of two that help explain why you feel lighter after writing things down.",
+  "ro": "Nu știm vreun studiu despre pagina zilei în sine. Știm însă două care ajută să înțelegi de ce te simți mai ușor după ce ai scris.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "We forget what we no longer use, and most of the loss comes early, in the first hours and days. Two habits help: try to remember without looking at your notes, and let some time pass between reviews. Rereading helps less than it seems to.": {
+  "en": "We forget what we no longer use, and most of the loss comes early, in the first hours and days. Two habits help: try to remember without looking at your notes, and let some time pass between reviews. Rereading helps less than it seems to.",
+  "ro": "Uităm ce nu mai folosim, iar cel mai mult pierdem devreme, în primele ore și zile. Două obiceiuri ajută: încerci să-ți amintești fără să te uiți în notițe și lași să treacă timp între repetări. Recititul ajută mai puțin decât pare.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Wednesday, December 23\n\n- [x] called the cabin, they have room from January 3\n- [ ] buy bread, apples, batteries\n\nAna says the 7 o’clock train is less crowded.\nIdea: a map of the trails, for [[Weekend in the mountains]]\n\nRead about sleep. Why do we dream more in the morning?": {
+  "en": "Wednesday, December 23\n\n- [x] called the cabin, they have room from January 3\n- [ ] buy bread, apples, batteries\n\nAna says the 7 o’clock train is less crowded.\nIdea: a map of the trails, for [[Weekend in the mountains]]\n\nRead about sleep. Why do we dream more in the morning?",
+  "ro": "miercuri, 23 decembrie\n\n- [x] sunat la cabană, au loc din 3 ianuarie\n- [ ] cumpărat pâine, mere, baterii\n\nAna zice că trenul de 7 e mai gol.\nIdee: hartă cu potecile, pentru [[Weekend la munte]]\n\nCitit despre somn. De ce visăm mai mult dimineața?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What a second brain doesn’t do": {
+  "en": "What a second brain doesn’t do",
+  "ro": "Ce nu face un al doilea creier",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What are the three rules?": {
+  "en": "What are the three rules?",
+  "ro": "Care sunt cele trei reguli?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What can an assistant do in Thinkfold?": {
+  "en": "What can an assistant do in Thinkfold?",
+  "ro": "Ce poate face un asistent în Thinkfold?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What did Luhmann’s box look like?": {
+  "en": "What did Luhmann’s box look like?",
+  "ro": "Cum arăta cutia lui Luhmann?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What do the studies say?": {
+  "en": "What do the studies say?",
+  "ro": "Ce spun studiile?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What do you do in the morning, during the day and in the evening?": {
+  "en": "What do you do in the morning, during the day and in the evening?",
+  "ro": "Ce faci dimineața, ziua și seara?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What do you do with good ideas?": {
+  "en": "What do you do with good ideas?",
+  "ro": "Ce faci cu ideile bune?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What do you gain with local files?": {
+  "en": "What do you gain with local files?",
+  "ro": "Ce câștigi cu fișierele locale?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What do you lose?": {
+  "en": "What do you lose?",
+  "ro": "Ce pierzi?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What does a daily note look like?": {
+  "en": "What does a daily note look like?",
+  "ro": "Cum arată o pagină a zilei?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What doesn’t it do?": {
+  "en": "What doesn’t it do?",
+  "ro": "Ce nu face?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What goes in it, and what doesn’t?": {
+  "en": "What goes in it, and what doesn’t?",
+  "ro": "Ce scrii în el și ce nu?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What goes where?": {
+  "en": "What goes where?",
+  "ro": "Ce pui unde?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What helps?": {
+  "en": "What helps?",
+  "ro": "Ce ajută?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What is a map of links good for?": {
+  "en": "What is a map of links good for?",
+  "ro": "La ce ajută o hartă a legăturilor?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What is it made of?": {
+  "en": "What is it made of?",
+  "ro": "Din ce e făcut?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What is left if the service shuts down?": {
+  "en": "What is left if the service shuts down?",
+  "ro": "Ce rămâne dacă serviciul se închide?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What is the problem with folders?": {
+  "en": "What is the problem with folders?",
+  "ro": "Care e problema cu folderele?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What is the real difference?": {
+  "en": "What is the real difference?",
+  "ro": "Care e diferența, de fapt?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What it is": {
+  "en": "What it is",
+  "ro": "Ce e",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What problem does it solve?": {
+  "en": "What problem does it solve?",
+  "ro": "Ce problemă rezolvă?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What reaches the company behind the assistant?": {
+  "en": "What reaches the company behind the assistant?",
+  "ro": "Ce ajunge la firma asistentului?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What should you watch out for?": {
+  "en": "What should you watch out for?",
+  "ro": "La ce să fii atent?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "What to avoid": {
+  "en": "What to avoid",
+  "ro": "Ce să nu faci",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "what you took from a book, in your own words": {
+  "en": "what you took from a book, in your own words",
+  "ro": "ce ai înțeles dintr-o carte, cu vorbele tale",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "When can you trust a notebook?": {
+  "en": "When can you trust a notebook?",
+  "ro": "Când poți avea încredere într-un caiet?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "When every word matters: a letter, an argument, the reasons for a decision. When you have just one thing to say. And when you want to find it later by searching.": {
+  "en": "When every word matters: a letter, an argument, the reasons for a decision. When you have just one thing to say. And when you want to find it later by searching.",
+  "ro": "Când contează fiecare cuvânt: o scrisoare, un argument, motivele unei decizii. Când ai un singur lucru de spus. Și când vrei să îl găsești mai târziu prin căutare.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "When is it right for you?": {
+  "en": "When is it right for you?",
+  "ro": "Când ți se potrivește?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "When is text better?": {
+  "en": "When is text better?",
+  "ro": "Când e mai bun textul?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "When you have many folders, every note starts with a question: where do I put this? Under projects, ideas, work? By the time you decide, you have forgotten what you wanted to write.": {
+  "en": "When you have many folders, every note starts with a question: where do I put this? Under projects, ideas, work? By the time you decide, you have forgotten what you wanted to write.",
+  "ro": "Când ai multe foldere, orice notiță începe cu o întrebare: unde pun asta? La proiecte, la idei, la muncă? Până hotărăști, ai uitat ce voiai să scrii.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "When you reread a page, everything looks familiar, and you think you know it. In a 2006 study, students read short texts. Then some of them reread the texts, while others tried to write down what they remembered.": {
+  "en": "When you reread a page, everything looks familiar, and you think you know it. In a 2006 study, students read short texts. Then some of them reread the texts, while others tried to write down what they remembered.",
+  "ro": "Când recitești o pagină, totul ți se pare cunoscut și crezi că știi. Într-un studiu din 2006, niște studenți au citit texte scurte. Apoi unii le-au recitit, iar alții au încercat să scrie ce își aminteau.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "When you set an alarm, you no longer have to remember the time. When you write a shopping list, you stop repeating it on the way to the store. Psychologists call this [cognitive offloading](#risko): you let a tool do part of the mind’s work.": {
+  "en": "When you set an alarm, you no longer have to remember the time. When you write a shopping list, you stop repeating it on the way to the store. Psychologists call this [cognitive offloading](#risko): you let a tool do part of the mind’s work.",
+  "ro": "Când pui o alarmă, nu mai trebuie să ții minte ora. Când scrii lista de cumpărături, nu o mai repeți pe drum. Psihologii numesc asta [descărcare cognitivă](#risko): lași o unealtă să facă o parte din munca minții.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "When you work with ideas for a long time: you write, teach, study or do research. Luhmann wrote books and articles with its help. If all you want is to remember the bread, a [daily note](/blog/pagina-zilei) is simpler.": {
+  "en": "When you work with ideas for a long time: you write, teach, study or do research. Luhmann wrote books and articles with its help. If all you want is to remember the bread, a [daily note](/blog/pagina-zilei) is simpler.",
+  "ro": "Când lucrezi mult timp cu idei: scrii, predai, studiezi, cercetezi. Luhmann scria cărți și articole cu ajutorul ei. Dacă vrei doar să nu uiți pâinea, o [pagină a zilei](/blog/pagina-zilei) e mai simplă.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Where do you start?": {
+  "en": "Where do you start?",
+  "ro": "De unde pornești?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Where does the idea come from?": {
+  "en": "Where does the idea come from?",
+  "ro": "De unde vine ideea?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Where does the name come from?": {
+  "en": "Where does the name come from?",
+  "ro": "De unde vine numele?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Where does your text go?": {
+  "en": "Where does your text go?",
+  "ro": "Unde ajunge textul?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Which mistakes should you avoid?": {
+  "en": "Which mistakes should you avoid?",
+  "ro": "Ce greșeli să eviți?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "While it writes the wiki, the assistant gets text and gives back text. It can’t open files and it can’t go online. That matters, because a document can hide instructions meant for the AI.": {
+  "en": "While it writes the wiki, the assistant gets text and gives back text. It can’t open files and it can’t go online. That matters, because a document can hide instructions meant for the AI.",
+  "ro": "Cât scrie wiki-ul, asistentul primește text și dă înapoi text. Nu poate deschide fișiere și nu poate ieși pe internet. E important, pentru că un document poate ascunde instrucțiuni pentru AI.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Who can see the text?": {
+  "en": "Who can see the text?",
+  "ro": "Cine poate vedea textul?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Who changes it": {
+  "en": "Who changes it",
+  "ro": "Cine o schimbă",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Who makes the backups?": {
+  "en": "Who makes the backups?",
+  "ro": "Cine face copii de siguranță?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Who talks to whom?": {
+  "en": "Who talks to whom?",
+  "ro": "Cine vorbește cu cine?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Why do you understand faster from a sketch?": {
+  "en": "Why do you understand faster from a sketch?",
+  "ro": "De ce înțelegi mai repede dintr-o schiță?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Why does it help to get things out of your head?": {
+  "en": "Why does it help to get things out of your head?",
+  "ro": "De ce ajută să scoți lucrurile din cap?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Why is it easier than a system?": {
+  "en": "Why is it easier than a system?",
+  "ro": "De ce e mai ușor decât un sistem?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Why rereading fools you": {
+  "en": "Why rereading fools you",
+  "ro": "De ce recititul păcălește",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Why was there no perfect place for each idea?": {
+  "en": "Why was there no perfect place for each idea?",
+  "ro": "De ce nu avea un loc perfect pentru fiecare idee?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Why we forget\nWe lose the most right after learning.\nThat is why a [[Review]] at the right time helps.\n\nReview\nYou come back to an idea as you start to lose it.\nIt is how you learn [[Guitar chords]] too.\n\nGuitar chords\nFive minutes a day, not an hour on Sunday.": {
+  "en": "Why we forget\nWe lose the most right after learning.\nThat is why a [[Review]] at the right time helps.\n\nReview\nYou come back to an idea as you start to lose it.\nIt is how you learn [[Guitar chords]] too.\n\nGuitar chords\nFive minutes a day, not an hour on Sunday.",
+  "ro": "De ce uităm\nPierdem cel mai mult imediat după ce am învățat.\nDe aceea ajută o [[Repetiție]] la timp.\n\nRepetiție\nRevii la o idee când începi să o uiți.\nLa fel înveți și [[Acorduri la chitară]].\n\nAcorduri la chitară\nCinci minute pe zi, nu o oră duminica.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Why you shouldn’t trust an exact percentage": {
+  "en": "Why you shouldn’t trust an exact percentage",
+  "ro": "De ce să nu crezi un procent fix",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "With a daily note, the question goes away. Everything goes under today. You sort it out later, and only the lines that deserve it.": {
+  "en": "With a daily note, the question goes away. Everything goes under today. You sort it out later, and only the lines that deserve it.",
+  "ro": "Cu o pagină a zilei, întrebarea dispare. Totul merge la ziua de azi. Ordine faci mai târziu și doar pentru rândurile care merită.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "with difficulty": {
+  "en": "with difficulty",
+  "ro": "greu",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "With these, [you do three things](#karpathy): add a document, ask a question and, now and then, ask for a check. During a check, the assistant looks for contradictions, outdated information and pages with no links.": {
+  "en": "With these, [you do three things](#karpathy): add a document, ask a question and, now and then, ask for a check. During a check, the assistant looks for contradictions, outdated information and pages with no links.",
+  "ro": "Cu ele [faci trei lucruri](#karpathy): adaugi un document, pui o întrebare și, din când în când, ceri o verificare. La verificare, asistentul caută contradicții, informații vechi și pagini fără legături.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "With your AI assistant": {
+  "en": "With your AI assistant",
+  "ro": "Cu asistentul tău AI",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Without a common language, every app would have to be connected to every assistant separately. The official documentation compares MCP to [a USB-C port for AI applications](#mcpintro): one plug, many devices.": {
+  "en": "Without a common language, every app would have to be connected to every assistant separately. The official documentation compares MCP to [a USB-C port for AI applications](#mcpintro): one plug, many devices.",
+  "ro": "Fără un limbaj comun, fiecare aplicație ar trebui conectată separat la fiecare asistent. Documentația oficială compară MCP cu [un port USB-C pentru aplicațiile AI](#mcpintro): o singură mufă, multe aparate.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Write a second note, about something else, and look for a real link between the two. If there isn’t one, don’t force it.": {
+  "en": "Write a second note, about something else, and look for a real link between the two. If there isn’t one, don’t force it.",
+  "ro": "Scrie a doua notiță, despre altceva, și caută o legătură adevărată între ele. Dacă nu există, nu o forța.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Write down the things you want to come back to. For example:": {
+  "en": "Write down the things you want to come back to. For example:",
+  "ro": "Scrii lucrurile la care vrei să te întorci. De exemplu:",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Write your reviews in your [daily note](/blog/pagina-zilei), like any other task. For example, a checkbox for tomorrow: “Why does dough rise? Answer from memory”. In Thinkfold, the checkboxes from all your notes gather by themselves in the [to-do list](/ajutor#de-facut).": {
+  "en": "Write your reviews in your [daily note](/blog/pagina-zilei), like any other task. For example, a checkbox for tomorrow: “Why does dough rise? Answer from memory”. In Thinkfold, the checkboxes from all your notes gather by themselves in the [to-do list](/ajutor#de-facut).",
+  "ro": "Scrie repetările în [pagina zilei](/blog/pagina-zilei), ca pe orice altă treabă. De exemplu, o căsuță pentru mâine: „De ce crește aluatul? Răspund din memorie”. În Thinkfold, căsuțele din toate notițele se adună singure în [lista de făcut](/ajutor#de-facut).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Yes, if you keep going back to the same documents: a course, a long project, household paperwork. For a PDF you will read only once, ask your assistant directly. Start with two or three documents, read what comes out, and only then add the rest.": {
+  "en": "Yes, if you keep going back to the same documents: a course, a long project, household paperwork. For a PDF you will read only once, ask your assistant directly. Start with two or three documents, read what comes out, and only then add the rest.",
+  "ro": "Da, dacă revii des la aceleași documente: un curs, un proiect lung, actele casei. Pentru un PDF pe care îl citești o singură dată, întreabă direct asistentul. Începe cu două sau trei documente, citește ce iese și abia apoi adaugă restul.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "yes, this is where it’s best": {
+  "en": "yes, this is where it’s best",
+  "ro": "da, aici e cel mai bun",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Yes. You can keep your team’s plans in a shared service, and your journal, ideas and paperwork in local files. Three apps, compared with sources, are on the [Compare](/comparatie) page.": {
+  "en": "Yes. You can keep your team’s plans in a shared service, and your journal, ideas and paperwork in local files. Three apps, compared with sources, are on the [Compare](/comparatie) page.",
+  "ro": "Da. Poți ține planurile echipei într-un serviciu comun, iar jurnalul, ideile și actele tale în fișiere locale. Trei aplicații, comparate cu surse, găsești la [Comparație](/comparatie).",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "you": {
+  "en": "you",
+  "ro": "tu",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "You ask your assistant: “What did I write down about sourdough?” Here is what happens:": {
+  "en": "You ask your assistant: “What did I write down about sourdough?” Here is what happens:",
+  "ro": "Îl întrebi pe asistent: „Ce am notat despre maia?”. Iată ce se întâmplă:",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "You don’t have to keep everything. An article you saved and never read does nothing for you. Before you put something away, write one sentence about what you need it for. If you can’t think of a reason, let it go.": {
+  "en": "You don’t have to keep everything. An article you saved and never read does nothing for you. Before you put something away, write one sentence about what you need it for. If you can’t think of a reason, let it go.",
+  "ro": "Nu trebuie să păstrezi tot. Un articol salvat și necitit nu te ajută cu nimic. Înainte să pui ceva deoparte, scrie într-o propoziție la ce îți trebuie. Dacă nu găsești motivul, lasă-l.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "you don’t see it": {
+  "en": "you don’t see it",
+  "ro": "nu îl vezi",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "You have the folders “Health”, “School” and “Misc”, with forty notes. Don’t move them all in one day. Start with an overview:": {
+  "en": "You have the folders “Health”, “School” and “Misc”, with forty notes. Don’t move them all in one day. Start with an overview:",
+  "ro": "Ai folderele „Sănătate”, „Facultate” și „Diverse”, cu patruzeci de notițe. Nu le muta pe toate într-o zi. Începe cu un cuprins:",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "you, together with the assistant": {
+  "en": "you, together with the assistant",
+  "ro": "tu, împreună cu asistentul",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "You: What did I write down about sourdough?\nAssistant: In “Sourdough bread” you wrote that next time\nyou’ll use less salt. Should I add that to your to-do list?": {
+  "en": "You: What did I write down about sourdough?\nAssistant: In “Sourdough bread” you wrote that next time\nyou’ll use less salt. Should I add that to your to-do list?",
+  "ro": "Tu: Ce am notat despre maia?\nAsistentul: În „Pâine cu maia” ai scris că data viitoare\npui mai puțină sare. Adaug asta în lista de făcut?",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "your documents, as they are": {
+  "en": "your documents, as they are",
+  "ro": "documentele tale, așa cum sunt",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ },
+ "Zettelkasten is a way of taking notes, and the word is German for “box of cards”. It has three rules: write one idea per card, give the card an address, and link it to other cards, saying why. As you go from card to card, you find ideas you weren’t looking for.": {
+  "en": "Zettelkasten is a way of taking notes, and the word is German for “box of cards”. It has three rules: write one idea per card, give the card an address, and link it to other cards, saying why. As you go from card to card, you find ideas you weren’t looking for.",
+  "ro": "Zettelkasten e o metodă de luat notițe, iar cuvântul înseamnă în germană „cutie cu fișe”. Are trei reguli: scrii o singură idee pe fișă, îi dai fișei o adresă și o legi de alte fișe, spunând de ce. Când mergi din fișă în fișă, găsești idei pe care nu le căutai.",
+  "where": [
+   "src/ui/site/articles/index.ts"
+  ]
+ }
+}

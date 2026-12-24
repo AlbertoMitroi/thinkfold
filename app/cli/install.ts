@@ -49,14 +49,14 @@ export const service = {
     } else if (process.platform === 'win32') {
       // `conhost --headless` pornește fără fereastră neagră. Cheia Run nu cere drepturi de administrator.
       const r = run('reg', ['add', RUN, '/v', 'Thinkfold', '/t', 'REG_SZ', '/f', '/d', `conhost.exe --headless ${quoted(me('start'))}`])
-      if (!r.ok) throw new Error(t(`Windows nu a primit pornirea automată: ${r.err.trim()}`, `Windows did not accept the autostart: ${r.err.trim()}`))
+      if (!r.ok) throw new Error(t('Windows nu a primit pornirea automată: {err}', 'Windows did not accept the autostart: {err}', { err: r.err.trim() }))
     } else {
       const had = existsSync(unit())
       put(unit(), `[Unit]\nDescription=Thinkfold\n\n[Service]\nExecStart=${quoted(cmd)}\n${env().map(([k, v]) => `Environment="${k}=${v.replace(/%/g, '%%')}"\n`).join('')}Restart=on-failure\nRestartSec=30\n\n[Install]\nWantedBy=default.target\n`)
       const r = run('systemctl', ['--user', 'enable', 'thinkfold.service'])
       // Fără systemd, un fișier rămas aici ar spune că pornirea automată merge.
       if (!r.ok && !had) rmSync(unit(), { force: true })
-      if (!r.ok) throw new Error(t(`systemd nu a primit pornirea automată: ${r.err.trim()}`, `systemd did not accept the autostart: ${r.err.trim()}`))
+      if (!r.ok) throw new Error(t('systemd nu a primit pornirea automată: {err}', 'systemd did not accept the autostart: {err}', { err: r.err.trim() }))
     }
   },
   remove() {
@@ -81,7 +81,7 @@ export const shortcut = {
   add() {
     const cmd = me('open')
     if (process.platform === 'darwin') {
-      if (existsSync(bundle()) && !ours()) throw new Error(t(`${bundle()} există deja și nu e al nostru.`, `${bundle()} already exists and is not ours.`))
+      if (existsSync(bundle()) && !ours()) throw new Error(t('{bundle} există deja și nu e al nostru.', '{bundle} already exists and is not ours.', { bundle: bundle() }))
       const at = (...p: string[]) => path.join(bundle(), 'Contents', ...p)
       put(at('MacOS', 'thinkfold'), `#!/bin/sh\n${env().map(([k, v]) => `export ${k}=${sh(v)}\n`).join('')}exec ${cmd.map(sh).join(' ')} >/dev/null 2>&1\n`, 0o755)
       put(at('Info.plist'), `<?xml version="1.0" encoding="UTF-8"?>
@@ -100,7 +100,7 @@ export const shortcut = {
       if (existsSync(icon('icns'))) copyFileSync(icon('icns'), at('Resources', 'thinkfold.icns'))
     } else if (process.platform === 'win32') {
       const r = powershell(`$s=(New-Object -ComObject WScript.Shell).CreateShortcut(${START}); $s.TargetPath='conhost.exe'; $s.Arguments=${ps('--headless ' + quoted(cmd))}; $s.IconLocation=${ps(icon('ico'))}; $s.Description='Thinkfold'; $s.Save()`)
-      if (!r.ok) throw new Error(t(`Windows nu a făcut scurtătura: ${r.err.trim().split('\n')[0]}`, `Windows did not create the shortcut: ${r.err.trim().split('\n')[0]}`))
+      if (!r.ok) throw new Error(t('Windows nu a făcut scurtătura: {err}', 'Windows did not create the shortcut: {err}', { err: r.err.trim().split('\n')[0] }))
     } else put(desktop(), `[Desktop Entry]\nType=Application\nName=Thinkfold\nExec=${quoted(cmd)}\nIcon=${icon('png')}\nCategories=Office;\n`)
   },
   remove() {

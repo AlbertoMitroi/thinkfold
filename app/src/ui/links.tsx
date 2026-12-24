@@ -3,21 +3,25 @@ import { lang, pick, t } from '../core/lang'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { type ComponentProps, useEffect, useMemo, useState } from 'react'
-import type { Item } from '../core/doc'
+import { type Item, pieces } from '../core/doc'
 import { around, backlinks } from '../core/graph'
 import { href } from './api'
 import { Rays, ink, oval } from './ink'
 import { dayHref, isDay, isSource, isTalk, label, useVault } from './vault'
+import { rich } from './marks'
 
 /** Culoarea spune ce fel de lucru e: notiță verde, planșă galbenă, zi lila, conversație portocalie. */
 export const shade = (it: Pick<Item, 'path' | 'kind'>) => (it.kind === 'board' ? '--board' : isDay(it.path) ? '--day' : isTalk(it.path) ? '--talk' : isSource(it.path) ? '--source' : '--note')
 export const tint = (it: Pick<Item, 'path' | 'kind'>) => `var(${shade(it)})`
 
 export function lines(name: string, max: number): string[] {
-  const cut = (s: string) => (s.length > max + 1 ? s.slice(0, max).trimEnd() + '…' : s)
-  if (name.length <= max) return [name]
-  const at = name.lastIndexOf(' ', max)
-  return at < 3 ? [cut(name)] : [name.slice(0, at), cut(name.slice(at + 1))]
+  // Semnele asiatice sunt de două ori mai late decât literele.
+  const size = (s: string) => { let n = 0; for (const c of s) n += /[\p{sc=Han}\p{sc=Hira}\p{sc=Kana}\p{sc=Hang}ー]/u.test(c) ? 2 : 1; return n }
+  const cut = (s: string) => { if (size(s) <= max + 1) return s; let t = s; while (size(t) > max) t = [...t].slice(0, -1).join(''); return t.trimEnd() + '…' }
+  if (size(name) <= max) return [name]
+  let first = ''
+  for (const p of pieces(name)) { if (size(first + p) > max) break; first += p }
+  return size(first) < 3 ? [cut(name)] : [first.trimEnd(), cut(name.slice(first.length).trimStart())]
 }
 
 export function Bubble({ x, y, rx, ry, seed, fill, text, size = 15, max = 11 }: { x: number; y: number; rx: number; ry: number; seed: number; fill: string; text: string; size?: number; max?: number }) {
@@ -49,7 +53,7 @@ export function NearMap({ path, name }: { path: string; name: string }) {
   })
   return (
     <>
-      <svg className="near" viewBox="0 0 300 292" role="group" aria-label={t(`Legăturile notiței ${name}`, `Links of ${name}`)}>
+      <svg className="near" viewBox="0 0 300 292" role="group" aria-label={t('Legăturile notiței {name}', 'Links of {name}', { name })}>
         {at.map((p, i) => <path key={i} d={ink([[150, 146], p], i + 2, 0.9)} fill="none" stroke="var(--ink)" strokeWidth="1.8" />)}
         <g className="me"><Bubble x={150} y={146} rx={58} ry={35} seed={5} fill="var(--me)" text={name} size={18} max={12} /></g>
         {nodes.map((n, i) => (
@@ -59,7 +63,7 @@ export function NearMap({ path, name }: { path: string; name: string }) {
           </Link>
         ))}
       </svg>
-      {total > nodes.length && <p className="hint center">{pick(lang())(<>și încă {total - nodes.length} pe <Link href="/harta">hartă</Link></>, <>and {total - nodes.length} more on the <Link href="/harta">map</Link></>)}</p>}
+      {total > nodes.length && <p className="hint center">{rich(pick(lang())('și încă {total} pe <1>hartă</1>', 'and {total} more on the <1>map</1>'), [(c) => <Link href="/harta">{c}</Link>], { total: total - nodes.length })}</p>}
     </>
   )
 }
@@ -97,7 +101,7 @@ export function LinksPanel({ path, name }: { path: string; name: string }) {
       {any ? <NearMap path={path} name={name} /> : (
         <div className="empty small">
           <Rays size={26} color="var(--marker)" />
-          <p>{pick(lang())(<>Încă nicio legătură. Scrie <code>[[</code> în text și alege o notiță.</>, <>No links yet. Type <code>[[</code> in your text and pick a note.</>)}</p>
+          <p>{rich(pick(lang())('Încă nicio legătură. Scrie <1/> în text și alege o notiță.', 'No links yet. Type <1/> in your text and pick a note.'), [() => <code>[[</code>])}</p>
         </div>
       )}
       {back.length > 0 && (

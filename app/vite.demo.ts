@@ -1,6 +1,10 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { defineConfig } from 'vite'
+import { opening } from './demo/opening'
+import { LANGS, type Lang, isLang, learn, speak } from './src/core/lang'
+import done from './src/limbi/gata.json'
+import { pseudo } from './src/limbi/pseudo'
 import { BOOT } from './src/ui/boot'
 
 const at = (p: string) => path.join(import.meta.dirname, p)
@@ -32,8 +36,19 @@ export default defineConfig({
       // Scriptul de dinaintea primei desenări stă în fișier, ca politica paginii să nu permită scripturi în pagină.
       await writeFile(path.join(out, 'boot.js'), BOOT.replaceAll('localStorage', 'sessionStorage'))
       const html = await readFile(path.join(out, 'index.html'), 'utf8')
-      await mkdir(at('site/out/ro/demo'), { recursive: true })
-      await writeFile(at('site/out/ro/demo/index.html'), html.replace('<html lang="en">', '<html lang="ro">').replace('Opening the demo…', 'Se deschide demo-ul…').replace('The demo needs JavaScript. <a href="/">', 'Demo-ul are nevoie de JavaScript. <a href="/ro">'))
+      // Câte o pagină pe limbă, cu aceleași fișiere: limba se citește din `<html lang>`.
+      const read = async (file: string) => JSON.parse(await readFile(at(file), 'utf8'))
+      const more = [...done, ...(process.env.THINKFOLD_LIMBI?.split(',') ?? [])].filter(isLang)
+      for (const code of new Set<Lang>(['ro', ...more])) {
+        // `xx` nu are fișier de traduceri: se face din chei.
+        if (code === 'xx') learn(code, Object.fromEntries(Object.keys(await read('src/limbi/_sursa/demo.json')).map((key) => [key, pseudo(key)])))
+        else if (code !== 'ro') learn(code, await read(`src/limbi/${code}/demo.json`))
+        speak(code)
+        const [wait, script] = opening()
+        await mkdir(at(`site/out/${code}/demo`), { recursive: true })
+        await writeFile(at(`site/out/${code}/demo/index.html`), html.replace('<html lang="en">', `<html lang="${LANGS[code].tag}">`)
+          .replace('Opening the demo…', wait).replace('The demo needs JavaScript. <a href="/">', `${script} <a href="/${code}">`))
+      }
       // Aceleași fonturi Excalidraw ca în aplicație (`scripts/assets.mjs`), servite de la noi.
       const fonts = at('node_modules/@excalidraw/excalidraw/dist/prod/fonts')
       await cp(fonts, at('site/out/excalidraw/fonts'), { recursive: true, filter: (f) => path.basename(f) !== 'Xiaolai' })

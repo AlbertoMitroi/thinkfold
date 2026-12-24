@@ -1,5 +1,5 @@
 'use client'
-import { lang, locale, pick, t } from '../core/lang'
+import { lang, locale, many, pick, t } from '../core/lang'
 import { FilePlus2, MessagesSquare, Trash2 } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -14,6 +14,7 @@ import { Markdown } from './markdown'
 import { Bring } from './settings'
 import { Bar } from './shell'
 import { ago, useVault } from './vault'
+import { rich } from './marks'
 
 const from = (s: string) => SOURCES[s as Source] ?? s
 const day = (name: string) => name.match(/^(\d{4})-(\d{2})-(\d{2}) /)
@@ -26,7 +27,7 @@ export function TalksPage() {
   const [q, setQ] = useState('')
   const [max, setMax] = useState(60)
   const query = plain(useDeferredValue(q).trim())
-  const all = useMemo(() => items.filter((i) => i.talk).sort((a, b) => b.name.localeCompare(a.name)), [items])
+  const all = useMemo(() => items.filter((i) => i.talk).sort((a, b) => b.name.localeCompare(a.name, locale())), [items])
   const groups = useMemo(() => {
     const n = new Map<string, number>()
     for (const i of all) for (const k of new Set([i.talk!.source, i.talk!.project])) if (k) n.set(k, (n.get(k) ?? 0) + 1)
@@ -48,9 +49,9 @@ export function TalksPage() {
             <li key={i.path}><Link href={href(i)}><MessagesSquare size={20} strokeWidth={1.7} aria-hidden="true" /><span><b>{named(i.name)}</b><small>{[from(i.talk!.source), i.talk!.project].filter(Boolean).join(' · ')}</small></span><time>{when(i.name) || ago(i.mtime)}</time></Link></li>
           ))}
         </ul>
-        {list.length > max && <button className="btn soft all" onClick={() => setMax(max + 200)}>{t(`Arată mai multe (${list.length} în total)`, `Show more (${list.length} total)`)}</button>}
+        {list.length > max && <button className="btn soft all" onClick={() => setMax(max + 200)}>{t('Arată mai multe ({list} în total)', 'Show more ({list} total)', { list: list.length })}</button>}
         {ready && !list.length && (all.length ? <div className="empty"><Rays size={40} /><p>{t('Nimic cu textul ăsta.', 'Nothing with this text.')}</p></div> : (
-          <div className="empty"><Rays size={40} /><p>{pick(lang())(<>Aici apar conversațiile tale cu asistenții AI: ChatGPT, Claude, Codex. Pe cele din Claude Code și Codex le aduci direct din <Link className="link" href="/setari">Setări</Link>. Pentru ChatGPT și Claude, descarcă exportul din aplicația lor și adu fișierul .zip.</>, <>Your chats with AI assistants show up here: ChatGPT, Claude, Codex. You can import Claude Code and Codex chats directly from <Link className="link" href="/setari">Settings</Link>. For ChatGPT and Claude, download the export from their app and import the .zip file.</>)}</p><Bring /></div>
+          <div className="empty"><Rays size={40} /><p>{rich(pick(lang())('Aici apar conversațiile tale cu asistenții AI: ChatGPT, Claude, Codex. Pe cele din Claude Code și Codex le aduci direct din <1>Setări</1>. Pentru ChatGPT și Claude, descarcă exportul din aplicația lor și adu fișierul .zip.', 'Your chats with AI assistants show up here: ChatGPT, Claude, Codex. You can import Claude Code and Codex chats directly from <1>Settings</1>. For ChatGPT and Claude, download the export from their app and import the .zip file.'), [(c) => <Link className="link" href="/setari">{c}</Link>])}</p><Bring /></div>
         ))}
       </div>
     </>
@@ -81,7 +82,7 @@ export function TalkPage({ path }: { path: string }) {
   const keep = useMemo(() => (said: string) => {
     const first = said.split('\n').find((l) => l.trim()) ?? named(name)
     const title = first.replace(/[\\/:*?"<>|#^[\]`*_]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^\.+/, '').slice(0, 60).trim() || t('Din conversație', 'From a chat')
-    void create('note', title, t(`${said}\n\nDin [[${name}|${named(name)}]].\n`, `${said}\n\nFrom [[${name}|${named(name)}]].\n`))
+    void create('note', title, t('{said}\n\nDin [[{name}|{name2}]].\n', '{said}\n\nFrom [[{name}|{name2}]].\n', { said, name, name2: named(name) }))
   }, [create, name])
   const trash = async () => {
     try {
@@ -101,7 +102,7 @@ export function TalkPage({ path }: { path: string }) {
             <h1 className="mark"><Under color="var(--sun)">{named(name)}</Under></h1>
             <p className="hint">{[from(it?.talk?.source ?? ''), it?.talk?.project, when(name)].filter(Boolean).join(' · ')} · <button className="link" onClick={() => setEdit(true)}>{t('Deschide ca text', 'Open as text')}</button></p>
             {turns.slice(0, max).map((turn, i) => <Message key={i} text={turn.text} me={turn.who === 'eu'} who={from(it?.talk?.source ?? '')} keep={keep} />)}
-            {turns.length > max && <button className="btn soft all" onClick={() => setMax(max + 80)}>{t(`Arată mai multe mesaje (${turns.length - max} rămase)`, `Show more messages (${turns.length - max} left)`)}</button>}
+            {turns.length > max && <button className="btn soft all" onClick={() => setMax(max + 80)}>{t('Arată mai multe mesaje ({turns} rămase)', 'Show more messages ({turns} left)', { turns: turns.length - max })}</button>}
           </>
         )}
       </div>

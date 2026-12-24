@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { ink, oval } from '../ink'
 import type { Pt } from '../ink'
 import type { SourceId } from './sources'
+import { Label } from '../fit'
 
 /** Ilustrațiile istoriei, desenate din cod: linii de marker, hașură și scris de mână mimat. */
 const PAGE = '#fffdf6', EDGE = '#efe6d2', BLUE = '#cfe3ff', DEEP = '#9fc2ee', SUN = '#ffe9ab', LEAF = '#d5f2df', DARK = '#27415f'
@@ -59,7 +60,7 @@ function Scrawl({ x, y, w, rows, gap = 13, s = 5, tilt = 0, c = 'var(--ink)' }: 
   return <path d={p} fill="none" stroke={c} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" opacity=".78" />
 }
 const Dot = ({ x, y, r = 6, f }: { x: number; y: number; r?: number; f: string }) => <path d={oval(x, y, r, r, Math.round(x))} fill={f} stroke="var(--ink)" strokeWidth="1.8" />
-const T = ({ x, y, z = 16, a = 'middle', children }: { x: number; y: number; z?: number; a?: 'middle' | 'start'; children: ReactNode }) => <text x={x} y={y} fontSize={z} textAnchor={a}>{children}</text>
+const T = ({ x, y, z = 16, a = 'middle', children }: { x: number; y: number; z?: number; a?: 'middle' | 'start'; children: ReactNode }) => <Label x={x} y={y} fontSize={z} textAnchor={a}>{children}</Label>
 const Sparks = ({ x, y, turn = 0, c = 'var(--sun)' }: { x: number; y: number; turn?: number; c?: string }) => <path transform={`translate(${x} ${y}) rotate(${turn})`} d="M-15 -4L-21 -17M0 -8L1 -23M15 -4L23 -15" fill="none" stroke={c} strokeWidth="3" strokeLinecap="round" />
 
 /** Un paralelipiped văzut din față, puțin de sus: cutii, cărți, pupitre. */

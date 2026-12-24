@@ -1,13 +1,14 @@
 import { ink, oval } from '../ink'
 import { Arrow, Art, Box, Bubble, HUE, Line, Sheet } from './draw'
 import { t } from './lang'
+import { Label } from '../fit'
 
 /** Desenele paginilor de produs, în același marker ca restul. */
 
 const Folder = ({ x, y, fill, seed, text, k = 1 }: { x: number; y: number; fill: string; seed: number; text?: string; k?: number }) => (
   <g transform={`translate(${x} ${y}) scale(${k})`}>
     <path d={ink([[0, 8], [30, 6], [38, 18], [96, 18], [96, 70], [0, 72], [0, 8]], seed)} fill={fill} stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
-    {text && <text x="48" y="54" textAnchor="middle" fontSize="17">{text}</text>}
+    {text && <Label x="48" y="54" textAnchor="middle" fontSize="17" max={88}>{text}</Label>}
   </g>
 )
 
@@ -25,7 +26,7 @@ export function ZoomLevels() {
       </li>
       <li>
         <Art box="0 0 300 200">
-          <path d={ink([[10, 18], [112, 16], [124, 32], [290, 32], [290, 190], [10, 192], [10, 18]], 8)} fill={HUE.blue} stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" /><text x="24" y="38" fontSize="17">{t('Învățat', 'Learning')}</text>
+          <path d={ink([[10, 18], [112, 16], [124, 32], [290, 32], [290, 190], [10, 192], [10, 18]], 8)} fill={HUE.blue} stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" /><Label x="24" y="38" fontSize="17">{t('Învățat', 'Learning')}</Label>
           <Line p={[[104, 92], [196, 88]]} seed={2} /><Line p={[[100, 104], [140, 146]]} seed={4} />
           <Folder x={34} y={56} fill={HUE.white} seed={5} text={t('memorie', 'memory')} k={0.85} /><Folder x={182} y={52} fill={HUE.white} seed={7} text={t('chitară', 'guitar')} k={0.85} /><Folder x={116} y={118} fill={HUE.white} seed={9} text={t('limbi', 'languages')} k={0.85} />
         </Art>
@@ -48,7 +49,7 @@ const Paper = ({ x, y, kind, fill, turn, seed, up }: { x: number; y: number; kin
     <path d={ink([[x, y], [x + 66, y], [x + 90, y + 24], [x + 90, y + 112], [x, y + 112], [x, y]], seed)} fill={HUE.white} stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" />
     <path d={ink([[x + 66, y], [x + 66, y + 24], [x + 90, y + 24]], seed + 1)} fill="none" stroke="var(--ink)" strokeWidth="2" />
     {(up ? [48, 66, 84] : [44, 58, 72]).map((d, i) => <Line key={d} p={[[x + 12, y + d], [x + (i === 2 ? 54 : 76), y + d]]} color="#8fa4bb" width={2.4} seed={seed + i} />)}
-    <path d={`M${x + 4} ${y + (up ? 10 : 84)}h72v20h-72Z`} fill={fill} /><text x={x + 40} y={y + (up ? 26 : 100)} textAnchor="middle" fontSize="15">{kind}</text>
+    <path d={`M${x + 4} ${y + (up ? 10 : 84)}h72v20h-72Z`} fill={fill} /><Label x={x + 40} y={y + (up ? 26 : 100)} textAnchor="middle" fontSize="15">{kind}</Label>
   </g>
 )
 
@@ -76,7 +77,7 @@ export const ExportArt = () => (
 export const BringArt = () => (
   <Art box="0 0 300 170">
     <Paper x={46} y={16} kind="PDF" fill={HUE.red} turn={-9} seed={3} /><Paper x={112} y={10} kind="Word" fill={HUE.blue} turn={2} seed={6} /><Paper x={176} y={20} kind="CSV" fill={HUE.green} turn={10} seed={9} />
-    <path d={ink([[24, 98], [276, 98], [262, 160], [38, 160], [24, 98]], 5)} fill="#e9cfa4" stroke="var(--ink)" strokeWidth="2.6" strokeLinejoin="round" /><text x="150" y="137" textAnchor="middle" fontSize="20">{t('Surse', 'Sources')}</text>
+    <path d={ink([[24, 98], [276, 98], [262, 160], [38, 160], [24, 98]], 5)} fill="#e9cfa4" stroke="var(--ink)" strokeWidth="2.6" strokeLinejoin="round" /><Label x="150" y="137" textAnchor="middle" fontSize="20">{t('Surse', 'Sources')}</Label>
   </Art>
 )
 export const ChooseArt = () => (
@@ -115,7 +116,7 @@ export function AwayStrip() {
     <ol className="p-strip">
       <li>
         <Art box="0 0 300 170">
-          <Folder x={64} y={20} fill={HUE.yellow} seed={3} k={1.8} /><text x="150" y="100" textAnchor="middle" fontSize="20">{t('notițele tale', 'your notes')}</text>
+          <Folder x={64} y={20} fill={HUE.yellow} seed={3} k={1.8} /><Label x="150" y="100" textAnchor="middle" fontSize="20">{t('notițele tale', 'your notes')}</Label>
         </Art>
         <b>{t('Stau la tine', 'They stay with you')}</b><span>{t('Sunt fișiere pe calculatorul tău. Thinkfold nu le trimite nicăieri.', 'They are files on your computer. Thinkfold doesn’t send them anywhere.')}</span>
       </li>
@@ -130,7 +131,7 @@ export function AwayStrip() {
       <li>
         <Art box="0 0 300 170">
           <path d="M84 126C44 130 36 80 78 76C76 36 138 24 160 56C190 34 238 52 226 84C272 86 270 134 224 128Z" fill={HUE.blue} stroke="var(--ink)" strokeWidth="2.6" strokeLinejoin="round" />
-          <text x="152" y="102" textAnchor="middle" fontSize="19">{t('firma lui', 'its company')}</text>
+          <Label x="152" y="102" textAnchor="middle" fontSize="19">{t('firma lui', 'its company')}</Label>
           <path d="M22 156C40 132 56 122 74 116" fill="none" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="1 9" />
         </Art>
         <b>{t('Textul citit ajunge la firma lui', 'What it reads goes to its company')}</b><span>{t('La fel ca restul conversației. Cu un model care rulează la tine, rămâne pe calculator.', 'Just like the rest of the chat. With a model that runs on your computer, it stays there.')}</span>

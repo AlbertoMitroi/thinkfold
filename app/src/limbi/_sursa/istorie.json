@@ -1,0 +1,912 @@
+{
+ "A habit of readers and schools": {
+  "en": "A habit of readers and schools",
+  "ro": "Un obicei al cititorilor și al școlilor, numit în engleză „commonplace books”",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "A link between two notes does the same thing, on a small scale.": {
+  "en": "A link between two notes does the same thing, on a small scale.",
+  "ro": "O legătură între două notițe face același lucru, la scară mică.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "A New Method of Making Common-Place-Books": {
+  "en": "A New Method of Making Common-Place-Books",
+  "ro": "A New Method of Making Common-Place-Books",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "A notebook with clear headings is still the simplest second brain.": {
+  "en": "A notebook with clear headings is still the simplest second brain.",
+  "ro": "Un caiet cu titluri clare rămâne cel mai simplu al doilea creier.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "A notebook you rely on can count as part of your thinking. This is an argument about what the mind is, not a measurement.": {
+  "en": "A notebook you rely on can count as part of your thinking. This is an argument about what the mind is, not a measurement.",
+  "ro": "Un caiet pe care te bazezi poate fi socotit parte din gândirea ta. E un argument despre ce este mintea, nu o măsurătoare.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "A reminder on your phone is one example. The authors ask two questions: what makes us lean on a tool, and what does that do to our thinking?": {
+  "en": "A reminder on your phone is one example. The authors ask two questions: what makes us lean on a tool, and what does that do to our thinking?",
+  "ro": "O alarmă pusă pe telefon e un exemplu. Autorii pun două întrebări: ce ne face să ne sprijinim pe o unealtă și ce efect are asta asupra gândirii?",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "A second brain is a place outside your head for what you don’t want to forget. It started as a notebook. Today it can be an app, where an AI assistant helps keep things in order.": {
+  "en": "A second brain is a place outside your head for what you don’t want to forget. It started as a notebook. Today it can be an app, where an AI assistant helps keep things in order.",
+  "ro": "Al doilea creier e un loc din afara capului, pentru ce vrei să nu uiți. La început a fost un caiet. Azi poate fi o aplicație în care un asistent AI te ajută să ții ordine.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "A set of short pages, linked to each other, that an AI writes and updates from documents you choose. Andrej Karpathy published the idea on April 4, 2026.": {
+  "en": "A set of short pages, linked to each other, that an AI writes and updates from documents you choose. Andrej Karpathy published the idea on April 4, 2026.",
+  "ro": "Un set de pagini scurte, legate între ele, pe care un AI le scrie și le ține la zi din documentele alese de tine. Andrej Karpathy a publicat ideea pe 4 aprilie 2026.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Add documents, ask questions, check the pages now and then.": {
+  "en": "Add documents, ask questions, check the pages now and then.",
+  "ro": "Adaugi documente, pui întrebări, verifici paginile din când în când.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "After a few days, students who had tested themselves remembered more than those who had reread the text. Leaving time between reviews helps too.": {
+  "en": "After a few days, students who had tested themselves remembered more than those who had reread the text. Leaving time between reviews helps too.",
+  "ro": "După câteva zile, studenții care s-au testat au ținut minte mai mult decât cei care au recitit textul. Ajută și timpul lăsat între repetări.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "AI shouldn’t learn for you": {
+  "en": "AI shouldn’t learn for you",
+  "ro": "AI-ul să nu învețe în locul tău",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "An AI, from documents you choose": {
+  "en": "An AI, from documents you choose",
+  "ro": "Un AI, din documentele alese de tine",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Andrej Karpathy": {
+  "en": "Andrej Karpathy",
+  "ro": "Andrej Karpathy",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Andy Clark and David Chalmers": {
+  "en": "Andy Clark and David Chalmers",
+  "ro": "Andy Clark și David Chalmers",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Argued that a tool you rely on can be part of your thinking.": {
+  "en": "Argued that a tool you rely on can be part of your thinking.",
+  "ro": "Au susținut că o unealtă pe care te bazezi poate face parte din gândirea ta.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "As We May Think": {
+  "en": "As We May Think",
+  "ro": "As We May Think",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "At first they are only an idea on paper. Then they start to help people think.": {
+  "en": "At first they are only an idea on paper. Then they start to help people think.",
+  "ro": "La început sunt doar o idee pe hârtie. Apoi încep să ne ajute să gândim.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Augmenting Human Intellect": {
+  "en": "Augmenting Human Intellect",
+  "ro": "Augmenting Human Intellect",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "brain.": {
+  "en": "brain.",
+  "ro": "creier.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Brought together the research on how we use tools to make thinking easier.": {
+  "en": "Brought together the research on how we use tools to make thinking easier.",
+  "ro": "Au adunat cercetările despre cum ne ajutăm de unelte ca să gândim mai ușor.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Building a Second Brain": {
+  "en": "Building a Second Brain",
+  "ro": "Building a Second Brain",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Capture, clarify, organize, reflect, engage.": {
+  "en": "Capture, clarify, organize, reflect, engage.",
+  "ro": "Aduni, lămurești, organizezi, revezi, faci.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Capture, organize, distill, express.": {
+  "en": "Capture, organize, distill, express.",
+  "ro": "Aduni, organizezi, păstrezi esențialul, faci ceva cu el.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "CODE": {
+  "en": "CODE",
+  "ro": "CODE",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Cognitive offloading": {
+  "en": "Cognitive offloading",
+  "ro": "Descărcarea cognitivă",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Cognitive Offloading": {
+  "en": "Cognitive Offloading",
+  "ro": "Cognitive Offloading",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Common": {
+  "en": "Common",
+  "ro": "Întrebări",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Commonplace books": {
+  "en": "Commonplace books",
+  "ro": "Caietele cu citate",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Computers": {
+  "en": "Computers",
+  "ro": "Apar",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "David Allen": {
+  "en": "David Allen",
+  "ro": "David Allen",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Described a small personal encyclopedia that an AI writes and keeps up to date.": {
+  "en": "Described a small personal encyclopedia that an AI writes and keeps up to date.",
+  "ro": "A descris o mică enciclopedie personală, pe care un AI o scrie și o ține la zi.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Described people and computers working closely together.": {
+  "en": "Described people and computers working closely together.",
+  "ro": "A descris cum ar putea lucra împreună, îndeaproape, oamenii și calculatoarele.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Douglas Engelbart": {
+  "en": "Douglas Engelbart",
+  "ro": "Douglas Engelbart",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Each one solves a different problem, so you can also combine them.": {
+  "en": "Each one solves a different problem, so you can also combine them.",
+  "ro": "Fiecare rezolvă altă problemă, deci le poți și combina.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "enter the story": {
+  "en": "enter the story",
+  "ro": "calculatoarele",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Evan Risko and Sam Gilbert": {
+  "en": "Evan Risko and Sam Gilbert",
+  "ro": "Evan Risko și Sam Gilbert",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Everyday methods, and the first one where an AI keeps things in order.": {
+  "en": "Everyday methods, and the first one where an AI keeps things in order.",
+  "ro": "Metode de zi cu zi și prima în care ordinea o ține un AI.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Experiments": {
+  "en": "Experiments",
+  "ro": "Experimente",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Explained how to make an index for your notebook, so you can find anything you wrote in it.": {
+  "en": "Explained how to make an index for your notebook, so you can find anything you wrote in it.",
+  "ro": "A explicat cum îți faci un index la caiet, ca să găsești din nou orice ai scris în el.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Filled his drawers with about 90,000 paper cards that point to one another.": {
+  "en": "Filled his drawers with about 90,000 paper cards that point to one another.",
+  "ro": "Și-a umplut sertarele cu aproximativ 90.000 de fișe care trimit una la alta.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Five methods": {
+  "en": "Five methods",
+  "ro": "Cinci metode,",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "For many people, “second brain” now means his method.": {
+  "en": "For many people, “second brain” now means his method.",
+  "ro": "Pentru mulți, „second brain” înseamnă acum metoda lui.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Four folders: projects, areas of responsibility, resources, archives.": {
+  "en": "Four folders: projects, areas of responsibility, resources, archives.",
+  "ro": "Patru foldere: proiecte, responsabilități, resurse, arhivă.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Free, open source, on your own computer.": {
+  "en": "Free, open source, on your own computer.",
+  "ro": "Gratuit, open source, pe calculatorul tău.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Gathered these habits into a course, then into a book for everyone.": {
+  "en": "Gathered these habits into a course, then into a book for everyone.",
+  "ro": "A strâns aceste obiceiuri într-un curs, apoi într-o carte pentru toată lumea.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Getting Things Done": {
+  "en": "Getting Things Done",
+  "ro": "Getting Things Done",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "GTD": {
+  "en": "GTD",
+  "ro": "GTD",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "His method, GTD, has five steps: capture, clarify, organize, reflect and engage. It is more about tasks than about ideas.": {
+  "en": "His method, GTD, has five steps: capture, clarify, organize, reflect and engage. It is more about tasks than about ideas.",
+  "ro": "Metoda lui, GTD, are cinci pași: aduni, lămurești, organizezi, revezi și faci. E mai mult despre treburi decât despre idei.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "How": {
+  "en": "How",
+  "ro": "Cum",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "How it works": {
+  "en": "How it works",
+  "ro": "Cum merge",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Ideas need links and drawings": {
+  "en": "Ideas need links and drawings",
+  "ro": "Ideile au nevoie de legături și desene",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Imagined the memex, a desk that keeps all of a person’s books, records and letters and links them to each other.": {
+  "en": "Imagined the memex, a desk that keeps all of a person’s books, records and letters and links them to each other.",
+  "ro": "Și-a imaginat memexul: un birou care păstrează toate cărțile, actele și scrisorile unui om și le leagă între ele.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "In his article, people set the goals and judge the results. Computers do the routine work that comes before an idea or a decision.": {
+  "en": "In his article, people set the goals and judge the results. Computers do the routine work that comes before an idea or a decision.",
+  "ro": "În articolul lui, oamenii aleg scopul și judecă rezultatul. Calculatoarele fac munca de rutină dinaintea unei idei sau a unei decizii.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Isn’t the gut called the second brain too?": {
+  "en": "Isn’t the gut called the second brain too?",
+  "ro": "Nu i se spune și intestinului „al doilea creier”?",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "It is still a good question about any AI: who sets the goal, and who judges the result?": {
+  "en": "It is still a good question about any AI: who sets the goal, and who judges the result?",
+  "ro": "E și acum o întrebare bună despre orice AI: cine alege scopul și cine judecă rezultatul?",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "J. C. R. Licklider": {
+  "en": "J. C. R. Licklider",
+  "ro": "J. C. R. Licklider",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "John Locke": {
+  "en": "John Locke",
+  "ro": "John Locke",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Linked notes work in a similar way, without the drawers.": {
+  "en": "Linked notes work in a similar way, without the drawers.",
+  "ro": "Notițele legate între ele merg asemănător, fără sertare.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Made it popular to keep your tasks in a system you trust, not in your head.": {
+  "en": "Made it popular to keep your tasks in a system you trust, not in your head.",
+  "ro": "A făcut cunoscută ideea de a-ți ține treburile într-un sistem în care ai încredere, nu în cap.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Man-Computer Symbiosis": {
+  "en": "Man-Computer Symbiosis",
+  "ro": "Man-Computer Symbiosis",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Method": {
+  "en": "Method",
+  "ro": "Metoda",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "next?": {
+  "en": "next?",
+  "ro": "urmează?",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Niklas Luhmann": {
+  "en": "Niklas Luhmann",
+  "ro": "Niklas Luhmann",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "No single person. Tiago Forte made the name popular with his course and his book, but people have kept notebooks of ideas for centuries. We haven’t found reliable proof of who first used the phrase for notes.": {
+  "en": "No single person. Tiago Forte made the name popular with his course and his book, but people have kept notebooks of ideas for centuries. We haven’t found reliable proof of who first used the phrase for notes.",
+  "ro": "Nu o singură persoană. Tiago Forte a făcut numele cunoscut prin cursul și cartea lui, dar oamenii își notează ideile în caiete de secole. Nu am găsit o dovadă sigură despre cine a folosit primul expresia pentru notițe.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "None of this proves that a whole method, or an app, does what it promises.": {
+  "en": "None of this proves that a whole method, or an app, does what it promises.",
+  "ro": "Nimic de aici nu dovedește că o metodă întreagă sau o aplicație face tot ce promite.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Notebooks, headings and cards: the first ways to write ideas down and find them again.": {
+  "en": "Notebooks, headings and cards: the first ways to write ideas down and find them again.",
+  "ro": "Caiete, titluri și fișe: primele feluri în care oamenii și-au notat ideile și le-au găsit din nou.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Numbered cards that point to one another.": {
+  "en": "Numbered cards that point to one another.",
+  "ro": "Fișe numerotate, care trimit una la alta.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "of paper": {
+  "en": "of paper",
+  "ro": "hârtiei",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "PARA": {
+  "en": "PARA",
+  "ro": "PARA",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Philosophers and psychologists ask what happens to the mind when it leans on a tool.": {
+  "en": "Philosophers and psychologists ask what happens to the mind when it leans on a tool.",
+  "ro": "Filosofii și psihologii se întreabă ce se întâmplă cu mintea când se sprijină pe o unealtă.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Philosophy": {
+  "en": "Philosophy",
+  "ro": "Filosofie",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Psychology": {
+  "en": "Psychology",
+  "ro": "Psihologie",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "questions": {
+  "en": "questions",
+  "ro": "frecvente",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Read the original": {
+  "en": "Read the original",
+  "ro": "Citește originalul",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Readers copied the passages worth keeping into a notebook and grouped them by topic.": {
+  "en": "Readers copied the passages worth keeping into a notebook and grouped them by topic.",
+  "ro": "Cititorii copiau într-un caiet pasajele care meritau păstrate și le grupau pe teme.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Renaissance": {
+  "en": "Renaissance",
+  "ro": "Renaștere",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Saving isn’t learning": {
+  "en": "Saving isn’t learning",
+  "ro": "Păstrat nu înseamnă învățat",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "says": {
+  "en": "says",
+  "ro": "știința",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Search and tags now do this job.": {
+  "en": "Search and tags now do this job.",
+  "ro": "Acum fac treaba asta căutarea și etichetele.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "See the 1706 edition": {
+  "en": "See the 1706 edition",
+  "ro": "Vezi ediția din 1706",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "See the archive": {
+  "en": "See the archive",
+  "ro": "Vezi arhiva",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "See the article": {
+  "en": "See the article",
+  "ro": "Vezi articolul",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "See the book": {
+  "en": "See the book",
+  "ro": "Vezi cartea",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "See the GTD timeline": {
+  "en": "See the GTD timeline",
+  "ro": "Vezi istoria GTD",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "See the timeline": {
+  "en": "See the timeline",
+  "ro": "Vezi povestea pe ani",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "side by side": {
+  "en": "side by side",
+  "ro": "una lângă alta",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "So far, this was history. From here on, it’s what we at Thinkfold believe.": {
+  "en": "So far, this was history. From here on, it’s what we at Thinkfold believe.",
+  "ro": "Până aici a fost istorie. De aici înainte, ce credem noi, cei de la Thinkfold.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Students learned to collect quotations this way and use them later in their own writing. Printed collections were arranged the same way.": {
+  "en": "Students learned to collect quotations this way and use them later in their own writing. Printed collections were arranged the same way.",
+  "ro": "Elevii învățau să adune citate în felul acesta, ca să le folosească apoi în textele lor. Culegerile tipărite erau așezate la fel.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The age": {
+  "en": "The age",
+  "ro": "Epoca",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The AI keeps things in order. Checking is still up to you.": {
+  "en": "The AI keeps things in order. Checking is still up to you.",
+  "ro": "De ordine se ocupă AI-ul. De verificat, verifici tot tu.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The best way to judge a tool is by what people manage to do with it.": {
+  "en": "The best way to judge a tool is by what people manage to do with it.",
+  "ro": "O unealtă se judecă cel mai bine după ce reușesc oamenii să facă cu ea.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The course started in January 2017, and the book came out in 2022. Forte didn’t invent note-taking. He turned it into a method with clear steps.": {
+  "en": "The course started in January 2017, and the book came out in 2022. Forte didn’t invent note-taking. He turned it into a method with clear steps.",
+  "ro": "Cursul a început în ianuarie 2017, iar cartea a apărut în 2022. Forte nu a inventat notițele. A făcut din ele o metodă cu pași clari.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The extended mind": {
+  "en": "The extended mind",
+  "ro": "Mintea extinsă",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The Extended Mind": {
+  "en": "The Extended Mind",
+  "ro": "The Extended Mind",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The German sociologist kept two collections. Each card has its own number, so any other card can point to it, and an idea can be continued from anywhere.": {
+  "en": "The German sociologist kept two collections. Each card has its own number, so any other card can point to it, and an idea can be continued from anywhere.",
+  "ro": "Sociologul german a avut două colecții. Fiecare fișă are numărul ei, așa că oricare alta poate trimite la ea, iar o idee poate fi continuată din orice loc.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The history of": {
+  "en": "The history of",
+  "ro": "Istoria celui",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The method came out in French in 1686 and in English in 1706, after his death. Every entry has a heading, and headings are grouped by their first letter and the vowel that follows. Some pages date the French text to 1685.": {
+  "en": "The method came out in French in 1686 and in English in 1706, after his death. Every entry has a heading, and headings are grouped by their first letter and the vowel that follows. Some pages date the French text to 1685.",
+  "ro": "Metoda a apărut în franceză în 1686 și în engleză în 1706, după moartea lui. Fiecare însemnare are un titlu, iar titlurile sunt grupate după prima literă și vocala care urmează. Unele pagini dau anul 1685 pentru textul francez.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The mouse, in the 1968 demo": {
+  "en": "The mouse, in the 1968 demo",
+  "ro": "Mouse-ul, în demonstrația din 1968",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The original work where it is public. Otherwise the publisher, an archive or a study.": {
+  "en": "The original work where it is public. Otherwise the publisher, an archive or a study.",
+  "ro": "Lucrarea originală, dacă e publică. Altfel, editura, o arhivă sau un studiu.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The quick note you find in so many apps answers the same need.": {
+  "en": "The quick note you find in so many apps answers the same need.",
+  "ro": "Notița rapidă, pe care o găsești în multe aplicații, răspunde aceleiași nevoi.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The report is from October 1962. The public demo he is known for, mouse included, came six years later, on December 9, 1968.": {
+  "en": "The report is from October 1962. The public demo he is known for, mouse included, came six years later, on December 9, 1968.",
+  "ro": "Raportul e din octombrie 1962. Demonstrația publică pentru care e cunoscut, cu tot cu mouse, a venit șase ani mai târziu, pe 9 decembrie 1968.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "the second": {
+  "en": "the second",
+  "ro": "de-al doilea",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The second brain": {
+  "en": "The second brain",
+  "ro": "Al doilea creier,",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "The text is from April 4, 2026. The wiki has three parts: your documents, the pages the AI writes and a file with the rules. You choose the documents and ask the questions. Karpathy himself mentions the memex.": {
+  "en": "The text is from April 4, 2026. The wiki has three parts: your documents, the pages the AI writes and a file with the rules. You choose the documents and ask the questions. Karpathy himself mentions the memex.",
+  "ro": "Textul e din 4 aprilie 2026. Wiki-ul are trei părți: documentele tale, paginile scrise de AI și un fișier cu reguli. Tu alegi documentele și pui întrebările. Karpathy amintește chiar el de memex.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Their best-known example is Otto, who has a memory disease and uses a notebook the way other people use their memory. It is a philosophical argument, not an experiment.": {
+  "en": "Their best-known example is Otto, who has a memory disease and uses a notebook the way other people use their memory. It is a philosophical argument, not an experiment.",
+  "ro": "Exemplul lor cel mai cunoscut e Otto, care are o boală a memoriei și folosește un caiet așa cum alții își folosesc memoria. E un argument filosofic, nu un experiment.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "They are ordinary files on your own computer: Markdown for text, Excalidraw for drawings. Other programs can open them too, with or without Thinkfold.": {
+  "en": "They are ordinary files on your own computer: Markdown for text, Excalidraw for drawings. Other programs can open them too, with or without Thinkfold.",
+  "ro": "Sunt fișiere obișnuite pe calculatorul tău: Markdown pentru text, Excalidraw pentru desene. Le deschid și alte programe, cu sau fără Thinkfold.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Thinkfold connects your notes to the assistant you already use. It searches, links and writes. What to keep and what to believe is still up to you.": {
+  "en": "Thinkfold connects your notes to the assistant you already use. It searches, links and writes. What to keep and what to believe is still up to you.",
+  "ro": "Thinkfold îți conectează notițele la asistentul pe care îl folosești deja. El caută, leagă și scrie. Ce păstrezi și ce crezi hotărăști tot tu.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Three ideas are behind the second brain. They aren’t all backed by the same kind of proof.": {
+  "en": "Three ideas are behind the second brain. They aren’t all backed by the same kind of proof.",
+  "ro": "Trei idei stau în spatele celui de-al doilea creier. Nu au toate același fel de dovezi.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Tiago Forte": {
+  "en": "Tiago Forte",
+  "ro": "Tiago Forte",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "today": {
+  "en": "today",
+  "ro": "azi",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Vannevar Bush": {
+  "en": "Vannevar Bush",
+  "ro": "Vannevar Bush",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "We picked eleven moments, so this isn’t a complete list. They are grouped by idea, which is why some of the years overlap. Two people side by side doesn’t mean that one inspired the other.": {
+  "en": "We picked eleven moments, so this isn’t a complete list. They are grouped by idea, which is why some of the years overlap. Two people side by side doesn’t mean that one inspired the other.",
+  "ro": "Am ales unsprezece momente, deci lista nu e completă. Le-am grupat după idei, de aceea unii ani se suprapun. Doi oameni puși unul lângă altul nu înseamnă că primul l-a inspirat pe al doilea.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "we think": {
+  "en": "we think",
+  "ro": "gândim",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "We use tools to make a task easier on the mind. Researchers study when we do it and what happens next.": {
+  "en": "We use tools to make a task easier on the mind. Researchers study when we do it and what happens next.",
+  "ro": "Folosim unelte ca o treabă să ne ceară mai puțin efort de gândire. Cercetătorii studiază când o facem și ce urmează.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "What comes": {
+  "en": "What comes",
+  "ro": "Ce",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "What is an LLM wiki?": {
+  "en": "What is an LLM wiki?",
+  "ro": "Ce e un LLM wiki?",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "What science": {
+  "en": "What science",
+  "ro": "Ce spune",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Who invented the second brain?": {
+  "en": "Who invented the second brain?",
+  "ro": "Cine a inventat al doilea creier?",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Who keeps it in order": {
+  "en": "Who keeps it in order",
+  "ro": "Cine ține ordinea",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Writing something down frees your mind. It doesn’t mean you understood it.": {
+  "en": "Writing something down frees your mind. It doesn’t mean you understood it.",
+  "ro": "Când notezi ceva, îți eliberezi mintea. Nu înseamnă că ai și înțeles.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Wrote a report on how technology could help people solve complicated problems.": {
+  "en": "Wrote a report on how technology could help people solve complicated problems.",
+  "ro": "A scris un raport despre cum ne-ar putea ajuta tehnologia să rezolvăm probleme complicate.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Yes, in biology. Michael Gershon’s book The Second Brain (1998) is about the nervous system of the gut. The name is the same, the subject is different.": {
+  "en": "Yes, in biology. Michael Gershon’s book The Second Brain (1998) is about the nervous system of the gut. The name is the same, the subject is different.",
+  "ro": "Ba da, în biologie. Cartea lui Michael Gershon, The Second Brain (1998), e despre sistemul nervos al intestinului. Numele e același, subiectul e altul.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "You can ask the same of a notes app: can you get to it easily, and do you trust what it says?": {
+  "en": "You can ask the same of a notes app: can you get to it easily, and do you trust what it says?",
+  "ro": "Poți întreba la fel despre o aplicație de notițe: ajungi ușor la ea și ai încredere în ce scrie acolo?",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "You could have joined two documents and built a whole trail through a subject, to come back to or to give to someone else. The memex stayed an idea on paper.": {
+  "en": "You could have joined two documents and built a whole trail through a subject, to come back to or to give to someone else. The memex stayed an idea on paper.",
+  "ro": "Ai fi putut lega două documente și ai fi putut face un drum întreg printr-un subiect, la care să revii sau pe care să îl dai altcuiva. Memexul a rămas o idee pe hârtie.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "You write, you draw, and a map shows you what goes with what.": {
+  "en": "You write, you draw, and a map shows you what goes with what.",
+  "ro": "Scrii, desenezi, iar o hartă îți arată ce are treabă cu ce.",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "You, as projects change": {
+  "en": "You, as projects change",
+  "ro": "Tu, când se schimbă proiectele",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "You, as you make something from your notes": {
+  "en": "You, as you make something from your notes",
+  "ro": "Tu, când faci ceva din notițe",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "You, by reviewing it regularly": {
+  "en": "You, by reviewing it regularly",
+  "ro": "Tu, dacă o revezi regulat",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "You, card by card": {
+  "en": "You, card by card",
+  "ro": "Tu, fișă cu fișă",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ },
+ "Your notes stay with you": {
+  "en": "Your notes stay with you",
+  "ro": "Notițele rămân la tine",
+  "where": [
+   "src/ui/history/text.ts"
+  ]
+ }
+}

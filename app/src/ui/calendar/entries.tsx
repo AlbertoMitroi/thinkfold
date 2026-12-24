@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { type Occurrence, addDays, between, everyLabel, kindLabel, lateOnes, money, occurrences, payable, stateOf } from '../../core/calendar'
 import type { Item } from '../../core/doc'
-import { lang, locale, t } from '../../core/lang'
+import { locale, lower, t } from '../../core/lang'
 import { api, href } from '../api'
 import { today, useVault } from '../vault'
 import { EntryForm } from './form'
@@ -19,7 +19,7 @@ export const shortDay = (day: string) => {
 /** „azi”, „mâine”, „în 5 zile”. */
 export const until = (day: string) => {
   const days = Math.round((Date.parse(day) - Date.parse(today())) / 864e5)
-  return Math.abs(days) <= 30 ? new Intl.RelativeTimeFormat(lang(), { numeric: 'auto' }).format(days, 'day') : shortDay(day)
+  return Math.abs(days) <= 30 ? new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' }).format(days, 'day') : shortDay(day)
 }
 
 /** Care formular e deschis: unul nou pentru o zi, sau o intrare. */
@@ -43,7 +43,7 @@ function Tick({ o, named }: { o: Occurrence<Item>; named?: boolean }) {
   }
   return (
     <label className="cal-tick">
-      <input type="checkbox" checked={checked} onChange={change} aria-label={t(`Plătit: ${o.it.name}, ${shortDay(o.day)}`, `Paid: ${o.it.name}, ${shortDay(o.day)}`)} />
+      <input type="checkbox" checked={checked} onChange={change} aria-label={t('Plătit: {name}, {day}', 'Paid: {name}, {day}', { name: o.it.name, day: shortDay(o.day) })} />
       <span aria-hidden={named || undefined}>{t('plătit', 'paid')}</span>
     </label>
   )
@@ -55,14 +55,14 @@ export function Due({ list, edit, when = true }: { list: Occurrence<Item>[]; edi
     <ul className="due">
       {list.map((o) => {
         const e = o.it.cal!
-        const meta = [when && until(o.day), kindLabel(e.kind).toLocaleLowerCase(), e.every && everyLabel(e.every)].filter(Boolean).join(' · ')
+        const meta = [when && until(o.day), lower(kindLabel(e.kind)), e.every && everyLabel(e.every)].filter(Boolean).join(' · ')
         return (
           <li key={o.it.path + o.day} data-state={o.state}>
             <Tile name={o.it.name} cal={e} />
             <Link href={href(o.it)}><b>{o.it.name}</b><small>{o.state === 'late' && <em>{t('nebifat', 'not checked off')} · </em>}{meta}</small></Link>
             {payable(e) && !!e.sum && <span className="sum">{money(e.sum, e.currency ?? '', locale())}</span>}
             {o.state !== 'none' && <Tick o={o} named />}
-            <button className="icon" aria-label={t(`Schimbă ${o.it.name}`, `Edit ${o.it.name}`)} onClick={() => edit(o.it.path)}><Pencil size={17} /></button>
+            <button className="icon" aria-label={t('Schimbă {name}', 'Edit {name}', { name: o.it.name })} onClick={() => edit(o.it.path)}><Pencil size={17} /></button>
           </li>
         )
       })}
@@ -102,7 +102,7 @@ export function EntryStrip({ it }: { it: Item }) {
         <b>{[kindLabel(e.kind), e.every && everyLabel(e.every), payable(e) && e.sum && money(e.sum, e.currency ?? '', locale())].filter(Boolean).join(' · ')}</b>
         <small>
           {next ? <Link href="/zile">{late ? t('nebifat din ', 'not checked off since ') : t('următoarea: ', 'next: ')}{shortDay(next)}</Link> : e.day ? t('nu mai urmează nimic', 'nothing more to come') : t('fără zi', 'no day')}
-          {e.bad.length > 0 && <em> · {t(`de reparat în antet: ${e.bad.join(', ')}`, `to fix in the front matter: ${e.bad.join(', ')}`)}</em>}
+          {e.bad.length > 0 && <em> · {t('de reparat în antet: {bad}', 'to fix in the front matter: {bad}', { bad: e.bad.join(', ') })}</em>}
         </small>
       </div>
       {next && state !== 'none' && <Tick key={next} o={{ it, day: next, state }} />}

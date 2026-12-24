@@ -3,6 +3,7 @@ import '@fontsource-variable/shantell-sans/index.css'
 import '@fontsource/caveat-brush/latin.css'
 import '@fontsource/caveat-brush/latin-ext.css'
 import '../src/app/globals.css'
+import '../src/app/limbi.css'
 import '../src/ui/site/continut.css'
 import './demo.css'
 import './env'
@@ -11,7 +12,8 @@ import { Component, type ReactNode, StrictMode, useEffect, useSyncExternalStore 
 import { createRoot } from 'react-dom/client'
 import Azi from '../src/app/(app)/azi/page'
 import Broken from '../src/app/(app)/error'
-import { lang, t } from '../src/core/lang'
+import { LANGS, lang, t } from '../src/core/lang'
+import { loadAll } from '../src/limbi/tot'
 import { enc } from '../src/ui/api'
 import { BinPage } from '../src/ui/bin'
 import { DaysPage } from '../src/ui/days'
@@ -28,10 +30,10 @@ import { BASE, go, usePathname } from './next/navigation'
 import { start } from './seed'
 import { kept, onUnkept, reset, serve } from './server'
 
-const PAGES: Record<string, [() => ReactNode, string, string]> = {
-  '/acasa': [HomePage, 'Acasă', 'Home'], '/azi': [Azi, '', ''], '/notite': [NotesPage, 'Notițe', 'Notes'], '/planse': [BoardsPage, 'Planșe', 'Boards'],
-  '/de-facut': [TodosPage, 'De făcut', 'To do'], '/harta': [MapPage, 'Harta', 'Map'], '/surse': [SourcesPage, 'Surse', 'Sources'], '/conversatii': [TalksPage, 'Conversații', 'Chats'],
-  '/zile': [DaysPage, 'Zile', 'Days'], '/gunoi': [BinPage, 'Gunoi', 'Trash'], '/setari': [SettingsPage, 'Setări', 'Settings'],
+const PAGES: Record<string, [() => ReactNode, (() => string)?]> = {
+  '/acasa': [HomePage, () => t('Acasă', 'Home')], '/azi': [Azi], '/notite': [NotesPage, () => t('Notițe', 'Notes')], '/planse': [BoardsPage, () => t('Planșe', 'Boards')],
+  '/de-facut': [TodosPage, () => t('De făcut', 'To do')], '/harta': [MapPage, () => t('Harta', 'Map')], '/surse': [SourcesPage, () => t('Surse', 'Sources')], '/conversatii': [TalksPage, () => t('Conversații', 'Chats')],
+  '/zile': [DaysPage, () => t('Zile', 'Days')], '/gunoi': [BinPage, () => t('Gunoi', 'Trash')], '/setari': [SettingsPage, () => t('Setări', 'Settings')],
 }
 const disk = new Memory('demo')
 // Notița de început poate lipsi: ștearsă, redenumită sau notițele sunt din cealaltă limbă.
@@ -43,7 +45,7 @@ function Page() {
   const file = path.match(/^\/(notite|planse)\/./)?.[1]
   useEffect(() => {
     if (!page && !file) go(home(), true)
-    else if (page?.[1]) document.title = `${t(page[1], page[2])} · Thinkfold`
+    else if (page?.[1]) document.title = `${page[1]()} · Thinkfold`
   }, [page, file])
   if (file) return <Opened kind={file === 'planse' ? 'board' : 'note'} />
   const Now = page?.[0]
@@ -58,8 +60,13 @@ class Catch extends Component<{ children: ReactNode; at: string }, { at: string 
   render() { return this.state.at ? <Broken reset={() => this.setState({ at: null })} /> : this.props.children }
 }
 
+/** Adresele site-ului în limba demo-ului: româna și engleza au numele lor, restul stau sub `/<cod>`. */
+const site = (path: '/' | '/instalare') => {
+  const l = lang(), en = path === '/' ? '' : '/install'
+  return l === 'ro' ? `/ro${path === '/' ? '' : path}` : l === 'en' ? en || '/' : `/${l}${en}`
+}
 /** Pagina site-ului de pe care ai venit, dacă e una de la noi. Altfel, prima pagină, în limba demo-ului. */
-const from = document.referrer.startsWith(location.origin + '/') && !/^\/(ro\/)?demo(\/|$)/.test(new URL(document.referrer).pathname) ? document.referrer : ''
+const from = document.referrer.startsWith(location.origin + '/') && !/^\/([a-z]{2}\/)?demo(\/|$)/.test(new URL(document.referrer).pathname) ? document.referrer : ''
 // Fără cookie, regula după țară din `vercel.json` ar putea da altă limbă decât cea din demo.
 const keepLang = () => { document.cookie = `limba=${lang()}; path=/; max-age=31536000; samesite=lax` }
 
@@ -69,8 +76,8 @@ function Band() {
     <aside className="band" aria-label="Demo">
       <p><b>Demo:</b> {saved ? t('totul dispare când închizi pagina.', 'everything disappears when you close the page.') : t('s-a adunat prea mult ca să păstrăm. La reîncărcare, totul revine la început.', 'too much to keep now. Reloading starts over.')}</p>
       <button onClick={() => { reset(); location.assign(BASE) }}>{t('Ia-o de la capăt', 'Start over')}</button>
-      <a href={t('/ro/instalare', '/install')} target="_top">{t('Instalează', 'Install')}</a>
-      <a className="exit" href={from || t('/ro', '/')} target="_top" onClick={keepLang}><X size={16} aria-hidden="true" />{t('Ieși din demo', 'Exit demo')}</a>
+      <a href={site('/instalare')} target="_top">{t('Instalează', 'Install')}</a>
+      <a className="exit" href={from || site('/')} target="_top" onClick={keepLang}><X size={16} aria-hidden="true" />{t('Ieși din demo', 'Exit demo')}</a>
     </aside>
   )
 }
@@ -85,6 +92,8 @@ function Demo() {
   )
 }
 
-void serve(disk).then(() => {
+// Pagina demo-ului e una pentru toate limbile: fără asta, fonturile, majusculele turcești și ruperea rândurilor ar fi cele englezești.
+document.documentElement.lang = LANGS[lang()].tag
+void loadAll(lang(), ['aplicatie', 'unelte', 'demo']).then(() => serve(disk)).then(() => {
   createRoot(document.getElementById('root')!).render(<StrictMode><Demo /></StrictMode>)
 })

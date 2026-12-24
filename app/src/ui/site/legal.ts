@@ -1,4 +1,4 @@
-import type { Lang } from '../../core/lang'
+import { type Lang, pick } from '../../core/lang'
 import { LICENSE, REPO } from '../public'
 import type { Block } from './rich'
 
@@ -12,7 +12,7 @@ const PRIVACY_RO: Block[] = [
   { list: ['când actualizezi aplicația cu `thinkfold update`, prin npm', 'când faci un wiki cu Claude sau Codex', 'când un asistent AI conectat la Thinkfold îți citește notițele'] },
   { h: 'Ce date adună site-ul?' },
   'Noi nu adunăm niciuna. Paginile nu au statistici de vizitare și nu încarcă fonturi, scripturi sau imagini de la alte site-uri.',
-  'Cookie-ul `limba` apare doar când apeși butonul de limbă. Ține minte limba aleasă (`ro` sau `en`) timp de un an și nu conține nimic despre tine. Datorită lui, prima pagină se deschide direct în limba ta.',
+  'Cookie-ul `limba` apare doar când apeși butonul de limbă. Ține minte limba aleasă (codul ei, de exemplu `ro`) timp de un an și nu conține nimic despre tine. Datorită lui, prima pagină se deschide direct în limba ta.',
   'Dacă nu ai ales o limbă, găzduirea o alege pentru prima pagină. Se uită la țara dedusă din adresa IP și la limba browserului. Noi nu păstrăm nimic din ele.',
   'Site-ul e găzduit de Vercel. Ca orice găzduire, Vercel primește adresa IP a celui care deschide o pagină, locul aproximativ dedus din ea și date despre dispozitivul lui. Le folosește ca să trimită pagina și să oprească atacurile, după cum scrie în [nota lor de confidențialitate](https://vercel.com/legal/privacy-notice). Noi nu le folosim ca să aflăm cine ești.',
   { h: 'Ce văd alții, dacă îi folosești?' },
@@ -59,7 +59,7 @@ const PRIVACY_EN: Block[] = [
   { list: ['when you update the app with `thinkfold update`, through npm', 'when you make a wiki with Claude or Codex', 'when an AI assistant connected to Thinkfold reads your notes'] },
   { h: 'What data does the site collect?' },
   'We collect none. The pages have no visitor statistics and load no fonts, scripts or images from other sites.',
-  'The `limba` cookie (the name is Romanian for “language”) appears only when you press the language button. It remembers the language you chose (`ro` or `en`) for one year and holds nothing about you. Because of it, the home page opens right in your language.',
+  'The `limba` cookie (the name is Romanian for “language”) appears only when you press the language button. It remembers the language you chose (its code, such as `en`) for one year and holds nothing about you. Because of it, the home page opens right in your language.',
   'If you haven’t chosen a language, the hosting picks one for the home page. It looks at the country guessed from your IP address and at your browser’s language. We keep nothing from either.',
   'The site is hosted by Vercel. Like any host, Vercel gets the IP address of whoever opens a page, the approximate location guessed from it and details about their device. It uses them to send the page and stop attacks, as described in [its privacy notice](https://vercel.com/legal/privacy-notice). We don’t use them to find out who you are.',
   { h: 'What do others see, if you use them?' },
@@ -95,5 +95,5 @@ const LICENCE_EN: Block[] = [
   { h: 'Which other projects do we use?' },
   'Thinkfold is built with other open source projects, each under its own license: Next.js, React, Excalidraw and Milkdown (MIT), D3 and Lucide (ISC), and the fonts Onest, Shantell Sans and Caveat Brush (OFL 1.1). The full list is in the code.',
 ]
-export const PRIVACY = (l: Lang) => (l === 'en' ? PRIVACY_EN : PRIVACY_RO)
-export const LICENCE = (l: Lang) => (l === 'en' ? LICENCE_EN : LICENCE_RO)
+export const PRIVACY = (l: Lang) => pick(l)(PRIVACY_RO, PRIVACY_EN)
+export const LICENCE = (l: Lang) => pick(l)(LICENCE_RO, LICENCE_EN)

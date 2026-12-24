@@ -11,6 +11,7 @@ import { Cards, Jump, Sec } from '../piese'
 import { Rich } from '../rich'
 import { Shot, type ShotId, has } from '../shot'
 import { Code, Start } from '../start'
+import { rich } from '../../marks'
 
 const Ticks = ({ list, two }: { list: string[]; two?: boolean }) => <ul className={two ? 'ticks p-two' : 'ticks'}>{list.map((p) => <li key={p}><Rich>{p}</Rich></li>)}</ul>
 const Seen = ({ of, alt, note }: { of: ShotId; alt: string; note?: string }) => (has(of) ? <Shot of={of} alt={alt} note={note} narrow={of === 'telefon'} zoom={of !== 'telefon'} /> : null)
@@ -20,7 +21,7 @@ const Half = ({ id, title, lead, children }: { id: string; title: ReactNode; lea
 
 export default function Features() {
   // Ancorele de aici: cele la care trimit alte pagini sunt în `IDS`, restul au numele lor englezesc pe loc.
-  const at = { write: t('scrii', 'write'), catch: t('prinzi', 'capture'), todo: t('faci', 'to-do'), calendar: 'calendar', link: t('legi', 'link'), draw: t('desenezi', 'draw'), find: t('gasesti', 'find'), docs: id('documente'), ask: t('intrebi', 'ask'), print: t('tiparesti', 'print'), bring: t('aduci', 'import'), look: t('potrivesti', 'appearance'), missing: t('nu-are', 'not-yet') }
+  const at = { write: id('scrii', 'write'), catch: id('prinzi', 'capture'), todo: id('faci', 'to-do'), calendar: 'calendar', link: id('legi', 'link'), draw: id('desenezi', 'draw'), find: id('gasesti', 'find'), docs: id('documente'), ask: id('intrebi', 'ask'), print: id('tiparesti', 'print'), bring: id('aduci', 'import'), look: id('potrivesti', 'appearance'), missing: id('nu-are', 'not-yet') }
   return (
     <Site here="/functii" close={false}>
       <Ld of={[organization(), software(FEATURES(lang())), webpage('/functii'), trail('/functii')]} />
@@ -75,7 +76,7 @@ export default function Features() {
 
         <section className="p-band" aria-labelledby={at.docs}>
           <div>
-            <h2 className="mark" id={at.docs}>{t(<>Din documente, <Under color="var(--sun)" seed={6}>un wiki</Under></>, <>From documents, <Under color="var(--sun)" seed={6}>a wiki</Under></>)}</h2>
+            <h2 className="mark" id={at.docs}>{rich(t('Din documente, <1>un wiki</1>', 'From documents, <1>a wiki</1>'), [(c) => <Under color="var(--sun)" seed={6}>{c}</Under>])}</h2>
             <p>{t('Aduci PDF, Word, PowerPoint, HTML, Markdown, text sau CSV. Un asistent ales de tine face din ele pagini scurte, legate între ele, iar fiecare rulare se poate anula.', 'Add PDF, Word, PowerPoint, HTML, Markdown, text or CSV files. An assistant you choose turns them into short, linked pages, and you can undo any run.')}</p>
             <p><Link href="/documente" className="p-more">{t('Cum merge, pas cu pas', 'How it works, step by step')}</Link></p>
           </div>
@@ -96,12 +97,12 @@ export default function Features() {
         </Sec>
 
         <Torn seed={28} />
-        <Sec id={at.bring} wide title={<Marked text={t('_Aduci,_ iei, ștergi', '_Import,_ export, delete')} color="var(--sun)" seed={10} />} lead={t(<>Pașii, unul câte unul, sunt în <Link href="/ajutor#import">Ajutor</Link>.</>, <>The steps, one by one, are in <Link href="/ajutor#import">Help</Link>.</>)}>
+        <Sec id={at.bring} wide title={<Marked text={t('_Aduci,_ iei, ștergi', '_Import,_ export, delete')} color="var(--sun)" seed={10} />} lead={rich(t('Pașii, unul câte unul, sunt în <1>Ajutor</1>.', 'The steps, one by one, are in <1>Help</1>.'), [(c) => <Link href="/ajutor#import">{c}</Link>])}>
           <Cards min={240} list={[
-            { name: t('Import', 'Import'), tint: 'blue', text: <p>{t(<>Fișiere <code>.md</code> și <code>.excalidraw</code>, imagini, un folder întreg, o arhivă <code>.zip</code>, exportul din Notion, ChatGPT sau Claude. Ce ai deja nu se schimbă.</>, <><code>.md</code> and <code>.excalidraw</code> files, images, a whole folder, a <code>.zip</code> archive, exports from Notion, ChatGPT or Claude. What you already have stays as it is.</>)}</p> },
-            { name: t('Export', 'Export'), tint: 'yellow', text: <p>{t(<>Fișierele sunt deja la tine, în <code>~/Thinkfold</code>. Dacă le vrei la un loc, <code>thinkfold export</code> le pune într-o arhivă <code>.zip</code>.</>, <>The files are already yours, in <code>~/Thinkfold</code>. If you want them in one piece, <code>thinkfold export</code> puts them in a <code>.zip</code> archive.</>)}</p> },
+            { name: t('Import', 'Import'), tint: 'blue', text: <p>{rich(t('Fișiere <1/> și <2/>, imagini, un folder întreg, o arhivă <3/>, exportul din Notion, ChatGPT sau Claude. Ce ai deja nu se schimbă.', '<1/> and <2/> files, images, a whole folder, a <3/> archive, exports from Notion, ChatGPT or Claude. What you already have stays as it is.'), [() => <code>.md</code>, () => <code>.excalidraw</code>, () => <code>.zip</code>])}</p> },
+            { name: t('Export', 'Export'), tint: 'yellow', text: <p>{rich(t('Fișierele sunt deja la tine, în <1/>. Dacă le vrei la un loc, <2/> le pune într-o arhivă <3/>.', 'The files are already yours, in <1/>. If you want them in one piece, <2/> puts them in a <3/> archive.'), [() => <code>~/Thinkfold</code>, () => <code>thinkfold export</code>, () => <code>.zip</code>])}</p> },
             { name: t('Gunoi', 'Trash'), tint: 'green', text: <p>{t('Ce ștergi din greșeală se poate pune la loc.', 'What you delete by mistake can be put back.')}</p> },
-            { name: t('Terminal', 'Terminal'), tint: 'violet', text: <p>{t(<>Aceleași lucruri, prin comanda <code>thinkfold</code>: cauți, adaugi, bifezi.</>, <>The same things through the <code>thinkfold</code> command: search, add, tick off.</>)}</p> },
+            { name: t('Terminal', 'Terminal'), tint: 'violet', text: <p>{rich(t('Aceleași lucruri, prin comanda <1/>: cauți, adaugi, bifezi.', 'The same things through the <1/> command: search, add, tick off.'), [() => <code>thinkfold</code>])}</p> },
           ]} />
         </Sec>
 
@@ -117,8 +118,8 @@ export default function Features() {
           </>
         )}
         <Torn seed={35} />
-        <Sec id={at.missing} title={t(<>Ce <Under color="var(--red)" seed={12}>nu</Under> are încă</>, <>What it does <Under color="var(--red)" seed={12}>not</Under> have yet</>)}>
-          <p className="p-note">{t(<>Lucru în echipă, sincronizare între calculatoare, aplicație separată pentru telefon și extensii. Lista întreagă și motivele sunt la <Link href="/despre#ce-nu-exista-azi">Despre</Link>. Dacă ai nevoie de ele acum, vezi <Link href="/comparatie">comparația</Link>.</>, <>Team work, sync between computers, a separate phone app and plugins. The full list and the reasons are on the <Link href="/despre#ce-nu-exista-azi">About</Link> page. If you need them now, see the <Link href="/comparatie">comparison</Link>.</>)}</p>
+        <Sec id={at.missing} title={rich(t('Ce <1>nu</1> are încă', 'What it does <1>not</1> have yet'), [(c) => <Under color="var(--red)" seed={12}>{c}</Under>])}>
+          <p className="p-note">{rich(t('Lucru în echipă, sincronizare între calculatoare, aplicație separată pentru telefon și extensii. Lista întreagă și motivele sunt la <1>Despre</1>. Dacă ai nevoie de ele acum, vezi <2>comparația</2>.', 'Team work, sync between computers, a separate phone app and plugins. The full list and the reasons are on the <1>About</1> page. If you need them now, see the <2>comparison</2>.'), [(c) => <Link href="/despre#ce-nu-exista-azi">{c}</Link>, (c) => <Link href="/comparatie">{c}</Link>])}</p>
         </Sec>
       </div>
       <Closing title={t('Încearcă-l _pe notițele tale._', 'Try it _on your own notes._')} />

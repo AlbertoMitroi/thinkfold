@@ -9,14 +9,14 @@ import { dayPath, isDay, label, today } from '../vault'
 import { type Parts, type Pt, draw, hold } from './curl'
 import { Tile } from './tile'
 
-export const monthName = (month: string, how: 'long' | 'short' = 'long') => new Date(Number(month.slice(0, 4)), Number(month.slice(5)) - 1, 1).toLocaleDateString(locale(), { month: how }).replace(/^./, (c) => c.toLocaleUpperCase())
+export const monthName = (month: string, how: 'long' | 'short' = 'long') => new Date(Number(month.slice(0, 4)), Number(month.slice(5)) - 1, 1).toLocaleDateString(locale(), { month: how }).replace(/^./, (c) => c.toLocaleUpperCase(locale()))
 export const nextMonth = (month: string, by: number) => addMonths(`${month}-01`, by).slice(0, 7)
 
 const weekdays = (first: number) => Array.from({ length: 7 }, (_, i) =>
   // 1 ianuarie 2024 a fost luni.
-  new Date(2024, 0, 1 + ((first + i) % 7)).toLocaleDateString(locale(), { weekday: 'short' }).replace('.', '').replace(/^./, (c) => c.toLocaleUpperCase()))
+  new Date(2024, 0, 1 + ((first + i) % 7)).toLocaleDateString(locale(), { weekday: 'short' }).replace('.', '').replace(/^./, (c) => c.toLocaleUpperCase(locale())))
 
-const said = (o: Occurrence<Item>) => `${o.it.name}${o.state === 'paid' ? t(', plătit', ', paid') : o.state === 'late' ? t(', nebifat', ', not checked off') : ''}`
+const said = (o: Occurrence<Item>) => (o.state === 'paid' ? t('{name}, plătit', '{name}, paid', { name: o.it.name }) : o.state === 'late' ? t('{name}, nebifat', '{name}, not checked off', { name: o.it.name }) : o.it.name)
 
 function Cell({ day, month, list, note, add }: { day: string; month: string; list: Occurrence<Item>[]; note: boolean; add?(day: string): void }) {
   const now = today()
@@ -44,7 +44,7 @@ function Cell({ day, month, list, note, add }: { day: string; month: string; lis
           </span>
         ) : <span className="num">{nr}</span>}
       </DayLink>
-      {add && !list.length && <button className="cal-plus" tabIndex={-1} aria-label={t(`Adaugă în calendar, ${day}`, `Add to the calendar, ${day}`)} onClick={() => add(day)}><Plus size={14} aria-hidden="true" /></button>}
+      {add && !list.length && <button className="cal-plus" tabIndex={-1} aria-label={t('Adaugă în calendar, {day}', 'Add to the calendar, {day}', { day })} onClick={() => add(day)}><Plus size={14} aria-hidden="true" /></button>}
     </div>
   )
 }

@@ -263,7 +263,7 @@ export function MapPage() {
   const here = way.length ? way[way.length - 1] : root
   const areas = root?.regions.length ? many(root.regions.length, '1 zonă', 'zone', '1 area', 'areas') : ''
   const links = many(shape.edges.length, '1 legătură', 'legături', '1 link', 'links')
-  const about = root ? (areas ? t(`Harta legăturilor: ${count(root.size)} în ${areas}, ${links}.`, `Link map: ${count(root.size)} in ${areas}, ${links}.`) : t(`Harta legăturilor: ${count(root.size)}, ${links}.`, `Link map: ${count(root.size)}, ${links}.`)) : t('Harta legăturilor.', 'Link map.')
+  const about = !root ? t('Harta legăturilor.', 'Link map.') : areas ? t('Harta legăturilor: {total} în {areas}, {links}.', 'Link map: {total} in {areas}, {links}.', { total: count(root.size), areas, links }) : t('Harta legăturilor: {total}, {links}.', 'Link map: {total}, {links}.', { total: count(root.size), links })
 
   return (
     <>
@@ -292,7 +292,7 @@ export function MapPage() {
             />
             {q.trim() && (
               <span className="map-hits">
-                <span role="status">{!results.length ? t('Nimic', 'Nothing') : at < 0 ? t(`${results.length} găsite`, `${results.length} found`) : t(`${at + 1} din ${results.length}`, `${at + 1} of ${results.length}`)}<span className="unseen">{at >= 0 && results[at] ? `: ${results[at].name}` : ''}</span></span>
+                <span role="status">{!results.length ? t('Nimic', 'Nothing') : at < 0 ? t('{results} găsite', '{results} found', { results: results.length }) : t('{at} din {results}', '{at} of {results}', { at: at + 1, results: results.length })}<span className="unseen">{at >= 0 && results[at] ? `: ${results[at].name}` : ''}</span></span>
                 <button aria-label={t('Rezultatul dinainte', 'Previous result')} disabled={!results.length} onClick={() => goto(-1)}><ChevronUp size={17} /></button>
                 <button aria-label={t('Rezultatul următor', 'Next result')} disabled={!results.length} onClick={() => goto(1)}><ChevronDown size={17} /></button>
               </span>
@@ -313,7 +313,7 @@ export function MapPage() {
         <canvas ref={canvas} tabIndex={0} role="application" aria-roledescription={t('hartă', 'map')} aria-label={about} aria-describedby="map-keys" />
         <p id="map-keys" className="unseen">{t('Săgețile mută harta, plus și minus o apropie sau o depărtează, Enter deschide ce e în mijloc, iar 0 sau Escape arată tot. Orice notiță o găsești și din câmpul de căutare.', 'Arrow keys move the map, plus and minus zoom in and out, Enter opens what’s in the middle, and 0 or Escape shows everything. You can also find any note with the search box.')}</p>
         {!!here?.regions.length && (
-          <ul className="map-lands" aria-label={t(`Zonele din ${here.name}`, `Areas in ${here.name}`)}>
+          <ul className="map-lands" aria-label={t('Zonele din {name}', 'Areas in {name}', { name: here.name })}>
             {here.regions.map((r) => <li key={r.id}><button onClick={() => go(region(r))}>{r.name}, {count(r.size)}</button></li>)}
           </ul>
         )}

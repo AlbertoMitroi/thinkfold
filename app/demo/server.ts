@@ -62,7 +62,7 @@ export async function serve(disk: Memory) {
   // Limba demo-ului stă în adresă, ca pe site. Cookie-ul e cel pus de site la alegerea limbii.
   api.speak = (to) => {
     document.cookie = `limba=${to}; path=/; max-age=31536000; samesite=lax`
-    location.assign((to === 'ro' ? '/ro' : '') + '/demo/setari')
+    location.assign((to === 'en' ? '' : `/${to}`) + '/demo/setari')
     return new Promise(() => {})
   }
 
@@ -108,7 +108,7 @@ export async function serve(disk: Memory) {
 }
 
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } })
-const str = (v: unknown, what: string) => { if (typeof v !== 'string') throw new VaultError(400, t(`Lipsește: ${what}.`, `Missing: ${what}.`)); return v }
+const str = (v: unknown, what: string) => { if (typeof v !== 'string') throw new VaultError(400, t('Lipsește: {what}.', 'Missing: {what}.', { what })); return v }
 const files = async (form: FormData): Promise<Given[]> => Promise.all(form.getAll('file').filter((f) => f instanceof File).map(async (f) => ({ path: f.name, data: new Uint8Array(await f.arrayBuffer()) })))
 
 async function answer(vault: Vault, disk: Memory, url: string, init?: RequestInit): Promise<Response> {

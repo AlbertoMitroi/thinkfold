@@ -52,15 +52,15 @@ export function policy(): Policy {
   const file = read(policyFile()) !== null ? policyFile() : process.env.THINKFOLD_POLICY
   const text = file ? read(file) : null
   if (text === null) {
-    if (file) throw new Error(t(`Nu găsesc regulile din ${file}.`, `Can’t find the rules file ${file}.`))
+    if (file) throw new Error(t('Nu găsesc regulile din {file}.', 'Can’t find the rules file {file}.', { file }))
     return {}
   }
   let out: Record<string, unknown>
-  try { out = JSON.parse(text) } catch { throw new Error(t(`Regulile din ${file} nu sunt JSON corect.`, `The rules in ${file} are not valid JSON.`)) }
+  try { out = JSON.parse(text) } catch { throw new Error(t('Regulile din {file} nu sunt JSON corect.', 'The rules in {file} are not valid JSON.', { file })) }
   for (const [k, v] of Object.entries(out)) {
     const ok = RULES[k as keyof Policy]
-    if (!ok) throw new Error(t(`Regula „${k}” din ${file} nu există.`, `The rule “${k}” in ${file} does not exist.`))
-    if (!ok(v)) throw new Error(t(`Regula „${k}” din ${file} are o valoare greșită.`, `The rule “${k}” in ${file} has a wrong value.`))
+    if (!ok) throw new Error(t('Regula „{k}” din {file} nu există.', 'The rule “{k}” in {file} does not exist.', { k, file }))
+    if (!ok(v)) throw new Error(t('Regula „{k}” din {file} are o valoare greșită.', 'The rule “{k}” in {file} has a wrong value.', { k, file }))
   }
   return out as Policy
 }
@@ -68,7 +68,7 @@ export function policy(): Policy {
 export function config(): Config {
   const text = read(at('config.json'))
   if (text === null) return {}
-  try { return JSON.parse(text) as Config } catch { throw new Error(t(`Fișierul ${at('config.json')} s-a stricat. Șterge-l și rulează din nou \`thinkfold setup\`.`, `The file ${at('config.json')} is broken. Delete it and run \`thinkfold setup\` again.`)) }
+  try { return JSON.parse(text) as Config } catch { throw new Error(t('Fișierul {x} s-a stricat. Șterge-l și rulează din nou `thinkfold setup`.', 'The file {x} is broken. Delete it and run `thinkfold setup` again.', { x: at('config.json') })) }
 }
 export function setConfig(change: Partial<Config>) {
   const next = { ...config(), ...change }

@@ -21,7 +21,7 @@ const kindFor = (path: string): Kind => (path.endsWith('.md') ? 'note' : 'board'
 
 function useExport() {
   const { resolve, say } = useVault()
-  const warn = (missing: string[]) => { if (missing.length) say(t(`Nu am găsit: ${missing.join(', ')}`, `Couldn’t find: ${missing.join(', ')}`), true) }
+  const warn = (missing: string[]) => { if (missing.length) say(t('Nu am găsit: {missing}', 'Couldn’t find: {missing}', { missing: missing.join(', ') }), true) }
   return async function run(way: Way, { path, title, flush }: What) {
     await flush?.()
     const name = nameOf(path)
@@ -114,7 +114,7 @@ export function ExportFolder({ dir, close }: { dir: string; close(): void }) {
     const files = await Promise.all(items.filter((i) => inDir(i.path, dir)).map(async (i) => ({ path: i.path, text: (await api.read(i.path)).text })))
     const out = await bundle({ format, dir, files, lang: lang(), load: loader(format, resolve), board: async (f) => { const p = await boardSvg(f.text); return p && { data: p.data, ext: 'svg' } } })
     download(blob(out.data, 'application/zip'), `${dirName(dir)} ${today()}.zip`)
-    if (out.missing.length) say(t(`Nu am găsit: ${out.missing.join(', ')}`, `Couldn’t find: ${out.missing.join(', ')}`), true)
+    if (out.missing.length) say(t('Nu am găsit: {missing}', 'Couldn’t find: {missing}', { missing: out.missing.join(', ') }), true)
   }
   const list = choices('note').filter((c) => Object.hasOwn(FORMATS, c.way)).map((c) => ({ ...c, hint: c.way === 'md' ? t('Fișierele așa cum sunt, cu imaginile lor.', 'The files as they are, with their images.') : undefined }))
   return <Choices title={t('Descarcă dosarul', 'Download the folder')} note={t('O arhivă .zip, în formatul ales.', 'A .zip archive, in the format you choose.')} list={list} pick={pick} close={close} />

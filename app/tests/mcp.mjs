@@ -339,7 +339,7 @@ try {
     const run = (...a) => { const r = spawnSync(process.execPath, [path.join(away, 'thinkfold.mjs'), 'talks', ...a], { env, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); return r.stdout }
     const count = async () => (await fs.readdir(path.join(vault, 'Chats'))).length
     const before = await count()
-    assert.match(run(), /Ar veni 1 conversații[\s\S]*Nu am scris nimic/); assert.equal(await count(), before)
+    assert.match(run(), /Ar veni o conversație[\s\S]*Nu am scris nimic/); assert.equal(await count(), before)
     assert.match(run('--write'), /Noi: 1/); assert.equal(await count(), before + 1)
     assert.match(run('--write'), /Noi: 0.*Neschimbate: 1/); assert.equal(await count(), before + 1)
     await fs.appendFile(path.join(dir, 's1.jsonl'), row('user', 'Mersi', { turnOrigin: 'human' }))

@@ -12,4 +12,4 @@ export const TEMPLATES: { name: string; text: string }[] = [
 
 /** `{{data}}` și `{{titlu}}` (sau `{{date}}` și `{{title}}`) se completează singure; eticheta de șablon nu trece mai departe. */
 export const fill = (text: string, name: string, date: string) =>
-  text.replace(/\{\{(data|date)\}\}/g, () => date).replace(/\{\{(titlu|title)\}\}/g, () => name).replace(/(^|\s)#([șs]ablon|template)(?![\p{L}\p{N}_/-])/gu, '$1').trimStart()
+  text.replace(/\{\{(data|date)\}\}/g, () => date).replace(/\{\{(titlu|title)\}\}/g, () => name).replace(/(^|\s)#([șs]ablon|template)(?![\p{L}\p{M}\p{N}_/-])/gu, '$1').trimStart()

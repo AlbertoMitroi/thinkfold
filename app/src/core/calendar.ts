@@ -1,7 +1,7 @@
 // Calendarul: ce e o intrare, când cade și cât costă. Zilele sunt texte `AAAA-LL-ZZ` socotite în UTC,
 // ca fusul orar și ora de vară să nu mute nimic cu o zi.
 import { Document, isMap, parseDocument } from 'yaml'
-import { t } from './lang'
+import { lang, many, t } from './lang'
 import { WAS, bothNames, field, local } from './names'
 
 export const KINDS = ['subscription', 'payment', 'birthday', 'event'] as const
@@ -221,15 +221,15 @@ export function frontFields(f: Fields): Record<string, unknown> {
     if (!Object.hasOwn(NAMES, k) || v === undefined) continue
     const name = NAMES[k]
     if (v === null || v === '') { out[name] = null; continue }
-    if (k === 'kind') out[name] = readKind(v) ?? wrong(t('Felul poate fi: abonament, plata, nastere, eveniment.', 'The kind can be: subscription, payment, birthday, event.'))
+    if (k === 'kind') out[name] = readKind(v) ?? wrong(t('Felul poate fi: {kinds}.', 'The kind can be: {kinds}.', { kinds: lang() === 'ro' ? 'abonament, plata, nastere, eveniment' : KINDS.join(', ') }))
     else if (k === 'day' || k === 'until') out[name] = isDate(v) ? v : wrong(t('Data se scrie AAAA-LL-ZZ, de exemplu 2026-01-31.', 'Write the date as YYYY-MM-DD, for example 2026-01-31.'))
     else if (k === 'every') {
       const e = parseEvery(v)
-      out[name] = e === undefined ? wrong(t('Repetarea poate fi: o-data, saptamanal, lunar, trimestrial, anual, „10 zile”, „2 luni”.', 'Repeat can be: once, weekly, monthly, quarterly, yearly, “10 days”, “2 months”.')) : writeEvery(e)
+      out[name] = e === undefined ? wrong(t('Repetarea poate fi: {words}.', 'Repeat can be: {words}.', { words: lang() === 'ro' ? 'o-data, saptamanal, lunar, trimestrial, anual, „10 zile”, „2 luni”' : 'once, weekly, monthly, quarterly, yearly, “10 days”, “2 months”' })) : writeEvery(e)
     } else if (k === 'sum') out[name] = amount(v) ?? wrong(t('Suma trebuie să fie un număr.', 'The sum must be a number.'))
     else if (k === 'currency') out[name] = isCurrency(v) ? v : wrong(t('Moneda are cel mult cinci litere, de exemplu RON sau EUR.', 'The currency has five letters at most, for example EUR or USD.'))
     else if (k === 'logo') out[name] = isLogo(v) ? v : wrong(t('Sigla nu e bună.', 'That logo is not valid.'))
-    else if (k === 'tag') out[name] = typeof v === 'string' && /^#?[\p{L}\p{N}_/-]{1,40}$/u.test(v.trim()) ? [v.trim().replace(/^#/, '')] : wrong(t('Eticheta e un singur cuvânt.', 'The tag is a single word.'))
+    else if (k === 'tag') out[name] = typeof v === 'string' && /^#?[\p{L}\p{M}\p{N}_/-]{1,40}$/u.test(v.trim()) ? [v.trim().replace(/^#/, '')] : wrong(t('Eticheta e un singur cuvânt.', 'The tag is a single word.'))
   }
   return out
 }
@@ -309,8 +309,10 @@ export const kindLabel = (k: CalKind) => ({ subscription: t('Abonament', 'Subscr
 export function everyLabel(e: Every | undefined) {
   if (!e) return t('o dată', 'once')
   const [n, unit] = e
-  if (unit === 'd') return n === 7 ? t('săptămânal', 'weekly') : n % 7 === 0 ? t(`la ${n / 7} săptămâni`, `every ${n / 7} weeks`) : n === 1 ? t('zilnic', 'daily') : t(`la ${n}${n >= 20 ? ' de' : ''} zile`, `every ${n} days`)
-  return n === 1 ? t('lunar', 'monthly') : n === 12 ? t('anual', 'yearly') : n % 12 === 0 ? t(`la ${n / 12} ani`, `every ${n / 12} years`) : t(`la ${n} luni`, `every ${n} months`)
+  if (unit === 'd') return n === 1 ? t('zilnic', 'daily') : n === 7 ? t('săptămânal', 'weekly')
+    : n % 7 === 0 ? many(n / 7, 'la {n} săptămână', 'la {n} săptămâni', 'every {n} week', 'every {n} weeks') : many(n, 'la {n} zi', 'la {n} zile', 'every {n} day', 'every {n} days')
+  return n === 1 ? t('lunar', 'monthly') : n === 12 ? t('anual', 'yearly')
+    : n % 12 === 0 ? many(n / 12, 'la {n} an', 'la {n} ani', 'every {n} year', 'every {n} years') : many(n, 'la {n} lună', 'la {n} luni', 'every {n} month', 'every {n} months')
 }
 /** „12,50 RON”. */
 export const money = (sum: number, currency: string, locale: string) => `${sum.toLocaleString(locale, { minimumFractionDigits: sum % 1 ? 2 : 0, maximumFractionDigits: 2 })}${currency ? ' ' + currency : ''}`

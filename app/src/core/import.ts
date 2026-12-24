@@ -47,7 +47,7 @@ export async function unpack(files: Given[], deep = 2, room = { left: UNPACKED }
   return out
 }
 export class Unreadable extends Error {
-  constructor(name: string, why?: string) { super(why ?? t(`Arhiva „${name}” nu s-a putut deschide.`, `The archive “${name}” couldn’t be opened.`)) }
+  constructor(name: string, why?: string) { super(why ?? t('Arhiva „{name}” nu s-a putut deschide.', 'The archive “{name}” couldn’t be opened.', { name })) }
 }
 
 /** Locul din folderul Thinkfold, când drumul îl spune: conversații, surse, calendar sau dosarele omului, ca o copie adusă înapoi să rămână așezată. */

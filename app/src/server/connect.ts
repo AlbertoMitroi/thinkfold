@@ -28,7 +28,7 @@ const text = (f: string) => { try { return readFileSync(f, 'utf8') } catch { ret
 const strict = (f: string) => {
   try { return readFileSync(f, 'utf8') } catch (e) {
     if ((e as NodeJS.ErrnoException).code === 'ENOENT') return ''
-    throw new VaultError(422, tr(`Nu pot citi ${f}, deci nu l-am atins. Vezi dacă fișierul e al tău, apoi încearcă din nou.`, `Can’t read ${f}, so I left it alone. Check that the file is yours, then try again.`))
+    throw new VaultError(422, tr('Nu pot citi {f}, deci nu l-am atins. Vezi dacă fișierul e al tău, apoi încearcă din nou.', 'Can’t read {f}, so I left it alone. Check that the file is yours, then try again.', { f }))
   }
 }
 /** Legătura duce la programul de acum, nu la o versiune mutată sau ștearsă de atunci. */
@@ -40,7 +40,7 @@ function edit(file: string, change: (t: string) => string) {
   const old = strict(file)
   let next: string
   try { next = change(old) } catch (e) {
-    if (e instanceof SyntaxError) throw new VaultError(422, tr(`Nu pot citi ${file}, deci nu l-am atins. ${e.message} Îl poți schimba de mână, după ce arată \`thinkfold connect --print\`.`, `Can’t read ${file}, so I left it alone. ${e.message} You can change it by hand, following what \`thinkfold connect --print\` shows.`))
+    if (e instanceof SyntaxError) throw new VaultError(422, tr('Nu pot citi {file}, deci nu l-am atins. {message} Îl poți schimba de mână, după ce arată `thinkfold connect --print`.', 'Can’t read {file}, so I left it alone. {message} You can change it by hand, following what `thinkfold connect --print` shows.', { file, message: e.message }))
     throw e
   }
   if (next === old) return
@@ -59,10 +59,10 @@ const viaFile = (file: () => string, field: string, extra: object = {}) => ({
 })
 const cli = (bin: string, ...args: string[]) => {
   const f = which(bin)
-  if (!f) throw new VaultError(404, tr(`Nu găsesc comanda \`${bin}\`.`, `Can’t find the \`${bin}\` command.`))
+  if (!f) throw new VaultError(404, tr('Nu găsesc comanda `{bin}`.', 'Can’t find the `{bin}` command.', { bin }))
   const r = run(f, args)
   const why = (r.err || r.out).trim().split('\n').slice(-3).join(' ').slice(0, 300) || tr('eroare', 'error')
-  if (!r.ok) throw new VaultError(502, tr(`\`${bin}\` a răspuns: ${why}`, `\`${bin}\` replied: ${why}`))
+  if (!r.ok) throw new VaultError(502, tr('`{bin}` a răspuns: {why}', '`{bin}` replied: {why}', { bin, why }))
 }
 
 /** OpenCode citește ambele nume; legătura poate sta în oricare. */
@@ -87,16 +87,16 @@ export const tools = (): Tool[] => KNOWN.filter((k) => k.here()).map((k) => { co
 
 function known(id: string) {
   const k = KNOWN.find((x) => x.id === id)
-  if (!k) throw new VaultError(404, tr(`Nu știu asistentul „${id}”. Știu: ${IDS.join(', ')}.`, `I don’t know the assistant “${id}”. I know: ${IDS.join(', ')}.`))
+  if (!k) throw new VaultError(404, tr('Nu știu asistentul „{id}”. Știu: {IDS}.', 'I don’t know the assistant “{id}”. I know: {IDS}.', { id, IDS: IDS.join(', ') }))
   return k
 }
 export function connect(id: string): Tool {
   const k = known(id)
-  if (!k.here()) throw new VaultError(404, tr(`${k.name} nu e instalat aici.`, `${k.name} isn’t installed here.`))
+  if (!k.here()) throw new VaultError(404, tr('{name} nu e instalat aici.', '{name} isn’t installed here.', { name: k.name }))
   const now = strict(k.file())
   if (k.has(now) && !current(now)) k.remove()
   if (!k.has(text(k.file()))) k.add(me('mcp'))
-  if (!k.has(text(k.file()))) throw new VaultError(502, tr(`${k.name} nu a salvat conexiunea. Adaug-o manual: \`thinkfold connect --print\`.`, `${k.name} didn’t save the connection. Add it by hand: \`thinkfold connect --print\`.`))
+  if (!k.has(text(k.file()))) throw new VaultError(502, tr('{name} nu a salvat conexiunea. Adaug-o manual: `thinkfold connect --print`.', '{name} didn’t save the connection. Add it by hand: `thinkfold connect --print`.', { name: k.name }))
   return { id, name: k.name, on: true, after: k.after }
 }
 export function disconnect(id: string): Tool {

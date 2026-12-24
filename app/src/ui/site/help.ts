@@ -1,4 +1,4 @@
-import type { Lang } from '../../core/lang'
+import { type Lang, pick } from '../../core/lang'
 import type { Block } from './rich'
 
 /** Ghidul de la /ajutor. `id` e ancora: alte pagini trimit la ea, deci nu se schimbă fără să cauți cine o folosește. */
@@ -55,7 +55,7 @@ const COMMANDS: Row[] = [
   ['thinkfold journal', 'Arată ce au schimbat asistenții'],
   ['thinkfold phone on', 'Pornește accesul de pe telefon. `phone off` îl oprește'],
   ['thinkfold lock', 'Deconectează toate telefoanele și browserele'],
-  ['thinkfold lang en', 'Trece în engleză. `lang ro` revine la română'],
+  ['thinkfold lang es', 'Trece în spaniolă. Fiecare limbă are codul ei, de exemplu `ro`, `en` sau `ja`'],
   ['thinkfold start', 'Pornește aplicația în fundal. `stop` o oprește'],
   ['thinkfold service off', 'Aplicația nu mai pornește odată cu calculatorul'],
   ['thinkfold status', 'Arată ce merge și ce nu. `doctor` verifică mai amănunțit'],
@@ -111,7 +111,7 @@ const COMMANDS_EN: Row[] = [
   ['thinkfold journal', 'Show what assistants changed'],
   ['thinkfold phone on', 'Turn on phone access. `phone off` turns it off'],
   ['thinkfold lock', 'Sign out every phone and browser'],
-  ['thinkfold lang ro', 'Switch to Romanian. `lang en` switches back'],
+  ['thinkfold lang es', 'Switch to Spanish. Each language has its own code, such as `en`, `fr` or `ja`'],
   ['thinkfold start', 'Start the app in the background. `stop` stops it'],
   ['thinkfold service off', 'Don’t start the app when the computer starts'],
   ['thinkfold status', 'Show what works and what doesn’t. `doctor` checks more closely'],
@@ -348,4 +348,4 @@ const EN: Topic[] = [
     ],
   },
 ]
-export const HELP = (l: Lang) => (l === 'en' ? EN : RO)
+export const HELP = (l: Lang) => pick(l)(RO, EN)

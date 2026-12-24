@@ -24,14 +24,10 @@ export const examples = () => {
   const bread = t('Pâine cu maia', 'Sourdough bread'), learn = t('Cum ții minte ce înveți', 'Remembering what you learn'), guitar = t('Acorduri la chitară', 'Guitar chords')
   const trip = t('Weekend la munte', 'A weekend in the mountains'), steps = t('Pașii pentru pâine', 'Bread steps')
   return [
-    { path: bread + EXT.note, text: t(`Aluatul stă peste noapte la rece, apoi intră în cuptorul încins.\n\n![[${steps}.excalidraw]]\n\n- [ ] Hrănește maiaua\n- [ ] Cumpără făină integrală\n\nRăbdarea ajută și la [[${learn}|învățat]].\n\n#exemplu #rețete\n`,
-      `The dough rests overnight in the fridge, then goes into a very hot oven.\n\n![[${steps}.excalidraw]]\n\n- [ ] Feed the starter\n- [ ] Buy whole wheat flour\n\nPatience helps with [[${learn}|learning]] too.\n\n#example #recipes\n`) },
-    { path: learn + EXT.note, text: t(`Uiți cel mai mult imediat după ce ai învățat. Când revii la o idee exact înainte să o uiți, rămâne.\n\nAșa merg și [[${guitar}|acordurile]], și limbile străine.\n\n#exemplu #învățat\n`,
-      `You forget the most right after you learn something. Come back to an idea just before you lose it and it stays.\n\nThe same goes for [[${guitar}|chords]] and foreign languages.\n\n#example #learning\n`) },
-    { path: guitar + EXT.note, text: t(`- [x] Mi minor\n- [ ] Trecerea de la Sol la Do, cinci minute pe zi\n\nPuțin și des, ca în [[${learn}]].\n\n#exemplu #muzică\n`,
-      `- [x] E minor\n- [ ] Switching from G to C, five minutes a day\n\nLittle and often, as in [[${learn}]].\n\n#example #music\n`) },
-    { path: trip + EXT.note, text: t(`Plecăm vineri după-amiază, cu trenul.\n\n- [ ] Rezervă cabana\n- [ ] Verifică vremea\n\nLuăm cu noi [[${bread}|pâinea de casă]].\n\n#exemplu #călătorii\n`,
-      `We leave on Friday afternoon, by train.\n\n- [ ] Book the cabin\n- [ ] Check the weather\n\nWe are taking [[${bread}|home-made bread]] with us.\n\n#example #travel\n`) },
+    { path: bread + EXT.note, text: t('Aluatul stă peste noapte la rece, apoi intră în cuptorul încins.\n\n![[{steps}.excalidraw]]\n\n- [ ] Hrănește maiaua\n- [ ] Cumpără făină integrală\n\nRăbdarea ajută și la [[{learn}|învățat]].\n\n#exemplu #rețete\n', 'The dough rests overnight in the fridge, then goes into a very hot oven.\n\n![[{steps}.excalidraw]]\n\n- [ ] Feed the starter\n- [ ] Buy whole wheat flour\n\nPatience helps with [[{learn}|learning]] too.\n\n#example #recipes\n', { steps, learn }) },
+    { path: learn + EXT.note, text: t('Uiți cel mai mult imediat după ce ai învățat. Când revii la o idee exact înainte să o uiți, rămâne.\n\nAșa merg și [[{guitar}|acordurile]], și limbile străine.\n\n#exemplu #învățat\n', 'You forget the most right after you learn something. Come back to an idea just before you lose it and it stays.\n\nThe same goes for [[{guitar}|chords]] and foreign languages.\n\n#example #learning\n', { guitar }) },
+    { path: guitar + EXT.note, text: t('- [x] Mi minor\n- [ ] Trecerea de la Sol la Do, cinci minute pe zi\n\nPuțin și des, ca în [[{learn}]].\n\n#exemplu #muzică\n', '- [x] E minor\n- [ ] Switching from G to C, five minutes a day\n\nLittle and often, as in [[{learn}]].\n\n#example #music\n', { learn }) },
+    { path: trip + EXT.note, text: t('Plecăm vineri după-amiază, cu trenul.\n\n- [ ] Rezervă cabana\n- [ ] Verifică vremea\n\nLuăm cu noi [[{bread}|pâinea de casă]].\n\n#exemplu #călătorii\n', 'We leave on Friday afternoon, by train.\n\n- [ ] Book the cabin\n- [ ] Check the weather\n\nWe are taking [[{bread}|home-made bread]] with us.\n\n#example #travel\n', { bread }) },
     { path: steps + EXT.board, text: board() },
   ]
 }

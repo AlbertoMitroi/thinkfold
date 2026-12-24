@@ -1,7 +1,7 @@
-// Ce folosește interfața din `next/navigation`, peste `history`. Adresele demo-ului stau sub `/demo` sau `/ro/demo`.
+// Ce folosește interfața din `next/navigation`, peste `history`. Adresele demo-ului stau sub `/demo` sau `/<cod>/demo`.
 import { useMemo, useSyncExternalStore } from 'react'
 
-export const BASE = location.pathname.startsWith('/ro/') ? '/ro/demo' : '/demo'
+export const BASE = location.pathname.match(/^(\/[a-z]{2})?\/demo/)?.[0] ?? '/demo'
 /** Adresa din aplicație (`/notite/...`) ca adresă a paginii. `#...` și adresele întregi rămân cum sunt. */
 export const full = (to: string) => (to.startsWith('/') ? BASE + (to === '/' ? '' : to) : to)
 

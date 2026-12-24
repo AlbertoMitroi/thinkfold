@@ -2,9 +2,10 @@ import 'server-only'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { type FSWatcher, watch } from 'node:fs'
 import path from 'node:path'
-import { type Lang, t } from '../core/lang'
+import { type Lang, lang, t } from '../core/lang'
+import { load } from '../limbi'
 import { config, policy, vaultRoot } from './config'
-import { appLang } from './lang'
+import { appLang, talk } from './lang'
 import { inside, key } from './pass'
 import { Vault, VaultError, explain, lookAt } from './vault'
 import { isOld } from '../core/names'
@@ -100,6 +101,7 @@ function guard(req: Request) {
 /** `only: 'here'` ține pentru calculator ce schimbă instalarea. */
 export function api<C>(run: (req: Request, vault: Vault, ctx: C) => Promise<unknown>, only?: 'here', why?: () => string) {
   return (req: Request, ctx: C): Promise<Response> => mine.run(appLang(req.headers.get('accept-language')), async () => {
+    await load(lang())
     try {
       const from = guard(req)
       if (only && from !== only) throw new VaultError(403, why?.() ?? t('Asta se poate face doar de pe calculator.', 'This can only be done on the computer.'))
@@ -126,6 +128,6 @@ export async function body(req: Request): Promise<Record<string, unknown>> {
 }
 export const form = (req: Request) => req.formData().catch(() => { throw wrong() })
 export function str(v: unknown, what: string): string {
-  if (typeof v !== 'string') throw new VaultError(400, t(`Lipsește: ${what}.`, `Missing: ${what}.`))
+  if (typeof v !== 'string') throw new VaultError(400, t('Lipsește: {what}.', 'Missing: {what}.', { what }))
   return v
 }

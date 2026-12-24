@@ -119,11 +119,31 @@ try {
     // Alegerea din Setări ține, în ambele sensuri.
     await go('/setari')
     for (const [to, lang, title] of [['Română', 'ro', 'Setări'], ['English', 'en', 'Settings']]) {
-      await page.getByText(to, { exact: true }).click()
+      await page.locator('select.pick').selectOption({ label: to })
       await page.waitForFunction((l) => document.documentElement.lang === l, lang)
       await page.waitForFunction((t) => document.title.startsWith(t), title)
       assert.equal(JSON.parse(readFileSync(path.join(vault + '-acasa', 'config.json'), 'utf8')).lang, lang)
     }
+
+    // Fiecare limbă tradusă: se alege din Setări, iar pe ecranele principale nu rămâne niciun text englezesc care are traducere.
+    for (const l of JSON.parse(readFileSync('src/limbi/gata.json', 'utf8'))) {
+      const words = Object.assign({}, ...['aplicatie', 'unelte'].map((f) => JSON.parse(readFileSync(`src/limbi/${l}/${f}.json`, 'utf8'))))
+      // „Note” e engleză, dar și italienescul pentru „Notes”: ce e deja o traducere nu se numără.
+      const done = new Set(Object.values(words).flatMap((w) => (w && typeof w === 'object' ? Object.values(w) : [w])))
+      await go('/setari')
+      await page.locator('select.pick').selectOption(l)
+      await page.waitForFunction((x) => document.documentElement.lang.startsWith(x), l)
+      for (const url of ['/setari', '/azi', '/', '/harta', '/surse']) {
+        await go(url)
+        await page.waitForTimeout(150)
+        const seen = await page.evaluate(() => [...document.body.innerText.split('\n'), ...[...document.querySelectorAll('[aria-label], [title], [placeholder]')].flatMap((e) => ['aria-label', 'title', 'placeholder'].map((x) => e.getAttribute(x)))].filter(Boolean).map((x) => x.trim()))
+        for (const x of seen) if (typeof words[x] === 'string' && !done.has(x)) found.add(`${l} ${url}: a rămas „${x.slice(0, 80)}”`)
+      }
+      assert.ok((await page.title()).length > 3)
+    }
+    await go('/setari')
+    await page.locator('select.pick').selectOption('en')
+    await page.waitForFunction(() => document.documentElement.lang === 'en')
   }
 } finally {
   await server?.stop()

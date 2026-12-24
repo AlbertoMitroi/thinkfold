@@ -2,7 +2,7 @@
 
 Site-ul de la `thinkfold.app` prezintă aplicația. Aplicația nu rulează acolo: se instalează pe calculator. Lista paginilor e în `app/src/ui/site/pages.ts`.
 
-Site-ul e în două limbi: engleza pe adresele principale (`/install`), româna sub `/ro` (`/ro/instalare`).
+Site-ul e în 15 limbi: engleza pe adresele principale (`/install`), româna sub `/ro` (`/ro/instalare`), celelalte sub codul lor, cu numele englezești ale paginilor (`/es/install`).
 
 Paginile se construiesc ca fișiere statice, în `app/site/out`, și stau pe Vercel. Configurația e în `app/site/vercel.json`: comenzile de construire, antetele de securitate și regulile pentru limbă.
 
@@ -74,12 +74,12 @@ Ce faci după publicare, pentru căutare și asistenți, e în `seo.md`.
 
 Regulile sunt în `redirects`, din `app/site/vercel.json`, și se aplică doar pe `/`. Orice altă adresă rămâne în limba ei. În ordine:
 
-1. Cookie `limba=ro`: `/ro`.
-2. Fără cookie, țara `RO` sau `MD` (antetul `x-vercel-ip-country`, pus de Vercel după adresa IP): `/ro`.
-3. Fără cookie, browser care cere întâi româna (`accept-language`): `/ro`.
+1. Cookie `limba=ro`: `/ro`. La fel pentru fiecare limbă; regulile le scrie `pnpm limbi`.
+2. Fără cookie, țara (antetul `x-vercel-ip-country`, pus de Vercel după adresa IP): `RO` și `MD` merg la `/ro`, `MX` la `/es`. Lista e în `COUNTRIES`, din `app/scripts/limbi-lib.mjs`. Țările cu mai multe limbi (Elveția, Belgia, Canada, India) lipsesc: acolo hotărăște browserul.
+3. Fără cookie, prima limbă cerută de browser (`accept-language`).
 4. Altfel, engleza.
 
-Cookie-ul `limba` (`ro` sau `en`, un an, fără identificator) îl pune `app/site/public/site.js`, doar la apăsarea butonului de limbă. E singurul cookie al site-ului, iar `/privacy` spune asta: dacă schimbi regula sau cookie-ul, schimbă și `app/src/ui/site/legal.ts`.
+Cookie-ul `limba` (codul limbii, un an, fără identificator) îl pune `app/site/public/site.js`, doar la apăsarea butonului de limbă. E singurul cookie al site-ului, iar `/privacy` spune asta: dacă schimbi regula sau cookie-ul, schimbă și `app/src/ui/site/legal.ts`.
 
 `pnpm test:site` încearcă regulile pe serverul de probă, cu antetul de țară inventat. După publicare trebuie verificate pe Vercel. Cookie-ul se poate verifica de oriunde. Primul răspuns e 307 spre `/ro`, al doilea 200:
 

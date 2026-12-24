@@ -56,14 +56,17 @@ export function label(it: Pick<Item, 'path' | 'name'>) {
   // Data unei conversații stă în numele fișierului doar ca să le țină în ordine.
   if (isTalk(it.path)) return it.name.replace(/^\d{4}-\d{2}-\d{2} /, '')
   if (!isDay(it.path)) return it.name
-  const [y, m, d] = it.name.split('-').map(Number)
-  const date = new Date(y, m - 1, d)
-  const text = date.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long', ...(y !== new Date().getFullYear() && { year: 'numeric' }) })
-  return text[0].toUpperCase() + text.slice(1)
+  const text = dayName(it.name)
+  return text[0].toLocaleUpperCase(locale()) + text.slice(1)
+}
+/** Ziua scrisă cum o scrie limba în mijlocul unei fraze. */
+export function dayName(name: string) {
+  const [y, m, d] = name.split('-').map(Number)
+  return new Date(y, m - 1, d).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long', ...(y !== new Date().getFullYear() && { year: 'numeric' }) })
 }
 export function ago(ms: number) {
   const s = (ms - Date.now()) / 1000
-  const f = new Intl.RelativeTimeFormat(lang(), { numeric: 'auto' })
+  const f = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' })
   const a = Math.abs(s)
   return a < 60 ? t('chiar acum', 'just now') : a < 3600 ? f.format(Math.round(s / 60), 'minute') : a < 86400 ? f.format(Math.round(s / 3600), 'hour')
     : a < 86400 * 30 ? f.format(Math.round(s / 86400), 'day') : new Date(ms).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' })
@@ -149,7 +152,7 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     window.dispatchEvent(new Event('tf:flush'))
     await set(true)
     const text = todo.text.length > 40 ? todo.text.slice(0, 40).trimEnd() + '…' : todo.text
-    say(t(`Gata: ${text}`, `Done: ${text}`), false, { label: t('Anulează', 'Undo'), run: () => void set(false) })
+    say(t('Gata: {text}', 'Done: {text}', { text }), false, { label: t('Anulează', 'Undo'), run: () => void set(false) })
   }, [fail, refresh, say])
 
   const value = useMemo<VaultState>(

@@ -1,7 +1,7 @@
 // Instalează pachetul construit ca un om: `npm install -g`, fără internet, într-un cont inventat. Apoi folosește tot ce promite.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, promises as fs, readdirSync } from 'node:fs'
+import { existsSync, promises as fs, readdirSync, statSync } from 'node:fs'
 import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
@@ -56,6 +56,8 @@ try {
     assert.ok(existsSync(cli))
     assert.ok(existsSync(WIN ? path.join(prefix, 'thinkfold.cmd') : path.join(prefix, 'bin', 'thinkfold')))
     assert.match(tf(['--version']), /^\d+\.\d+\.\d+/)
+    // Limbile intră doar cu textele aplicației. Odată a intrat tot folderul lor și pachetul s-a triplat.
+    if (!from) assert.ok(statSync(what).size < 22e6, `pachetul are ${(statSync(what).size / 1e6).toFixed(1)} MB`)
   })
   const claude = MAC ? at('Library/Application Support/Claude/claude_desktop_config.json') : WIN ? at('AppData/Roaming/Claude/claude_desktop_config.json') : at('.config/Claude/claude_desktop_config.json')
   await fs.mkdir(path.dirname(claude), { recursive: true })

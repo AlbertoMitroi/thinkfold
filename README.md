@@ -13,7 +13,7 @@
 - **Yours.** Notes are Markdown files in an ordinary folder. No account, no cloud, no telemetry.
 - **For assistants.** Claude Code, Codex, Cursor, OpenCode and others search, read and write them over MCP.
 - **On your phone too.** Through your own Tailscale network, encrypted, with nothing open to the internet.
-- **Free and open source.** The interface is in English and Romanian.
+- **Free and open source.** The interface is in 15 languages: English, Romanian, Spanish, Portuguese, French, German, Italian, Polish, Russian, Turkish, Indonesian, Hindi, Japanese, Korean and Chinese.
 
 ## Install
 
@@ -72,7 +72,7 @@ The text of the notes an assistant opens goes to the company that runs its model
 | `thinkfold wiki --new` | make pages from new documents, after telling you where the text goes |
 | `thinkfold journal` | what assistants changed |
 | `thinkfold doctor` | what works and what does not |
-| `thinkfold lang ro\|en` | the language of the app and the terminal |
+| `thinkfold lang es` | the language of the app and the terminal, by its code (`en`, `ro`, `fr`, `ja`…) |
 | `thinkfold update` | get the new version |
 | `thinkfold uninstall` | remove everything except your notes |
 

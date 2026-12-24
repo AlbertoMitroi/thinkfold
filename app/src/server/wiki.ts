@@ -100,7 +100,7 @@ async function begin(vault: Vault, ask: Ask, free: () => void, tell?: (r: Run) =
   // Cu o listă (Ollama), doar modelele din ea: unul din cloud ar duce textul în altă parte.
   if (e.models && !e.models.includes(ask.model ?? '')) throw new VaultError(400, t('Alege un model din listă.', 'Pick a model from the list.'))
   const items = await vault.list()
-  const list = ask.sources.map((p) => { const i = items.find((x) => x.path === p); if (!i || i.kind !== 'note') throw new VaultError(404, t(`Nu găsesc „${p}”.`, `I can't find “${p}”.`)); return i })
+  const list = ask.sources.map((p) => { const i = items.find((x) => x.path === p); if (!i || i.kind !== 'note') throw new VaultError(404, t('Nu găsesc „{p}”.', 'I can\'t find “{p}”.', { p })); return i })
   if (!list.length) throw new VaultError(400, t('Alege cel puțin un document.', 'Pick at least one document.'))
   const run: Run = { pid: process.pid, id: `${new Date().toISOString().replace(/[^\d]/g, '').slice(0, 17)}-${randomBytes(3).toString('hex')}`, at: new Date().toISOString(), engine: e.id, name: e.name, to: e.to, model: ask.model, sources: list.map((i) => i.name), step: 0, of: 0, now: list[0].name, state: 'merge', touched: [] }
   const stop = new AbortController()
@@ -135,7 +135,7 @@ async function begin(vault: Vault, ask: Ask, free: () => void, tell?: (r: Run) =
           const old = run.touched.find((t) => t.path === put.path)
           if (old) { old.mine ||= put.was !== old.hash; old.hash = put.hash } else run.touched.push({ path: put.path, before: put.before, hash: put.hash, name: p.name })
           keep(run)
-          try { note({ who: e.name, tool: 'wiki', about: put.path, did: put.before === null ? t(`Pagină nouă de wiki, din ${j.source}`, `New wiki page, from ${j.source}`) : t(`Pagină de wiki adusă la zi, din ${j.source}`, `Wiki page updated, from ${j.source}`) }) } catch (err) { console.error(err) }
+          try { note({ who: e.name, tool: 'wiki', about: put.path, did: put.before === null ? t('Pagină nouă de wiki, din {source}', 'New wiki page, from {source}', { source: j.source }) : t('Pagină de wiki adusă la zi, din {source}', 'Wiki page updated, from {source}', { source: j.source }) }) } catch (err) { console.error(err) }
         }
         run.step++
         tell?.(run)

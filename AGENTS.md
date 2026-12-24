@@ -4,7 +4,7 @@ Citește întâi `README.md`, apoi `docs/decizii.md`.
 
 ## Unde e ce
 
-Codul e în `app/`, documentele în `docs/`. Comenzile `pnpm` se rulează din `app/`.
+Codul e în `app/`, documentele în `docs/`, clipurile de prezentare în `videos/`. Comenzile `pnpm` se rulează din `app/`.
 
 - `app/src/core`: funcții pure, fără disc și fără browser. Nume, legături, hartă, `[[legături]]` în Markdown.
 - `app/src/core/vault.ts`: regulile notițelor (creare, redenumire, gunoi, căutare), la coadă și cu verificare de versiune.
@@ -35,7 +35,8 @@ Codul e în `app/`, documentele în `docs/`. Comenzile `pnpm` se rulează din `a
 - Testele nu ating instalarea sau asistenții omului: `THINKFOLD_HOME`, `THINKFOLD_USER` și `HOME` temporare, `THINKFOLD_TAILSCALE` inventat.
 - O comandă, o cale sau o regulă schimbată se schimbă și în `README.md`, `docs/firme.md`, `docs/companies.md` și `app/site/public/install.md`, în ambele limbi (`README.ro.md`, `SECURITY.ro.md`, `app/site/public/ro/install.md`).
 - Testele nu pornesc niciodată Claude sau Codex adevărat: consumă din abonamentul omului. Programele inventate sunt în `app/tests/motor.mjs`.
-- Orice text pentru om are ambele limbi: `t('română', 'English')`, chemat la desenare, nu într-o constantă de modul. `tests/texte.test.ts` prinde ce a rămas doar în română. Fără liniuța lungă, în nicio limbă.
+- Orice text pentru om se scrie în română și în engleză: `t('română', 'English')`, chemat la desenare, nu într-o constantă de modul. `tests/texte.test.ts` prinde ce a rămas doar în română. Fără liniuța lungă, în nicio limbă. Apoi `pnpm limbi` și traducerile lipsă, după `docs/limbi.md`: o limbă începută trebuie să fie întreagă.
+- Celelalte limbi vin din `app/src/limbi/<cod>/`, după textul englezesc. Fără fraze lipite din bucăți: `{valori}`, `many` și `rich`. După un text nou, `pnpm limbi`. Vezi `docs/limbi.md`.
 - Numele folderelor de pe disc (`Notes/`, `Days/`), ale câmpurilor din antet, ale uneltelor MCP și ale comenzilor sunt în engleză și nu se traduc. Folderele vechi, cu nume românești, merg mai departe neschimbate: `app/src/core/names.ts`. Nu scrie un nume de folder de mână, ia-l din `FOLDERS`.
 - În istorie intră doar ce are sursă. Ce credem noi stă separat, la „Ce urmează?”.
 - În meniu apare doar ce există.

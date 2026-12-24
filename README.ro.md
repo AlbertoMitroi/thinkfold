@@ -13,7 +13,7 @@
 - **Al tău.** Notițele sunt fișiere Markdown, într-un folder obișnuit. Fără cont, fără cloud, fără telemetrie.
 - **Pentru asistenți.** Claude, Codex, Cursor, OpenCode și alții caută, citesc și scriu prin MCP.
 - **Și pe telefon.** Prin rețeaua ta Tailscale, criptat, fără nimic deschis spre internet.
-- **Gratuit și open source.** Interfața e în română și în engleză.
+- **Gratuit și open source.** Interfața e în 15 limbi: română, engleză, spaniolă, portugheză, franceză, germană, italiană, poloneză, rusă, turcă, indoneziană, hindi, japoneză, coreeană și chineză.
 
 ## Instalare
 
@@ -58,7 +58,7 @@ Fiecare schimbare e testată pe macOS, Windows și Linux. Zi de zi a fost folosi
 | `thinkfold wiki --new` | face pagini din documentele noi, după ce îți spune unde ajunge textul |
 | `thinkfold journal` | ce au schimbat asistenții |
 | `thinkfold doctor` | ce merge și ce nu |
-| `thinkfold lang ro\|en` | limba aplicației și a terminalului |
+| `thinkfold lang es` | limba aplicației și a terminalului, după codul ei (`ro`, `en`, `fr`, `ja`…) |
 | `thinkfold update` | aduce versiunea nouă |
 | `thinkfold uninstall` | scoate tot, în afară de notițe |
 

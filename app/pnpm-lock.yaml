@@ -17,7 +17,22 @@ importers:
       '@fontsource-variable/shantell-sans':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/caveat':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/caveat-brush':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/gaegu':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/kalam':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/yusei-magic':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/zcool-kuaile':
         specifier: ^5.3.1
         version: 5.3.1
       '@milkdown/crepe':
@@ -456,6 +471,21 @@ packages:
 
   '@fontsource/caveat-brush@5.3.1':
     resolution: {integrity: sha512-4G3ZAxXNmy07WKZwC4oHVSYb/4/aJn6/5Au3C586I4vknBapVdFBRWQw7SVoNns2utgLTtPPoh0ebem9yrSxjg==}
+
+  '@fontsource/caveat@5.3.1':
+    resolution: {integrity: sha512-iLWolDy4/kxYfQBOOfiTDNqTCKuGon5sU29GDXPyYJbR3FZABOpjQf+FTnEFhv7yCIY6klQZ1ex6oBi3umnSsQ==}
+
+  '@fontsource/gaegu@5.3.1':
+    resolution: {integrity: sha512-oPWH6D6t2kZ4P/TqpmiPpgA12Kxk4CBQa4R/meF5bc4tcBS4RSdmHwR/1FGb66KOwyjxvvwJTH+Darlx8sBhlg==}
+
+  '@fontsource/kalam@5.3.1':
+    resolution: {integrity: sha512-QpaS1JPtB6h3nSMars+m4XQzTmPFzIjLbpufaRO1V3CuLLbYFkCnw2T75BoHvGsvAveIM/0FMV9K9NnayEDtZw==}
+
+  '@fontsource/yusei-magic@5.3.1':
+    resolution: {integrity: sha512-F3YDZS51R+WEpMqWcMTObJzthuG2RahN6FDpBQPcn+djVI6SpMGdSTf+lRlNeWhTH19GCeDkQ320YFA4nI3AgQ==}
+
+  '@fontsource/zcool-kuaile@5.3.1':
+    resolution: {integrity: sha512-bu6Lk4hQE42fC/Ub0i02kHRqFe48jvW3KSwkmGJC73ieFXqCtcr0tI2TFDLJK/atDVgo78rE/wb4lcKYvjQZ7Q==}
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
@@ -3544,6 +3574,16 @@ snapshots:
   '@fontsource-variable/shantell-sans@5.3.1': {}
 
   '@fontsource/caveat-brush@5.3.1': {}
+
+  '@fontsource/caveat@5.3.1': {}
+
+  '@fontsource/gaegu@5.3.1': {}
+
+  '@fontsource/kalam@5.3.1': {}
+
+  '@fontsource/yusei-magic@5.3.1': {}
+
+  '@fontsource/zcool-kuaile@5.3.1': {}
 
   '@iconify/types@2.0.0': {}
 

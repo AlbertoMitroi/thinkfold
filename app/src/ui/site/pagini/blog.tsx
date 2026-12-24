@@ -1,7 +1,7 @@
 import { Link, lang, t, to } from '../lang'
 import { Under } from '../../ink'
 import { Drawing } from '../art-continut'
-import { ARTICLES, TOPICS } from '../articles'
+import { type Article, TOPICS, articles, topic } from '../articles'
 import { Intro, Site } from '../chrome'
 import { Ld, itemList, organization, posting, trail, webpage } from '../ld'
 import { anchor } from '../rich'
@@ -10,7 +10,7 @@ import { day } from '../words'
 const COLORS = ['var(--sun)', 'var(--leaf)', 'var(--marker)']
 
 export default function Blog() {
-  const list = ARTICLES[lang()], topics = Object.entries(TOPICS).map(([key, [ro, en]]) => [key, t(ro, en)] as const)
+  const list = articles(lang()), topics = (Object.keys(TOPICS) as Article['topic'][]).map((key) => [key, topic(key, lang())] as const)
   return (
     <Site here="/blog">
       <Ld of={[organization(), { ...webpage('/blog', 'Blog'), blogPost: list.map(posting) }, itemList(list.map((a) => '/blog/' + a.key)), trail('/blog')]} />

@@ -134,7 +134,7 @@ export function Bar({ children, actions }: { children?: ReactNode; actions?: Rea
       <button className="icon" aria-label={t('Înainte', 'Forward')} onClick={() => router.forward()}><ArrowRight size={19} /></button>
       <div className="crumbs">{children}</div>
       <button className="find" onClick={() => layer('find')}><Search size={18} aria-hidden="true" /><span>{t('Caută în Thinkfold', 'Search Thinkfold')}</span><kbd>{mod}K</kbd></button>
-      <button className="icon" aria-label={t(`Notează repede (${mod}J)`, `Quick note (${mod}J)`)} title={t(`Notează repede (${mod}J)`, `Quick note (${mod}J)`)} onClick={() => layer('capture')}><PencilLine size={19} /></button>
+      <button className="icon" aria-label={t('Notează repede ({mod}J)', 'Quick note ({mod}J)', { mod })} title={t('Notează repede ({mod}J)', 'Quick note ({mod}J)', { mod })} onClick={() => layer('capture')}><PencilLine size={19} /></button>
       {actions}
     </header>
   )

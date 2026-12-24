@@ -1,21 +1,34 @@
 import type { ReactNode } from 'react'
 import { Globe } from 'lucide-react'
 import { Logo, Rays, Torn, Under } from '../ink'
+import { LANGS, type Lang, pick } from '../../core/lang'
+import { ems } from '../fit'
 import { LICENSE, REPO } from '../public'
 import { CopyPrompt } from './copy'
 import { Link, id, lang, t, to } from './lang'
 import { Menu } from './menu'
-import { type Key, find, pathOf, twin } from './pages'
+import { type Key, MENU, find, hreflang, twin } from './pages'
 import { Code, Demo, Stars, Start } from './start'
 import './site.css'
+import { rich } from '../marks'
 
 const NAV: Key[] = ['/functii', '/asistenti', '/telefon', '/comparatie', '/blog', '/ajutor']
 
-/** Aceeași pagină în cealaltă limbă. `site.js` ține minte alegerea, ca regula după țară din `vercel.json` să n-o schimbe. */
-function Switch({ here, className = 'lang' }: { here: string; className?: string }) {
-  const other = lang() === 'en' ? 'ro' : 'en'
-  const name = other === 'en' ? 'English' : 'Română'
-  return <a className={className} href={twin(here, lang())?.path ?? pathOf('/', other)} hrefLang={other} lang={other} data-lang={other} aria-label={name} title={name}><Globe size={18} aria-hidden="true" /><span>{other.toUpperCase()}</span></a>
+/** Aceeași pagină în altă limbă, fiecare limbă cu numele ei. `site.js` ține minte alegerea, ca regula după țară din `vercel.json` să n-o schimbe. */
+const others = (here: string) => MENU.map((l) => <a key={l} href={twin(here, l)} hrefLang={hreflang(l)} lang={LANGS[l].tag} data-lang={l} aria-current={l === lang() ? 'true' : undefined}>{LANGS[l].name}</a>)
+/** Un `<details>`, deci merge și fără JavaScript, cu două limbi sau cu cincisprezece. */
+const Switch = ({ here }: { here: string }) => (
+  <details className="langs">
+    <summary aria-label={`${t('Limba', 'Language')}: ${LANGS[lang()].name}`}><Globe size={18} aria-hidden="true" /><span>{lang().toUpperCase()}</span></summary>
+    <nav aria-label={t('Limba', 'Language')}>{others(here)}</nav>
+  </details>
+)
+
+/** Cât de late sunt etichetele antetului în limba asta, față de română și engleză, pe care a fost desenat. */
+function tight() {
+  const width = (l: Lang) => ems(NAV.map((key) => find(key, l).name).join('')) + ems(pick(l)('Instalează', 'Install'))
+  const over = width(lang()) / Math.max(width('ro'), width('en'))
+  return over > 1.55 ? ' tight long' : over > 1.12 ? ' tight' : ''
 }
 
 export function SiteHeader({ here }: { here: string }) {
@@ -24,7 +37,7 @@ export function SiteHeader({ here }: { here: string }) {
   return (
     <>
       <a className="skip" href={'#' + id('continut')}>{t('Sari la conținut', 'Skip to content')}</a>
-      <header className="top">
+      <header className={'top' + tight()}>
         <Link href="/" className="brand" aria-label="Thinkfold" aria-current={here === '/' ? 'page' : undefined}><Logo size={38} line={here === '/'} /></Link>
         <nav aria-label={t('Principal', 'Main')}>{links}</nav>
         <div className="doors"><Switch here={here} /><Stars /><Start arrow={false} /><Menu label={menu}>{links}<Demo className="also" /><Code className="also" /></Menu></div>
@@ -33,7 +46,7 @@ export function SiteHeader({ here }: { here: string }) {
   )
 }
 
-const COLUMNS: [ro: string, en: string, Key[]][] = [
+export const COLUMNS: [ro: string, en: string, Key[]][] = [
   ['Produs', 'Product', ['/functii', '/documente', '/instalare', '/asistenti', '/telefon', '/firme']],
   ['Învață', 'Learn', ['/ajutor', '/intrebari', '/comparatie', '/blog', '/second-brain']],
   ['Proiect', 'Project', ['/despre', '/licenta', '/securitate', '/confidentialitate', '/contact']],
@@ -62,8 +75,9 @@ export function SiteFooter({ here }: { here: string }) {
           ))}
         </div>
         <div className="foot-end">
-          <p>© 2026 Thinkfold <Link href="/licenta">{t(`Licența ${LICENSE}`, `${LICENSE} license`)}</Link></p>
-          <p><a href={to('/blog') + '/rss.xml'}>RSS</a><Switch here={here} className="foot-lang" /></p>
+          <p>{rich(t('© 2026 Thinkfold <1>Licența {LICENSE}</1>', '© 2026 Thinkfold <1>{LICENSE} license</1>'), [(c) => <Link href="/licenta">{c}</Link>], { LICENSE })}</p>
+          <p><a href={to('/blog') + '/rss.xml'}>RSS</a></p>
+          <nav className="foot-lang" aria-label={t('Limba', 'Language')}><Globe size={18} aria-hidden="true" />{others(here)}</nav>
         </div>
       </div>
     </footer>

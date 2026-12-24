@@ -1,12 +1,12 @@
 import { type ComponentProps, type FC, cache } from 'react'
-import { type Lang, pick } from '../../core/lang'
+import { type Lang, type Values, pick } from '../../core/lang'
 import { type Key, meta, pathOf } from './pages'
 
 /** Limba paginii care se construiește acum. `cache` ține câte una pe pagină, deci două pagini construite deodată nu se încurcă. */
 const now = cache(() => ({ lang: 'ro' as Lang }))
 export const lang = () => now().lang
 /** Textul în limba paginii: `t('Funcții', 'Features')`. Merge și cu liste sau bucăți de pagină. */
-export const t = <T,>(ro: T, en: T): T => pick(lang())(ro, en)
+export const t = <T,>(ro: T, en: T, v?: Values): T => pick(lang())(ro, en, v)
 
 /** Ancorele la care trimit alte pagini. Restul ies din titluri. */
 const IDS: Record<string, string> = {
@@ -15,11 +15,13 @@ const IDS: Record<string, string> = {
   pornire: 'getting-started', scurtaturi: 'shortcuts', legaturi: 'links', planse: 'boards', zile: 'days', 'de-facut': 'todos', dosare: 'folders', etichete: 'tags', sabloane: 'templates', comenzi: 'commands', gunoi: 'trash', setari: 'settings', probleme: 'problems',
   politici: 'rules', vulnerabilitate: 'vulnerability', 'ce-nu-exista-azi': 'not-yet', 'ce-se-intampla-cu-o-contributie': 'what-happens-to-a-contribution',
 }
-export const id = (ro: string) => t(ro, IDS[ro] ?? ro)
+export const id = (ro: string, en = IDS[ro] ?? ro) => (lang() === 'ro' ? ro : en)
+/** Demo-ul în limba paginii. */
+export const demo = () => (lang() === 'en' ? '/demo' : `/${lang()}/demo`)
 /** Adresa unei pagini în limba de acum. Peste tot scriem adresa românească fără `/ro`: `/instalare#de-mana`. */
 export function to(href: string, l = lang()) {
   const [page, hash] = href.split('#')
-  return (page && pathOf(page as Key, l)) + (hash ? '#' + (l === 'en' ? (IDS[hash] ?? hash) : hash) : '')
+  return (page && pathOf(page as Key, l)) + (hash ? '#' + (l === 'ro' ? hash : IDS[hash] ?? hash) : '')
 }
 /** Site-ul public nu are React în browser, deci o legătură e un `<a>` obișnuit. */
 export const Link = ({ href, ...rest }: ComponentProps<'a'> & { href: string }) => <a href={href.startsWith('/') ? to(href) : href} {...rest} />

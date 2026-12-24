@@ -1,11 +1,11 @@
 # Găsit de căutare și de asistenți
 
-## Două limbi
+## Limbi
 
-- Engleza e pe adresele principale (`/features`), româna sub `/ro` (`/ro/functii`). Perechile sunt în `pages.ts`, un rând pentru amândouă.
-- Fiecare pagină are adresa canonică în limba ei și `hreflang` pentru `en`, `ro` și `x-default` (engleza). Aceleași sunt și în sitemap. Ele ies din `langs()`, din `pages.ts`.
-- Doar `/` se mută singură în română, după cookie, țară sau browser: vezi `publicare.md`. Un robot fără țară românească și fără `accept-language` românesc vede engleza.
-- Textele stau perechi, cu `t('română', 'English')`. Ancorele la care trimit alte pagini sunt în `IDS`, din `app/src/ui/site/lang.tsx`.
+- Engleza e pe adresele principale (`/features`), româna sub `/ro` (`/ro/functii`), celelalte sub codul lor (`/es/features`). Perechile română-engleză sunt în `pages.ts`, un rând pentru amândouă.
+- Fiecare pagină are adresa canonică în limba ei și `hreflang` pentru toate limbile și `x-default` (engleza). Aceleași sunt și în sitemap. Ele ies din `langs()`, din `pages.ts`.
+- Doar `/` se mută singură în limba omului, după cookie, țară sau browser: vezi `publicare.md`. Un robot din SUA, fără `accept-language`, vede engleza.
+- Textele stau perechi, cu `t('română', 'English')`, iar celelalte limbi vin din `app/src/limbi`. Ancorele la care trimit alte pagini sunt în `IDS`, din `app/src/ui/site/lang.tsx`.
 
 ## Ce există
 
@@ -72,7 +72,7 @@ pnpm build && node scripts/captura.mjs
 
 ## După publicare
 
-1. **Google Search Console:** adaugă domeniul, confirmă-l prin DNS, trimite `https://thinkfold.app/sitemap.xml` (are ambele limbi).
+1. **Google Search Console:** adaugă domeniul, confirmă-l prin DNS, trimite `https://thinkfold.app/sitemap.xml` (are toate limbile).
 2. **Bing Webmaster Tools:** la fel. Poate importa direct din Search Console.
 3. Pune o pagină și un articol în [Rich Results Test](https://search.google.com/test/rich-results) și în [Schema Markup Validator](https://validator.schema.org).
 4. **IndexNow**, pentru Bing și celelalte motoare din protocol ([documentația](https://www.indexnow.org/documentation)): alegi o cheie de 8 până la 128 de caractere, o pui ca `<cheia>.txt` în `app/site/public`, publici, apoi trimiți adresele din sitemap. `static.mjs` șterge fișierele `.txt` de la rădăcină în afară de cele știute, deci adaugi întâi numele cheii în excepția de acolo. Bing Webmaster Tools are și el un buton de trimitere, dacă nu vrei cheie.

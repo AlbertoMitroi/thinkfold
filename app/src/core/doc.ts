@@ -55,7 +55,34 @@ export const key = (s: string) => s.normalize('NFC').trim().toLowerCase()
 export const trimEnd = (md: string) => md.replace(/(?:(?:^|\n+)<br \/>)+\s*$/, (m) => (m.startsWith('<') ? '' : '\n'))
 
 /** Fără diacritice și majuscule, doar pentru căutare. */
-export const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+export const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLowerCase().replace(/ı/g, 'i').replace(/ł/g, 'l')
+
+/** Chineza și japoneza nu pun spații între cuvinte: acolo le desparte `Intl.Segmenter`. */
+const UNSPACED = /[\p{sc=Han}\p{sc=Hira}\p{sc=Kana}]/u
+let segmenter: Intl.Segmenter | undefined
+const segments = (s: string) => (segmenter ??= new Intl.Segmenter('ja', { granularity: 'word' })).segment(s)
+export function countWords(text: string): number {
+  if (!UNSPACED.test(text)) return text.split(/\s+/).filter(Boolean).length
+  let n = 0
+  for (const s of segments(text)) if (s.isWordLike) n++
+  return n
+}
+/** Bucățile unui nume între care se poate rupe rândul. Puse cap la cap dau textul întreg. */
+export function pieces(text: string): string[] {
+  const out: string[] = []
+  for (const part of text.match(/\s*\S+/g) ?? []) {
+    if (!UNSPACED.test(part)) { out.push(part); continue }
+    let open = true
+    for (const { segment, isWordLike } of segments(part)) {
+      const opens = /^[\s「『（《【“‘(]+$/.test(segment)
+      // Punctuația rămâne lângă cuvântul de dinainte, iar ce deschide lângă cel de după.
+      if (out.length && (open ? out[out.length - 1].match(/^[\s「『（《【“‘(]+$/) : !isWordLike && !opens)) out[out.length - 1] += segment
+      else out.push(segment)
+      open = opens
+    }
+  }
+  return out
+}
 
 export const kindOf = (path: string): Kind | null =>
   path.endsWith(EXT.note) ? 'note' : path.endsWith(EXT.board) ? 'board' : null
@@ -76,7 +103,7 @@ export function nameProblem(name: string): string | null {
   if (n.startsWith('.')) return t('Numele nu poate începe cu punct.', 'The name can’t start with a dot.')
   if (/[\\/:*?"<>|#^[\]\u0000-\u001f]/.test(n)) return t('Numele nu poate conține \\ / : * ? " < > | # ^ [ ].', 'The name can’t contain \\ / : * ? " < > | # ^ [ ].')
   // Windows nu poate face fișiere cu numele astea, iar folderul poate ajunge și acolo.
-  if (/^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(n)) return t(`„${n}” e un nume rezervat de Windows. Alege altul.`, `“${n}” is a name Windows keeps for itself. Choose another one.`)
+  if (/^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(n)) return t('„{name}” e un nume rezervat de Windows. Alege altul.', '“{name}” is a name Windows keeps for itself. Choose another one.', { name: n })
   if (n.endsWith('.')) return t('Numele nu se poate termina cu punct.', 'The name can’t end with a dot.')
   if (n.toLowerCase() === 'node_modules') return t('Numele ăsta e folosit de alte programe. Alege altul.', 'Other programs use this name. Choose another one.')
   return null
@@ -180,14 +207,14 @@ export function check(text: string, todo: Todo, done: boolean): string | null {
   return rows.join('\n')
 }
 
-export const TAG = /(^|\s)\\?#([\p{L}\p{N}_][\p{L}\p{N}_/-]*)/gu
+export const TAG = /(^|\s)\\?#([\p{L}\p{M}\p{N}_][\p{L}\p{M}\p{N}_/-]*)/gu
 /** `#123` și `#ff8800` nu sunt etichete. */
 export const isTag = (t: string) => /\p{L}/u.test(t) && !(/\d/.test(t) && /^(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(t))
 /** Editorul scrie `\#etichetă` la început de rând, ca să nu pară titlu. Fără spațiu după #, nu e niciodată titlu. */
 export function bareTags(md: string) {
   let out = ''
   let at = 0
-  for (const m of maskCode(md).matchAll(/(^|\s)\\#(?=[\p{L}\p{N}_])/gu)) { const i = m.index + m[1].length; out += md.slice(at, i); at = i + 1 }
+  for (const m of maskCode(md).matchAll(/(^|\s)\\#(?=[\p{L}\p{M}\p{N}_])/gu)) { const i = m.index + m[1].length; out += md.slice(at, i); at = i + 1 }
   return out + md.slice(at)
 }
 /** Etichetele din antet și din text, o singură dată fiecare. */
@@ -249,7 +276,7 @@ export function describe(path: string, raw: string, mtime: number): Item {
     const body = splitDoc(text, name).body
     return {
       path, name, kind, mtime, links: [], aliases: [], todos: [], tags: [], pinned: false, excerpt: excerptOf(body.slice(0, 2000)),
-      source: { file: String(front.document ?? name), pages: Number(field(front, 'pages')) || 0, added: String(field(front, 'added') ?? ''), words: body.split(/\s+/).filter(Boolean).length, chars: body.length },
+      source: { file: String(front.document ?? name), pages: Number(field(front, 'pages')) || 0, added: String(field(front, 'added') ?? ''), words: countWords(body), chars: body.length },
     }
   }
   return {

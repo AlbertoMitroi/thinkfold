@@ -4,6 +4,7 @@ import { Check, Copy, Smartphone } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { call } from './api'
 import { ago, useVault } from './vault'
+import { rich } from './marks'
 
 const send = <T,>(url: string, body: unknown) => call<T>(url, { method: 'POST', body: JSON.stringify(body) })
 
@@ -22,7 +23,7 @@ export function Assistants() {
   if (!at) return null
   const set = async (id: string, name: string, on: boolean) => {
     setBusy(id)
-    try { const r = await send<Tools>('/api/mcp', { id, on }); setAt(r); say(on ? r.after ?? t(`${name} e conectat. Repornește-l ca să vadă Thinkfold.`, `${name} is connected. Restart it so it sees Thinkfold.`) : t(`Am deconectat ${name}.`, `${name} is disconnected.`)) } catch (e) { fail(e) }
+    try { const r = await send<Tools>('/api/mcp', { id, on }); setAt(r); say(on ? r.after ?? t('{name} e conectat. Repornește-l ca să vadă Thinkfold.', '{name} is connected. Restart it so it sees Thinkfold.', { name }) : t('Am deconectat {name}.', '{name} is disconnected.', { name })) } catch (e) { fail(e) }
     setBusy('')
   }
   return (
@@ -32,7 +33,7 @@ export function Assistants() {
         {at.mode === 'off' ? <p className="hint">{t('Firma ta nu permite conectarea asistenților.', 'Your company doesn’t allow connecting assistants.')}</p> : (
           <>
             <p className="hint">{at.mode === 'read' ? t('Asistenții bifați pot căuta și citi în notițele tale.', 'Checked assistants can search and read your notes.') : t('Asistenții bifați pot căuta, citi și scrie în notițele tale.', 'Checked assistants can search, read, and write in your notes.')} {t('Textul pe care îl deschid ajunge la firma asistentului.', 'Any text they open goes to the company behind them.')}</p>
-            {at.tools.map((a) => <label key={a.id} className="tick"><input type="checkbox" checked={a.on && !a.stale} disabled={!!busy} onChange={(e) => void set(a.id, a.name, e.target.checked)} />{busy === a.id ? t(`${a.name}, o clipă...`, `${a.name}, one moment...`) : a.stale ? t(`${a.name}, conectează-l din nou: Thinkfold s-a mutat`, `${a.name}, connect it again: Thinkfold has moved`) : a.name}</label>)}
+            {at.tools.map((a) => <label key={a.id} className="tick"><input type="checkbox" checked={a.on && !a.stale} disabled={!!busy} onChange={(e) => void set(a.id, a.name, e.target.checked)} />{busy === a.id ? t('{name}, o clipă...', '{name}, one moment...', { name: a.name }) : a.stale ? t('{name}, conectează-l din nou: Thinkfold s-a mutat', '{name}, connect it again: Thinkfold has moved', { name: a.name }) : a.name}</label>)}
             <details className="more"><summary>{t('Alt asistent', 'Another assistant')}</summary><p className="hint">{t('Orice program care acceptă MCP poate porni serverul cu această comandă:', 'Any app that supports MCP can start the server with this command:')}</p><Line text={at.command.map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(' ')} /></details>
           </>
         )}
@@ -57,7 +58,7 @@ export function Phone() {
   if (!at) return null
   const go = async (body: object, done: string) => { setBusy(true); try { setAt(await send<Phone>('/api/telefon', body)); say(done) } catch (e) { fail(e) } setBusy(false) }
   const why = !at.allowed ? t('Firma ta a oprit accesul de pe telefon.', 'Your company has turned off phone access.')
-    : !at.installed ? <>{pick(lang())(<>Ai nevoie de <a className="link" href="https://tailscale.com/download" target="_blank" rel="noreferrer">Tailscale</a> pe calculator și pe telefon, cu același cont. E o rețea privată, criptată, doar între dispozitivele tale.</>, <>You need <a className="link" href="https://tailscale.com/download" target="_blank" rel="noreferrer">Tailscale</a> on your computer and phone, with the same account. It’s a private, encrypted network between your own devices.</>)}</>
+    : !at.installed ? <>{rich(pick(lang())('Ai nevoie de <1>Tailscale</1> pe calculator și pe telefon, cu același cont. E o rețea privată, criptată, doar între dispozitivele tale.', 'You need <1>Tailscale</1> on your computer and phone, with the same account. It’s a private, encrypted network between your own devices.'), [(c) => <a className="link" href="https://tailscale.com/download" target="_blank" rel="noreferrer">{c}</a>])}</>
     : !at.running ? t('Tailscale e instalat, dar oprit. Pornește-l și intră în cont.', 'Tailscale is installed but off. Turn it on and sign in.')
     : at.on ? t('Scanează cu telefonul, cu Tailscale pornit. Apoi, din meniul browserului, alege „Adaugă pe ecranul principal”.', 'Scan with your phone, with Tailscale on. Then pick “Add to Home Screen” in the browser menu.')
     : t('Deschizi aceleași notițe de pe telefon, de oriunde, prin rețeaua ta Tailscale. Legătura e criptată și nimic nu e deschis spre internet. Calculatorul trebuie să fie pornit.', 'Open the same notes on your phone, from anywhere, over your Tailscale network. The connection is encrypted and nothing is open to the internet. Your computer has to be on.')

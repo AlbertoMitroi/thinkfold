@@ -1,3 +1,4 @@
+import { locale } from './lang'
 import { FOLDERS, type Item } from './doc'
 
 /** Aici ajung lucrurile puse nicăieri anume. Orice folder din ele, sau de lângă ele, e un dosar. */
@@ -20,9 +21,11 @@ export const movable = (path: string) => !apart(path)
 /** Calea după ce s-a mutat un fișier sau un dosar cu tot ce e în el. */
 export const moved = (path: string, from: string, to: string) => (path === from ? to : path.startsWith(from + '/') ? to + path.slice(from.length) : path)
 
-const order = new Intl.Collator('ro', { numeric: true, sensitivity: 'base' })
+const orders: Partial<Record<string, Intl.Collator>> = {}
+/** Ordinea alfabetică a limbii de acum. */
+const order = () => (orders[locale()] ??= new Intl.Collator(locale(), { numeric: true, sensitivity: 'base' }))
 /** „2 Opțiuni” stă înainte de „10 Altele”. */
-export const byName = (a: { name: string }, b: { name: string }) => order.compare(a.name, b.name)
+export const byName = (a: { name: string }, b: { name: string }) => order().compare(a.name, b.name)
 
 export interface Dir { path: string; name: string; dirs: Dir[]; items: Item[]; /** Câte sunt în el și în dosarele lui. */ notes: number; boards: number }
 

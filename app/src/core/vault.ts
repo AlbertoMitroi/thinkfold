@@ -1,5 +1,6 @@
 import { type Fields, entryNote, frontFields, kindLabel, occurrences, payable, readEntry, setFields } from './calendar'
 import { t } from './lang'
+import { word, words } from './words'
 import { type Doc, EXT, FOLDERS, type Item, type Kind, type Todo, around, check, clip, describe, frontOf, isDay, key, kindOf, nameOf, nameProblem, plain, readable, retarget, retitle, setFront, splitDoc, today } from './doc'
 import { backlinks, resolver } from './graph'
 import { WAS, field, originals } from './names'
@@ -515,11 +516,11 @@ export class Vault {
       const file = fit(base(name.replace(/\\/g, '/')))
       // `Notes.md` ar fi, ca nume, totuna cu notița „Notes”. Celelalte își păstrează terminația: „Contract.pdf”.
       const [, stem, ext] = file.match(/^(.*?)(\.[a-z0-9]{1,8})?$/i)!
-      const say = (n: number) => { const i = n > 1 ? ` ${n}` : ''; return /^\.(md|markdown)$/i.test(ext ?? '') ? `${stem} (${t('sursă', 'source')})${i}` : `${stem}${i}${ext ?? ''}` }
+      const say = (n: number) => { const i = n > 1 ? ` ${n}` : ''; return /^\.(md|markdown)$/i.test(ext ?? '') ? `${stem} (${word('source')})${i}` : `${stem}${i}${ext ?? ''}` }
       const full = `---\ndocument: ${JSON.stringify(file)}\nadded: ${opts.day}\n${opts.pages ? `pages: ${opts.pages}\n` : ''}---\n\n${text.trim()}\n`
       const names = new Map((await this.list()).filter((i) => i.kind === 'note').map((i) => [i.name.toLowerCase(), i]))
       // Titlurile de pagină pe care le punem noi sunt în limba de atunci: același document rămâne același și după ce se schimbă limba.
-      const same = (s: string) => s.trim().replace(/^(#{2,3}) (?:Pagina|Page) (\d+)$/gm, '$1 $2').replace(/^(?:Fără text pe pagina asta|No text on this page)\.$/gm, '').replace(/^## (?:Note de subsol|Footnotes)$/gm, '##')
+      const same = (s: string) => s.trim().replace(new RegExp(`^(#{2,3}) ${words('page')}$`, 'gm'), (all, head: string) => `${head} ${all.match(/\d+/)}`).replace(new RegExp(`^${words('empty')}$`, 'gm'), '').replace(new RegExp(`^## ${words('footnotes')}$`, 'gm'), '##')
       for (let n = 1; ; n++) {
         const to = say(n)
         const bad = nameProblem(to)
@@ -616,7 +617,7 @@ export class Vault {
     return this.locked(async () => {
       const ext = extOf(name)
       if (!IMAGES[ext]) throw new VaultError(415, t('Poți adăuga doar imagini PNG, JPG, GIF, WebP sau AVIF.', 'You can only add PNG, JPG, GIF, WebP, or AVIF images.'))
-      const stem = clip(base(name).slice(0, -ext.length).normalize('NFC').replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, ''), 60) || t('imagine', 'image')
+      const stem = clip(base(name).slice(0, -ext.length).normalize('NFC').replace(/[^\p{L}\p{M}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, ''), 60) || t('imagine', 'image')
       const path = this.safe(`${FOLDERS.file}/${stem}-${(await hash(bytes)).slice(0, 8)}${ext}`, Object.keys(IMAGES))
       await this.disk.write(path, bytes)
       return { path }
@@ -632,21 +633,9 @@ export class Vault {
 }
 
 /** Prima notiță. `where` e propoziția despre locul în care stau notițele. */
-export const welcome = (where: string) => t(`Aici scrii orice: idei, rețete, planuri, ce înveți.
-
-- Scrie \`/\` ca să adaugi un titlu, o listă, un tabel sau o planșă.
-- Scrie \`[[\` ca să legi notița de alta. Dacă nu există, se creează când dai click pe ea.
-- Apasă **Cmd+K** (pe Windows, **Ctrl+K**) ca să cauți orice.
-- Apasă **Cmd+J** (sau **Ctrl+J**) ca să notezi repede ceva în ziua de azi.
-
-${where}
-`, `Write anything here: ideas, recipes, plans, things you are learning.
-
-- Type \`/\` to add a heading, a list, a table or a board.
-- Type \`[[\` to link this note to another one. If it doesn’t exist, it is created when you click it.
-- Press **Cmd+K** (**Ctrl+K** on Windows) to search for anything.
-- Press **Cmd+J** (or **Ctrl+J**) to jot something down on today’s page.
-
-${where}
-`)
-export const first = () => `${FOLDERS.note}/${t('Primii pași', 'First steps')}.md`
+export const welcome = (where: string) => t('Aici scrii orice: idei, rețete, planuri, ce înveți.\n\n- Scrie `/` ca să adaugi un titlu, o listă, un tabel sau o planșă.\n- Scrie `[[` ca să legi notița de alta. Dacă nu există, se creează când dai click pe ea.\n- Apasă **Cmd+K** (pe Windows, **Ctrl+K**) ca să cauți orice.\n- Apasă **Cmd+J** (sau **Ctrl+J**) ca să notezi repede ceva în ziua de azi.\n\n{where}\n', 'Write anything here: ideas, recipes, plans, things you are learning.\n\n- Type `/` to add a heading, a list, a table or a board.\n- Type `[[` to link this note to another one. If it doesn’t exist, it is created when you click it.\n- Press **Cmd+K** (**Ctrl+K** on Windows) to search for anything.\n- Press **Cmd+J** (or **Ctrl+J**) to jot something down on today’s page.\n\n{where}\n', { where })
+export const first = () => {
+  // O traducere cu semne pe care un fișier nu le poate avea lasă numele englezesc.
+  const name = t('Primii pași', 'First steps')
+  return `${FOLDERS.note}/${nameProblem(name) ? 'First steps' : name}.md`
+}

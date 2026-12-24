@@ -1,5 +1,5 @@
 'use client'
-import { lang, pick, t } from '../core/lang'
+import { lang, locale, pick, t } from '../core/lang'
 import { ArrowDownWideNarrow, ArrowRight, Ellipsis, FileText, FolderPlus, ImagePlus, Pin, Spline } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -17,6 +17,7 @@ import { Bar, useCapture, useLayer } from './shell'
 import { Start } from './settings'
 import { Todo } from './todos'
 import { ago, dayPath, isDay, label, today, useVault } from './vault'
+import { rich } from './marks'
 
 export function Preview({ it }: { it: Pick<Item, 'path' | 'mtime'> }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -75,7 +76,7 @@ function Shelf({ d, tag, items, ready }: { d: Dir; tag: string; items: Item[]; r
   const tags = useMemo(() => {
     const n = new Map<string, { name: string; n: number }>()
     for (const i of items) if (written(i)) for (const tag of i.tags) { const k = plain(tag); n.set(k, { name: n.get(k)?.name ?? tag, n: (n.get(k)?.n ?? 0) + 1 }) }
-    return [...n].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]))
+    return [...n].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0], locale()))
   }, [items])
   const on = plain(tag)
   const has = (i: Item) => i.tags.some((x) => { const k = plain(x); return k === on || k.startsWith(on + '/') })
@@ -112,7 +113,7 @@ function Shelf({ d, tag, items, ready }: { d: Dir; tag: string; items: Item[]; r
           </div>
         )}
         <ul className="rows">{list.map((n) => <Row key={n.path} it={n} where={everywhere || (!d.path && !!dirOf(n.path))} />)}</ul>
-        {ready && !list.length && !dirs.length && <div className="empty"><Rays size={40} /><p>{query ? t(`Nu am găsit nimic aici. Ca să cauți în textul tuturor notițelor, apasă ${mod}K.`, `Nothing found here. To search the text of all notes, press ${mod}K.`) : on ? t('Nicio notiță cu eticheta asta.', 'No note has this tag.') : d.path ? t('Dosarul e gol. Creează o notiță aici sau trage una peste dosar.', 'This folder is empty. Create a note here or drag one onto the folder.') : t('Nicio notiță încă. Creează prima cu „Notiță nouă”.', 'No notes yet. Create your first with “New note”.')}</p></div>}
+        {ready && !list.length && !dirs.length && <div className="empty"><Rays size={40} /><p>{query ? t('Nu am găsit nimic aici. Ca să cauți în textul tuturor notițelor, apasă {mod}K.', 'Nothing found here. To search the text of all notes, press {mod}K.', { mod }) : on ? t('Nicio notiță cu eticheta asta.', 'No note has this tag.') : d.path ? t('Dosarul e gol. Creează o notiță aici sau trage una peste dosar.', 'This folder is empty. Create a note here or drag one onto the folder.') : t('Nicio notiță încă. Creează prima cu „Notiță nouă”.', 'No notes yet. Create your first with “New note”.')}</p></div>}
       </div>
       {adding && <NewDir inside={d.path} close={() => setAdding(false)} />}
     </>
@@ -131,7 +132,7 @@ export function BoardsPage() {
         <ul className="grid">
           {boards.map((b) => <li key={b.path}><Link href={href(b)} className="card" {...drag(b.path)}><Preview it={b} /><b>{b.name}</b><small>{dirLabel(dirOf(b.path)) || ago(b.mtime)}</small></Link></li>)}
         </ul>
-        {ready && !boards.length && <div className="empty"><Rays size={40} /><p>{pick(lang())(<>Nicio planșă încă. Creează una de aici sau scrie <code>/planșă</code> într-o notiță.</>, <>No boards yet. Create one here, or type <code>/board</code> in a note.</>)}</p></div>}
+        {ready && !boards.length && <div className="empty"><Rays size={40} /><p>{rich(t('Nicio planșă încă. Creează una de aici sau scrie <1/> într-o notiță.', 'No boards yet. Create one here, or type <1/> in a note.'), [() => <code>/{t('planșă', 'board')}</code>])}</p></div>}
       </div>
     </>
   )
@@ -176,7 +177,7 @@ export function HomePage() {
       <div className="page home-page">
         <header className="hello">
           <div>
-            <h1 className="mark">{pick(lang())(<>Fă loc <Under color="#6f9bff">gândurilor.</Under></>, <>Make room for <Under color="#6f9bff">thoughts.</Under></>)}<Rays size={38} turn={38} /></h1>
+            <h1 className="mark">{rich(pick(lang())('Fă loc <1>gândurilor.</1>', 'Make room for <1>thoughts.</1>'), [(c) => <Under color="#6f9bff">{c}</Under>])}<Rays size={38} turn={38} /></h1>
             <p className="date">{day && label({ path: dayPath(day), name: day })}</p>
           </div>
           <Desk />
@@ -206,7 +207,7 @@ export function HomePage() {
               return (
                 <Link key={i.path} href={href(i)} className="think">
                   <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
-                  <div><h3>{label(i)}</h3><small>{ago(i.mtime)}{isDay(i.path) ? '' : i.kind === 'note' ? t(' · notiță', ' · note') : t(' · planșă', ' · board')}</small>{i.excerpt && <p>{i.excerpt}</p>}</div>
+                  <div><h3>{label(i)}</h3><small>{ago(i.mtime)}{isDay(i.path) ? '' : ` · ${i.kind === 'note' ? t('notiță', 'note') : t('planșă', 'board')}`}</small>{i.excerpt && <p>{i.excerpt}</p>}</div>
                   {b && <Preview it={b} />}
                 </Link>
               )
@@ -218,13 +219,13 @@ export function HomePage() {
               <h2 className="mark"><Rays color="var(--marker)" turn={-40} size={26} /><Under color="var(--sun)">{t('De făcut', 'To do')}</Under></h2>
               {todos.length ? (
                 <><ul className="todos">{todos.map(({ task, i }) => <Todo key={i.path + task.at + task.text} it={i} todo={task} from />)}</ul>
-                  {all.length > todos.length && <Link className="more" href="/de-facut">{t(`Toate cele ${all.length}`, `All ${all.length}`)} <ArrowRight size={16} aria-hidden="true" /></Link>}</>
-              ) : <p className="hint">{pick(lang())(<>Scrie <code>[ ]</code> la începutul unui rând, în orice notiță, și apare aici.</>, <>Type <code>[ ]</code> at the start of a line in any note and it shows up here.</>)}</p>}
+                  {all.length > todos.length && <Link className="more" href="/de-facut">{t('Toate cele {all}', 'All {all}', { all: all.length })} <ArrowRight size={16} aria-hidden="true" /></Link>}</>
+              ) : <p className="hint">{rich(pick(lang())('Scrie <1/> la începutul unui rând, în orice notiță, și apare aici.', 'Type <1/> at the start of a line in any note and it shows up here.'), [() => <code>[ ]</code>])}</p>}
             </section>
             <section>
               <h2 className="mark"><Rays color="var(--leaf)" turn={-40} size={26} /><Under color="var(--sun)">{t('Legături de explorat', 'Links to explore')}</Under></h2>
               {hub ? <><NearMap path={hub.path} name={label(hub)} />{around(items, hub.path, 1).total > 0 && <button className="more" onClick={() => router.push('/harta')}>{t('Toată harta', 'The whole map')} <ArrowRight size={16} aria-hidden="true" /></button>}</>
-                : <p className="hint">{pick(lang())(<>Leagă două notițe cu <code>[[</code> și începe să se deseneze harta.</>, <>Link two notes with <code>[[</code> and the map starts to draw itself.</>)}</p>}
+                : <p className="hint">{rich(pick(lang())('Leagă două notițe cu <1/> și începe să se deseneze harta.', 'Link two notes with <1/> and the map starts to draw itself.'), [() => <code>[[</code>])}</p>}
             </section>
           </aside>
         </div>

@@ -14,5 +14,4 @@ out/
 .wrangler/
 dist/
 pachet/
-# Clipurile de prezentare rămân pe calculator: au biblioteci cu altă licență.
-/videos/
+app/src/limbi/_de-tradus/

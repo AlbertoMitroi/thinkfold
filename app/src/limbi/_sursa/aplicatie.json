@@ -1,0 +1,5046 @@
+{
+ "- [x] E minor\n- [ ] Switching from G to C, five minutes a day\n\nLittle and often, as in [[{learn}]].\n\n#example #music\n": {
+  "en": "- [x] E minor\n- [ ] Switching from G to C, five minutes a day\n\nLittle and often, as in [[{learn}]].\n\n#example #music\n",
+  "ro": "- [x] Mi minor\n- [ ] Trecerea de la Sol la Do, cinci minute pe zi\n\nPuțin și des, ca în [[{learn}]].\n\n#exemplu #muzică\n",
+  "marks": {
+   "{learn}": "learn"
+  },
+  "where": [
+   "src/core/examples.ts:29"
+  ]
+ },
+ "“{name}” is a name Windows keeps for itself. Choose another one.": {
+  "en": "“{name}” is a name Windows keeps for itself. Choose another one.",
+  "ro": "„{name}” e un nume rezervat de Windows. Alege altul.",
+  "marks": {
+   "{name}": "n"
+  },
+  "where": [
+   "src/core/doc.ts:106"
+  ]
+ },
+ "“{path}” is not an object.": {
+  "en": "“{path}” is not an object.",
+  "ro": "„{path}” nu e un obiect.",
+  "marks": {
+   "{path}": "path[deep]"
+  },
+  "where": [
+   "src/core/jsonc.ts:76"
+  ]
+ },
+ "{at} of {results}": {
+  "en": "{at} of {results}",
+  "ro": "{at} din {results}",
+  "marks": {
+   "{at}": "at + 1",
+   "{results}": "results.length"
+  },
+  "where": [
+   "src/ui/map.tsx:295"
+  ]
+ },
+ "{n} areas": {
+  "en": "{n} areas",
+  "forms": {
+   "one": "1 area",
+   "other": "{n} areas"
+  },
+  "roForms": {
+   "one": "1 zonă",
+   "other": "{n} zone"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/map.tsx:264"
+  ]
+ },
+ "{n} boards": {
+  "en": "{n} boards",
+  "forms": {
+   "one": "one board",
+   "other": "{n} boards"
+  },
+  "roForms": {
+   "one": "o planșă",
+   "other": "{n} planșe"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/dirs.tsx:22",
+   "src/ui/settings.tsx:22"
+  ]
+ },
+ "{n} chats": {
+  "en": "{n} chats",
+  "forms": {
+   "one": "one chat",
+   "other": "{n} chats"
+  },
+  "roForms": {
+   "one": "o conversație",
+   "other": "{n} conversații"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/settings.tsx:22"
+  ]
+ },
+ "{n} documents": {
+  "en": "{n} documents",
+  "forms": {
+   "one": "one document",
+   "other": "{n} documents"
+  },
+  "roForms": {
+   "one": "un document",
+   "other": "{n} documente"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/sources.tsx:46",
+   "cli/notes.ts:302"
+  ]
+ },
+ "{n} documents in Sources": {
+  "en": "{n} documents in Sources",
+  "forms": {
+   "one": "one document in Sources",
+   "other": "{n} documents in Sources"
+  },
+  "roForms": {
+   "one": "un document la Surse",
+   "other": "{n} documente la Surse"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/settings.tsx:22"
+  ]
+ },
+ "{n} documents were already here.": {
+  "en": "{n} documents were already here.",
+  "forms": {
+   "one": "One document was already here.",
+   "other": "{n} documents were already here."
+  },
+  "roForms": {
+   "one": "Un document era deja aici.",
+   "other": "{n} documente erau deja aici."
+  },
+  "marks": {},
+  "where": [
+   "src/ui/sources.tsx:47"
+  ]
+ },
+ "{n} files are permanently deleted. You can’t undo this.": {
+  "en": "{n} files are permanently deleted. You can’t undo this.",
+  "forms": {
+   "one": "One file is permanently deleted. You can’t undo this.",
+   "other": "{n} files are permanently deleted. You can’t undo this."
+  },
+  "roForms": {
+   "one": "Un fișier dispare definitiv. Nu poți anula.",
+   "other": "{n} fișiere dispar definitiv. Nu poți anula."
+  },
+  "marks": {},
+  "where": [
+   "src/ui/bin.tsx:55"
+  ]
+ },
+ "{n} files didn’t fit, so they were skipped.": {
+  "en": "{n} files didn’t fit, so they were skipped.",
+  "forms": {
+   "one": "One file didn’t fit, so it was skipped.",
+   "other": "{n} files didn’t fit, so they were skipped."
+  },
+  "roForms": {
+   "one": "Un fișier nu s-a potrivit, deci l-am sărit.",
+   "other": "{n} fișiere nu s-au potrivit, deci le-am sărit."
+  },
+  "marks": {},
+  "where": [
+   "src/ui/settings.tsx:27"
+  ]
+ },
+ "{n} files had names that were taken, so they got “(import)” at the end.": {
+  "en": "{n} files had names that were taken, so they got “(import)” at the end.",
+  "forms": {
+   "one": "One file had a name that was taken, so it got “(import)” at the end.",
+   "other": "{n} files had names that were taken, so they got “(import)” at the end."
+  },
+  "roForms": {
+   "one": "Un fișier avea un nume ocupat și a primit „(import)” la sfârșit.",
+   "other": "{n} fișiere aveau nume ocupate și au primit „(import)” la sfârșit."
+  },
+  "marks": {},
+  "where": [
+   "src/ui/settings.tsx:25"
+  ]
+ },
+ "{n} files were already here.": {
+  "en": "{n} files were already here.",
+  "forms": {
+   "one": "One file was already here.",
+   "other": "{n} files were already here."
+  },
+  "roForms": {
+   "one": "Un fișier era deja aici.",
+   "other": "{n} fișiere erau deja aici."
+  },
+  "marks": {},
+  "where": [
+   "src/ui/settings.tsx:24"
+  ]
+ },
+ "{n} images": {
+  "en": "{n} images",
+  "forms": {
+   "one": "one image",
+   "other": "{n} images"
+  },
+  "roForms": {
+   "one": "o imagine",
+   "other": "{n} imagini"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/settings.tsx:22"
+  ]
+ },
+ "{n} links": {
+  "en": "{n} links",
+  "forms": {
+   "one": "1 link",
+   "other": "{n} links"
+  },
+  "roForms": {
+   "one": "1 legătură",
+   "other": "{n} legături"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/map.tsx:265"
+  ]
+ },
+ "{n} new chats": {
+  "en": "{n} new chats",
+  "forms": {
+   "one": "one new chat",
+   "other": "{n} new chats"
+  },
+  "roForms": {
+   "one": "o conversație nouă",
+   "other": "{n} conversații noi"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/settings.tsx:94"
+  ]
+ },
+ "{n} new pages": {
+  "en": "{n} new pages",
+  "forms": {
+   "one": "one new page",
+   "other": "{n} new pages"
+  },
+  "roForms": {
+   "one": "o pagină nouă",
+   "other": "{n} pagini noi"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/sources.tsx:75"
+  ]
+ },
+ "{n} notes": {
+  "en": "{n} notes",
+  "forms": {
+   "one": "one note",
+   "other": "{n} notes"
+  },
+  "roForms": {
+   "one": "o notiță",
+   "other": "{n} notițe"
+  },
+  "marks": {},
+  "where": [
+   "src/core/regions.ts:523",
+   "src/ui/dirs.tsx:22",
+   "src/ui/settings.tsx:22"
+  ]
+ },
+ "{n} pages": {
+  "en": "{n} pages",
+  "forms": {
+   "one": "one page",
+   "other": "{n} pages"
+  },
+  "roForms": {
+   "one": "o pagină",
+   "other": "{n} pagini"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/sources.tsx:22"
+  ]
+ },
+ "{n} pages you changed in the meantime were left as they are, the rest is undone.": {
+  "en": "{n} pages you changed in the meantime were left as they are, the rest is undone.",
+  "forms": {
+   "one": "Undone. One page you changed in the meantime was left as it is.",
+   "other": "{n} pages you changed in the meantime were left as they are, the rest is undone."
+  },
+  "roForms": {
+   "one": "Anulat. O pagină schimbată de tine între timp a rămas cum e.",
+   "other": "{n} pagini schimbate de tine între timp au rămas cum sunt, restul e anulat."
+  },
+  "marks": {},
+  "where": [
+   "src/ui/sources.tsx:126"
+  ]
+ },
+ "{n} passwords and keys were removed from the chats.": {
+  "en": "{n} passwords and keys were removed from the chats.",
+  "forms": {
+   "one": "One password or key was removed from the chats.",
+   "other": "{n} passwords and keys were removed from the chats."
+  },
+  "roForms": {
+   "one": "O parolă sau cheie a fost scoasă din conversații.",
+   "other": "{n} parole și chei au fost scoase din conversații."
+  },
+  "marks": {},
+  "where": [
+   "src/ui/settings.tsx:19"
+  ]
+ },
+ "{n} requests to the assistant.": {
+  "en": "{n} requests to the assistant.",
+  "forms": {
+   "one": "One request to the assistant.",
+   "other": "{n} requests to the assistant."
+  },
+  "roForms": {
+   "one": "O cerere către asistent.",
+   "other": "{n} cereri către asistent."
+  },
+  "marks": {},
+  "where": [
+   "src/ui/sources.tsx:198"
+  ]
+ },
+ "{n} selected": {
+  "en": "{n} selected",
+  "forms": {
+   "one": "one selected",
+   "other": "{n} selected"
+  },
+  "roForms": {
+   "one": "unul ales",
+   "other": "{n} alese"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/sources.tsx:163"
+  ]
+ },
+ "{n} things": {
+  "en": "{n} things",
+  "forms": {
+   "one": "One thing",
+   "other": "{n} things"
+  },
+  "roForms": {
+   "one": "Un lucru",
+   "other": "{n} lucruri"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/todos.tsx:42"
+  ]
+ },
+ "{n} updated chats": {
+  "en": "{n} updated chats",
+  "forms": {
+   "one": "one updated chat",
+   "other": "{n} updated chats"
+  },
+  "roForms": {
+   "one": "o conversație schimbată",
+   "other": "{n} conversații schimbate"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/settings.tsx:94"
+  ]
+ },
+ "{n} updated pages": {
+  "en": "{n} updated pages",
+  "forms": {
+   "one": "one updated page",
+   "other": "{n} updated pages"
+  },
+  "roForms": {
+   "one": "o pagină adusă la zi",
+   "other": "{n} pagini aduse la zi"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/sources.tsx:75"
+  ]
+ },
+ "{n} wiki pages": {
+  "en": "{n} wiki pages",
+  "forms": {
+   "one": "one wiki page",
+   "other": "{n} wiki pages"
+  },
+  "roForms": {
+   "one": "o pagină în wiki",
+   "other": "{n} pagini în wiki"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/sources.tsx:170"
+  ]
+ },
+ "{n} words": {
+  "en": "{n} words",
+  "forms": {
+   "one": "one word",
+   "other": "{n} words"
+  },
+  "roForms": {
+   "one": "un cuvânt",
+   "other": "{n} cuvinte"
+  },
+  "marks": {},
+  "where": [
+   "src/ui/sources.tsx:22",
+   "cli/notes.ts:276"
+  ]
+ },
+ "{n} words to read, roughly.": {
+  "en": "{n} words to read, roughly.",
+  "forms": {
+   "one": "About one word to read.",
+   "other": "{n} words to read, roughly."
+  },
+  "roForms": {
+   "one": "Cam un cuvânt de citit.",
+   "other": "{n} cuvinte de citit, aproximativ."
+  },
+  "marks": {},
+  "where": [
+   "src/ui/sources.tsx:198"
+  ]
+ },
+ "{name} is connected. Restart it so it sees Thinkfold.": {
+  "en": "{name} is connected. Restart it so it sees Thinkfold.",
+  "ro": "{name} e conectat. Repornește-l ca să vadă Thinkfold.",
+  "marks": {
+   "{name}": "name"
+  },
+  "where": [
+   "src/ui/computer.tsx:26"
+  ]
+ },
+ "{name} is disconnected.": {
+  "en": "{name} is disconnected.",
+  "ro": "Am deconectat {name}.",
+  "marks": {
+   "{name}": "name"
+  },
+  "where": [
+   "src/ui/computer.tsx:26"
+  ]
+ },
+ "{name} is reading “{now}”": {
+  "en": "{name} is reading “{now}”",
+  "ro": "{name} citește „{now}”",
+  "marks": {
+   "{name}": "now.name",
+   "{now}": "now.now"
+  },
+  "where": [
+   "src/ui/sources.tsx:151"
+  ]
+ },
+ "{name}, connect it again: Thinkfold has moved": {
+  "en": "{name}, connect it again: Thinkfold has moved",
+  "ro": "{name}, conectează-l din nou: Thinkfold s-a mutat",
+  "marks": {
+   "{name}": "a.name"
+  },
+  "where": [
+   "src/ui/computer.tsx:36"
+  ]
+ },
+ "{name}, not checked off": {
+  "en": "{name}, not checked off",
+  "ro": "{name}, nebifat",
+  "marks": {
+   "{name}": "o.it.name"
+  },
+  "where": [
+   "src/ui/calendar/pad.tsx:19"
+  ]
+ },
+ "{name}, one moment...": {
+  "en": "{name}, one moment...",
+  "ro": "{name}, o clipă...",
+  "marks": {
+   "{name}": "a.name"
+  },
+  "where": [
+   "src/ui/computer.tsx:36"
+  ]
+ },
+ "{name}, paid": {
+  "en": "{name}, paid",
+  "ro": "{name}, plătit",
+  "marks": {
+   "{name}": "o.it.name"
+  },
+  "where": [
+   "src/ui/calendar/pad.tsx:19"
+  ]
+ },
+ "{name}: empty board, click to draw": {
+  "en": "{name}: empty board, click to draw",
+  "ro": "{name}: planșă goală, dă click ca să desenezi",
+  "marks": {
+   "{name}": "it.name"
+  },
+  "where": [
+   "src/ui/wiki.ts:76"
+  ]
+ },
+ "{names} and {more} more": {
+  "en": "{names} and {more} more",
+  "ro": "{names} și încă {more}",
+  "marks": {
+   "{names}": "names.join(', ')",
+   "{more}": "more"
+  },
+  "where": [
+   "src/ui/sources.tsx:70"
+  ]
+ },
+ "{r}, stopped before the end": {
+  "en": "{r}, stopped before the end",
+  "ro": "{r}, oprit înainte de final",
+  "marks": {
+   "{r}": "did(r)"
+  },
+  "where": [
+   "src/ui/sources.tsx:73"
+  ]
+ },
+ "{results} found": {
+  "en": "{results} found",
+  "ro": "{results} găsite",
+  "marks": {
+   "{results}": "results.length"
+  },
+  "where": [
+   "src/ui/map.tsx:295"
+  ]
+ },
+ "{said}\n\nFrom [[{name}|{name2}]].\n": {
+  "en": "{said}\n\nFrom [[{name}|{name2}]].\n",
+  "ro": "{said}\n\nDin [[{name}|{name2}]].\n",
+  "marks": {
+   "{said}": "said",
+   "{name}": "name",
+   "{name2}": "named(name)"
+  },
+  "where": [
+   "src/ui/talk.tsx:85"
+  ]
+ },
+ "**Author:** \n\n## The idea, in my own words\n\n\n## Quotes\n\n> \n\n## What it makes me think of\n\n- \n": {
+  "en": "**Author:** \n\n## The idea, in my own words\n\n\n## Quotes\n\n> \n\n## What it makes me think of\n\n- \n",
+  "ro": "**Autor:** \n\n## Ideea, cu cuvintele mele\n\n\n## Citate\n\n> \n\n## La ce mă duce cu gândul\n\n- \n",
+  "where": [
+   "src/core/templates.ts:9"
+  ]
+ },
+ "**When:** {{date}}\n**With:** \n\n## What we talked about\n\n- \n\n## What we decided\n\n- \n\n## Next\n\n- [ ] \n": {
+  "en": "**When:** {{date}}\n**With:** \n\n## What we talked about\n\n- \n\n## What we decided\n\n- \n\n## Next\n\n- [ ] \n",
+  "ro": "**Când:** {{data}}\n**Cu cine:** \n\n## Ce s-a discutat\n\n- \n\n## Ce s-a hotărât\n\n- \n\n## Ce urmează\n\n- [ ] \n",
+  "where": [
+   "src/core/templates.ts:8"
+  ]
+ },
+ "## What I want to get\n\n\n## Steps\n\n- [ ] \n\n## Ideas and links\n\n": {
+  "en": "## What I want to get\n\n\n## Steps\n\n- [ ] \n\n## Ideas and links\n\n",
+  "ro": "## Ce vreau să iasă\n\n\n## Pași\n\n- [ ] \n\n## Idei și legături\n\n",
+  "where": [
+   "src/core/templates.ts:7"
+  ]
+ },
+ "## What went well\n\n- \n\n## What held me back\n\n- \n\n## Next week\n\n- [ ] \n": {
+  "en": "## What went well\n\n- \n\n## What held me back\n\n- \n\n## Next week\n\n- [ ] \n",
+  "ro": "## Ce a mers bine\n\n- \n\n## Ce m-a ținut pe loc\n\n- \n\n## Săptămâna viitoare\n\n- [ ] \n",
+  "where": [
+   "src/core/templates.ts:10"
+  ]
+ },
+ "<1>Nothing</1> here": {
+  "en": "<1>Nothing</1> here",
+  "ro": "<1>Aici</1> nu e nimic",
+  "marks": {
+   "<1>": "<Under color=\"var(--sun)\">{c}</Under>"
+  },
+  "where": [
+   "src/app/global-not-found.tsx:22"
+  ]
+ },
+ "<1>The text goes to {to}</1>, through your {name} account, and uses your subscription.": {
+  "en": "<1>The text goes to {to}</1>, through your {name} account, and uses your subscription.",
+  "ro": "<1>Textul ajunge la {to}</1>, prin contul tău de {name}, și consumă din abonamentul tău.",
+  "marks": {
+   "<1>": "<b>{c}</b>",
+   "{to}": "who.to",
+   "{name}": "who.name"
+  },
+  "where": [
+   "src/ui/sources.tsx:198"
+  ]
+ },
+ "<1>The text stays on your computer.</1> A model on your computer is slower and makes more mistakes than a big one.": {
+  "en": "<1>The text stays on your computer.</1> A model on your computer is slower and makes more mistakes than a big one.",
+  "ro": "<1>Textul rămâne pe calculator.</1> Un model de pe calculator e mai lent și greșește mai des decât unul mare.",
+  "marks": {
+   "<1>": "<b>{c}</b>"
+  },
+  "where": [
+   "src/ui/sources.tsx:198"
+  ]
+ },
+ "A .zip archive, in the format you choose.": {
+  "en": "A .zip archive, in the format you choose.",
+  "ro": "O arhivă .zip, în formatul ales.",
+  "where": [
+   "src/ui/export.tsx:120"
+  ]
+ },
+ "A .zip file with your notes, boards, images, and trash. You can open it without Thinkfold.": {
+  "en": "A .zip file with your notes, boards, images, and trash. You can open it without Thinkfold.",
+  "ro": "Un fișier .zip cu notițele, planșele, imaginile și ce e în Gunoi. Se deschide și fără Thinkfold.",
+  "where": [
+   "src/ui/settings.tsx:136"
+  ]
+ },
+ "A checkbox": {
+  "en": "A checkbox",
+  "ro": "Căsuță",
+  "where": [
+   "src/ui/settings.tsx:142"
+  ]
+ },
+ "A folder can’t go inside itself.": {
+  "en": "A folder can’t go inside itself.",
+  "ro": "Un dosar nu poate intra în el însuși.",
+  "where": [
+   "src/core/vault.ts:355"
+  ]
+ },
+ "A folder with this name already exists.": {
+  "en": "A folder with this name already exists.",
+  "ro": "Există deja un dosar cu numele ăsta.",
+  "where": [
+   "src/core/vault.ts:338"
+  ]
+ },
+ "A second brain for anything: you write, you draw, and your ideas link up.": {
+  "en": "A second brain for anything: you write, you draw, and your ideas link up.",
+  "where": [
+   "src/app/(app)/layout.tsx:12"
+  ]
+ },
+ "A second brain, on your own computer.": {
+  "en": "A second brain, on your own computer.",
+  "ro": "Al doilea creier, pe calculatorul tău.",
+  "where": [
+   "src/app/manifest.ts:9"
+  ]
+ },
+ "A single file, with its images inside.": {
+  "en": "A single file, with its images inside.",
+  "ro": "Un singur fișier, cu imaginile în el.",
+  "where": [
+   "src/ui/export.tsx:51"
+  ]
+ },
+ "A source keeps the name of its document.": {
+  "en": "A source keeps the name of its document.",
+  "ro": "O sursă păstrează numele documentului.",
+  "where": [
+   "src/core/vault.ts:278"
+  ]
+ },
+ "A tag, for example #recipes": {
+  "en": "A tag, for example #recipes",
+  "ro": "O etichetă, de exemplu #rețete",
+  "where": [
+   "src/ui/settings.tsx:142"
+  ]
+ },
+ "A weekend in the mountains": {
+  "en": "A weekend in the mountains",
+  "ro": "Weekend la munte",
+  "where": [
+   "src/core/examples.ts:25"
+  ]
+ },
+ "Access is on. Scan the code with your phone.": {
+  "en": "Access is on. Scan the code with your phone.",
+  "ro": "Accesul e pornit. Scanează codul cu telefonul.",
+  "where": [
+   "src/ui/computer.tsx:84"
+  ]
+ },
+ "Add": {
+  "en": "Add",
+  "ro": "Adaugă",
+  "where": [
+   "src/ui/calendar/form.tsx:131",
+   "src/ui/days.tsx:64"
+  ]
+ },
+ "Add a note": {
+  "en": "Add a note",
+  "ro": "Pune o notiță",
+  "where": [
+   "src/ui/board.tsx:106"
+  ]
+ },
+ "Add block": {
+  "en": "Add block",
+  "ro": "Adaugă",
+  "where": [
+   "src/ui/editor.tsx:62"
+  ]
+ },
+ "Add column": {
+  "en": "Add column",
+  "ro": "Adaugă coloană",
+  "where": [
+   "src/ui/editor.tsx:80"
+  ]
+ },
+ "Add more documents": {
+  "en": "Add more documents",
+  "ro": "Mai adaugă documente",
+  "where": [
+   "src/ui/sources.tsx:55"
+  ]
+ },
+ "Add one of your notes": {
+  "en": "Add one of your notes",
+  "ro": "Folosește și o notiță de-a ta",
+  "where": [
+   "src/ui/sources.tsx:174"
+  ]
+ },
+ "Add row": {
+  "en": "Add row",
+  "ro": "Adaugă rând",
+  "where": [
+   "src/ui/editor.tsx:79"
+  ]
+ },
+ "Add some examples": {
+  "en": "Add some examples",
+  "ro": "Pune câteva exemple",
+  "where": [
+   "src/ui/settings.tsx:65"
+  ]
+ },
+ "Add to the calendar": {
+  "en": "Add to the calendar",
+  "ro": "Adaugă în calendar",
+  "where": [
+   "src/ui/calendar/entries.tsx:84",
+   "src/ui/calendar/form.tsx:84"
+  ]
+ },
+ "Add to the calendar, {day}": {
+  "en": "Add to the calendar, {day}",
+  "ro": "Adaugă în calendar, {day}",
+  "marks": {
+   "{day}": "day"
+  },
+  "where": [
+   "src/ui/calendar/pad.tsx:47"
+  ]
+ },
+ "Add to today": {
+  "en": "Add to today",
+  "ro": "Adaugă la azi",
+  "where": [
+   "src/ui/lists.tsx:193",
+   "src/ui/shell.tsx:306",
+   "src/ui/todos.tsx:43"
+  ]
+ },
+ "Added to today’s page.": {
+  "en": "Added to today’s page.",
+  "ro": "Adăugat în pagina de azi.",
+  "where": [
+   "src/ui/shell.tsx:292",
+   "src/ui/todos.tsx:35"
+  ]
+ },
+ "Advanced": {
+  "en": "Advanced",
+  "ro": "Altele",
+  "where": [
+   "src/ui/editor.tsx:56"
+  ]
+ },
+ "AI assistants": {
+  "en": "AI assistants",
+  "ro": "Asistenți AI",
+  "where": [
+   "src/ui/computer.tsx:32",
+   "src/ui/site/compare.ts:46",
+   "demo/computer.tsx:17"
+  ]
+ },
+ "Align column center": {
+  "en": "Align column center",
+  "ro": "Aliniază la centru",
+  "where": [
+   "src/ui/editor.tsx:84"
+  ]
+ },
+ "Align column left": {
+  "en": "Align column left",
+  "ro": "Aliniază la stânga",
+  "where": [
+   "src/ui/editor.tsx:83"
+  ]
+ },
+ "Align column right": {
+  "en": "Align column right",
+  "ro": "Aliniază la dreapta",
+  "where": [
+   "src/ui/editor.tsx:85"
+  ]
+ },
+ "All": {
+  "en": "All",
+  "ro": "Toate",
+  "where": [
+   "src/ui/talk.tsx:46"
+  ]
+ },
+ "All {all}": {
+  "en": "All {all}",
+  "ro": "Toate cele {all}",
+  "marks": {
+   "{all}": "all.length"
+  },
+  "where": [
+   "src/ui/lists.tsx:222"
+  ]
+ },
+ "All notes": {
+  "en": "All notes",
+  "ro": "Toate notițele",
+  "where": [
+   "src/ui/lists.tsx:104"
+  ]
+ },
+ "All of {year}": {
+  "en": "All of {year}",
+  "ro": "Tot anul {year}",
+  "marks": {
+   "{year}": "year"
+  },
+  "where": [
+   "src/ui/days.tsx:73"
+  ]
+ },
+ "All phones are signed out.": {
+  "en": "All phones are signed out.",
+  "ro": "Toate telefoanele sunt deconectate.",
+  "where": [
+   "src/ui/computer.tsx:81"
+  ]
+ },
+ "All sections": {
+  "en": "All sections",
+  "ro": "Toate secțiunile",
+  "where": [
+   "src/ui/shell.tsx:114",
+   "src/ui/shell.tsx:115"
+  ]
+ },
+ "Already have notes you want a wiki from? <1>Pick one</1>.": {
+  "en": "Already have notes you want a wiki from? <1>Pick one</1>.",
+  "ro": "Ai deja notițe din care vrei un wiki? <1>Alege una</1>.",
+  "marks": {
+   "<1>": "<button className=\"link\" onClick={() => setFinding(true)}>{text}</butt"
+  },
+  "where": [
+   "src/ui/sources.tsx:220"
+  ]
+ },
+ "Always import from {SOURCES}": {
+  "en": "Always import from {SOURCES}",
+  "ro": "Adu mereu din {SOURCES}",
+  "marks": {
+   "{SOURCES}": "SOURCES[s as Source]"
+  },
+  "where": [
+   "src/ui/settings.tsx:110"
+  ]
+ },
+ "Amount (optional)": {
+  "en": "Amount (optional)",
+  "ro": "Suma (dacă vrei)",
+  "where": [
+   "src/ui/calendar/form.tsx:102"
+  ]
+ },
+ "An assistant reads them": {
+  "en": "An assistant reads them",
+  "ro": "Un asistent le citește",
+  "where": [
+   "src/ui/sources.tsx:217"
+  ]
+ },
+ "and {total} more on the <1>map</1>": {
+  "en": "and {total} more on the <1>map</1>",
+  "ro": "și încă {total} pe <1>hartă</1>",
+  "marks": {
+   "<1>": "<Link href=\"/harta\">{c}</Link>",
+   "{total}": "total - nodes.length"
+  },
+  "where": [
+   "src/ui/links.tsx:66"
+  ]
+ },
+ "and type the code": {
+  "en": "and type the code",
+  "ro": "și scrie codul",
+  "where": [
+   "src/ui/computer.tsx:74"
+  ]
+ },
+ "Another assistant": {
+  "en": "Another assistant",
+  "ro": "Alt asistent",
+  "where": [
+   "src/ui/computer.tsx:37"
+  ]
+ },
+ "Any app that supports MCP can start the server with this command:": {
+  "en": "Any app that supports MCP can start the server with this command:",
+  "ro": "Orice program care acceptă MCP poate porni serverul cu această comandă:",
+  "where": [
+   "src/ui/computer.tsx:37"
+  ]
+ },
+ "Any text they open goes to the company behind them.": {
+  "en": "Any text they open goes to the company behind them.",
+  "ro": "Textul pe care îl deschid ajunge la firma asistentului.",
+  "where": [
+   "src/ui/computer.tsx:35"
+  ]
+ },
+ "Anyone on the internet can reach this address through Funnel. Turn Funnel off in Tailscale.": {
+  "en": "Anyone on the internet can reach this address through Funnel. Turn Funnel off in Tailscale.",
+  "ro": "Oricine de pe internet poate ajunge la adresă, prin Funnel. Oprește Funnel în Tailscale.",
+  "where": [
+   "src/ui/computer.tsx:69"
+  ]
+ },
+ "Areas in {name}": {
+  "en": "Areas in {name}",
+  "ro": "Zonele din {name}",
+  "marks": {
+   "{name}": "here.name"
+  },
+  "where": [
+   "src/ui/map.tsx:316"
+  ]
+ },
+ "Arrow keys move the map, plus and minus zoom in and out, Enter opens what’s in the middle, and 0 or Escape shows everything. You can also find any note with the search box.": {
+  "en": "Arrow keys move the map, plus and minus zoom in and out, Enter opens what’s in the middle, and 0 or Escape shows everything. You can also find any note with the search box.",
+  "ro": "Săgețile mută harta, plus și minus o apropie sau o depărtează, Enter deschide ce e în mijloc, iar 0 sau Escape arată tot. Orice notiță o găsești și din câmpul de căutare.",
+  "where": [
+   "src/ui/map.tsx:314"
+  ]
+ },
+ "Auto": {
+  "en": "Auto",
+  "ro": "Automat",
+  "where": [
+   "src/ui/settings.tsx:133"
+  ]
+ },
+ "Auto follows your device setting.": {
+  "en": "Auto follows your device setting.",
+  "ro": "Automat urmează setarea dispozitivului.",
+  "where": [
+   "src/ui/settings.tsx:133"
+  ]
+ },
+ "Back": {
+  "en": "Back",
+  "ro": "Înapoi",
+  "where": [
+   "src/ui/shell.tsx:133"
+  ]
+ },
+ "Back to how it was": {
+  "en": "Back to how it was",
+  "ro": "E ca înainte",
+  "where": [
+   "src/ui/sources.tsx:158"
+  ]
+ },
+ "Bad JSON at character {i}.": {
+  "en": "Bad JSON at character {i}.",
+  "ro": "JSON greșit la caracterul {i}.",
+  "marks": {
+   "{i}": "i"
+  },
+  "where": [
+   "src/core/jsonc.ts:9"
+  ]
+ },
+ "badly written fields: {bad}": {
+  "en": "badly written fields: {bad}",
+  "ro": "câmpuri scrise greșit: {bad}",
+  "marks": {
+   "{bad}": "i.cal!.bad.join(', ')"
+  },
+  "where": [
+   "src/ui/days.tsx:79"
+  ]
+ },
+ "Birthday": {
+  "en": "Birthday",
+  "ro": "Zi de naștere",
+  "where": [
+   "src/core/calendar.ts:308"
+  ]
+ },
+ "Blank": {
+  "en": "Blank",
+  "ro": "Goală",
+  "where": [
+   "src/ui/shell.tsx:166"
+  ]
+ },
+ "board": {
+  "en": "board",
+  "ro": "planșa",
+  "where": [
+   "src/ui/editor.tsx:118",
+   "src/ui/lists.tsx:135",
+   "src/ui/lists.tsx:210"
+  ]
+ },
+ "Board": {
+  "en": "Board",
+  "ro": "Planșă",
+  "where": [
+   "src/core/export/model.ts:65",
+   "src/ui/bin.tsx:44",
+   "src/ui/dirs.tsx:104"
+  ]
+ },
+ "Board drawing": {
+  "en": "Board drawing",
+  "ro": "Desenul planșei",
+  "where": [
+   "src/ui/board-preview.ts:26"
+  ]
+ },
+ "Boards": {
+  "en": "Boards",
+  "ro": "Planșe",
+  "where": [
+   "src/app/(app)/planse/page.tsx:3",
+   "src/ui/doc-page.tsx:211",
+   "src/ui/lists.tsx:129"
+  ]
+ },
+ "Bold": {
+  "en": "Bold",
+  "ro": "Îngroșat",
+  "where": [
+   "src/ui/editor.tsx:37",
+   "src/ui/settings.tsx:117"
+  ]
+ },
+ "Bread steps": {
+  "en": "Bread steps",
+  "ro": "Pașii pentru pâine",
+  "where": [
+   "src/core/examples.ts:25"
+  ]
+ },
+ "Bullet list": {
+  "en": "Bullet list",
+  "ro": "Listă",
+  "where": [
+   "src/ui/editor.tsx:48"
+  ]
+ },
+ "Bullet List": {
+  "en": "Bullet List",
+  "ro": "Listă",
+  "where": [
+   "src/ui/editor.tsx:58"
+  ]
+ },
+ "By name": {
+  "en": "By name",
+  "ro": "După nume",
+  "where": [
+   "src/ui/lists.tsx:112"
+  ]
+ },
+ "Calendar": {
+  "en": "Calendar",
+  "ro": "Calendar",
+  "where": [
+   "src/ui/days.tsx:59",
+   "src/ui/doc-page.tsx:173",
+   "src/ui/shell.tsx:28"
+  ]
+ },
+ "Cancel": {
+  "en": "Cancel",
+  "ro": "Renunță",
+  "where": [
+   "src/ui/bin.tsx:56",
+   "src/ui/dirs.tsx:228"
+  ]
+ },
+ "chat": {
+  "en": "chat",
+  "ro": "conversație",
+  "where": [
+   "src/ui/map.tsx:320",
+   "src/ui/shell.tsx:229"
+  ]
+ },
+ "Chats": {
+  "en": "Chats",
+  "ro": "Conversații",
+  "where": [
+   "src/core/regions.ts:167",
+   "src/ui/map.tsx:303",
+   "src/ui/shell.tsx:27"
+  ]
+ },
+ "Chats on this computer": {
+  "en": "Chats on this computer",
+  "ro": "Conversații de pe calculator",
+  "where": [
+   "src/ui/settings.tsx:108"
+  ]
+ },
+ "Checked assistants can search and read your notes.": {
+  "en": "Checked assistants can search and read your notes.",
+  "ro": "Asistenții bifați pot căuta și citi în notițele tale.",
+  "where": [
+   "src/ui/computer.tsx:35"
+  ]
+ },
+ "Checked assistants can search, read, and write in your notes.": {
+  "en": "Checked assistants can search, read, and write in your notes.",
+  "ro": "Asistenții bifați pot căuta, citi și scrie în notițele tale.",
+  "where": [
+   "src/ui/computer.tsx:35"
+  ]
+ },
+ "Choose a document": {
+  "en": "Choose a document",
+  "ro": "Alege un document",
+  "where": [
+   "src/ui/sources.tsx:199"
+  ]
+ },
+ "Choose a folder": {
+  "en": "Choose a folder",
+  "ro": "Alege un folder",
+  "where": [
+   "src/ui/settings.tsx:47",
+   "src/ui/sources.tsx:59"
+  ]
+ },
+ "Choose a note": {
+  "en": "Choose a note",
+  "ro": "Alege o notiță",
+  "where": [
+   "src/ui/shell.tsx:262"
+  ]
+ },
+ "Choose documents": {
+  "en": "Choose documents",
+  "ro": "Alege documente",
+  "where": [
+   "src/ui/sources.tsx:58"
+  ]
+ },
+ "Choose the documents.": {
+  "en": "Choose the documents.",
+  "ro": "Alege documentele.",
+  "where": [
+   "src/app/api/wiki/route.ts:11"
+  ]
+ },
+ "Choose where from.": {
+  "en": "Choose where from.",
+  "ro": "Alege de unde.",
+  "where": [
+   "src/app/api/conversatii/route.ts:26"
+  ]
+ },
+ "Claude, Codex or a local model, whichever you already have. You see where the text goes first.": {
+  "en": "Claude, Codex or a local model, whichever you already have. You see where the text goes first.",
+  "ro": "Claude, Codex sau un model local, cel pe care îl ai deja. Vezi înainte unde ajunge textul.",
+  "where": [
+   "src/ui/sources.tsx:217"
+  ]
+ },
+ "Close": {
+  "en": "Close",
+  "ro": "Închide",
+  "where": [
+   "src/ui/export.tsx:79"
+  ]
+ },
+ "Code": {
+  "en": "Code",
+  "ro": "Codul",
+  "where": [
+   "src/ui/door.tsx:36",
+   "src/ui/editor.tsx:61"
+  ]
+ },
+ "Code block": {
+  "en": "Code block",
+  "ro": "Cod",
+  "where": [
+   "src/ui/editor.tsx:53"
+  ]
+ },
+ "Collapse {name}": {
+  "en": "Collapse {name}",
+  "ro": "Strânge {name}",
+  "marks": {
+   "{name}": "d.name"
+  },
+  "where": [
+   "src/ui/dirs.tsx:144"
+  ]
+ },
+ "Colors": {
+  "en": "Colors",
+  "ro": "Culori",
+  "where": [
+   "src/ui/settings.tsx:133"
+  ]
+ },
+ "Coming up": {
+  "en": "Coming up",
+  "ro": "Urmează",
+  "where": [
+   "src/ui/days.tsx:69"
+  ]
+ },
+ "Confirm": {
+  "en": "Confirm",
+  "ro": "Gata",
+  "where": [
+   "src/ui/editor.tsx:35"
+  ]
+ },
+ "Connect": {
+  "en": "Connect",
+  "ro": "Conectează",
+  "where": [
+   "src/ui/door.tsx:38"
+  ]
+ },
+ "Connect your phone": {
+  "en": "Connect your phone",
+  "ro": "Conectează telefonul",
+  "where": [
+   "src/ui/door.tsx:34"
+  ]
+ },
+ "Contents": {
+  "en": "Contents",
+  "ro": "Cuprins",
+  "where": [
+   "src/ui/links.tsx:86",
+   "src/ui/links.tsx:87"
+  ]
+ },
+ "Contracts, manuals, courses, reports. Drag them here or choose them, and an AI assistant turns them into short, linked pages.": {
+  "en": "Contracts, manuals, courses, reports. Drag them here or choose them, and an AI assistant turns them into short, linked pages.",
+  "ro": "Contracte, manuale, cursuri, rapoarte. Trage-le aici sau alege-le, iar un asistent AI le transformă în pagini scurte, legate între ele.",
+  "where": [
+   "src/ui/sources.tsx:56"
+  ]
+ },
+ "Conversations": {
+  "en": "Conversations",
+  "ro": "Conversații",
+  "where": [
+   "src/app/(app)/conversatii/page.tsx:3"
+  ]
+ },
+ "Copy": {
+  "en": "Copy",
+  "ro": "Copiază",
+  "where": [
+   "src/ui/computer.tsx:13",
+   "src/ui/editor.tsx:74"
+  ]
+ },
+ "Copy link": {
+  "en": "Copy link",
+  "ro": "Copiază legătura",
+  "where": [
+   "src/ui/doc-page.tsx:61",
+   "src/ui/editor.tsx:64"
+  ]
+ },
+ "Couldn’t create the archive. Try again.": {
+  "en": "Couldn’t create the archive. Try again.",
+  "ro": "Nu am putut face arhiva. Mai încearcă o dată.",
+  "where": [
+   "src/ui/api.ts:65"
+  ]
+ },
+ "Couldn’t find: {missing}": {
+  "en": "Couldn’t find: {missing}",
+  "ro": "Nu am găsit: {missing}",
+  "marks": {
+   "{missing}": "missing.join(', ')"
+  },
+  "where": [
+   "src/ui/export.tsx:24",
+   "src/ui/export.tsx:117"
+  ]
+ },
+ "Create": {
+  "en": "Create",
+  "ro": "Creează",
+  "where": [
+   "src/ui/shell.tsx:161"
+  ]
+ },
+ "Create folder": {
+  "en": "Create folder",
+  "ro": "Creează dosarul",
+  "where": [
+   "src/ui/dirs.tsx:218"
+  ]
+ },
+ "Currency": {
+  "en": "Currency",
+  "ro": "Moneda",
+  "where": [
+   "src/ui/calendar/form.tsx:103"
+  ]
+ },
+ "current location": {
+  "en": "current location",
+  "ro": "locul de acum",
+  "where": [
+   "src/ui/dirs.tsx:246"
+  ]
+ },
+ "daily": {
+  "en": "daily",
+  "ro": "zilnic",
+  "where": [
+   "src/core/calendar.ts:312"
+  ]
+ },
+ "Dark": {
+  "en": "Dark",
+  "ro": "Întunecat",
+  "where": [
+   "src/ui/settings.tsx:133"
+  ]
+ },
+ "day": {
+  "en": "day",
+  "ro": "zi",
+  "where": [
+   "src/ui/map.tsx:320",
+   "src/ui/shell.tsx:229"
+  ]
+ },
+ "Day": {
+  "en": "Day",
+  "ro": "Ziua",
+  "where": [
+   "src/ui/calendar/form.tsx:96"
+  ]
+ },
+ "Days": {
+  "en": "Days",
+  "ro": "Zile",
+  "where": [
+   "src/app/(app)/zile/page.tsx:3",
+   "src/core/regions.ts:166",
+   "src/ui/map.tsx:302"
+  ]
+ },
+ "Days with notes": {
+  "en": "Days with notes",
+  "ro": "Zile cu notițe",
+  "where": [
+   "src/ui/days.tsx:83"
+  ]
+ },
+ "Days, conversations, sources and the calendar have their own place.": {
+  "en": "Days, conversations, sources and the calendar have their own place.",
+  "ro": "Zilele, conversațiile, sursele și calendarul au locul lor.",
+  "where": [
+   "src/core/vault.ts:380"
+  ]
+ },
+ "Delete": {
+  "en": "Delete",
+  "ro": "Șterge",
+  "where": [
+   "src/ui/bin.tsx:46"
+  ]
+ },
+ "Delete “{gone}”?": {
+  "en": "Delete “{gone}”?",
+  "ro": "Ștergi „{gone}”?",
+  "marks": {
+   "{gone}": "label(gone)"
+  },
+  "where": [
+   "src/ui/bin.tsx:55"
+  ]
+ },
+ "Delete column": {
+  "en": "Delete column",
+  "ro": "Șterge coloana",
+  "where": [
+   "src/ui/editor.tsx:82"
+  ]
+ },
+ "Delete folder": {
+  "en": "Delete folder",
+  "ro": "Șterge dosarul",
+  "where": [
+   "src/ui/dirs.tsx:191",
+   "src/ui/dirs.tsx:224",
+   "src/ui/dirs.tsx:228"
+  ]
+ },
+ "Delete permanently": {
+  "en": "Delete permanently",
+  "ro": "Șterge definitiv",
+  "where": [
+   "src/ui/bin.tsx:54",
+   "src/ui/bin.tsx:56"
+  ]
+ },
+ "Delete row": {
+  "en": "Delete row",
+  "ro": "Șterge rândul",
+  "where": [
+   "src/ui/editor.tsx:81"
+  ]
+ },
+ "Delete the folder “{name}”?": {
+  "en": "Delete the folder “{name}”?",
+  "ro": "Ștergi dosarul „{name}”?",
+  "marks": {
+   "{name}": "d.name"
+  },
+  "where": [
+   "src/ui/dirs.tsx:226"
+  ]
+ },
+ "Divider": {
+  "en": "Divider",
+  "ro": "Linie",
+  "where": [
+   "src/ui/editor.tsx:47"
+  ]
+ },
+ "Documents": {
+  "en": "Documents",
+  "ro": "Documente",
+  "where": [
+   "src/ui/sources.tsx:60",
+   "src/ui/site/pagini/functii.tsx:32",
+   "src/ui/site/pages.ts"
+  ]
+ },
+ "Done": {
+  "en": "Done",
+  "ro": "Gata",
+  "where": [
+   "src/ui/sources.tsx:158"
+  ]
+ },
+ "Done: {text}": {
+  "en": "Done: {text}",
+  "ro": "Gata: {text}",
+  "marks": {
+   "{text}": "text"
+  },
+  "where": [
+   "src/ui/vault.tsx:155",
+   "cli/notes.ts:194"
+  ]
+ },
+ "Download everything": {
+  "en": "Download everything",
+  "ro": "Descarcă tot",
+  "where": [
+   "src/ui/settings.tsx:136"
+  ]
+ },
+ "Download folder": {
+  "en": "Download folder",
+  "ro": "Descarcă dosarul",
+  "where": [
+   "src/ui/dirs.tsx:190"
+  ]
+ },
+ "Download the folder": {
+  "en": "Download the folder",
+  "ro": "Descarcă dosarul",
+  "where": [
+   "src/ui/export.tsx:120"
+  ]
+ },
+ "Download the original": {
+  "en": "Download the original",
+  "ro": "Descarcă originalul",
+  "where": [
+   "src/ui/sources.tsx:258"
+  ]
+ },
+ "Drag the corner": {
+  "en": "Drag the corner",
+  "ro": "Trage de colț",
+  "where": [
+   "src/ui/calendar/pad.tsx:234"
+  ]
+ },
+ "Drawing the map…": {
+  "en": "Drawing the map…",
+  "ro": "Se desenează harta…",
+  "where": [
+   "src/ui/map.tsx:326"
+  ]
+ },
+ "Edit": {
+  "en": "Edit",
+  "ro": "Editează",
+  "where": [
+   "src/ui/calendar/entries.tsx:109",
+   "src/ui/editor.tsx:75"
+  ]
+ },
+ "Edit {name}": {
+  "en": "Edit {name}",
+  "ro": "Schimbă {name}",
+  "marks": {
+   "{name}": "o.it.name"
+  },
+  "where": [
+   "src/ui/calendar/entries.tsx:65"
+  ]
+ },
+ "Edit entry": {
+  "en": "Edit entry",
+  "ro": "Schimbă intrarea",
+  "where": [
+   "src/ui/calendar/form.tsx:84"
+  ]
+ },
+ "Edit link": {
+  "en": "Edit link",
+  "ro": "Schimbă linkul",
+  "where": [
+   "src/ui/editor.tsx:65"
+  ]
+ },
+ "empty": {
+  "en": "empty",
+  "ro": "gol",
+  "where": [
+   "src/ui/dirs.tsx:22"
+  ]
+ },
+ "Empty": {
+  "en": "Empty",
+  "ro": "Goală",
+  "where": [
+   "src/ui/bin.tsx:44",
+   "src/ui/lists.tsx:47"
+  ]
+ },
+ "Empty the trash?": {
+  "en": "Empty the trash?",
+  "ro": "Golești gunoiul?",
+  "where": [
+   "src/ui/bin.tsx:55"
+  ]
+ },
+ "Empty trash": {
+  "en": "Empty trash",
+  "ro": "Golește gunoiul",
+  "where": [
+   "src/ui/bin.tsx:38"
+  ]
+ },
+ "Enter saves, Shift+Enter starts a new line": {
+  "en": "Enter saves, Shift+Enter starts a new line",
+  "ro": "Enter salvează, Shift+Enter trece pe rând nou",
+  "where": [
+   "src/ui/shell.tsx:306"
+  ]
+ },
+ "Enter: new board": {
+  "en": "Enter: new board",
+  "ro": "Enter creează o planșă",
+  "where": [
+   "src/ui/shell.tsx:173"
+  ]
+ },
+ "Enter: new note": {
+  "en": "Enter: new note",
+  "ro": "Enter creează o notiță",
+  "where": [
+   "src/ui/shell.tsx:173"
+  ]
+ },
+ "Event": {
+  "en": "Event",
+  "ro": "Eveniment",
+  "where": [
+   "src/core/calendar.ts:308"
+  ]
+ },
+ "every {n} days": {
+  "en": "every {n} days",
+  "forms": {
+   "one": "every {n} day",
+   "other": "every {n} days"
+  },
+  "roForms": {
+   "one": "la {n} zi",
+   "other": "la {n} zile"
+  },
+  "marks": {},
+  "where": [
+   "src/core/calendar.ts:313"
+  ]
+ },
+ "every {n} months": {
+  "en": "every {n} months",
+  "forms": {
+   "one": "every {n} month",
+   "other": "every {n} months"
+  },
+  "roForms": {
+   "one": "la {n} lună",
+   "other": "la {n} luni"
+  },
+  "marks": {},
+  "where": [
+   "src/core/calendar.ts:315"
+  ]
+ },
+ "every {n} weeks": {
+  "en": "every {n} weeks",
+  "forms": {
+   "one": "every {n} week",
+   "other": "every {n} weeks"
+  },
+  "roForms": {
+   "one": "la {n} săptămână",
+   "other": "la {n} săptămâni"
+  },
+  "marks": {},
+  "where": [
+   "src/core/calendar.ts:313"
+  ]
+ },
+ "every {n} years": {
+  "en": "every {n} years",
+  "forms": {
+   "one": "every {n} year",
+   "other": "every {n} years"
+  },
+  "roForms": {
+   "one": "la {n} an",
+   "other": "la {n} ani"
+  },
+  "marks": {},
+  "where": [
+   "src/core/calendar.ts:315"
+  ]
+ },
+ "Every few days": {
+  "en": "Every few days",
+  "ro": "La câteva zile",
+  "where": [
+   "src/ui/calendar/form.tsx:16"
+  ]
+ },
+ "Every few months": {
+  "en": "Every few months",
+  "ro": "La câteva luni",
+  "where": [
+   "src/ui/calendar/form.tsx:16"
+  ]
+ },
+ "Every three months": {
+  "en": "Every three months",
+  "ro": "La trei luni",
+  "where": [
+   "src/ui/calendar/form.tsx:15"
+  ]
+ },
+ "Everything": {
+  "en": "Everything",
+  "ro": "Tot",
+  "where": [
+   "src/core/regions.ts:174",
+   "src/ui/map.tsx:308"
+  ]
+ },
+ "Expand {name}": {
+  "en": "Expand {name}",
+  "ro": "Desfă {name}",
+  "marks": {
+   "{name}": "d.name"
+  },
+  "where": [
+   "src/ui/dirs.tsx:144"
+  ]
+ },
+ "Export to another calendar (.ics)": {
+  "en": "Export to another calendar (.ics)",
+  "ro": "Exportă pentru alt calendar (.ics)",
+  "where": [
+   "src/ui/days.tsx:84"
+  ]
+ },
+ "Feed the starter": {
+  "en": "Feed the starter",
+  "ro": "Hrănește maiaua",
+  "where": [
+   "src/core/examples.ts:19",
+   "src/ui/site/home.tsx:256"
+  ]
+ },
+ "Files to import": {
+  "en": "Files to import",
+  "ro": "Fișiere de adus",
+  "where": [
+   "src/ui/settings.tsx:48"
+  ]
+ },
+ "Filter": {
+  "en": "Filter",
+  "ro": "Filtrează",
+  "where": [
+   "src/ui/lists.tsx:97",
+   "src/ui/talk.tsx:43"
+  ]
+ },
+ "Filter chats": {
+  "en": "Filter chats",
+  "ro": "Filtrează conversațiile",
+  "where": [
+   "src/ui/talk.tsx:43"
+  ]
+ },
+ "Filter notes": {
+  "en": "Filter notes",
+  "ro": "Filtrează notițele",
+  "where": [
+   "src/ui/lists.tsx:97"
+  ]
+ },
+ "Filter this folder": {
+  "en": "Filter this folder",
+  "ro": "Filtrează în dosar",
+  "where": [
+   "src/ui/lists.tsx:97"
+  ]
+ },
+ "Find on the map": {
+  "en": "Find on the map",
+  "ro": "Găsește pe hartă",
+  "where": [
+   "src/ui/map.tsx:284"
+  ]
+ },
+ "First steps": {
+  "en": "First steps",
+  "ro": "Primii pași",
+  "where": [
+   "src/core/vault.ts:639",
+   "src/ui/site/help.ts"
+  ]
+ },
+ "Five examples, linked to each other. They have the #example tag.": {
+  "en": "Five examples, linked to each other. They have the #example tag.",
+  "ro": "Cinci exemple, legate între ele. Au eticheta #exemplu.",
+  "where": [
+   "src/ui/settings.tsx:59"
+  ]
+ },
+ "folder": {
+  "en": "folder",
+  "ro": "dosar",
+  "where": [
+   "src/ui/shell.tsx:232",
+   "src/ui/site/art.tsx:84"
+  ]
+ },
+ "Folder": {
+  "en": "Folder",
+  "ro": "Dosarul",
+  "where": [
+   "src/ui/dirs.tsx:257",
+   "src/ui/dirs.tsx:275"
+  ]
+ },
+ "Folder name": {
+  "en": "Folder name",
+  "ro": "Numele dosarului",
+  "where": [
+   "src/ui/dirs.tsx:208"
+  ]
+ },
+ "Folder of documents": {
+  "en": "Folder of documents",
+  "ro": "Folder cu documente",
+  "where": [
+   "src/ui/sources.tsx:61"
+  ]
+ },
+ "Folder to import": {
+  "en": "Folder to import",
+  "ro": "Folder de adus",
+  "where": [
+   "src/ui/settings.tsx:48"
+  ]
+ },
+ "Folders": {
+  "en": "Folders",
+  "ro": "Dosare",
+  "where": [
+   "src/ui/dirs.tsx:124",
+   "src/ui/dirs.tsx:125",
+   "src/ui/site/help.ts"
+  ]
+ },
+ "Folders can go inside folders": {
+  "en": "Folders can go inside folders",
+  "ro": "Poți pune un dosar în altul",
+  "where": [
+   "src/ui/dirs.tsx:218"
+  ]
+ },
+ "Forward": {
+  "en": "Forward",
+  "ro": "Înainte",
+  "where": [
+   "src/ui/shell.tsx:134"
+  ]
+ },
+ "From a chat": {
+  "en": "From a chat",
+  "ro": "Din conversație",
+  "where": [
+   "src/ui/talk.tsx:84"
+  ]
+ },
+ "from notes": {
+  "en": "from notes",
+  "ro": "din notițe",
+  "where": [
+   "src/ui/sources.tsx:165"
+  ]
+ },
+ "From Obsidian, Notion, or any folder of Markdown (.md) files, as a .zip or as is. You can also import your ChatGPT or Claude export here. Nothing you already have changes.": {
+  "en": "From Obsidian, Notion, or any folder of Markdown (.md) files, as a .zip or as is. You can also import your ChatGPT or Claude export here. Nothing you already have changes.",
+  "ro": "Din Obsidian, Notion sau orice folder cu fișiere Markdown (.md), ca arhivă .zip sau direct. Tot de aici aduci conversațiile exportate din ChatGPT sau Claude. Ce ai deja nu se schimbă.",
+  "where": [
+   "src/ui/settings.tsx:135"
+  ]
+ },
+ "From the name": {
+  "en": "From the name",
+  "ro": "După nume",
+  "where": [
+   "src/ui/calendar/form.tsx:113"
+  ]
+ },
+ "From your phone you can add documents, stop a run, or undo it. You start the wiki on your computer, in Sources.": {
+  "en": "From your phone you can add documents, stop a run, or undo it. You start the wiki on your computer, in Sources.",
+  "ro": "De pe telefon poți adăuga documente, opri o rulare sau anula ce a făcut. Wiki-ul îl pornești de pe calculator, din Surse.",
+  "where": [
+   "src/ui/sources.tsx:180"
+  ]
+ },
+ "Guitar chords": {
+  "en": "Guitar chords",
+  "ro": "Acorduri la chitară",
+  "where": [
+   "src/core/examples.ts:24",
+   "demo/seed.ts"
+  ]
+ },
+ "has notes": {
+  "en": "has notes",
+  "ro": "are notițe",
+  "where": [
+   "src/ui/calendar/pad.tsx:29"
+  ]
+ },
+ "Heading 1": {
+  "en": "Heading 1",
+  "ro": "Titlu 1",
+  "where": [
+   "src/ui/editor.tsx:43"
+  ]
+ },
+ "Heading 2": {
+  "en": "Heading 2",
+  "ro": "Titlu 2",
+  "where": [
+   "src/ui/editor.tsx:44"
+  ]
+ },
+ "Heading 3": {
+  "en": "Heading 3",
+  "ro": "Titlu 3",
+  "where": [
+   "src/ui/editor.tsx:45"
+  ]
+ },
+ "Headings, lists, tables, boards": {
+  "en": "Headings, lists, tables, boards",
+  "ro": "Titluri, liste, tabele, planșe",
+  "where": [
+   "src/ui/settings.tsx:142"
+  ]
+ },
+ "Hide": {
+  "en": "Hide",
+  "ro": "Ascunde",
+  "where": [
+   "src/ui/editor.tsx:76"
+  ]
+ },
+ "home": {
+  "en": "home",
+  "ro": "casă",
+  "where": [
+   "src/ui/calendar/form.tsx:110"
+  ]
+ },
+ "Home": {
+  "en": "Home",
+  "ro": "Acasă",
+  "where": [
+   "src/app/(app)/acasa/page.tsx:3",
+   "src/ui/lists.tsx:176",
+   "src/ui/shell.tsx:19"
+  ]
+ },
+ "Hot oven": {
+  "en": "Hot oven",
+  "ro": "Cuptor încins",
+  "where": [
+   "src/core/examples.ts:19"
+  ]
+ },
+ "How many days": {
+  "en": "How many days",
+  "ro": "La câte zile",
+  "where": [
+   "src/ui/calendar/form.tsx:82"
+  ]
+ },
+ "How many months": {
+  "en": "How many months",
+  "ro": "La câte luni",
+  "where": [
+   "src/ui/calendar/form.tsx:82"
+  ]
+ },
+ "I can only read PDF, Word, PowerPoint, HTML, Markdown, text and CSV.": {
+  "en": "I can only read PDF, Word, PowerPoint, HTML, Markdown, text and CSV.",
+  "ro": "Citesc doar PDF, Word, PowerPoint, HTML, Markdown, text și CSV.",
+  "where": [
+   "src/ui/sources.tsx:36"
+  ]
+ },
+ "Idea": {
+  "en": "Idea",
+  "ro": "Idee",
+  "where": [
+   "src/ui/board.tsx:103"
+  ]
+ },
+ "If you use another assistant, connect it in <1>Settings</1> and tell it: “Make wiki pages from the new sources in Thinkfold”.": {
+  "en": "If you use another assistant, connect it in <1>Settings</1> and tell it: “Make wiki pages from the new sources in Thinkfold”.",
+  "ro": "Dacă folosești alt asistent, conectează-l din <1>Setări</1> și spune-i: „Fă pagini de wiki din sursele noi din Thinkfold”.",
+  "marks": {
+   "<1>": "<Link className=\"link\" href=\"/setari\">{c}</Link>"
+  },
+  "where": [
+   "src/ui/sources.tsx:186"
+  ]
+ },
+ "image": {
+  "en": "image",
+  "ro": "imagine",
+  "where": [
+   "src/core/vault.ts:620",
+   "src/ui/markdown.tsx:30"
+  ]
+ },
+ "Image": {
+  "en": "Image",
+  "ro": "Imagine",
+  "where": [
+   "src/core/export/docx.ts:94",
+   "src/core/export/html.ts:111",
+   "src/core/export/text.ts:35"
+  ]
+ },
+ "Image from another site": {
+  "en": "Image from another site",
+  "ro": "Imagine de pe alt site",
+  "where": [
+   "src/ui/editor.tsx:26"
+  ]
+ },
+ "Import files": {
+  "en": "Import files",
+  "ro": "Adu fișiere",
+  "where": [
+   "src/ui/settings.tsx:47"
+  ]
+ },
+ "Import notes": {
+  "en": "Import notes",
+  "ro": "Adu notițe",
+  "where": [
+   "src/ui/settings.tsx:135"
+  ]
+ },
+ "Import now": {
+  "en": "Import now",
+  "ro": "Adu-le acum",
+  "where": [
+   "src/ui/settings.tsx:112"
+  ]
+ },
+ "imported": {
+  "en": "imported",
+  "ro": "adus",
+  "where": [
+   "src/core/import.ts:87"
+  ]
+ },
+ "Imported {got}.": {
+  "en": "Imported {got}.",
+  "ro": "Am adus {got}.",
+  "marks": {
+   "{got}": "joined(got)"
+  },
+  "where": [
+   "src/ui/settings.tsx:29",
+   "src/ui/settings.tsx:95"
+  ]
+ },
+ "Imported note": {
+  "en": "Imported note",
+  "ro": "Notiță adusă",
+  "where": [
+   "src/core/import.ts:92"
+  ]
+ },
+ "Importing from {SOURCES}...": {
+  "en": "Importing from {SOURCES}...",
+  "ro": "Se aduce din {SOURCES}...",
+  "marks": {
+   "{SOURCES}": "SOURCES[s as Source]"
+  },
+  "where": [
+   "src/ui/settings.tsx:110"
+  ]
+ },
+ "Importing...": {
+  "en": "Importing...",
+  "ro": "Se aduce...",
+  "where": [
+   "src/ui/settings.tsx:47",
+   "src/ui/settings.tsx:112"
+  ]
+ },
+ "In {inside}": {
+  "en": "In {inside}",
+  "ro": "În {inside}",
+  "marks": {
+   "{inside}": "dirLabel(inside)"
+  },
+  "where": [
+   "src/ui/dirs.tsx:218"
+  ]
+ },
+ "In notes and chats.": {
+  "en": "In notes and chats.",
+  "ro": "În notițe și în conversații.",
+  "where": [
+   "src/ui/settings.tsx:134"
+  ]
+ },
+ "In the print window choose “Save as PDF”.": {
+  "en": "In the print window choose “Save as PDF”.",
+  "ro": "În fereastra de tipărire alege „Salvează ca PDF”.",
+  "where": [
+   "src/ui/export.tsx:46"
+  ]
+ },
+ "Inline code": {
+  "en": "Inline code",
+  "ro": "Cod",
+  "where": [
+   "src/ui/editor.tsx:40"
+  ]
+ },
+ "It already existed, so I opened that one.": {
+  "en": "It already existed, so I opened that one.",
+  "ro": "Exista deja, așa că am deschis-o pe cea veche.",
+  "where": [
+   "src/ui/vault.tsx:137"
+  ]
+ },
+ "It didn’t finish": {
+  "en": "It didn’t finish",
+  "ro": "Nu a mers până la capăt",
+  "where": [
+   "src/ui/sources.tsx:158"
+  ]
+ },
+ "It doesn’t exist yet. Click to create it.": {
+  "en": "It doesn’t exist yet. Click to create it.",
+  "ro": "Nu există încă. Dă click ca să o creezi.",
+  "where": [
+   "src/ui/wiki.ts:66"
+  ]
+ },
+ "It isn’t in the trash.": {
+  "en": "It isn’t in the trash.",
+  "ro": "Nu e la gunoi.",
+  "where": [
+   "src/core/vault.ts:400",
+   "src/server/vault.ts:198",
+   "demo/disk.ts:85"
+  ]
+ },
+ "it stopped. {error}": {
+  "en": "it stopped. {error}",
+  "ro": "s-a oprit. {error}",
+  "marks": {
+   "{error}": "r.error"
+  },
+  "where": [
+   "src/ui/sources.tsx:136"
+  ]
+ },
+ "It was moved, renamed or deleted.": {
+  "en": "It was moved, renamed or deleted.",
+  "ro": "A fost mutat, redenumit sau șters.",
+  "where": [
+   "src/ui/lists.tsx:63"
+  ]
+ },
+ "It’s deleted <1>permanently</1>. You can’t undo this.": {
+  "en": "It’s deleted <1>permanently</1>. You can’t undo this.",
+  "ro": "Dispare <1>definitiv</1>. Nu poți anula.",
+  "marks": {
+   "<1>": "<b>{text}</b>"
+  },
+  "where": [
+   "src/ui/bin.tsx:55"
+  ]
+ },
+ "It’s empty, so nothing is lost.": {
+  "en": "It’s empty, so nothing is lost.",
+  "ro": "E gol, deci nu se pierde nimic.",
+  "where": [
+   "src/ui/dirs.tsx:227"
+  ]
+ },
+ "It’s on the calendar.": {
+  "en": "It’s on the calendar.",
+  "ro": "E în calendar.",
+  "where": [
+   "src/ui/calendar/form.tsx:64"
+  ]
+ },
+ "Italic": {
+  "en": "Italic",
+  "ro": "Înclinat",
+  "where": [
+   "src/ui/editor.tsx:38",
+   "src/ui/settings.tsx:117"
+  ]
+ },
+ "Jot something down on today’s page": {
+  "en": "Jot something down on today’s page",
+  "ro": "Notează repede în ziua de azi",
+  "where": [
+   "src/ui/settings.tsx:117"
+  ]
+ },
+ "just now": {
+  "en": "just now",
+  "ro": "chiar acum",
+  "where": [
+   "src/ui/vault.tsx:71"
+  ]
+ },
+ "Keep both": {
+  "en": "Keep both",
+  "ro": "Păstrează-le pe amândouă",
+  "where": [
+   "src/ui/doc-page.tsx:109"
+  ]
+ },
+ "Keep only my version": {
+  "en": "Keep only my version",
+  "ro": "Păstrează doar varianta mea",
+  "where": [
+   "src/ui/doc-page.tsx:110"
+  ]
+ },
+ "Kind": {
+  "en": "Kind",
+  "ro": "Felul",
+  "where": [
+   "src/ui/calendar/form.tsx:92"
+  ]
+ },
+ "Language": {
+  "en": "Language",
+  "ro": "Limba",
+  "where": [
+   "src/ui/settings.tsx:77",
+   "src/ui/settings.tsx:78",
+   "src/ui/settings.tsx:132"
+  ]
+ },
+ "Large": {
+  "en": "Large",
+  "ro": "Mare",
+  "where": [
+   "src/ui/settings.tsx:134"
+  ]
+ },
+ "Last change": {
+  "en": "Last change",
+  "ro": "Ultima schimbare",
+  "where": [
+   "src/ui/bin.tsx:44"
+  ]
+ },
+ "Light": {
+  "en": "Light",
+  "ro": "Deschis",
+  "where": [
+   "src/ui/settings.tsx:133"
+  ]
+ },
+ "Link": {
+  "en": "Link",
+  "ro": "Link",
+  "where": [
+   "src/ui/editor.tsx:41"
+  ]
+ },
+ "Link a note": {
+  "en": "Link a note",
+  "ro": "Leagă o notiță",
+  "where": [
+   "src/ui/editor.tsx:145"
+  ]
+ },
+ "Link another note": {
+  "en": "Link another note",
+  "ro": "Leagă altă notiță",
+  "where": [
+   "src/ui/settings.tsx:142"
+  ]
+ },
+ "Link copied.": {
+  "en": "Link copied.",
+  "ro": "Legătura e copiată.",
+  "where": [
+   "src/ui/doc-page.tsx:61"
+  ]
+ },
+ "Link map: {total} in {areas}, {links}.": {
+  "en": "Link map: {total} in {areas}, {links}.",
+  "ro": "Harta legăturilor: {total} în {areas}, {links}.",
+  "marks": {
+   "{total}": "count(root.size)",
+   "{areas}": "areas",
+   "{links}": "links"
+  },
+  "where": [
+   "src/ui/map.tsx:266"
+  ]
+ },
+ "Link map: {total}, {links}.": {
+  "en": "Link map: {total}, {links}.",
+  "ro": "Harta legăturilor: {total}, {links}.",
+  "marks": {
+   "{total}": "count(root.size)",
+   "{links}": "links"
+  },
+  "where": [
+   "src/ui/map.tsx:266"
+  ]
+ },
+ "Link map.": {
+  "en": "Link map.",
+  "ro": "Harta legăturilor.",
+  "where": [
+   "src/ui/map.tsx:266"
+  ]
+ },
+ "Link two notes with <1/> and the map starts to draw itself.": {
+  "en": "Link two notes with <1/> and the map starts to draw itself.",
+  "ro": "Leagă două notițe cu <1/> și începe să se deseneze harta.",
+  "marks": {
+   "<1>": "<code>[[</code>"
+  },
+  "where": [
+   "src/ui/lists.tsx:228"
+  ]
+ },
+ "Links": {
+  "en": "Links",
+  "ro": "Legături",
+  "where": [
+   "src/ui/doc-page.tsx:217",
+   "src/ui/links.tsx:100",
+   "src/ui/links.tsx:126"
+  ]
+ },
+ "Links and contents": {
+  "en": "Links and contents",
+  "ro": "Legături și cuprins",
+  "where": [
+   "src/ui/links.tsx:98"
+  ]
+ },
+ "Links between notes keep working": {
+  "en": "Links between notes keep working",
+  "ro": "Legăturile dintre notițe rămân bune",
+  "where": [
+   "src/ui/dirs.tsx:193"
+  ]
+ },
+ "Links of {name}": {
+  "en": "Links of {name}",
+  "ro": "Legăturile notiței {name}",
+  "marks": {
+   "{name}": "name"
+  },
+  "where": [
+   "src/ui/links.tsx:56"
+  ]
+ },
+ "Links to explore": {
+  "en": "Links to explore",
+  "ro": "Legături de explorat",
+  "where": [
+   "src/ui/lists.tsx:226"
+  ]
+ },
+ "List": {
+  "en": "List",
+  "ro": "Liste",
+  "where": [
+   "src/ui/editor.tsx:55"
+  ]
+ },
+ "Loading...": {
+  "en": "Loading...",
+  "ro": "Se încarcă...",
+  "where": [
+   "src/ui/editor.tsx:78"
+  ]
+ },
+ "Logo": {
+  "en": "Logo",
+  "ro": "Sigla",
+  "where": [
+   "src/ui/calendar/form.tsx:112"
+  ]
+ },
+ "Looking for assistants on this computer...": {
+  "en": "Looking for assistants on this computer...",
+  "ro": "Caut asistenții de pe calculator...",
+  "where": [
+   "src/ui/sources.tsx:179"
+  ]
+ },
+ "Make room for <1>thoughts.</1>": {
+  "en": "Make room for <1>thoughts.</1>",
+  "ro": "Fă loc <1>gândurilor.</1>",
+  "marks": {
+   "<1>": "<Under color=\"#6f9bff\">{c}</Under>"
+  },
+  "where": [
+   "src/ui/lists.tsx:180"
+  ]
+ },
+ "Make the wiki": {
+  "en": "Make the wiki",
+  "ro": "Fă wiki-ul",
+  "where": [
+   "src/ui/sources.tsx:199"
+  ]
+ },
+ "map": {
+  "en": "map",
+  "ro": "hartă",
+  "where": [
+   "src/ui/map.tsx:313"
+  ]
+ },
+ "Map": {
+  "en": "Map",
+  "ro": "Harta",
+  "where": [
+   "src/app/(app)/harta/page.tsx:3",
+   "src/ui/map.tsx:270",
+   "src/ui/map.tsx:281"
+  ]
+ },
+ "Me": {
+  "en": "Me",
+  "ro": "Eu",
+  "where": [
+   "src/ui/talk.tsx:64"
+  ]
+ },
+ "Medium": {
+  "en": "Medium",
+  "ro": "Normal",
+  "where": [
+   "src/ui/settings.tsx:134"
+  ]
+ },
+ "Meeting": {
+  "en": "Meeting",
+  "ro": "Întâlnire",
+  "where": [
+   "src/core/templates.ts:8"
+  ]
+ },
+ "Mentioned in": {
+  "en": "Mentioned in",
+  "ro": "Apare în",
+  "where": [
+   "src/ui/links.tsx:109"
+  ]
+ },
+ "Menus, messages and dates. Your notes stay as you wrote them.": {
+  "en": "Menus, messages and dates. Your notes stay as you wrote them.",
+  "ro": "Meniurile, mesajele și datele. Notițele tale rămân cum le-ai scris.",
+  "where": [
+   "src/ui/settings.tsx:132"
+  ]
+ },
+ "Missing": {
+  "en": "Missing",
+  "ro": "Lipsește",
+  "where": [
+   "src/core/export/model.ts:65"
+  ]
+ },
+ "Mix": {
+  "en": "Mix",
+  "ro": "Amestecă",
+  "where": [
+   "src/core/examples.ts:19"
+  ]
+ },
+ "Model": {
+  "en": "Model",
+  "ro": "Modelul",
+  "where": [
+   "src/ui/sources.tsx:195"
+  ]
+ },
+ "monthly": {
+  "en": "monthly",
+  "ro": "lunar",
+  "where": [
+   "src/core/calendar.ts:314"
+  ]
+ },
+ "Monthly": {
+  "en": "Monthly",
+  "ro": "Lunar",
+  "where": [
+   "src/ui/calendar/form.tsx:15"
+  ]
+ },
+ "More": {
+  "en": "More",
+  "ro": "Mai multe",
+  "where": [
+   "src/ui/doc-page.tsx:59",
+   "src/ui/shell.tsx:91",
+   "src/ui/history/text.ts"
+  ]
+ },
+ "More folder actions": {
+  "en": "More folder actions",
+  "ro": "Mai multe despre dosar",
+  "where": [
+   "src/ui/dirs.tsx:187"
+  ]
+ },
+ "More options": {
+  "en": "More options",
+  "ro": "Mai multe",
+  "where": [
+   "src/ui/calendar/form.tsx:107"
+  ]
+ },
+ "Move to another folder": {
+  "en": "Move to another folder",
+  "ro": "Mută în alt dosar",
+  "where": [
+   "src/ui/dirs.tsx:189"
+  ]
+ },
+ "Move to folder": {
+  "en": "Move to folder",
+  "ro": "Mută în dosar",
+  "where": [
+   "src/ui/dirs.tsx:256",
+   "src/ui/doc-page.tsx:63"
+  ]
+ },
+ "Move to trash": {
+  "en": "Move to trash",
+  "ro": "La gunoi",
+  "where": [
+   "src/ui/calendar/form.tsx:126",
+   "src/ui/doc-page.tsx:65",
+   "src/ui/sources.tsx:253"
+  ]
+ },
+ "Moved to {inside}.": {
+  "en": "Moved to {inside}.",
+  "ro": "Mutat în {inside}.",
+  "marks": {
+   "{inside}": "dirLabel(inside)"
+  },
+  "where": [
+   "src/ui/dirs.tsx:74"
+  ]
+ },
+ "Moved to the trash, original included.": {
+  "en": "Moved to the trash, original included.",
+  "ro": "E la gunoi, cu tot cu original.",
+  "where": [
+   "src/ui/sources.tsx:248"
+  ]
+ },
+ "Moved to the trash.": {
+  "en": "Moved to the trash.",
+  "ro": "E la gunoi.",
+  "where": [
+   "src/ui/calendar/form.tsx:76",
+   "src/ui/doc-page.tsx:44",
+   "src/ui/talk.tsx:92"
+  ]
+ },
+ "my version": {
+  "en": "my version",
+  "ro": "varianta mea",
+  "where": [
+   "src/ui/use-document.ts:103"
+  ]
+ },
+ "My week": {
+  "en": "My week",
+  "ro": "Săptămâna mea",
+  "where": [
+   "src/core/templates.ts:10"
+  ]
+ },
+ "Name": {
+  "en": "Name",
+  "ro": "Nume",
+  "where": [
+   "src/ui/calendar/form.tsx:88",
+   "src/ui/doc-page.tsx:217",
+   "src/ui/shell.tsx:162"
+  ]
+ },
+ "new": {
+  "en": "new",
+  "ro": "nou",
+  "where": [
+   "src/ui/sources.tsx:170",
+   "cli/notes.ts:276"
+  ]
+ },
+ "New": {
+  "en": "New",
+  "ro": "Nou",
+  "where": [
+   "src/ui/shell.tsx:87",
+   "src/ui/shell.tsx:90"
+  ]
+ },
+ "new board": {
+  "en": "new board",
+  "ro": "planșă nouă",
+  "where": [
+   "src/ui/shell.tsx:237"
+  ]
+ },
+ "New board": {
+  "en": "New board",
+  "ro": "Planșă nouă",
+  "where": [
+   "src/ui/editor.tsx:144",
+   "src/ui/lists.tsx:131"
+  ]
+ },
+ "new folder": {
+  "en": "new folder",
+  "ro": "dosar nou",
+  "where": [
+   "src/ui/dirs.tsx:248"
+  ]
+ },
+ "New folder": {
+  "en": "New folder",
+  "ro": "Dosar nou",
+  "where": [
+   "src/ui/dirs.tsx:125",
+   "src/ui/dirs.tsx:218",
+   "src/ui/lists.tsx:98"
+  ]
+ },
+ "new note": {
+  "en": "new note",
+  "ro": "notiță nouă",
+  "where": [
+   "src/ui/shell.tsx:236",
+   "src/ui/wiki.ts:143"
+  ]
+ },
+ "New note": {
+  "en": "New note",
+  "ro": "Notiță nouă",
+  "where": [
+   "src/ui/lists.tsx:99"
+  ]
+ },
+ "Newest first": {
+  "en": "Newest first",
+  "ro": "Cele mai noi",
+  "where": [
+   "src/ui/lists.tsx:112"
+  ]
+ },
+ "Next day": {
+  "en": "Next day",
+  "ro": "Ziua următoare",
+  "where": [
+   "src/ui/doc-page.tsx:186"
+  ]
+ },
+ "Next month": {
+  "en": "Next month",
+  "ro": "Luna următoare",
+  "where": [
+   "src/ui/calendar/pad.tsx:64"
+  ]
+ },
+ "Next result": {
+  "en": "Next result",
+  "ro": "Rezultatul următor",
+  "where": [
+   "src/ui/map.tsx:297"
+  ]
+ },
+ "next: ": {
+  "en": "next: ",
+  "ro": "următoarea: ",
+  "where": [
+   "src/ui/calendar/entries.tsx:104"
+  ]
+ },
+ "No assistant that can do this from here was found: Claude Code, Codex or Ollama. Install one and come back.": {
+  "en": "No assistant that can do this from here was found: Claude Code, Codex or Ollama. Install one and come back.",
+  "ro": "Nu am găsit niciun asistent care poate face asta de aici: Claude Code, Codex sau Ollama. Instalează unul și revino.",
+  "where": [
+   "src/ui/sources.tsx:185"
+  ]
+ },
+ "No boards yet. Create one here, or type <1/> in a note.": {
+  "en": "No boards yet. Create one here, or type <1/> in a note.",
+  "ro": "Nicio planșă încă. Creează una de aici sau scrie <1/> într-o notiță.",
+  "marks": {
+   "<1>": "<code>/{t('planșă', 'board')}</code>"
+  },
+  "where": [
+   "src/ui/lists.tsx:135"
+  ]
+ },
+ "No camera? Open": {
+  "en": "No camera? Open",
+  "ro": "Fără cameră, deschide",
+  "where": [
+   "src/ui/computer.tsx:74"
+  ]
+ },
+ "no day": {
+  "en": "no day",
+  "ro": "fără zi",
+  "where": [
+   "src/ui/calendar/entries.tsx:104"
+  ]
+ },
+ "No folder": {
+  "en": "No folder",
+  "ro": "Fără dosar",
+  "where": [
+   "src/core/regions.ts:228",
+   "src/ui/dirs.tsx:128",
+   "src/ui/dirs.tsx:244"
+  ]
+ },
+ "No links": {
+  "en": "No links",
+  "ro": "Fără legături",
+  "where": [
+   "src/core/regions.ts:157"
+  ]
+ },
+ "No links yet. Type <1/> in your text and pick a note.": {
+  "en": "No links yet. Type <1/> in your text and pick a note.",
+  "ro": "Încă nicio legătură. Scrie <1/> în text și alege o notiță.",
+  "marks": {
+   "<1>": "<code>[[</code>"
+  },
+  "where": [
+   "src/ui/links.tsx:104"
+  ]
+ },
+ "No note has this tag.": {
+  "en": "No note has this tag.",
+  "ro": "Nicio notiță cu eticheta asta.",
+  "where": [
+   "src/ui/lists.tsx:116"
+  ]
+ },
+ "No notes yet. Create your first with “New note”.": {
+  "en": "No notes yet. Create your first with “New note”.",
+  "ro": "Nicio notiță încă. Creează prima cu „Notiță nouă”.",
+  "where": [
+   "src/ui/lists.tsx:116"
+  ]
+ },
+ "no pages changed": {
+  "en": "no pages changed",
+  "ro": "nicio pagină schimbată",
+  "where": [
+   "src/ui/sources.tsx:75"
+  ]
+ },
+ "No result": {
+  "en": "No result",
+  "ro": "Nimic",
+  "where": [
+   "src/ui/editor.tsx:72"
+  ]
+ },
+ "none selected": {
+  "en": "none selected",
+  "ro": "niciunul ales",
+  "where": [
+   "src/ui/sources.tsx:163"
+  ]
+ },
+ "Not a calendar entry.": {
+  "en": "Not a calendar entry.",
+  "ro": "Nu e o intrare din calendar.",
+  "where": [
+   "src/core/vault.ts:194",
+   "cli/notes.ts:122"
+  ]
+ },
+ "Not a folder.": {
+  "en": "Not a folder.",
+  "ro": "Nu e un dosar.",
+  "where": [
+   "src/core/vault.ts:104"
+  ]
+ },
+ "Not a source.": {
+  "en": "Not a source.",
+  "ro": "Nu e o sursă.",
+  "where": [
+   "src/core/vault.ts:544"
+  ]
+ },
+ "not checked off": {
+  "en": "not checked off",
+  "ro": "nebifat",
+  "where": [
+   "src/ui/calendar/entries.tsx:62"
+  ]
+ },
+ "not checked off since ": {
+  "en": "not checked off since ",
+  "ro": "nebifat din ",
+  "where": [
+   "src/ui/calendar/entries.tsx:104"
+  ]
+ },
+ "Not checked off yet": {
+  "en": "Not checked off yet",
+  "ro": "Au rămas nebifate",
+  "where": [
+   "src/ui/calendar/entries.tsx:82",
+   "src/ui/days.tsx:68"
+  ]
+ },
+ "Not in the wiki yet. <1>Make pages from it</1>": {
+  "en": "Not in the wiki yet. <1>Make pages from it</1>",
+  "ro": "Încă nu e în wiki. <1>Fă pagini din el</1>",
+  "marks": {
+   "<1>": "<Link className=\"link\" href=\"/surse\">{c}</Link>"
+  },
+  "where": [
+   "src/ui/sources.tsx:259"
+  ]
+ },
+ "Not loaded, so the site can’t tell you’re reading. Add it as a file.": {
+  "en": "Not loaded, so the site can’t tell you’re reading. Add it as a file.",
+  "ro": "Nu o încărcăm, ca site-ul să nu afle că citești. Adaug-o ca fișier.",
+  "where": [
+   "src/ui/editor.tsx:26"
+  ]
+ },
+ "Not saved yet, kept in this browser": {
+  "en": "Not saved yet, kept in this browser",
+  "ro": "Încă nesalvat, îl ținem în browser",
+  "where": [
+   "src/ui/doc-page.tsx:29"
+  ]
+ },
+ "note": {
+  "en": "note",
+  "ro": "notiță",
+  "where": [
+   "src/ui/lists.tsx:210",
+   "src/ui/map.tsx:320",
+   "src/ui/shell.tsx:229"
+  ]
+ },
+ "Note": {
+  "en": "Note",
+  "ro": "Notiță",
+  "where": [
+   "src/ui/dirs.tsx:104",
+   "src/ui/lists.tsx:190",
+   "src/ui/shell.tsx:175"
+  ]
+ },
+ "Note text": {
+  "en": "Note text",
+  "ro": "Textul notiței",
+  "where": [
+   "src/ui/editor.tsx:132"
+  ]
+ },
+ "Notes": {
+  "en": "Notes",
+  "ro": "Notițe",
+  "where": [
+   "src/app/(app)/notite/page.tsx:3",
+   "src/ui/doc-page.tsx:173",
+   "src/ui/doc-page.tsx:211"
+  ]
+ },
+ "Nothing": {
+  "en": "Nothing",
+  "ro": "Nimic",
+  "where": [
+   "src/ui/map.tsx:295"
+  ]
+ },
+ "Nothing falls on that day.": {
+  "en": "Nothing falls on that day.",
+  "ro": "În ziua asta nu cade nimic.",
+  "where": [
+   "src/core/vault.ts:259"
+  ]
+ },
+ "Nothing found here. To search the text of all notes, press {mod}K.": {
+  "en": "Nothing found here. To search the text of all notes, press {mod}K.",
+  "ro": "Nu am găsit nimic aici. Ca să cauți în textul tuturor notițelor, apasă {mod}K.",
+  "marks": {
+   "{mod}": "mod"
+  },
+  "where": [
+   "src/ui/lists.tsx:116"
+  ]
+ },
+ "Nothing here": {
+  "en": "Nothing here",
+  "ro": "Nu e nimic aici",
+  "where": [
+   "src/ui/doc-page.tsx:120",
+   "src/ui/sources.tsx:255",
+   "src/ui/talk.tsx:100"
+  ]
+ },
+ "nothing more to come": {
+  "en": "nothing more to come",
+  "ro": "nu mai urmează nimic",
+  "where": [
+   "src/ui/calendar/entries.tsx:104"
+  ]
+ },
+ "Nothing new to import.": {
+  "en": "Nothing new to import.",
+  "ro": "Nimic nou de adus.",
+  "where": [
+   "src/ui/settings.tsx:29",
+   "src/ui/settings.tsx:95"
+  ]
+ },
+ "Nothing new.": {
+  "en": "Nothing new.",
+  "ro": "Nimic nou.",
+  "where": [
+   "src/ui/sources.tsx:47"
+  ]
+ },
+ "Nothing to do. Type <1/> at the start of a line in any note and it shows up here.": {
+  "en": "Nothing to do. Type <1/> at the start of a line in any note and it shows up here.",
+  "ro": "Nimic de făcut. Scrie <1/> la începutul unui rând, în orice notiță, și apare aici.",
+  "marks": {
+   "<1>": "<code>[ ]</code>"
+  },
+  "where": [
+   "src/ui/todos.tsx:50"
+  ]
+ },
+ "Nothing with this text.": {
+  "en": "Nothing with this text.",
+  "ro": "Nimic cu textul ăsta.",
+  "where": [
+   "src/ui/talk.tsx:53"
+  ]
+ },
+ "Nothing yet. Type a name to create a note.": {
+  "en": "Nothing yet. Type a name to create a note.",
+  "ro": "Nimic încă. Scrie un nume ca să creezi o notiță.",
+  "where": [
+   "src/ui/shell.tsx:272"
+  ]
+ },
+ "On the calendar": {
+  "en": "On the calendar",
+  "ro": "În calendar",
+  "where": [
+   "src/ui/calendar/entries.tsx:81",
+   "src/ui/calendar/entries.tsx:99"
+  ]
+ },
+ "On your computer, open Settings in Thinkfold and find “On your phone”. Type the short code shown there.": {
+  "en": "On your computer, open Settings in Thinkfold and find “On your phone”. Type the short code shown there.",
+  "ro": "Pe calculator, deschide Setări în Thinkfold și caută „Pe telefon”. Scrie aici codul scurt afișat acolo.",
+  "where": [
+   "src/ui/door.tsx:35"
+  ]
+ },
+ "On your phone": {
+  "en": "On your phone",
+  "ro": "Pe telefon",
+  "where": [
+   "src/ui/computer.tsx:68",
+   "demo/computer.tsx:21"
+  ]
+ },
+ "once": {
+  "en": "once",
+  "ro": "o dată",
+  "where": [
+   "src/core/calendar.ts:310"
+  ]
+ },
+ "Once": {
+  "en": "Once",
+  "ro": "O dată",
+  "where": [
+   "src/ui/calendar/form.tsx:15"
+  ]
+ },
+ "One moment...": {
+  "en": "One moment...",
+  "ro": "O clipă...",
+  "where": [
+   "src/ui/door.tsx:38",
+   "src/ui/settings.tsx:65",
+   "src/ui/settings.tsx:136"
+  ]
+ },
+ "Only notes can be pinned.": {
+  "en": "Only notes can be pinned.",
+  "ro": "Se pot fixa doar notițe.",
+  "where": [
+   "src/core/vault.ts:450"
+  ]
+ },
+ "Only subscriptions and payments can be checked off.": {
+  "en": "Only subscriptions and payments can be checked off.",
+  "ro": "Se bifează doar abonamentele și plățile.",
+  "where": [
+   "src/core/vault.ts:258"
+  ]
+ },
+ "Open": {
+  "en": "Open",
+  "ro": "Deschide",
+  "where": [
+   "src/ui/bin.tsx:26"
+  ]
+ },
+ "Open as text": {
+  "en": "Open as text",
+  "ro": "Deschide ca text",
+  "where": [
+   "src/ui/talk.tsx:103"
+  ]
+ },
+ "Open the note": {
+  "en": "Open the note",
+  "ro": "Deschide notița",
+  "where": [
+   "src/ui/calendar/form.tsx:64",
+   "src/ui/calendar/form.tsx:127"
+  ]
+ },
+ "Open the same notes on your phone, from anywhere, over your Tailscale network. The connection is encrypted and nothing is open to the internet. Your computer has to be on.": {
+  "en": "Open the same notes on your phone, from anywhere, over your Tailscale network. The connection is encrypted and nothing is open to the internet. Your computer has to be on.",
+  "ro": "Deschizi aceleași notițe de pe telefon, de oriunde, prin rețeaua ta Tailscale. Legătura e criptată și nimic nu e deschis spre internet. Calculatorul trebuie să fie pornit.",
+  "where": [
+   "src/ui/computer.tsx:64"
+  ]
+ },
+ "Open Thinkfold": {
+  "en": "Open Thinkfold",
+  "ro": "Deschide Thinkfold",
+  "where": [
+   "src/app/global-not-found.tsx:24"
+  ]
+ },
+ "Open Thinkfold from its icon": {
+  "en": "Open Thinkfold from its icon",
+  "ro": "Deschide Thinkfold din iconiță",
+  "where": [
+   "src/ui/door.tsx:42"
+  ]
+ },
+ "Opening...": {
+  "en": "Opening...",
+  "ro": "Se deschide...",
+  "where": [
+   "src/ui/doc-page.tsx:25",
+   "src/ui/sources.tsx:255",
+   "src/ui/talk.tsx:100"
+  ]
+ },
+ "Optional: deadlines, amounts, who is responsible for what": {
+  "en": "Optional: deadlines, amounts, who is responsible for what",
+  "ro": "Opțional: termenele, sumele, cine răspunde de ce",
+  "where": [
+   "src/ui/sources.tsx:196"
+  ]
+ },
+ "or paste link": {
+  "en": "or paste link",
+  "ro": "sau lipește un link",
+  "where": [
+   "src/ui/editor.tsx:69"
+  ]
+ },
+ "Ordered list": {
+  "en": "Ordered list",
+  "ro": "Listă numerotată",
+  "where": [
+   "src/ui/editor.tsx:49"
+  ]
+ },
+ "Ordered List": {
+  "en": "Ordered List",
+  "ro": "Listă numerotată",
+  "where": [
+   "src/ui/editor.tsx:59"
+  ]
+ },
+ "Other": {
+  "en": "Other",
+  "ro": "Altele",
+  "where": [
+   "src/core/regions.ts:167",
+   "src/ui/shell.tsx:103"
+  ]
+ },
+ "Other days": {
+  "en": "Other days",
+  "ro": "Alte zile",
+  "where": [
+   "src/ui/doc-page.tsx:186"
+  ]
+ },
+ "Other programs use this name. Choose another one.": {
+  "en": "Other programs use this name. Choose another one.",
+  "ro": "Numele ăsta e folosit de alte programe. Alege altul.",
+  "where": [
+   "src/core/doc.ts:108"
+  ]
+ },
+ "Overnight, cold": {
+  "en": "Overnight, cold",
+  "ro": "Noaptea, la rece",
+  "where": [
+   "src/core/examples.ts:19"
+  ]
+ },
+ "Page not found": {
+  "en": "Page not found",
+  "ro": "Pagina nu există",
+  "where": [
+   "src/app/global-not-found.tsx:11"
+  ]
+ },
+ "Pages": {
+  "en": "Pages",
+  "ro": "Pagini",
+  "where": [
+   "src/ui/sources.tsx:68",
+   "src/ui/site/llms.ts:36"
+  ]
+ },
+ "Pages appear in the Wiki folder, each with its source. Your notes stay as they are, and you can undo everything it did in that run.": {
+  "en": "Pages appear in the Wiki folder, each with its source. Your notes stay as they are, and you can undo everything it did in that run.",
+  "ro": "Paginile apar în dosarul Wiki, fiecare cu sursa ei. Notițele tale rămân neschimbate și poți anula tot ce a făcut atunci.",
+  "where": [
+   "src/ui/sources.tsx:200"
+  ]
+ },
+ "paid": {
+  "en": "paid",
+  "ro": "plătit",
+  "where": [
+   "src/ui/calendar/entries.tsx:47"
+  ]
+ },
+ "Paid: {name}, {day}": {
+  "en": "Paid: {name}, {day}",
+  "ro": "Plătit: {name}, {day}",
+  "marks": {
+   "{name}": "o.it.name",
+   "{day}": "shortDay(o.day)"
+  },
+  "where": [
+   "src/ui/calendar/entries.tsx:46"
+  ]
+ },
+ "Paragraph": {
+  "en": "Paragraph",
+  "ro": "Text",
+  "where": [
+   "src/ui/editor.tsx:42"
+  ]
+ },
+ "Paste link...": {
+  "en": "Paste link...",
+  "ro": "Lipește linkul...",
+  "where": [
+   "src/ui/editor.tsx:63"
+  ]
+ },
+ "Path not allowed.": {
+  "en": "Path not allowed.",
+  "ro": "Cale nepermisă.",
+  "where": [
+   "src/core/vault.ts:97"
+  ]
+ },
+ "Payment": {
+  "en": "Payment",
+  "ro": "Plată",
+  "where": [
+   "src/core/calendar.ts:308"
+  ]
+ },
+ "PDF, Word, PowerPoint, HTML, Markdown, text or CSV.": {
+  "en": "PDF, Word, PowerPoint, HTML, Markdown, text or CSV.",
+  "ro": "PDF, Word, PowerPoint, HTML, Markdown, text sau CSV.",
+  "where": [
+   "src/ui/sources.tsx:56"
+  ]
+ },
+ "Permanently delete {b}": {
+  "en": "Permanently delete {b}",
+  "ro": "Șterge definitiv {b}",
+  "marks": {
+   "{b}": "label(b)"
+  },
+  "where": [
+   "src/ui/bin.tsx:46"
+  ]
+ },
+ "Permanently deleted.": {
+  "en": "Permanently deleted.",
+  "ro": "Șters definitiv.",
+  "where": [
+   "src/ui/bin.tsx:32"
+  ]
+ },
+ "Pick the day.": {
+  "en": "Pick the day.",
+  "ro": "Alege ziua.",
+  "where": [
+   "src/core/vault.ts:209",
+   "src/core/vault.ts:245"
+  ]
+ },
+ "Pick the documents": {
+  "en": "Pick the documents",
+  "ro": "Alegi documentele",
+  "where": [
+   "src/ui/sources.tsx:216"
+  ]
+ },
+ "Pick up where you left off": {
+  "en": "Pick up where you left off",
+  "ro": "Continuă de unde ai rămas",
+  "where": [
+   "src/ui/lists.tsx:203"
+  ]
+ },
+ "Pin": {
+  "en": "Pin",
+  "ro": "Fixează",
+  "where": [
+   "src/ui/doc-page.tsx:62"
+  ]
+ },
+ "Pinned": {
+  "en": "Pinned",
+  "ro": "Fixată",
+  "where": [
+   "src/ui/dirs.tsx:104"
+  ]
+ },
+ "Pinned notes": {
+  "en": "Pinned notes",
+  "ro": "Notițe fixate",
+  "where": [
+   "src/ui/lists.tsx:198"
+  ]
+ },
+ "Pinned: it shows first in Notes and on Home.": {
+  "en": "Pinned: it shows first in Notes and on Home.",
+  "ro": "Fixată: apare prima în Notițe și pe Acasă.",
+  "where": [
+   "src/ui/doc-page.tsx:52"
+  ]
+ },
+ "Plain text": {
+  "en": "Plain text",
+  "ro": "Text",
+  "where": [
+   "src/ui/export.tsx:53"
+  ]
+ },
+ "Preparing...": {
+  "en": "Preparing...",
+  "ro": "Se pregătește...",
+  "where": [
+   "src/ui/export.tsx:79"
+  ]
+ },
+ "Preview": {
+  "en": "Preview",
+  "ro": "Previzualizare",
+  "where": [
+   "src/ui/editor.tsx:77"
+  ]
+ },
+ "Previous day": {
+  "en": "Previous day",
+  "ro": "Ziua dinainte",
+  "where": [
+   "src/ui/doc-page.tsx:186"
+  ]
+ },
+ "Previous month": {
+  "en": "Previous month",
+  "ro": "Luna dinainte",
+  "where": [
+   "src/ui/calendar/pad.tsx:63"
+  ]
+ },
+ "Previous result": {
+  "en": "Previous result",
+  "ro": "Rezultatul dinainte",
+  "where": [
+   "src/ui/map.tsx:296"
+  ]
+ },
+ "Print": {
+  "en": "Print",
+  "ro": "Tipărește",
+  "where": [
+   "src/ui/export.tsx:45",
+   "src/ui/site/pagini/functii.tsx:32"
+  ]
+ },
+ "Print and export": {
+  "en": "Print and export",
+  "ro": "Tipărește și exportă",
+  "where": [
+   "src/ui/doc-page.tsx:64",
+   "src/ui/export.tsx:87",
+   "src/ui/sources.tsx:258"
+  ]
+ },
+ "Progress": {
+  "en": "Progress",
+  "ro": "Cât s-a făcut",
+  "where": [
+   "src/ui/sources.tsx:152"
+  ]
+ },
+ "Project": {
+  "en": "Project",
+  "ro": "Proiect",
+  "where": [
+   "src/core/templates.ts:7",
+   "src/ui/site/chrome.tsx"
+  ]
+ },
+ "Put subscriptions, payments, birthdays and events here.": {
+  "en": "Put subscriptions, payments, birthdays and events here.",
+  "ro": "Pune aici abonamente, plăți, zile de naștere și evenimente.",
+  "where": [
+   "src/ui/days.tsx:82"
+  ]
+ },
+ "QR code for your phone": {
+  "en": "QR code for your phone",
+  "ro": "Cod QR pentru telefon",
+  "where": [
+   "src/ui/computer.tsx:73"
+  ]
+ },
+ "Quick note": {
+  "en": "Quick note",
+  "ro": "Notează repede",
+  "where": [
+   "src/ui/shell.tsx:303",
+   "src/ui/shell.tsx:304"
+  ]
+ },
+ "Quick note ({mod}J)": {
+  "en": "Quick note ({mod}J)",
+  "ro": "Notează repede ({mod}J)",
+  "marks": {
+   "{mod}": "mod"
+  },
+  "where": [
+   "src/ui/shell.tsx:137"
+  ]
+ },
+ "Quote": {
+  "en": "Quote",
+  "ro": "Citat",
+  "where": [
+   "src/ui/editor.tsx:46",
+   "src/ui/site/help.ts"
+  ]
+ },
+ "Read {read}.": {
+  "en": "Read {read}.",
+  "ro": "Am citit {read}.",
+  "marks": {
+   "{read}": "read"
+  },
+  "where": [
+   "src/ui/sources.tsx:47"
+  ]
+ },
+ "Reading documents. {busy} left": {
+  "en": "Reading documents. {busy} left",
+  "ro": "Se citesc documentele. Rămase: {busy}",
+  "marks": {
+   "{busy}": "num(busy)"
+  },
+  "where": [
+   "src/ui/sources.tsx:55"
+  ]
+ },
+ "Recently opened": {
+  "en": "Recently opened",
+  "ro": "Deschise recent",
+  "where": [
+   "src/ui/shell.tsx:96"
+  ]
+ },
+ "Remembering what you learn": {
+  "en": "Remembering what you learn",
+  "ro": "Cum ții minte ce înveți",
+  "where": [
+   "src/core/examples.ts:24"
+  ]
+ },
+ "Remove {i}": {
+  "en": "Remove {i}",
+  "ro": "Scoate {i}",
+  "marks": {
+   "{i}": "label(i)"
+  },
+  "where": [
+   "src/ui/sources.tsx:165"
+  ]
+ },
+ "Remove link": {
+  "en": "Remove link",
+  "ro": "Scoate linkul",
+  "where": [
+   "src/ui/editor.tsx:66"
+  ]
+ },
+ "Rename": {
+  "en": "Rename",
+  "ro": "Redenumește",
+  "where": [
+   "src/ui/dirs.tsx:188",
+   "src/ui/dirs.tsx:193"
+  ]
+ },
+ "Rename folder": {
+  "en": "Rename folder",
+  "ro": "Redenumește dosarul",
+  "where": [
+   "src/ui/dirs.tsx:193"
+  ]
+ },
+ "Repeat can be: {words}.": {
+  "en": "Repeat can be: {words}.",
+  "ro": "Repetarea poate fi: {words}.",
+  "marks": {
+   "{words}": "lang() === 'ro' ? 'o-data, saptamanal, lunar, trimestrial, anual, „10 "
+  },
+  "where": [
+   "src/core/calendar.ts:228"
+  ]
+ },
+ "Repeats": {
+  "en": "Repeats",
+  "ro": "Se repetă",
+  "where": [
+   "src/ui/calendar/form.tsx:97"
+  ]
+ },
+ "Restore": {
+  "en": "Restore",
+  "ro": "Pune la loc",
+  "where": [
+   "src/ui/bin.tsx:45",
+   "src/ui/calendar/form.tsx:76",
+   "src/ui/dirs.tsx:83"
+  ]
+ },
+ "restored": {
+  "en": "restored",
+  "ro": "restaurată",
+  "where": [
+   "src/core/vault.ts:421"
+  ]
+ },
+ "Restored.": {
+  "en": "Restored.",
+  "ro": "Pus la loc.",
+  "where": [
+   "src/ui/bin.tsx:26"
+  ]
+ },
+ "Save": {
+  "en": "Save",
+  "ro": "Salvează",
+  "where": [
+   "src/ui/calendar/form.tsx:131"
+  ]
+ },
+ "Save as note": {
+  "en": "Save as note",
+  "ro": "Salvează ca notiță",
+  "where": [
+   "src/ui/talk.tsx:64"
+  ]
+ },
+ "Save as PDF": {
+  "en": "Save as PDF",
+  "ro": "Salvează ca PDF",
+  "where": [
+   "src/ui/export.tsx:46"
+  ]
+ },
+ "Save it again": {
+  "en": "Save it again",
+  "ro": "Salvează-l din nou",
+  "where": [
+   "src/ui/doc-page.tsx:110"
+  ]
+ },
+ "Save the note first, then try again.": {
+  "en": "Save the note first, then try again.",
+  "ro": "Salvează întâi notița, apoi încearcă din nou.",
+  "where": [
+   "src/ui/use-document.ts:82"
+  ]
+ },
+ "Saved": {
+  "en": "Saved",
+  "ro": "Salvat",
+  "where": [
+   "src/ui/doc-page.tsx:29"
+  ]
+ },
+ "Saving...": {
+  "en": "Saving...",
+  "ro": "Se salvează...",
+  "where": [
+   "src/ui/doc-page.tsx:29"
+  ]
+ },
+ "Scan with your phone, with Tailscale on. Then pick “Add to Home Screen” in the browser menu.": {
+  "en": "Scan with your phone, with Tailscale on. Then pick “Add to Home Screen” in the browser menu.",
+  "ro": "Scanează cu telefonul, cu Tailscale pornit. Apoi, din meniul browserului, alege „Adaugă pe ecranul principal”.",
+  "where": [
+   "src/ui/computer.tsx:63"
+  ]
+ },
+ "Search": {
+  "en": "Search",
+  "ro": "Caută",
+  "where": [
+   "src/ui/shell.tsx:262",
+   "src/ui/shell.tsx:263",
+   "src/ui/site/home.tsx:172"
+  ]
+ },
+ "Search everything or create": {
+  "en": "Search everything or create",
+  "ro": "Caută în tot sau creează",
+  "where": [
+   "src/ui/settings.tsx:117"
+  ]
+ },
+ "Search language": {
+  "en": "Search language",
+  "ro": "Caută limbajul",
+  "where": [
+   "src/ui/editor.tsx:71"
+  ]
+ },
+ "Search or type a new name": {
+  "en": "Search or type a new name",
+  "ro": "Caută sau scrie un nume nou",
+  "where": [
+   "src/ui/shell.tsx:263"
+  ]
+ },
+ "Search Thinkfold": {
+  "en": "Search Thinkfold",
+  "ro": "Caută în Thinkfold",
+  "where": [
+   "src/ui/shell.tsx:136"
+  ]
+ },
+ "Sections": {
+  "en": "Sections",
+  "ro": "Secțiuni",
+  "where": [
+   "src/ui/shell.tsx:88"
+  ]
+ },
+ "See all boards": {
+  "en": "See all boards",
+  "ro": "Vezi toate planșele",
+  "where": [
+   "src/ui/doc-page.tsx:216"
+  ]
+ },
+ "See all notes": {
+  "en": "See all notes",
+  "ro": "Vezi toate notițele",
+  "where": [
+   "src/ui/doc-page.tsx:194",
+   "src/ui/lists.tsx:63"
+  ]
+ },
+ "See chats": {
+  "en": "See chats",
+  "ro": "Vezi conversațiile",
+  "where": [
+   "src/ui/talk.tsx:100"
+  ]
+ },
+ "See sources": {
+  "en": "See sources",
+  "ro": "Vezi sursele",
+  "where": [
+   "src/ui/sources.tsx:255"
+  ]
+ },
+ "See what linked notes look like, or bring what you already have from Obsidian, Notion or ChatGPT.": {
+  "en": "See what linked notes look like, or bring what you already have from Obsidian, Notion or ChatGPT.",
+  "ro": "Vezi cum arată notițele legate între ele, sau adu ce ai deja din Obsidian, Notion ori ChatGPT.",
+  "where": [
+   "src/ui/settings.tsx:64"
+  ]
+ },
+ "Select {name}": {
+  "en": "Select {name}",
+  "ro": "Alege {name}",
+  "marks": {
+   "{name}": "i.name"
+  },
+  "where": [
+   "src/ui/sources.tsx:168"
+  ]
+ },
+ "Settings": {
+  "en": "Settings",
+  "ro": "Setări",
+  "where": [
+   "src/app/(app)/setari/page.tsx:3",
+   "src/ui/settings.tsx:128",
+   "src/ui/settings.tsx:130"
+  ]
+ },
+ "Short pages, one per subject, linked together, each with its source.": {
+  "en": "Short pages, one per subject, linked together, each with its source.",
+  "ro": "Pagini scurte, câte una pe subiect, legate între ele, fiecare cu sursa ei.",
+  "where": [
+   "src/ui/sources.tsx:218"
+  ]
+ },
+ "Shortcuts": {
+  "en": "Shortcuts",
+  "ro": "Scurtături",
+  "where": [
+   "src/ui/settings.tsx:142",
+   "src/ui/site/help.ts"
+  ]
+ },
+ "Show everything": {
+  "en": "Show everything",
+  "ro": "Arată tot",
+  "where": [
+   "src/ui/map.tsx:323"
+  ]
+ },
+ "Show more": {
+  "en": "Show more",
+  "ro": "Arată mai multe",
+  "where": [
+   "src/ui/computer.tsx:101",
+   "src/ui/sources.tsx:262"
+  ]
+ },
+ "Show more ({list} total)": {
+  "en": "Show more ({list} total)",
+  "ro": "Arată mai multe ({list} în total)",
+  "marks": {
+   "{list}": "list.length"
+  },
+  "where": [
+   "src/ui/talk.tsx:52"
+  ]
+ },
+ "Show more messages ({turns} left)": {
+  "en": "Show more messages ({turns} left)",
+  "ro": "Arată mai multe mesaje ({turns} rămase)",
+  "marks": {
+   "{turns}": "turns.length - max"
+  },
+  "where": [
+   "src/ui/talk.tsx:105"
+  ]
+ },
+ "Sign out phones": {
+  "en": "Sign out phones",
+  "ro": "Deconectează telefoanele",
+  "where": [
+   "src/ui/computer.tsx:81"
+  ]
+ },
+ "Skip to content": {
+  "en": "Skip to content",
+  "ro": "Sari la conținut",
+  "where": [
+   "src/ui/shell.tsx:84",
+   "src/ui/site/chrome.tsx:39"
+  ]
+ },
+ "Small": {
+  "en": "Small",
+  "ro": "Mic",
+  "where": [
+   "src/ui/settings.tsx:134"
+  ]
+ },
+ "Something I read": {
+  "en": "Something I read",
+  "ro": "Ce am citit",
+  "where": [
+   "src/core/templates.ts:9"
+  ]
+ },
+ "Something went wrong. Try again.": {
+  "en": "Something went wrong. Try again.",
+  "ro": "Ceva nu a mers. Mai încearcă o dată.",
+  "where": [
+   "src/ui/api.ts:25",
+   "src/ui/vault.tsx:89"
+  ]
+ },
+ "Something with this name already exists.": {
+  "en": "Something with this name already exists.",
+  "ro": "Există deja ceva cu numele ăsta.",
+  "where": [
+   "src/core/vault.ts:180",
+   "src/core/vault.ts:184",
+   "src/core/vault.ts:222"
+  ]
+ },
+ "source": {
+  "en": "source",
+  "ro": "sursă",
+  "where": [
+   "src/ui/map.tsx:320",
+   "src/ui/shell.tsx:229"
+  ]
+ },
+ "Sources": {
+  "en": "Sources",
+  "ro": "Surse",
+  "where": [
+   "src/app/(app)/surse/page.tsx:3",
+   "src/core/regions.ts:168",
+   "src/ui/map.tsx:304"
+  ]
+ },
+ "Sourdough bread": {
+  "en": "Sourdough bread",
+  "ro": "Pâine cu maia",
+  "where": [
+   "src/core/examples.ts:24",
+   "demo/seed.ts"
+  ]
+ },
+ "Start again": {
+  "en": "Start again",
+  "ro": "Pornește din nou",
+  "where": [
+   "src/ui/calendar/form.tsx:125"
+  ]
+ },
+ "Start from": {
+  "en": "Start from",
+  "ro": "Pornește de la",
+  "where": [
+   "src/ui/shell.tsx:165"
+  ]
+ },
+ "Start page": {
+  "en": "Start page",
+  "ro": "Pagina de start",
+  "where": [
+   "src/app/global-not-found.tsx:24"
+  ]
+ },
+ "Start Thinkfold again. The page reloads on its own.": {
+  "en": "Start Thinkfold again. The page reloads on its own.",
+  "ro": "Pornește din nou Thinkfold. Pagina se reîncarcă singură.",
+  "where": [
+   "src/ui/doc-page.tsx:121"
+  ]
+ },
+ "Starting...": {
+  "en": "Starting...",
+  "ro": "Se pornește...",
+  "where": [
+   "src/ui/computer.tsx:84"
+  ]
+ },
+ "Step {step} of {of}. ": {
+  "en": "Step {step} of {of}. ",
+  "ro": "Pasul {step} din {of}. ",
+  "marks": {
+   "{step}": "Math.min(now.step + 1, now.of)",
+   "{of}": "now.of"
+  },
+  "where": [
+   "src/ui/sources.tsx:153"
+  ]
+ },
+ "Sticky note": {
+  "en": "Sticky note",
+  "ro": "Bilețel",
+  "where": [
+   "src/ui/board.tsx:104"
+  ]
+ },
+ "Still empty": {
+  "en": "Still empty",
+  "ro": "Încă goală",
+  "where": [
+   "src/ui/lists.tsx:42"
+  ]
+ },
+ "Stop": {
+  "en": "Stop",
+  "ro": "Oprește",
+  "where": [
+   "src/ui/calendar/form.tsx:125",
+   "src/ui/sources.tsx:151"
+  ]
+ },
+ "Stopped": {
+  "en": "Stopped",
+  "ro": "Oprit",
+  "where": [
+   "src/ui/sources.tsx:158"
+  ]
+ },
+ "Strikethrough": {
+  "en": "Strikethrough",
+  "ro": "Tăiat",
+  "where": [
+   "src/ui/editor.tsx:39"
+  ]
+ },
+ "Subscription": {
+  "en": "Subscription",
+  "ro": "Abonament",
+  "where": [
+   "src/core/calendar.ts:308"
+  ]
+ },
+ "Table": {
+  "en": "Table",
+  "ro": "Tabel",
+  "where": [
+   "src/ui/editor.tsx:52"
+  ]
+ },
+ "Tag": {
+  "en": "Tag",
+  "ro": "Etichetă",
+  "where": [
+   "src/ui/calendar/form.tsx:110"
+  ]
+ },
+ "Tags": {
+  "en": "Tags",
+  "ro": "Etichete",
+  "where": [
+   "src/ui/doc-page.tsx:155",
+   "src/ui/lists.tsx:103"
+  ]
+ },
+ "Tailscale is installed but off. Turn it on and sign in.": {
+  "en": "Tailscale is installed but off. Turn it on and sign in.",
+  "ro": "Tailscale e instalat, dar oprit. Pornește-l și intră în cont.",
+  "where": [
+   "src/ui/computer.tsx:62"
+  ]
+ },
+ "Take your notes with you": {
+  "en": "Take your notes with you",
+  "ro": "Ia-ți notițele cu tine",
+  "where": [
+   "src/ui/settings.tsx:136"
+  ]
+ },
+ "Taken out of the folder.": {
+  "en": "Taken out of the folder.",
+  "ro": "Scos din dosar.",
+  "where": [
+   "src/ui/dirs.tsx:74"
+  ]
+ },
+ "Task list": {
+  "en": "Task list",
+  "ro": "Listă cu căsuțe",
+  "where": [
+   "src/ui/editor.tsx:50"
+  ]
+ },
+ "Task List": {
+  "en": "Task List",
+  "ro": "Listă cu căsuțe",
+  "where": [
+   "src/ui/editor.tsx:60"
+  ]
+ },
+ "Text": {
+  "en": "Text",
+  "ro": "Text",
+  "where": [
+   "src/ui/editor.tsx:54",
+   "src/ui/editor.tsx:57",
+   "src/ui/editor.tsx:73"
+  ]
+ },
+ "Text can only be added to notes.": {
+  "en": "Text can only be added to notes.",
+  "ro": "Se poate adăuga text doar la notițe.",
+  "where": [
+   "src/core/vault.ts:461"
+  ]
+ },
+ "Text size": {
+  "en": "Text size",
+  "ro": "Mărimea textului",
+  "where": [
+   "src/ui/settings.tsx:134"
+  ]
+ },
+ "That folder is gone": {
+  "en": "That folder is gone",
+  "ro": "Dosarul nu mai e aici",
+  "where": [
+   "src/ui/lists.tsx:63"
+  ]
+ },
+ "That language is not available yet.": {
+  "en": "That language is not available yet.",
+  "ro": "Limba asta nu e tradusă încă.",
+  "where": [
+   "src/app/api/limba/route.ts:12"
+  ]
+ },
+ "That logo is not valid.": {
+  "en": "That logo is not valid.",
+  "ro": "Sigla nu e bună.",
+  "where": [
+   "src/core/calendar.ts:231"
+  ]
+ },
+ "That name is used for assistant instructions. Pick another one.": {
+  "en": "That name is used for assistant instructions. Pick another one.",
+  "ro": "Numele ăsta e folosit pentru instrucțiunile asistenților. Alege altul.",
+  "where": [
+   "src/core/vault.ts:286"
+  ]
+ },
+ "The address is wrong or the page has moved. Your notes are where you left them.": {
+  "en": "The address is wrong or the page has moved. Your notes are where you left them.",
+  "ro": "Adresa e greșită sau pagina s-a mutat. Notițele tale sunt la locul lor.",
+  "where": [
+   "src/app/global-not-found.tsx:23"
+  ]
+ },
+ "The archive “{name}” couldn’t be opened.": {
+  "en": "The archive “{name}” couldn’t be opened.",
+  "ro": "Arhiva „{name}” nu s-a putut deschide.",
+  "marks": {
+   "{name}": "name"
+  },
+  "where": [
+   "src/core/import.ts:50"
+  ]
+ },
+ "The archive is too large once unpacked.": {
+  "en": "The archive is too large once unpacked.",
+  "ro": "Arhiva e prea mare după desfăcut.",
+  "where": [
+   "src/core/import.ts:44"
+  ]
+ },
+ "the assistant": {
+  "en": "the assistant",
+  "ro": "asistentul",
+  "where": [
+   "src/app/api/wiki/route.ts:12",
+   "src/ui/site/art-produs.tsx:126"
+  ]
+ },
+ "The assistant didn’t answer with wiki pages.": {
+  "en": "The assistant didn’t answer with wiki pages.",
+  "ro": "Asistentul nu a răspuns cu pagini de wiki.",
+  "where": [
+   "src/core/wiki.ts:72"
+  ]
+ },
+ "The board file, to open in other apps.": {
+  "en": "The board file, to open in other apps.",
+  "ro": "Fișierul planșei, pe care îl poți deschide și în alte programe.",
+  "where": [
+   "src/ui/export.tsx:57"
+  ]
+ },
+ "The board is empty.": {
+  "en": "The board is empty.",
+  "ro": "Planșa e goală.",
+  "where": [
+   "src/ui/export-load.ts:60",
+   "src/ui/export.tsx:37"
+  ]
+ },
+ "The chat was moved or deleted.": {
+  "en": "The chat was moved or deleted.",
+  "ro": "Conversația a fost mutată sau ștearsă.",
+  "where": [
+   "src/ui/talk.tsx:100"
+  ]
+ },
+ "The code is wrong or has expired.": {
+  "en": "The code is wrong or has expired.",
+  "ro": "Codul nu e bun sau a expirat.",
+  "where": [
+   "src/app/api/intra/route.ts:36"
+  ]
+ },
+ "The currency has five letters at most, for example EUR or USD.": {
+  "en": "The currency has five letters at most, for example EUR or USD.",
+  "ro": "Moneda are cel mult cinci litere, de exemplu RON sau EUR.",
+  "where": [
+   "src/core/calendar.ts:230"
+  ]
+ },
+ "the document": {
+  "en": "the document",
+  "ro": "documentul",
+  "where": [
+   "src/app/api/wiki/route.ts:12"
+  ]
+ },
+ "The document is missing.": {
+  "en": "The document is missing.",
+  "ro": "Lipsește documentul.",
+  "where": [
+   "src/app/api/surse/route.ts:9"
+  ]
+ },
+ "The document was moved or deleted.": {
+  "en": "The document was moved or deleted.",
+  "ro": "Documentul a fost mutat sau șters.",
+  "where": [
+   "src/ui/sources.tsx:255"
+  ]
+ },
+ "The documents are over 300 MB. Bring them in a few at a time.": {
+  "en": "The documents are over 300 MB. Bring them in a few at a time.",
+  "ro": "Documentele depășesc 300 MB. Adu-le pe rând.",
+  "where": [
+   "src/app/api/surse/route.ts:10"
+  ]
+ },
+ "The dough rests overnight in the fridge, then goes into a very hot oven.\n\n![[{steps}.excalidraw]]\n\n- [ ] Feed the starter\n- [ ] Buy whole wheat flour\n\nPatience helps with [[{learn}|learning]] too.\n\n#example #recipes\n": {
+  "en": "The dough rests overnight in the fridge, then goes into a very hot oven.\n\n![[{steps}.excalidraw]]\n\n- [ ] Feed the starter\n- [ ] Buy whole wheat flour\n\nPatience helps with [[{learn}|learning]] too.\n\n#example #recipes\n",
+  "ro": "Aluatul stă peste noapte la rece, apoi intră în cuptorul încins.\n\n![[{steps}.excalidraw]]\n\n- [ ] Hrănește maiaua\n- [ ] Cumpără făină integrală\n\nRăbdarea ajută și la [[{learn}|învățat]].\n\n#exemplu #rețete\n",
+  "marks": {
+   "{steps}": "steps",
+   "{learn}": "learn"
+  },
+  "where": [
+   "src/core/examples.ts:27"
+  ]
+ },
+ "The empty folder was deleted.": {
+  "en": "The empty folder was deleted.",
+  "ro": "Dosarul gol a fost șters.",
+  "where": [
+   "src/ui/dirs.tsx:83"
+  ]
+ },
+ "The end date is before the first day.": {
+  "en": "The end date is before the first day.",
+  "ro": "Data de oprire e înaintea primei zile.",
+  "where": [
+   "src/core/vault.ts:210"
+  ]
+ },
+ "The file changed somewhere else while you were writing here.": {
+  "en": "The file changed somewhere else while you were writing here.",
+  "ro": "Fișierul s-a schimbat în altă parte cât scriai aici.",
+  "where": [
+   "src/ui/doc-page.tsx:108"
+  ]
+ },
+ "The file does not exist.": {
+  "en": "The file does not exist.",
+  "ro": "Fișierul nu există.",
+  "where": [
+   "src/core/vault.ts:230",
+   "demo/disk.ts:62"
+  ]
+ },
+ "The file doesn’t exist.": {
+  "en": "The file doesn’t exist.",
+  "ro": "Fișierul nu există.",
+  "where": [
+   "src/core/vault.ts:149",
+   "src/core/vault.ts:282",
+   "src/core/vault.ts:451"
+  ]
+ },
+ "The file is missing.": {
+  "en": "The file is missing.",
+  "ro": "Lipsește fișierul.",
+  "where": [
+   "src/app/api/import/route.ts:10",
+   "src/app/api/upload/route.ts:6",
+   "demo/server.ts:151"
+  ]
+ },
+ "The file is no longer on disk, but your text is here.": {
+  "en": "The file is no longer on disk, but your text is here.",
+  "ro": "Fișierul nu mai e pe disc, dar textul tău e aici.",
+  "where": [
+   "src/ui/doc-page.tsx:108"
+  ]
+ },
+ "The file no longer exists.": {
+  "en": "The file no longer exists.",
+  "ro": "Fișierul nu mai există.",
+  "where": [
+   "src/core/vault.ts:160"
+  ]
+ },
+ "The file was changed somewhere else.": {
+  "en": "The file was changed somewhere else.",
+  "ro": "Fișierul a fost schimbat în altă parte.",
+  "where": [
+   "src/core/vault.ts:160"
+  ]
+ },
+ "The file was moved, renamed or deleted.": {
+  "en": "The file was moved, renamed or deleted.",
+  "ro": "Fișierul a fost mutat, redenumit sau șters.",
+  "where": [
+   "src/ui/doc-page.tsx:121"
+  ]
+ },
+ "The files are over 300 MB. Bring them in a few at a time.": {
+  "en": "The files are over 300 MB. Bring them in a few at a time.",
+  "ro": "Fișierele depășesc 300 MB. Adu-le pe rând.",
+  "where": [
+   "src/app/api/import/route.ts:11"
+  ]
+ },
+ "The files as they are, with their images.": {
+  "en": "The files as they are, with their images.",
+  "ro": "Fișierele așa cum sunt, cu imaginile lor.",
+  "where": [
+   "src/ui/export.tsx:119"
+  ]
+ },
+ "The first thought is the hardest": {
+  "en": "The first thought is the hardest",
+  "ro": "Primul gând e cel mai greu",
+  "where": [
+   "src/ui/settings.tsx:64"
+  ]
+ },
+ "The folder is in the trash.": {
+  "en": "The folder is in the trash.",
+  "ro": "Dosarul e la gunoi.",
+  "where": [
+   "src/ui/dirs.tsx:83"
+  ]
+ },
+ "The folder no longer exists.": {
+  "en": "The folder no longer exists.",
+  "ro": "Dosarul nu mai există.",
+  "where": [
+   "src/core/vault.ts:333"
+  ]
+ },
+ "The front matter of this note is broken. Open the note and fix it.": {
+  "en": "The front matter of this note is broken. Open the note and fix it.",
+  "ro": "Antetul notiței e scris greșit. Deschide notița și repară-l.",
+  "where": [
+   "src/core/vault.ts:237"
+  ]
+ },
+ "The image doesn’t exist.": {
+  "en": "The image doesn’t exist.",
+  "ro": "Imaginea nu există.",
+  "where": [
+   "src/core/vault.ts:630"
+  ]
+ },
+ "The image is on today’s page.": {
+  "en": "The image is on today’s page.",
+  "ro": "Imaginea e în pagina de azi.",
+  "where": [
+   "src/ui/lists.tsx:170"
+  ]
+ },
+ "The image is over 25 MB.": {
+  "en": "The image is over 25 MB.",
+  "ro": "Imaginea depășește 25 MB.",
+  "where": [
+   "src/app/api/upload/route.ts:7"
+  ]
+ },
+ "the instructions": {
+  "en": "the instructions",
+  "ro": "indicațiile",
+  "where": [
+   "src/app/api/wiki/route.ts:12"
+  ]
+ },
+ "The kind can be: {kinds}.": {
+  "en": "The kind can be: {kinds}.",
+  "ro": "Felul poate fi: {kinds}.",
+  "marks": {
+   "{kinds}": "lang() === 'ro' ? 'abonament, plata, nastere, eveniment' : KINDS.join("
+  },
+  "where": [
+   "src/core/calendar.ts:224"
+  ]
+ },
+ "The line changed in the meantime. Open the note.": {
+  "en": "The line changed in the meantime. Open the note.",
+  "ro": "Rândul s-a schimbat între timp. Deschide notița.",
+  "where": [
+   "src/core/vault.ts:442"
+  ]
+ },
+ "The map draws itself as you write.": {
+  "en": "The map draws itself as you write.",
+  "ro": "Harta se desenează singură pe măsură ce scrii.",
+  "where": [
+   "src/ui/map.tsx:327"
+  ]
+ },
+ "the model": {
+  "en": "the model",
+  "ro": "modelul",
+  "where": [
+   "src/app/api/wiki/route.ts:12"
+  ]
+ },
+ "The name can’t contain \\ / : * ? \" < > | # ^ [ ].": {
+  "en": "The name can’t contain \\ / : * ? \" < > | # ^ [ ].",
+  "ro": "Numele nu poate conține \\ / : * ? \" < > | # ^ [ ].",
+  "where": [
+   "src/core/doc.ts:104"
+  ]
+ },
+ "The name can’t end with a dot.": {
+  "en": "The name can’t end with a dot.",
+  "ro": "Numele nu se poate termina cu punct.",
+  "where": [
+   "src/core/doc.ts:107"
+  ]
+ },
+ "The name can’t start with a dot.": {
+  "en": "The name can’t start with a dot.",
+  "ro": "Numele nu poate începe cu punct.",
+  "where": [
+   "src/core/doc.ts:103"
+  ]
+ },
+ "The name is empty.": {
+  "en": "The name is empty.",
+  "ro": "Numele e gol.",
+  "where": [
+   "src/core/doc.ts:101"
+  ]
+ },
+ "The name is too long (120 characters at most).": {
+  "en": "The name is too long (120 characters at most).",
+  "ro": "Numele e prea lung (cel mult 120 de caractere).",
+  "where": [
+   "src/core/doc.ts:102"
+  ]
+ },
+ "The note file, as it is.": {
+  "en": "The note file, as it is.",
+  "ro": "Fișierul notiței, așa cum e.",
+  "where": [
+   "src/ui/export.tsx:52"
+  ]
+ },
+ "The old links are still in: {left}. I couldn’t write there.": {
+  "en": "The old links are still in: {left}. I couldn’t write there.",
+  "ro": "Legăturile vechi au rămas în: {left}. Nu am putut scrie acolo.",
+  "marks": {
+   "{left}": "out.left.join(', ')"
+  },
+  "where": [
+   "src/ui/doc-page.tsx:89"
+  ]
+ },
+ "The original is no longer here.": {
+  "en": "The original is no longer here.",
+  "ro": "Originalul nu mai e aici.",
+  "where": [
+   "src/core/vault.ts:546"
+  ]
+ },
+ "The request couldn’t be read. Reload the page and try again.": {
+  "en": "The request couldn’t be read. Reload the page and try again.",
+  "ro": "Cererea nu a putut fi citită. Reîncarcă pagina și încearcă din nou.",
+  "where": [
+   "src/app/api/intra/route.ts:37",
+   "src/server/store.ts:122"
+  ]
+ },
+ "The server isn’t responding": {
+  "en": "The server isn’t responding",
+  "ro": "Serverul nu răspunde",
+  "where": [
+   "src/ui/doc-page.tsx:120",
+   "src/ui/shell.tsx:104"
+  ]
+ },
+ "The sum must be a number.": {
+  "en": "The sum must be a number.",
+  "ro": "Suma trebuie să fie un număr.",
+  "where": [
+   "src/core/calendar.ts:229"
+  ]
+ },
+ "The tag is a single word.": {
+  "en": "The tag is a single word.",
+  "ro": "Eticheta e un singur cuvânt.",
+  "where": [
+   "src/core/calendar.ts:232"
+  ]
+ },
+ "The Thinkfold server is not responding. Check that it is running.": {
+  "en": "The Thinkfold server is not responding. Check that it is running.",
+  "ro": "Serverul Thinkfold nu răspunde. Verifică dacă e pornit.",
+  "where": [
+   "src/ui/shell.tsx:108"
+  ]
+ },
+ "The Thinkfold server isn’t responding. Check that it is running.": {
+  "en": "The Thinkfold server isn’t responding. Check that it is running.",
+  "ro": "Serverul Thinkfold nu răspunde. Verifică dacă e pornit.",
+  "where": [
+   "src/ui/api.ts:22"
+  ]
+ },
+ "The trash is empty.": {
+  "en": "The trash is empty.",
+  "ro": "Gunoiul e gol.",
+  "where": [
+   "src/ui/bin.tsx:32",
+   "cli/notes.ts:239"
+  ]
+ },
+ "The trash is empty. Whatever you move here stays until you delete it.": {
+  "en": "The trash is empty. Whatever you move here stays until you delete it.",
+  "ro": "Gunoiul e gol. Ce muți aici rămâne până îl ștergi tu.",
+  "where": [
+   "src/ui/bin.tsx:51"
+  ]
+ },
+ "The whole map": {
+  "en": "The whole map",
+  "ro": "Toată harta",
+  "where": [
+   "src/ui/lists.tsx:227"
+  ]
+ },
+ "Thinkfold can’t use this type of file.": {
+  "en": "Thinkfold can’t use this type of file.",
+  "ro": "Thinkfold nu lucrează cu acest tip de fișier.",
+  "where": [
+   "src/core/vault.ts:98"
+  ]
+ },
+ "Thinkfold pulls out the text on your computer and keeps the original.": {
+  "en": "Thinkfold pulls out the text on your computer and keeps the original.",
+  "ro": "Thinkfold scoate textul pe calculatorul tău și păstrează originalul.",
+  "where": [
+   "src/ui/sources.tsx:216"
+  ]
+ },
+ "Thinkfold, home": {
+  "en": "Thinkfold, home",
+  "ro": "Thinkfold, acasă",
+  "where": [
+   "src/ui/shell.tsx:86"
+  ]
+ },
+ "Thinkfold, start page": {
+  "en": "Thinkfold, start page",
+  "ro": "Thinkfold, pagina de start",
+  "where": [
+   "src/app/global-not-found.tsx:21"
+  ]
+ },
+ "This browser doesn’t have access yet. Open Thinkfold from its icon or type in a terminal:": {
+  "en": "This browser doesn’t have access yet. Open Thinkfold from its icon or type in a terminal:",
+  "ro": "Browserul ăsta nu are încă acces. Deschide Thinkfold din iconița lui sau scrie în terminal:",
+  "where": [
+   "src/ui/door.tsx:43"
+  ]
+ },
+ "This folder is empty. Create a note here or drag one onto the folder.": {
+  "en": "This folder is empty. Create a note here or drag one onto the folder.",
+  "ro": "Dosarul e gol. Creează o notiță aici sau trage una peste dosar.",
+  "where": [
+   "src/ui/lists.tsx:116"
+  ]
+ },
+ "This only keeps a note. It pays nothing.": {
+  "en": "This only keeps a note. It pays nothing.",
+  "ro": "Se notează doar. Nu plătește nimic.",
+  "where": [
+   "src/ui/calendar/form.tsx:130"
+  ]
+ },
+ "This page couldn’t load": {
+  "en": "This page couldn’t load",
+  "ro": "Pagina nu s-a putut afișa",
+  "where": [
+   "src/app/(app)/error.tsx:10"
+  ]
+ },
+ "Title": {
+  "en": "Title",
+  "ro": "Titlu",
+  "where": [
+   "src/ui/doc-page.tsx:95"
+  ]
+ },
+ "To do": {
+  "en": "To do",
+  "ro": "De făcut",
+  "where": [
+   "src/app/(app)/de-facut/page.tsx:3",
+   "src/app/manifest.ts:16",
+   "src/ui/lists.tsx:219"
+  ]
+ },
+ "To fix": {
+  "en": "To fix",
+  "ro": "De reparat",
+  "where": [
+   "src/ui/days.tsx:78"
+  ]
+ },
+ "to fix in the front matter: {bad}": {
+  "en": "to fix in the front matter: {bad}",
+  "ro": "de reparat în antet: {bad}",
+  "marks": {
+   "{bad}": "e.bad.join(', ')"
+  },
+  "where": [
+   "src/ui/calendar/entries.tsx:105"
+  ]
+ },
+ "Today": {
+  "en": "Today",
+  "ro": "Azi",
+  "where": [
+   "src/app/manifest.ts:16",
+   "src/ui/days.tsx:63",
+   "src/ui/shell.tsx:20"
+  ]
+ },
+ "Today, {day}": {
+  "en": "Today, {day}",
+  "ro": "Azi, {day}",
+  "marks": {
+   "{day}": "dayName(name)"
+  },
+  "where": [
+   "src/ui/doc-page.tsx:183"
+  ]
+ },
+ "Trash": {
+  "en": "Trash",
+  "ro": "Gunoi",
+  "where": [
+   "src/app/(app)/gunoi/page.tsx:3",
+   "src/ui/bin.tsx:36",
+   "src/ui/bin.tsx:38"
+  ]
+ },
+ "Try again": {
+  "en": "Try again",
+  "ro": "Încearcă din nou",
+  "where": [
+   "src/app/(app)/error.tsx:12",
+   "src/ui/door.tsx:45"
+  ]
+ },
+ "Turn off access": {
+  "en": "Turn off access",
+  "ro": "Oprește accesul",
+  "where": [
+   "src/ui/computer.tsx:82"
+  ]
+ },
+ "Turn on access": {
+  "en": "Turn on access",
+  "ro": "Pornește accesul",
+  "where": [
+   "src/ui/computer.tsx:84"
+  ]
+ },
+ "Turn them into a wiki": {
+  "en": "Turn them into a wiki",
+  "ro": "Fă un wiki din ele",
+  "where": [
+   "src/ui/sources.tsx:178"
+  ]
+ },
+ "Two versions": {
+  "en": "Two versions",
+  "ro": "Două variante",
+  "where": [
+   "src/ui/doc-page.tsx:29"
+  ]
+ },
+ "Type <1/> at the start of a line in any note and it shows up here.": {
+  "en": "Type <1/> at the start of a line in any note and it shows up here.",
+  "ro": "Scrie <1/> la începutul unui rând, în orice notiță, și apare aici.",
+  "marks": {
+   "<1>": "<code>[ ]</code>"
+  },
+  "where": [
+   "src/ui/lists.tsx:223"
+  ]
+ },
+ "Type <1/> on the board to link it.": {
+  "en": "Type <1/> on the board to link it.",
+  "ro": "Scrie <1/> pe planșă ca să o legi.",
+  "marks": {
+   "<1>": "<code>[[{t('Nume', 'Name')}]]</code>"
+  },
+  "where": [
+   "src/ui/doc-page.tsx:217"
+  ]
+ },
+ "Undo": {
+  "en": "Undo",
+  "ro": "Anulează",
+  "where": [
+   "src/ui/dirs.tsx:74",
+   "src/ui/settings.tsx:117",
+   "src/ui/sources.tsx:139"
+  ]
+ },
+ "Undone: {what}": {
+  "en": "Undone: {what}",
+  "ro": "Anulat: {what}",
+  "marks": {
+   "{what}": "what"
+  },
+  "where": [
+   "src/ui/sources.tsx:71"
+  ]
+ },
+ "Undone. Everything is as before.": {
+  "en": "Undone. Everything is as before.",
+  "ro": "Anulat. Totul e ca înainte.",
+  "where": [
+   "src/ui/sources.tsx:126"
+  ]
+ },
+ "Unknown type.": {
+  "en": "Unknown type.",
+  "ro": "Tip necunoscut.",
+  "where": [
+   "src/app/api/doc/[...path]/route.ts:14",
+   "demo/server.ts:131"
+  ]
+ },
+ "Unpin": {
+  "en": "Unpin",
+  "ro": "Nu mai fixa",
+  "where": [
+   "src/ui/doc-page.tsx:62"
+  ]
+ },
+ "Unpinned.": {
+  "en": "Unpinned.",
+  "ro": "Nu mai e fixată.",
+  "where": [
+   "src/ui/doc-page.tsx:52"
+  ]
+ },
+ "Until": {
+  "en": "Until",
+  "ro": "Până la",
+  "where": [
+   "src/ui/calendar/form.tsx:109"
+  ]
+ },
+ "Untitled": {
+  "en": "Untitled",
+  "ro": "Fără nume",
+  "where": [
+   "src/core/import.ts:29"
+  ]
+ },
+ "Updated the links in {n} files.": {
+  "en": "Updated the links in {n} files.",
+  "forms": {
+   "one": "Updated the link in one file.",
+   "other": "Updated the links in {n} files."
+  },
+  "roForms": {
+   "one": "Am actualizat legătura dintr-un fișier.",
+   "other": "Am actualizat legăturile din {n} fișiere."
+  },
+  "marks": {},
+  "where": [
+   "src/ui/doc-page.tsx:90"
+  ]
+ },
+ "Upload": {
+  "en": "Upload",
+  "ro": "Alege",
+  "where": [
+   "src/ui/editor.tsx:67"
+  ]
+ },
+ "Upload file": {
+  "en": "Upload file",
+  "ro": "Alege o imagine",
+  "where": [
+   "src/ui/editor.tsx:68"
+  ]
+ },
+ "We kept the folder: it also has files Thinkfold can’t open.": {
+  "en": "We kept the folder: it also has files Thinkfold can’t open.",
+  "ro": "Am păstrat dosarul: are și fișiere pe care Thinkfold nu le poate deschide.",
+  "where": [
+   "src/ui/dirs.tsx:83"
+  ]
+ },
+ "We leave on Friday afternoon, by train.\n\n- [ ] Book the cabin\n- [ ] Check the weather\n\nWe are taking [[{bread}|home-made bread]] with us.\n\n#example #travel\n": {
+  "en": "We leave on Friday afternoon, by train.\n\n- [ ] Book the cabin\n- [ ] Check the weather\n\nWe are taking [[{bread}|home-made bread]] with us.\n\n#example #travel\n",
+  "ro": "Plecăm vineri după-amiază, cu trenul.\n\n- [ ] Rezervă cabana\n- [ ] Verifică vremea\n\nLuăm cu noi [[{bread}|pâinea de casă]].\n\n#exemplu #călătorii\n",
+  "marks": {
+   "{bread}": "bread"
+  },
+  "where": [
+   "src/core/examples.ts:30"
+  ]
+ },
+ "weekly": {
+  "en": "weekly",
+  "ro": "săptămânal",
+  "where": [
+   "src/core/calendar.ts:312"
+  ]
+ },
+ "Weekly": {
+  "en": "Weekly",
+  "ro": "Săptămânal",
+  "where": [
+   "src/ui/calendar/form.tsx:15"
+  ]
+ },
+ "What assistants changed": {
+  "en": "What assistants changed",
+  "ro": "Ce au schimbat asistenții",
+  "where": [
+   "src/ui/computer.tsx:99"
+  ]
+ },
+ "What else needs doing?": {
+  "en": "What else needs doing?",
+  "ro": "Ce mai e de făcut?",
+  "where": [
+   "src/ui/todos.tsx:43"
+  ]
+ },
+ "What goes on the board?": {
+  "en": "What goes on the board?",
+  "ro": "Ce pui pe planșă?",
+  "where": [
+   "src/ui/shell.tsx:263"
+  ]
+ },
+ "What is it called?": {
+  "en": "What is it called?",
+  "ro": "Cum îi zice?",
+  "where": [
+   "src/ui/calendar/form.tsx:88",
+   "src/ui/shell.tsx:162"
+  ]
+ },
+ "What is the folder called?": {
+  "en": "What is the folder called?",
+  "ro": "Cum se numește dosarul?",
+  "where": [
+   "src/ui/dirs.tsx:208"
+  ]
+ },
+ "What was done": {
+  "en": "What was done",
+  "ro": "Ce s-a făcut",
+  "where": [
+   "src/ui/sources.tsx:209"
+  ]
+ },
+ "What you care about": {
+  "en": "What you care about",
+  "ro": "Ce te interesează",
+  "where": [
+   "src/ui/sources.tsx:196"
+  ]
+ },
+ "What’s inside ({d}) goes to the trash. You can restore it from there.": {
+  "en": "What’s inside ({d}) goes to the trash. You can restore it from there.",
+  "ro": "Ce e în el ({d}) merge la gunoi. De acolo se poate pune la loc.",
+  "marks": {
+   "{d}": "holds(d)"
+  },
+  "where": [
+   "src/ui/dirs.tsx:227"
+  ]
+ },
+ "What’s on your mind?": {
+  "en": "What’s on your mind?",
+  "ro": "Ce ai în cap?",
+  "where": [
+   "src/ui/lists.tsx:187",
+   "src/ui/shell.tsx:304"
+  ]
+ },
+ "Where they come from": {
+  "en": "Where they come from",
+  "ro": "De unde vin",
+  "where": [
+   "src/ui/talk.tsx:46"
+  ]
+ },
+ "Where you are on the map": {
+  "en": "Where you are on the map",
+  "ro": "Unde ești pe hartă",
+  "where": [
+   "src/ui/map.tsx:307"
+  ]
+ },
+ "Where your notes are": {
+  "en": "Where your notes are",
+  "ro": "Unde stau notițele",
+  "where": [
+   "src/ui/settings.tsx:144",
+   "src/ui/site/compare.ts:43",
+   "src/ui/site/compare.ts"
+  ]
+ },
+ "Which documents do you want a wiki from?": {
+  "en": "Which documents do you want a wiki from?",
+  "ro": "Din ce documente vrei un wiki?",
+  "where": [
+   "src/ui/sources.tsx:55"
+  ]
+ },
+ "Which folder? Pick one or type a new name": {
+  "en": "Which folder? Pick one or type a new name",
+  "ro": "În ce dosar? Alege sau scrie un nume nou",
+  "where": [
+   "src/ui/dirs.tsx:257"
+  ]
+ },
+ "Who reads them": {
+  "en": "Who reads them",
+  "ro": "Cine le citește",
+  "where": [
+   "src/ui/sources.tsx:192"
+  ]
+ },
+ "Wiki pages made from this document": {
+  "en": "Wiki pages made from this document",
+  "ro": "Pagini de wiki din documentul ăsta",
+  "where": [
+   "src/ui/sources.tsx:259"
+  ]
+ },
+ "Working...": {
+  "en": "Working...",
+  "ro": "Se lucrează...",
+  "where": [
+   "src/ui/sources.tsx:199"
+  ]
+ },
+ "Write anything here: ideas, recipes, plans, things you are learning.\n\n- Type `/` to add a heading, a list, a table or a board.\n- Type `[[` to link this note to another one. If it doesn’t exist, it is created when you click it.\n- Press **Cmd+K** (**Ctrl+K** on Windows) to search for anything.\n- Press **Cmd+J** (or **Ctrl+J**) to jot something down on today’s page.\n\n{where}\n": {
+  "en": "Write anything here: ideas, recipes, plans, things you are learning.\n\n- Type `/` to add a heading, a list, a table or a board.\n- Type `[[` to link this note to another one. If it doesn’t exist, it is created when you click it.\n- Press **Cmd+K** (**Ctrl+K** on Windows) to search for anything.\n- Press **Cmd+J** (or **Ctrl+J**) to jot something down on today’s page.\n\n{where}\n",
+  "ro": "Aici scrii orice: idei, rețete, planuri, ce înveți.\n\n- Scrie `/` ca să adaugi un titlu, o listă, un tabel sau o planșă.\n- Scrie `[[` ca să legi notița de alta. Dacă nu există, se creează când dai click pe ea.\n- Apasă **Cmd+K** (pe Windows, **Ctrl+K**) ca să cauți orice.\n- Apasă **Cmd+J** (sau **Ctrl+J**) ca să notezi repede ceva în ziua de azi.\n\n{where}\n",
+  "marks": {
+   "{where}": "where"
+  },
+  "where": [
+   "src/core/vault.ts:636"
+  ]
+ },
+ "Write Image Caption": {
+  "en": "Write Image Caption",
+  "ro": "Descriere",
+  "where": [
+   "src/ui/editor.tsx:70"
+  ]
+ },
+ "Write the date as YYYY-MM-DD, for example 2026-01-31.": {
+  "en": "Write the date as YYYY-MM-DD, for example 2026-01-31.",
+  "ro": "Data se scrie AAAA-LL-ZZ, de exemplu 2026-01-31.",
+  "where": [
+   "src/core/calendar.ts:225"
+  ]
+ },
+ "Write, or press / for the menu": {
+  "en": "Write, or press / for the menu",
+  "ro": "Scrie sau apasă / pentru meniu",
+  "where": [
+   "src/ui/editor.tsx:36"
+  ]
+ },
+ "Wrong date.": {
+  "en": "Wrong date.",
+  "ro": "Zi greșită.",
+  "where": [
+   "src/core/vault.ts:471"
+  ]
+ },
+ "yearly": {
+  "en": "yearly",
+  "ro": "anual",
+  "where": [
+   "src/core/calendar.ts:314"
+  ]
+ },
+ "Yearly": {
+  "en": "Yearly",
+  "ro": "Anual",
+  "where": [
+   "src/ui/calendar/form.tsx:16"
+  ]
+ },
+ "You can leave this page, the work goes on. {now} so far.": {
+  "en": "You can leave this page, the work goes on. {now} so far.",
+  "ro": "Poți pleca de pe pagină, lucrul continuă. {now} până acum.",
+  "marks": {
+   "{now}": "capital(did(now))"
+  },
+  "where": [
+   "src/ui/sources.tsx:153"
+  ]
+ },
+ "You can only add PNG, JPG, GIF, WebP, or AVIF images.": {
+  "en": "You can only add PNG, JPG, GIF, WebP, or AVIF images.",
+  "ro": "Poți adăuga doar imagini PNG, JPG, GIF, WebP sau AVIF.",
+  "where": [
+   "src/core/vault.ts:619"
+  ]
+ },
+ "You can only start the wiki on your computer. From your phone you can stop or undo it.": {
+  "en": "You can only start the wiki on your computer. From your phone you can stop or undo it.",
+  "ro": "Wiki-ul se pornește doar de pe calculator. De pe telefon îl poți opri sau anula.",
+  "where": [
+   "src/app/api/wiki/route.ts:14"
+  ]
+ },
+ "You forget the most right after you learn something. Come back to an idea just before you lose it and it stays.\n\nThe same goes for [[{guitar}|chords]] and foreign languages.\n\n#example #learning\n": {
+  "en": "You forget the most right after you learn something. Come back to an idea just before you lose it and it stays.\n\nThe same goes for [[{guitar}|chords]] and foreign languages.\n\n#example #learning\n",
+  "ro": "Uiți cel mai mult imediat după ce ai învățat. Când revii la o idee exact înainte să o uiți, rămâne.\n\nAșa merg și [[{guitar}|acordurile]], și limbile străine.\n\n#exemplu #învățat\n",
+  "marks": {
+   "{guitar}": "guitar"
+  },
+  "where": [
+   "src/core/examples.ts:28"
+  ]
+ },
+ "You get a wiki": {
+  "en": "You get a wiki",
+  "ro": "Primești un wiki",
+  "where": [
+   "src/ui/sources.tsx:218"
+  ]
+ },
+ "You haven’t written anything.": {
+  "en": "You haven’t written anything.",
+  "ro": "Nu ai scris nimic.",
+  "where": [
+   "src/core/vault.ts:462",
+   "src/core/vault.ts:473"
+  ]
+ },
+ "You need <1>Tailscale</1> on your computer and phone, with the same account. It’s a private, encrypted network between your own devices.": {
+  "en": "You need <1>Tailscale</1> on your computer and phone, with the same account. It’s a private, encrypted network between your own devices.",
+  "ro": "Ai nevoie de <1>Tailscale</1> pe calculator și pe telefon, cu același cont. E o rețea privată, criptată, doar între dispozitivele tale.",
+  "marks": {
+   "<1>": "<a className=\"link\" href=\"https://tailscale.com/download\" target=\"_bla"
+  },
+  "where": [
+   "src/ui/computer.tsx:61"
+  ]
+ },
+ "Your chats with AI assistants show up here: ChatGPT, Claude, Codex. You can import Claude Code and Codex chats directly from <1>Settings</1>. For ChatGPT and Claude, download the export from their app and import the .zip file.": {
+  "en": "Your chats with AI assistants show up here: ChatGPT, Claude, Codex. You can import Claude Code and Codex chats directly from <1>Settings</1>. For ChatGPT and Claude, download the export from their app and import the .zip file.",
+  "ro": "Aici apar conversațiile tale cu asistenții AI: ChatGPT, Claude, Codex. Pe cele din Claude Code și Codex le aduci direct din <1>Setări</1>. Pentru ChatGPT și Claude, descarcă exportul din aplicația lor și adu fișierul .zip.",
+  "marks": {
+   "<1>": "<Link className=\"link\" href=\"/setari\">{c}</Link>"
+  },
+  "where": [
+   "src/ui/talk.tsx:54"
+  ]
+ },
+ "Your company decides who may read the documents, and none of the allowed assistants is on this computer.": {
+  "en": "Your company decides who may read the documents, and none of the allowed assistants is on this computer.",
+  "ro": "Firma ta hotărăște cine poate citi documentele, iar niciunul dintre asistenții permiși nu e pe calculatorul ăsta.",
+  "where": [
+   "src/ui/sources.tsx:183",
+   "cli/notes.ts:298"
+  ]
+ },
+ "Your company doesn’t allow connecting assistants.": {
+  "en": "Your company doesn’t allow connecting assistants.",
+  "ro": "Firma ta nu permite conectarea asistenților.",
+  "where": [
+   "src/ui/computer.tsx:33",
+   "cli/main.ts:140"
+  ]
+ },
+ "Your company has turned off conversation import.": {
+  "en": "Your company has turned off conversation import.",
+  "ro": "Firma ta a oprit importul de conversații.",
+  "where": [
+   "src/app/api/conversatii/route.ts:23",
+   "cli/notes.ts:321"
+  ]
+ },
+ "Your company has turned off phone access.": {
+  "en": "Your company has turned off phone access.",
+  "ro": "Firma ta a oprit accesul de pe telefon.",
+  "where": [
+   "src/ui/computer.tsx:60",
+   "src/server/phone.ts:38"
+  ]
+ },
+ "Your documents": {
+  "en": "Your documents",
+  "ro": "Documentele tale",
+  "where": [
+   "src/ui/sources.tsx:163"
+  ]
+ },
+ "Your image": {
+  "en": "Your image",
+  "ro": "Imaginea ta",
+  "where": [
+   "src/ui/calendar/form.tsx:114"
+  ]
+ },
+ "Your latest notes and boards show up here.": {
+  "en": "Your latest notes and boards show up here.",
+  "ro": "Aici apar ultimele notițe și planșe la care ai lucrat.",
+  "where": [
+   "src/ui/lists.tsx:215"
+  ]
+ },
+ "Your messages and the replies. Passwords and keys we recognize are removed. Everything stays on your computer.": {
+  "en": "Your messages and the replies. Passwords and keys we recognize are removed. Everything stays on your computer.",
+  "ro": "Mesajele tale și răspunsurile primite. Parolele și cheile recunoscute se scot. Totul rămâne pe calculatorul tău.",
+  "where": [
+   "src/ui/settings.tsx:109"
+  ]
+ },
+ "your note": {
+  "en": "your note",
+  "ro": "notița ta",
+  "where": [
+   "src/ui/sources.tsx:165"
+  ]
+ },
+ "Your notes are safe. Try once more.": {
+  "en": "Your notes are safe. Try once more.",
+  "ro": "Notițele tale sunt la locul lor. Încearcă încă o dată.",
+  "where": [
+   "src/app/(app)/error.tsx:11"
+  ]
+ },
+ "Your phone no longer has access.": {
+  "en": "Your phone no longer has access.",
+  "ro": "Telefonul nu mai are acces.",
+  "where": [
+   "src/ui/computer.tsx:82",
+   "cli/main.ts:155"
+  ]
+ },
+ "Zoom in": {
+  "en": "Zoom in",
+  "ro": "Mărește",
+  "where": [
+   "src/ui/map.tsx:324"
+  ]
+ },
+ "Zoom out": {
+  "en": "Zoom out",
+  "ro": "Micșorează",
+  "where": [
+   "src/ui/map.tsx:322"
+  ]
+ }
+}

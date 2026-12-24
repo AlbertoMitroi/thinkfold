@@ -1,0 +1,885 @@
+{
+ "- [ ] Switching from G to C, five minutes\n- [x] E minor\n\nIt only works with [[Repetition|daily practice]].\n": {
+  "en": "- [ ] Switching from G to C, five minutes\n- [x] E minor\n\nIt only works with [[Repetition|daily practice]].\n",
+  "ro": "- [ ] Trecerea de la Sol la Do, cinci minute\n- [x] Mi minor\n\nMerge doar cu [[Repetiție|repetiție zilnică]].\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "- 07:55 A small sketch beats three paragraphs\n": {
+  "en": "- 07:55 A small sketch beats three paragraphs\n",
+  "ro": "- 07:55 O schiță mică bate trei paragrafe\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "- 08:40 Ask about the rail pass\n- 13:15 Dough rises better next to the radiator\n- 19:02 [[Repetition]]: try from memory first, only then read\n\n- [ ] Buy whole wheat flour\n": {
+  "en": "- 08:40 Ask about the rail pass\n- 13:15 Dough rises better next to the radiator\n- 19:02 [[Repetition]]: try from memory first, only then read\n\n- [ ] Buy whole wheat flour\n",
+  "ro": "- 08:40 Întreabă de abonamentul de tren\n- 13:15 Aluatul crește mai bine lângă calorifer\n- 19:02 [[Repetiție]]: încearcă întâi din memorie, abia apoi citește\n\n- [ ] Cumpără făină integrală\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "- 09:10 Two chords a day are enough, if it’s every day\n": {
+  "en": "- 09:10 Two chords a day are enough, if it’s every day\n",
+  "ro": "- 09:10 Două acorduri pe zi ajung, dacă sunt zilnice\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "- 18:30 The new route goes through Kyoto. See [[Trip through Japan]]\n": {
+  "en": "- 18:30 The new route goes through Kyoto. See [[Trip through Japan]]\n",
+  "ro": "- 18:30 Traseul nou trece prin Kyoto. Vezi [[Drum prin Japonia]]\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "- 21:05 When I sleep badly I forget faster. See [[Sleep]]\n": {
+  "en": "- 21:05 When I sleep badly I forget faster. See [[Sleep]]\n",
+  "ro": "- 21:05 Când dorm prost, uit mai repede. Vezi [[Somn]]\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "A sample page from the demo. In the installed app, your assistant reads the whole document and writes a page per subject.": {
+  "en": "A sample page from the demo. In the installed app, your assistant reads the whole document and writes a page per subject.",
+  "ro": "Pagină de probă din demo. În aplicația instalată, asistentul tău citește tot documentul și face pagini pe subiecte.",
+  "where": [
+   "demo/wiki.ts:56"
+  ]
+ },
+ "A walk helps. See [[Sleep]].": {
+  "en": "A walk helps. See [[Sleep]].",
+  "ro": "Mersul pe jos ajută. Vezi [[Somn]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "A window seat. See [[Trip through Japan]].": {
+  "en": "A window seat. See [[Trip through Japan]].",
+  "ro": "Loc la geam. Vezi [[Drum prin Japonia]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "About": {
+  "en": "About",
+  "ro": "Despre",
+  "where": [
+   "demo/wiki.ts:55",
+   "src/ui/site/pages.ts"
+  ]
+ },
+ "Ana’s birthday": {
+  "en": "Ana’s birthday",
+  "ro": "Ziua Anei",
+  "where": [
+   "demo/calendar.ts:16"
+  ]
+ },
+ "At night the brain sorts what it learned during the day. See [[Why we forget]] and [[Attention]].\n\n#learning\n": {
+  "en": "At night the brain sorts what it learned during the day. See [[Why we forget]] and [[Attention]].\n\n#learning\n",
+  "ro": "Noaptea, creierul așază ce a învățat ziua. Vezi [[De ce uităm]] și [[Atenție]].\n\n#învățat\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "At the end of winter, before the buds open. Keep a few strong canes.": {
+  "en": "At the end of winter, before the buds open. Keep a few strong canes.",
+  "ro": "La final de iarnă, înainte să pornească mugurii. Păstrează câteva coarde puternice.",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Attention": {
+  "en": "Attention",
+  "ro": "Atenție",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Better the next day. See [[Spices]] and [[Weekly menu]].": {
+  "en": "Better the next day. See [[Spices]] and [[Weekly menu]].",
+  "ro": "A doua zi sunt mai bune. Vezi [[Mirodenii]] și [[Meniul săptămânii]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Boiler manual.pdf": {
+  "en": "Boiler manual.pdf",
+  "ro": "Manual centrală.pdf",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Boiler service": {
+  "en": "Boiler service",
+  "ro": "Revizia centralei",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Breaks": {
+  "en": "Breaks",
+  "ro": "Pauze",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Carry-on bag": {
+  "en": "Carry-on bag",
+  "ro": "Bagaj de mână",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Choose at least one document.": {
+  "en": "Choose at least one document.",
+  "ro": "Alege cel puțin un document.",
+  "where": [
+   "demo/wiki.ts:46"
+  ]
+ },
+ "Cinnamon, thyme, paprika.": {
+  "en": "Cinnamon, thyme, paprika.",
+  "ro": "Scorțișoară, cimbru, boia.",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Claude, Codex, Cursor and others search, read and write your notes through MCP, and you can bring in your Claude Code and Codex conversations. No assistant is connected in the demo.": {
+  "en": "Claude, Codex, Cursor and others search, read and write your notes through MCP, and you can bring in your Claude Code and Codex conversations. No assistant is connected in the demo.",
+  "ro": "Claude, Codex, Cursor și alții caută, citesc și scriu în notițele tale prin MCP, iar conversațiile din Claude Code și Codex le aduci direct aici. În demo nu e conectat niciun asistent.",
+  "where": [
+   "demo/computer.tsx:17"
+  ]
+ },
+ "Come back to an idea just as you start to forget it. You learn [[Guitar chords|chords]] the same way.\n\n#learning\n": {
+  "en": "Come back to an idea just as you start to forget it. You learn [[Guitar chords|chords]] the same way.\n\n#learning\n",
+  "ro": "Revii la o idee exact când începi să o uiți. La fel înveți și [[Acorduri la chitară|acordurile]].\n\n#învățat\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Concert": {
+  "en": "Concert",
+  "ro": "Concert",
+  "where": [
+   "demo/calendar.ts:17"
+  ]
+ },
+ "Cooking": {
+  "en": "Cooking",
+  "ro": "Gătit",
+  "where": [
+   "src/ui/site/home.tsx:127",
+   "src/ui/site/home.tsx:131",
+   "demo/seed.ts"
+  ]
+ },
+ "Cream soup": {
+  "en": "Cream soup",
+  "ro": "Supă cremă",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Daily practice": {
+  "en": "Daily practice",
+  "ro": "Exercițiul zilnic",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Demo, no AI": {
+  "en": "Demo, no AI",
+  "ro": "Demo, fără AI",
+  "where": [
+   "demo/server.ts:184",
+   "demo/wiki.ts:60"
+  ]
+ },
+ "Demo: only in this page": {
+  "en": "Demo: only in this page",
+  "ro": "Demo: doar în pagina asta",
+  "where": [
+   "demo/server.ts:15"
+  ]
+ },
+ "Deposit": {
+  "en": "Deposit",
+  "ro": "Garanție",
+  "where": [
+   "src/ui/site/home.tsx:206",
+   "demo/seed.ts"
+  ]
+ },
+ "Evenings, on foot. See [[Kyoto]] and [[Trains]].": {
+  "en": "Evenings, on foot. See [[Kyoto]] and [[Trains]].",
+  "ro": "Seara, pe jos. Vezi [[Kyoto]] și [[Trenuri]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "everything disappears when you close the page.": {
+  "en": "everything disappears when you close the page.",
+  "ro": "totul dispare când închizi pagina.",
+  "where": [
+   "demo/main.tsx:77"
+  ]
+ },
+ "Exit demo": {
+  "en": "Exit demo",
+  "ro": "Ieși din demo",
+  "where": [
+   "demo/main.tsx:80"
+  ]
+ },
+ "Flashcards": {
+  "en": "Flashcards",
+  "ro": "Cartonașe",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Flight to Japan": {
+  "en": "Flight to Japan",
+  "ro": "Zbor spre Japonia",
+  "where": [
+   "demo/calendar.ts:18"
+  ]
+ },
+ "Focus": {
+  "en": "Focus",
+  "ro": "Atenție",
+  "where": [
+   "src/ui/site/art-produs.tsx:17",
+   "src/ui/site/art-produs.tsx:64",
+   "src/ui/site/art-produs.tsx:94"
+  ]
+ },
+ "Folder on disk": {
+  "en": "Folder on disk",
+  "ro": "Folder pe disc",
+  "where": [
+   "demo/computer.tsx:18"
+  ]
+ },
+ "Forgetting curve": {
+  "en": "Forgetting curve",
+  "ro": "Curba uitării",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "garden": {
+  "en": "garden",
+  "ro": "grădină",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Guitar course.docx": {
+  "en": "Guitar course.docx",
+  "ro": "Curs de chitară.docx",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Gym": {
+  "en": "Gym",
+  "ro": "Sala",
+  "where": [
+   "demo/calendar.ts:15"
+  ]
+ },
+ "In spring, by train, from one city to the next.\n\n![[Japan route.excalidraw]]\n\n- [ ] Ask about the rail pass\n\nSee [[Kyoto]] and [[Carry-on bag]].\n\n#travel\n": {
+  "en": "In spring, by train, from one city to the next.\n\n![[Japan route.excalidraw]]\n\n- [ ] Ask about the rail pass\n\nSee [[Kyoto]] and [[Carry-on bag]].\n\n#travel\n",
+  "ro": "Primăvara, cu trenul, dintr-un oraș în altul.\n\n![[Traseu Japonia.excalidraw]]\n\n- [ ] Întreabă de abonamentul de tren\n\nVezi [[Kyoto]] și [[Bagaj de mână]].\n\n#călătorii\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "In the installed app.": {
+  "en": "In the installed app.",
+  "ro": "În aplicația instalată.",
+  "where": [
+   "demo/computer.tsx:10"
+  ]
+ },
+ "Install": {
+  "en": "Install",
+  "ro": "Instalează",
+  "where": [
+   "src/ui/site/art.tsx:52",
+   "src/ui/site/chrome.tsx:29",
+   "src/ui/site/chrome.tsx:65"
+  ]
+ },
+ "It keeps moving while the left hand changes the chord. See [[Open chords]].": {
+  "en": "It keeps moving while the left hand changes the chord. See [[Open chords]].",
+  "ro": "Nu se oprește cât timp mâna stângă schimbă acordul. Vezi [[Acorduri deschise]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Japan route": {
+  "en": "Japan route",
+  "ro": "Traseu Japonia",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Jars": {
+  "en": "Jars",
+  "ro": "Borcane",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Kyoto": {
+  "en": "Kyoto",
+  "ro": "Kyoto",
+  "where": [
+   "src/ui/site/home.tsx:262",
+   "demo/boards.ts:40",
+   "demo/seed.ts"
+  ]
+ },
+ "Layers, a rain jacket, water and something to eat. See what you already have first.": {
+  "en": "Layers, a rain jacket, water and something to eat. See what you already have first.",
+  "ro": "Haine în straturi, o geacă de ploaie, apă și ceva de mâncare. Vezi întâi ce ai deja.",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Learning": {
+  "en": "Learning",
+  "ro": "Învățat",
+  "where": [
+   "src/ui/site/art-produs.tsx:23",
+   "src/ui/site/art-produs.tsx:29",
+   "src/ui/site/home.tsx:127"
+  ]
+ },
+ "Lease.pdf": {
+  "en": "Lease.pdf",
+  "ro": "Contract de chirie.pdf",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Memory palace": {
+  "en": "Memory palace",
+  "ro": "Palatul memoriei",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Mountain weekend": {
+  "en": "Mountain weekend",
+  "ro": "Weekend la munte",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "New wiki page": {
+  "en": "New wiki page",
+  "ro": "Pagină nouă de wiki",
+  "where": [
+   "demo/wiki.ts:40"
+  ]
+ },
+ "Once a year, by a certified technician (p. 4). See [[Water pressure]].": {
+  "en": "Once a year, by a certified technician (p. 4). See [[Water pressure]].",
+  "ro": "O dată pe an, cu un specialist autorizat (p. 4). Vezi [[Presiunea apei]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "One thing at a time. See [[Attention]] and [[Breaks]].": {
+  "en": "One thing at a time. See [[Attention]] and [[Breaks]].",
+  "ro": "Un singur lucru odată. Vezi [[Atenție]] și [[Pauze]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Open chords": {
+  "en": "Open chords",
+  "ro": "Acorduri deschise",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Open chords are learned first: E minor, C, G and D.\n\nKeep the right hand moving while the left hand changes the chord.\n\nPractice ten minutes every day. It beats one long session a week.": {
+  "en": "Open chords are learned first: E minor, C, G and D.\n\nKeep the right hand moving while the left hand changes the chord.\n\nPractice ten minutes every day. It beats one long session a week.",
+  "ro": "Întâi se învață acordurile deschise: Mi minor, Do, Sol și Re.\n\nMâna dreaptă nu se oprește cât timp mâna stângă schimbă acordul.\n\nExersează zece minute în fiecare zi. E mai bine decât o oră lungă pe săptămână.",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Opening the demo…": {
+  "en": "Opening the demo…",
+  "ro": "Se deschide demo-ul…",
+  "where": [
+   "demo/opening.ts:4"
+  ]
+ },
+ "Osaka": {
+  "en": "Osaka",
+  "ro": "Osaka",
+  "where": [
+   "src/ui/site/home.tsx:262",
+   "demo/boards.ts:40",
+   "demo/seed.ts"
+  ]
+ },
+ "Oven": {
+  "en": "Oven",
+  "ro": "Cuptor",
+  "where": [
+   "src/ui/site/home.tsx:131",
+   "demo/seed.ts"
+  ]
+ },
+ "Packing for the mountains": {
+  "en": "Packing for the mountains",
+  "ro": "Ce iau la munte",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Paid by the fifth day of the month (p. 1). See [[Deposit]].": {
+  "en": "Paid by the fifth day of the month (p. 1). See [[Deposit]].",
+  "ro": "Se plătește până în a cincea zi a lunii (p. 1). Vezi [[Garanție]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Preheat it before the tray goes in.": {
+  "en": "Preheat it before the tray goes in.",
+  "ro": "Se încinge înainte, nu cu tava în el.",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Put things in a place you know. See [[Attention]] and [[Why we forget]].": {
+  "en": "Put things in a place you know. See [[Attention]] and [[Why we forget]].",
+  "ro": "Pui lucrurile într-un loc pe care îl știi. Vezi [[Atenție]] și [[De ce uităm]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Question on one side, answer on the other. See [[Repetition]].": {
+  "en": "Question on one side, answer on the other. See [[Repetition]].",
+  "ro": "Întrebarea pe o parte, răspunsul pe cealaltă. Vezi [[Repetiție]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Read it on the gauge while cold (p. 2). See [[Boiler service]].": {
+  "en": "Read it on the gauge while cold (p. 2). See [[Boiler service]].",
+  "ro": "Se citește pe manometru, la rece (p. 2). Vezi [[Revizia centralei]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Rent": {
+  "en": "Rent",
+  "ro": "Chirie",
+  "where": [
+   "demo/calendar.ts:13",
+   "demo/seed.ts"
+  ]
+ },
+ "Rent is paid by the fifth day of each month.\n\nThe deposit is returned when the tenant moves out, if nothing is damaged.\n\nRepairs are paid by the landlord, except for damage caused by the tenant.": {
+  "en": "Rent is paid by the fifth day of each month.\n\nThe deposit is returned when the tenant moves out, if nothing is damaged.\n\nRepairs are paid by the landlord, except for damage caused by the tenant.",
+  "ro": "Chiria se plătește până în a cincea zi a fiecărei luni.\n\nGaranția se întoarce la mutare, dacă nu e nimic stricat.\n\nReparațiile le plătește proprietarul, în afară de ce se strică din vina chiriașului.",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Rent payment": {
+  "en": "Rent payment",
+  "ro": "Plata chiriei",
+  "where": [
+   "demo/calendar.ts:13"
+  ]
+ },
+ "Repetition": {
+  "en": "Repetition",
+  "ro": "Repetiție",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Returned when you move out, if nothing is damaged (p. 2). See [[Rent]].": {
+  "en": "Returned when you move out, if nothing is damaged (p. 2). See [[Rent]].",
+  "ro": "Se întoarce la mutare, dacă nu e nimic stricat (p. 2). Vezi [[Chirie]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "review": {
+  "en": "review",
+  "ro": "repetiție",
+  "where": [
+   "demo/boards.ts:37"
+  ]
+ },
+ "Right hand": {
+  "en": "Right hand",
+  "ro": "Mâna dreaptă",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Roast the eggplant first. See [[Jars]] and [[Spices]].": {
+  "en": "Roast the eggplant first. See [[Jars]] and [[Spices]].",
+  "ro": "Vinetele se coc întâi. Vezi [[Borcane]] și [[Mirodenii]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Roasted pepper spread": {
+  "en": "Roasted pepper spread",
+  "ro": "Zacuscă",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Roasted pumpkin, not boiled. See [[Oven]].": {
+  "en": "Roasted pumpkin, not boiled. See [[Oven]].",
+  "ro": "Dovleac copt, nu fiert. Vezi [[Cuptor]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Scald them and let them dry. See [[Roasted pepper spread]].": {
+  "en": "Scald them and let them dry. See [[Roasted pepper spread]].",
+  "ro": "Se opăresc și se usucă. Vezi [[Zacuscă]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Sleep": {
+  "en": "Sleep",
+  "ro": "Somn",
+  "where": [
+   "src/ui/site/art-produs.tsx:17",
+   "src/ui/site/art-produs.tsx:62",
+   "src/ui/site/art-produs.tsx:91"
+  ]
+ },
+ "Small and light. See [[Mountain weekend]].": {
+  "en": "Small and light. See [[Mountain weekend]].",
+  "ro": "Puțin și ușor. Vezi [[Weekend la munte]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Spices": {
+  "en": "Spices",
+  "ro": "Mirodenii",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Start here": {
+  "en": "Start here",
+  "ro": "Începe aici",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Start over": {
+  "en": "Start over",
+  "ro": "Ia-o de la capăt",
+  "where": [
+   "demo/main.tsx:78"
+  ]
+ },
+ "Stuffed cabbage": {
+  "en": "Stuffed cabbage",
+  "ro": "Sarmale",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Sweet bread": {
+  "en": "Sweet bread",
+  "ro": "Cozonac",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Temples early in the morning. See [[Trip through Japan]] and [[Trains]].": {
+  "en": "Temples early in the morning. See [[Trip through Japan]] and [[Trains]].",
+  "ro": "Temple dimineața devreme. Vezi [[Drum prin Japonia]] și [[Trenuri]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Ten minutes every day beats one long session a week. See [[Repetition]] and [[Guitar chords]].": {
+  "en": "Ten minutes every day beats one long session a week. See [[Repetition]] and [[Guitar chords]].",
+  "ro": "Zece minute în fiecare zi fac mai mult decât o oră lungă pe săptămână. Vezi [[Repetiție]] și [[Acorduri la chitară]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "The boiler is serviced once a year, by a certified technician.\n\nWater pressure is read on the gauge while the system is cold.": {
+  "en": "The boiler is serviced once a year, by a certified technician.\n\nWater pressure is read on the gauge while the system is cold.",
+  "ro": "Revizia centralei se face o dată pe an, de un specialist autorizat.\n\nPresiunea apei se citește pe manometru, cu instalația rece.",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "The demo needs JavaScript.": {
+  "en": "The demo needs JavaScript.",
+  "ro": "Demo-ul are nevoie de JavaScript.",
+  "where": [
+   "demo/opening.ts:4"
+  ]
+ },
+ "The dough likes warmth. See [[Oven]] and [[Sourdough bread]].": {
+  "en": "The dough likes warmth. See [[Oven]] and [[Sourdough bread]].",
+  "ro": "Aluatului îi place căldura. Vezi [[Cuptor]] și [[Pâine cu maia]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "The dough rests overnight in the cold, then goes into a hot oven. See [[Oven]].\n\n1. Feed the starter\n2. Mix\n3. Leave overnight\n": {
+  "en": "The dough rests overnight in the cold, then goes into a hot oven. See [[Oven]].\n\n1. Feed the starter\n2. Mix\n3. Leave overnight\n",
+  "ro": "Aluatul stă peste noapte la rece, apoi intră în cuptorul încins. Vezi [[Cuptor]].\n\n1. Hrănește maiaua\n2. Amestecă\n3. Lasă peste noapte\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "The first ones to learn: E minor, C, G and D. See [[Right hand]] and [[Daily practice]].": {
+  "en": "The first ones to learn: E minor, C, G and D. See [[Right hand]] and [[Daily practice]].",
+  "ro": "Primele de învățat: Mi minor, Do, Sol și Re. Vezi [[Mâna dreaptă]] și [[Exercițiul zilnic]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "The landlord, except for damage caused by the tenant (p. 2). See [[Rent]] and [[Boiler service]].": {
+  "en": "The landlord, except for damage caused by the tenant (p. 2). See [[Rent]] and [[Boiler service]].",
+  "ro": "Proprietarul, în afară de ce se strică din vina chiriașului (p. 2). Vezi [[Chirie]] și [[Revizia centralei]].",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "The wiki is already being built.": {
+  "en": "The wiki is already being built.",
+  "ro": "Se lucrează deja la wiki.",
+  "where": [
+   "demo/wiki.ts:43"
+  ]
+ },
+ "This is a demo: click anything, write, delete. Nothing leaves this page.\n\n- [ ] Write something in a note\n- [ ] Link it to another note: type [[\n- [ ] Draw on the [[Japan route.excalidraw|route board]]\n- [ ] Press Cmd+K (Ctrl+K on Windows) and search for \"sleep\"\n- [ ] Print or export a note from the three-dot menu\n- [ ] Open the Map and Sources\n": {
+  "en": "This is a demo: click anything, write, delete. Nothing leaves this page.\n\n- [ ] Write something in a note\n- [ ] Link it to another note: type [[\n- [ ] Draw on the [[Japan route.excalidraw|route board]]\n- [ ] Press Cmd+K (Ctrl+K on Windows) and search for \"sleep\"\n- [ ] Print or export a note from the three-dot menu\n- [ ] Open the Map and Sources\n",
+  "ro": "E un demo: dă click pe orice, scrie, șterge. Nimic nu pleacă din pagina asta.\n\n- [ ] Scrie ceva într-o notiță\n- [ ] Leag-o de altă notiță: scrie [[\n- [ ] Desenează pe [[Traseu Japonia.excalidraw|planșa cu traseul]]\n- [ ] Apasă Cmd+K (pe Windows, Ctrl+K) și caută „somn”\n- [ ] Tipărește sau exportă o notiță, din meniul cu trei puncte\n- [ ] Deschide Harta și Surse\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "This is a demo: the pages were written in advance. No AI is used, and no text leaves this page.": {
+  "en": "This is a demo: the pages were written in advance. No AI is used, and no text leaves this page.",
+  "ro": "E un demo: paginile sunt pregătite dinainte. Niciun AI nu le scrie și textul nu pleacă din pagina asta.",
+  "where": [
+   "demo/server.ts:185"
+  ]
+ },
+ "This only works in the installed app.": {
+  "en": "This only works in the installed app.",
+  "ro": "Asta merge doar în aplicația instalată.",
+  "where": [
+   "demo/server.ts:173"
+  ]
+ },
+ "This run can’t be undone right now.": {
+  "en": "This run can’t be undone right now.",
+  "ro": "Rularea asta nu se poate anula acum.",
+  "where": [
+   "demo/wiki.ts:84"
+  ]
+ },
+ "time": {
+  "en": "time",
+  "ro": "timp",
+  "where": [
+   "src/ui/site/art.tsx:177",
+   "src/ui/site/art.tsx:204",
+   "demo/boards.ts:37"
+  ]
+ },
+ "To try: dough next to the radiator": {
+  "en": "To try: dough next to the radiator",
+  "ro": "De încercat: aluatul lângă calorifer",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Tokyo": {
+  "en": "Tokyo",
+  "ro": "Tokyo",
+  "where": [
+   "src/ui/site/home.tsx:262",
+   "demo/boards.ts:40"
+  ]
+ },
+ "too much to keep now. Reloading starts over.": {
+  "en": "too much to keep now. Reloading starts over.",
+  "ro": "s-a adunat prea mult ca să păstrăm. La reîncărcare, totul revine la început.",
+  "where": [
+   "demo/main.tsx:77"
+  ]
+ },
+ "Trains": {
+  "en": "Trains",
+  "ro": "Trenuri",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Travel": {
+  "en": "Travel",
+  "ro": "Călătorii",
+  "where": [
+   "src/ui/site/art-produs.tsx:23",
+   "demo/seed.ts"
+  ]
+ },
+ "Trip through Japan": {
+  "en": "Trip through Japan",
+  "ro": "Drum prin Japonia",
+  "where": [
+   "demo/boards.ts:43",
+   "demo/calendar.ts:18",
+   "demo/seed.ts"
+  ]
+ },
+ "Water pressure": {
+  "en": "Water pressure",
+  "ro": "Presiunea apei",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "We forget the most **right after** learning something. Each [[Repetition|review]] done in time helps us keep more of it.\n\n![[Forgetting curve.excalidraw]]\n\n[[Sleep]] matters too, and how closely we paid attention in the first place: [[Attention]].\n\n#learning\n": {
+  "en": "We forget the most **right after** learning something. Each [[Repetition|review]] done in time helps us keep more of it.\n\n![[Forgetting curve.excalidraw]]\n\n[[Sleep]] matters too, and how closely we paid attention in the first place: [[Attention]].\n\n#learning\n",
+  "ro": "Uităm cel mai mult **imediat după** ce am învățat ceva. Fiecare [[Repetiție|repetiție]] făcută la timp ne ajută să ținem minte mai mult.\n\n![[Curba uitării.excalidraw]]\n\nContează și [[Somn|somnul]], și cât de atenți am fost de la început: [[Atenție]].\n\n#învățat\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "We go by train. See [[Carry-on bag]].\n\n- [ ] Book the cabin\n- [ ] Check the weather\n\n#travel\n": {
+  "en": "We go by train. See [[Carry-on bag]].\n\n- [ ] Book the cabin\n- [ ] Check the weather\n\n#travel\n",
+  "ro": "Mergem cu trenul. Vezi [[Bagaj de mână]].\n\n- [ ] Rezervă cabana\n- [ ] Verifică vremea\n\n#călătorii\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Weekly menu": {
+  "en": "Weekly menu",
+  "ro": "Meniul săptămânii",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "What should I pack for two days in the mountains?": {
+  "en": "What should I pack for two days in the mountains?",
+  "ro": "Ce pun în rucsac pentru două zile la munte?",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "What we cook and what is left over. See [[Cream soup]] and [[Stuffed cabbage]].\n\n| Day | Dinner |\n| --- | --- |\n| Monday | Cream soup |\n| Thursday | Stuffed cabbage |\n\n- [ ] Shopping on Saturday\n\n#cooking": {
+  "en": "What we cook and what is left over. See [[Cream soup]] and [[Stuffed cabbage]].\n\n| Day | Dinner |\n| --- | --- |\n| Monday | Cream soup |\n| Thursday | Stuffed cabbage |\n\n- [ ] Shopping on Saturday\n\n#cooking",
+  "ro": "Ce gătim și ce rămâne. Vezi [[Supă cremă]] și [[Sarmale]].\n\n| Ziua | Ce gătim |\n| --- | --- |\n| Luni | Supă cremă |\n| Joi | Sarmale |\n\n- [ ] Cumpărături sâmbătă\n\n#gătit",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "what you keep": {
+  "en": "what you keep",
+  "ro": "cât ții minte",
+  "where": [
+   "demo/boards.ts:37"
+  ]
+ },
+ "When do I prune the vine": {
+  "en": "When do I prune the vine",
+  "ro": "Când tai via",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "When do I prune the vine?": {
+  "en": "When do I prune the vine?",
+  "ro": "Când tai via?",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Who repairs": {
+  "en": "Who repairs",
+  "ro": "Cine repară",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "Why we forget": {
+  "en": "Why we forget",
+  "ro": "De ce uităm",
+  "where": [
+   "src/ui/site/art.tsx:140",
+   "demo/seed.ts:18",
+   "src/ui/site/pages.ts"
+  ]
+ },
+ "Wiki page updated": {
+  "en": "Wiki page updated",
+  "ro": "Pagină de wiki adusă la zi",
+  "where": [
+   "demo/wiki.ts:40"
+  ]
+ },
+ "with reviews": {
+  "en": "with reviews",
+  "ro": "cu repetiții",
+  "where": [
+   "src/ui/site/art.tsx:177",
+   "demo/boards.ts:37"
+  ]
+ },
+ "without reviews": {
+  "en": "without reviews",
+  "ro": "fără repetiții",
+  "where": [
+   "src/ui/site/art.tsx:177",
+   "demo/boards.ts:37"
+  ]
+ },
+ "You can’t remember what you never noticed. One thing at a time.\n": {
+  "en": "You can’t remember what you never noticed. One thing at a time.\n",
+  "ro": "Ce nu ai observat nu ai ce să ții minte. Un singur lucru odată.\n",
+  "where": [
+   "demo/seed.ts"
+  ]
+ },
+ "You open the same notes on your phone through your own Tailscale network, encrypted, with nothing exposed to the internet.": {
+  "en": "You open the same notes on your phone through your own Tailscale network, encrypted, with nothing exposed to the internet.",
+  "ro": "Deschizi aceleași notițe de pe telefon, prin rețeaua ta Tailscale, criptat și fără nimic deschis spre internet.",
+  "where": [
+   "demo/computer.tsx:21"
+  ]
+ },
+ "Your notes are Markdown and Excalidraw files in a folder of yours, which other programs can open too. Here they only live in this page.": {
+  "en": "Your notes are Markdown and Excalidraw files in a folder of yours, which other programs can open too. Here they only live in this page.",
+  "ro": "Notițele sunt fișiere Markdown și Excalidraw într-un folder al tău, pe care îl deschizi și cu alte programe. Aici stau doar în pagină.",
+  "where": [
+   "demo/computer.tsx:18"
+  ]
+ }
+}

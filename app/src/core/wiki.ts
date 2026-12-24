@@ -5,6 +5,7 @@ import { type Item, TAG, isTag, key, maskCode, nameProblem, plain, splitDoc } fr
 import { resolver } from './graph'
 import { fit } from './import'
 import { t } from './lang'
+import { word, words } from './words'
 import { ROOM, type Room, isOrders, wikiDir } from './sources'
 import { inDir } from './tree'
 import { type Vault, VaultError } from './vault'
@@ -15,13 +16,15 @@ import { type Vault, VaultError } from './vault'
  */
 
 export interface Seen { item: Item; text: string; hash: string }
+/** Cuvintele lungi ale unui text. Chineza și japoneza nu pun spații, iar coreeana are cuvinte scurte: acolo, câte trei semne la rând. */
+export const terms = (low: string) => new Set([...(low.match(/[\p{L}\p{M}\p{N}]{5,}/gu) ?? []), ...(low.match(/[\p{sc=Han}\p{sc=Hira}\p{sc=Kana}\p{sc=Hang}]{3,}/gu) ?? []).flatMap((run) => [...run].slice(2).map((_, i) => [...run].slice(i, i + 3).join('')))])
 /** Paginile care par să vorbească despre aceleași lucruri ca bucata asta de document. */
 export function related(pages: Seen[], part: string, room: Room): Seen[] {
   const low = plain(part)
-  const words = new Set(low.match(/[\p{L}\p{N}]{5,}/gu) ?? [])
+  const mine = terms(low)
   const score = ({ item, text }: Seen) => {
     const name = [item.name, ...item.aliases].map(plain).some((n) => n.length > 2 && low.includes(n)) ? 50 : 0
-    return name + [...new Set(plain(text.slice(0, 4000)).match(/[\p{L}\p{N}]{5,}/gu) ?? [])].filter((w) => words.has(w)).length
+    return name + [...terms(plain(text.slice(0, 4000)))].filter((w) => mine.has(w)).length
   }
   let left = ROOM[room].near
   return pages.map((p) => ({ p, n: score(p) })).filter((x) => x.n >= 4).sort((a, b) => b.n - a.n).flatMap(({ p }) => { if (p.text.length > left) return []; left -= p.text.length; return [p] })
@@ -156,21 +159,24 @@ function tame(input: string, old: string): string {
 }
 
 /** Titlul de deasupra surselor, în limba în care s-a făcut pagina. */
-const SOURCES = ['## Surse', '## Sources'] // ro
+const SOURCES = new RegExp(`^## ${words('sources')}$`)
+const LAST = new RegExp(`\\n## ${words('sources')}\\s*$`, 'i')
+const FROM = `^### ${words('from')}$`
 /** Desparte textul de lista surselor, de la sfârșit. Rând cu rând: o singură expresie ar putea îngheța pe un text ales anume. */
 function cut(text: string): { text: string; sources: string[]; title?: string } {
   const lines = text.split('\n')
   let i = lines.length
   while (i && (!lines[i - 1].trim() || /^\s*- \[\[/.test(lines[i - 1]))) i--
   const sources = lines.slice(i).map((l) => l.trim()).filter(Boolean)
-  const title = sources.length > 0 ? SOURCES.find((s) => lines[i - 1]?.trimEnd() === s) : undefined
-  return { title, text: (title ? lines.slice(0, i - 1).join('\n') : text).replace(/\n## (?:Surse|Sources)\s*$/i, '').trim(), sources: title ? sources : [] }
+  const above = lines[i - 1]?.trimEnd()
+  const title = sources.length > 0 && SOURCES.test(above ?? '') ? above : undefined
+  return { title, text: (title ? lines.slice(0, i - 1).join('\n') : text).replace(LAST, '').trim(), sources: title ? sources : [] }
 }
 const bare = (l: string) => l.replace(/\[\[|\]\]/g, '').replace(/^\s*(?:(?:[-*+>]|\d+[.)]|#{1,6})\s+)*/, '').replace(/\s+/g, ' ').trim().replace(/(?<![.,;:!?])[.,;:!?]+$/, '').toLowerCase()
 /** Majoritatea rândurilor vechi se regăsesc în textul nou. */
 function keeps(old: string, next: string) {
   const all = next.split('\n').map(bare).join('\n')
-  const lines = old.split('\n').filter((l) => !/^### (Din|From) /.test(l)).map(bare).filter((l) => l && !/^[|:\- ]+$/.test(l))
+  const lines = old.split('\n').filter((l) => !new RegExp(FROM).test(l)).map(bare).filter((l) => l && !/^[|:\- ]+$/.test(l))
   return !lines.length || lines.filter((l) => all.includes(l)).length * 2 > lines.length
 }
 /** O legătură spre o pagină care nu există ar deschide, la click, o notiță goală. Rămâne textul. */
@@ -197,7 +203,7 @@ export async function putPage(vault: Vault, page: Page, source: string, seen: (p
     const all = new Set([...known, name].map(key))
     const text = settle(page.text, (n) => all.has(key(n.split('#')[0])) || !!find(n))
     const line = `- [[${source}]]`
-    const full = (body: string, sources: string[], title = t('## Surse', '## Sources')) => `${body}\n\n${title}\n\n${[...new Set([...sources, line])].join('\n')}\n`
+    const full = (body: string, sources: string[], title = `## ${word('sources')}`) => `${body}\n\n${title}\n\n${[...new Set([...sources, line])].join('\n')}\n`
     try {
       if (!old) {
         const { path } = await vault.create(name, 'note', full(tame(text, ''), []), dir)
@@ -208,8 +214,8 @@ export async function putPage(vault: Vault, page: Page, source: string, seen: (p
       const was = cut(body)
       const fresh = tame(text, was.text)
       // O pagină cu imagini a pus omul mâna pe ea: un text nou nu le-ar mai avea.
-      const whole = seen(old.path) === now.hash && !was.text.includes('![') && fresh.length >= was.text.replace(/^### (?:Din|From) .*$/gm, '').length * 0.7 && keeps(was.text, fresh)
-      const next = head + full(whole ? fresh : was.text.includes(fresh) ? was.text : `${was.text}\n\n${t(`### Din ${source}`, `### From ${source}`)}\n\n${fresh}`, was.sources, was.title)
+      const whole = seen(old.path) === now.hash && !was.text.includes('![') && fresh.length >= was.text.replace(new RegExp(FROM, 'gm'), '').length * 0.7 && keeps(was.text, fresh)
+      const next = head + full(whole ? fresh : was.text.includes(fresh) ? was.text : `${was.text}\n\n${`### ${word('from', { x: source })}`}\n\n${fresh}`, was.sources, was.title)
       if (next.trim() === now.text.trim()) return null
       return { path: old.path, before: now.text, was: now.hash, hash: (await vault.write(old.path, next, now.hash)).hash }
     } catch (e) {

@@ -23,13 +23,13 @@ export function Rich({ children }: { children: string }) {
 export const plain = (s: string) => s.replace(SIGNS, (_, code, bold, text): string => code ?? (bold === undefined ? text : plain(bold)))
 
 /** O bucată de pagină scrisă: paragraf, titlu, listă, pași, exemplu sau tabel (primul rând e capul). */
-export type Block = string | { h: string } | { list: string[] } | { steps: string[] } | { sample: string; caption?: string } | { table: string[][] }
-export const anchor = (s: string) => plain(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+export type Block = string | { h: string; /** Titlul englezesc, când `h` e tradus: din el iese ancora. */ anchor?: string } | { list: string[] } | { steps: string[] } | { sample: string; caption?: string } | { table: string[][] }
+export const anchor = (s: string) => plain(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
 
 export function Blocks({ of }: { of: Block[] }) {
   return of.map((b, i) => {
     if (typeof b === 'string') return <p key={i}><Rich>{b}</Rich></p>
-    if ('h' in b) return <h2 key={i} id={anchor(b.h)}>{b.h}</h2>
+    if ('h' in b) return <h2 key={i} id={anchor(b.anchor ?? b.h)}>{b.h}</h2>
     if ('sample' in b) return <figure key={i} className="sample"><pre>{b.sample}</pre>{b.caption && <figcaption><Rich>{b.caption}</Rich></figcaption>}</figure>
     if ('table' in b) {
       const [head, ...rows] = b.table

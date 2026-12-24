@@ -1,4 +1,4 @@
-import { Link, t } from '../lang'
+import { id, Link, t } from '../lang'
 import { Torn, Under } from '../../ink'
 import { Drawing } from '../art'
 import { AwayStrip } from '../art-produs'
@@ -9,6 +9,7 @@ import { Ld, organization, trail, webpage } from '../ld'
 import { Cards, Sec, Terminal } from '../piese'
 import { Rich } from '../rich'
 import { Code, Start } from '../start'
+import { rich } from '../../marks'
 
 const SAYS = (): [string, string][] => t<[string, string][]>([
   ['„Ce am notat despre maia?”', 'Caută în titluri, în text și pe planșe, apoi citește ce a găsit.'],
@@ -55,37 +56,37 @@ export default function Assistants() {
         <div className="doors"><Start /><Code /></div>
       </Intro>
       <div className="paper">
-        <Sec id={t('cu-cine', 'works-with')} wide title={t(<>Cu cine <Under color="var(--sun)" seed={4}>merge?</Under></>, <>What does it <Under color="var(--sun)" seed={4}>work with?</Under></>)} lead={t('Cu orice program care poate porni un server MCP local. Pe cei de mai jos îi conectează singur Thinkfold, dacă sunt pe calculator.', 'Any program that can start a local MCP server. Thinkfold connects the ones below on its own, if they are on your computer.')}>
+        <Sec id={id('cu-cine', 'works-with')} wide title={rich(t('Cu cine <1>merge?</1>', 'What does it <1>work with?</1>'), [(c) => <Under color="var(--sun)" seed={4}>{c}</Under>])} lead={t('Cu orice program care poate porni un server MCP local. Pe cei de mai jos îi conectează singur Thinkfold, dacă sunt pe calculator.', 'Any program that can start a local MCP server. Thinkfold connects the ones below on its own, if they are on your computer.')}>
           <ul className="names" aria-label={t('Asistenți conectați automat', 'Assistants connected automatically')}>{ASSISTANTS().map((a) => <li key={a}>{a}</li>)}</ul>
           <Cards min={300} list={[
-            { name: t('Unul instalat mai târziu', 'One you install later'), tint: 'yellow', text: <><p>{t(<><code>thinkfold setup</code> îi leagă pe cei găsiți la instalare. Pentru restul scrii comanda, apoi repornești asistentul.</>, <><code>thinkfold setup</code> connects those it finds during install. For the rest, run this command, then restart the assistant.</>)}</p><Command text="thinkfold connect --all" /></> },
-            { name: t('Alt program', 'Another program'), tint: 'green', text: <><p>{t(<>Comanda îți dă configurația de lipit în setările lui. Ca să caute și să citească fără să schimbe nimic, adaugi <code>--read-only</code> la sfârșitul comenzii din configurație.</>, <>The command gives you the configuration to paste into its settings. To let it search and read without changing anything, add <code>--read-only</code> at the end of the command in that configuration.</>)}</p><Command text="thinkfold connect --print" /></> },
-            { name: t('ChatGPT din browser', 'ChatGPT in the browser'), tint: 'red', text: <p>{t(<>Nu merge, și nici aplicația Claude de pe telefon: nu pot porni un program de pe calculatorul tău. ChatGPT se conectează doar <a href={CHATGPT} target="_blank" rel="noreferrer">de servere aflate pe internet</a>. Poți în schimb să aduci în Thinkfold conversațiile exportate de acolo.</>, <>It does not work, and neither does the Claude app on a phone: they cannot start a program on your computer. ChatGPT connects only <a href={CHATGPT} target="_blank" rel="noreferrer">to servers on the internet</a>. You can instead import the conversations you export from it into Thinkfold.</>)}</p> },
+            { name: t('Unul instalat mai târziu', 'One you install later'), tint: 'yellow', text: <><p>{rich(t('<1/> îi leagă pe cei găsiți la instalare. Pentru restul scrii comanda, apoi repornești asistentul.', '<1/> connects those it finds during install. For the rest, run this command, then restart the assistant.'), [() => <code>thinkfold setup</code>])}</p><Command text="thinkfold connect --all" /></> },
+            { name: t('Alt program', 'Another program'), tint: 'green', text: <><p>{rich(t('Comanda îți dă configurația de lipit în setările lui. Ca să caute și să citească fără să schimbe nimic, adaugi <1/> la sfârșitul comenzii din configurație.', 'The command gives you the configuration to paste into its settings. To let it search and read without changing anything, add <1/> at the end of the command in that configuration.'), [() => <code>--read-only</code>])}</p><Command text="thinkfold connect --print" /></> },
+            { name: t('ChatGPT din browser', 'ChatGPT in the browser'), tint: 'red', text: <p>{rich(t('Nu merge, și nici aplicația Claude de pe telefon: nu pot porni un program de pe calculatorul tău. ChatGPT se conectează doar <1>de servere aflate pe internet</1>. Poți în schimb să aduci în Thinkfold conversațiile exportate de acolo.', 'It does not work, and neither does the Claude app on a phone: they cannot start a program on your computer. ChatGPT connects only <1>to servers on the internet</1>. You can instead import the conversations you export from it into Thinkfold.'), [(c) => <a href={CHATGPT} target="_blank" rel="noreferrer">{c}</a>])}</p> },
           ]} />
         </Sec>
 
         <Torn seed={11} />
-        <Sec id={t('ce-ii-spui', 'what-to-say')} wide title={t(<>Ce îi <Under color="var(--marker)" seed={5}>spui?</Under></>, <>What do you <Under color="var(--marker)" seed={5}>say to it?</Under></>)} lead={t('Nu înveți comenzi. Îi vorbești cum vorbești de obicei.', 'There are no commands to learn. Talk to it the way you usually do.')}>
+        <Sec id={id('ce-ii-spui', 'what-to-say')} wide title={rich(t('Ce îi <1>spui?</1>', 'What do you <1>say to it?</1>'), [(c) => <Under color="var(--marker)" seed={5}>{c}</Under>])} lead={t('Nu înveți comenzi. Îi vorbești cum vorbești de obicei.', 'There are no commands to learn. Talk to it the way you usually do.')}>
           <Cards min={300} list={SAYS().map(([say, does], i) => ({ name: say, tint: (['blue', 'green', 'yellow', 'violet'] as const)[i % 4], text: <p><Rich>{does}</Rich></p> }))} />
         </Sec>
 
         <Torn seed={15} />
-        <Sec id={t('ce-pleaca', 'what-leaves')} wide title={t(<>Ce pleacă de pe <Under color="var(--leaf)" seed={9}>calculator?</Under></>, <>What leaves your <Under color="var(--leaf)" seed={9}>computer?</Under></>)} lead={t(<>Thinkfold nu trimite nimic. Asistentul, da: textul pe care îl caută sau îl deschide ajunge la furnizorul lui. <Link href="/securitate#asistenti">Pe larg, la Securitate</Link>.</>, <>Thinkfold sends nothing. The assistant does: the text it searches or opens goes to its provider. <Link href="/securitate#asistenti">More on the Security page</Link>.</>)}>
+        <Sec id={id('ce-pleaca', 'what-leaves')} wide title={rich(t('Ce pleacă de pe <1>calculator?</1>', 'What leaves your <1>computer?</1>'), [(c) => <Under color="var(--leaf)" seed={9}>{c}</Under>])} lead={rich(t('Thinkfold nu trimite nimic. Asistentul, da: textul pe care îl caută sau îl deschide ajunge la furnizorul lui. <1>Pe larg, la Securitate</1>.', 'Thinkfold sends nothing. The assistant does: the text it searches or opens goes to its provider. <1>More on the Security page</1>.'), [(c) => <Link href="/securitate#asistenti">{c}</Link>])}>
           <AwayStrip />
           <p className="p-note">{t('Un asistent conectat poate deschide orice notiță din Thinkfold. Ce nu trebuie să ajungă la firma lui ține în altă parte.', 'A connected assistant can open any note in Thinkfold. Keep anything its company must not see somewhere else.')}</p>
         </Sec>
 
         <Torn seed={19} />
-        <Sec id={t('ce-nu-face', 'what-it-does-not-do')} title={t(<>Ce <Under color="var(--red)" seed={6}>nu</Under> face</>, <>What it does <Under color="var(--red)" seed={6}>not</Under> do</>)} lead={t('Patru lucruri, cu rezervele scrise lângă ele.', 'Four things, with their caveats.')}>
+        <Sec id={id('ce-nu-face', 'what-it-does-not-do')} title={rich(t('Ce <1>nu</1> face', 'What it does <1>not</1> do'), [(c) => <Under color="var(--red)" seed={6}>{c}</Under>])} lead={t('Patru lucruri, cu rezervele scrise lângă ele.', 'Four things, with their caveats.')}>
           <ul className="crosses">{NO().map(([name, why]) => <li key={name}><b>{name}.</b> {why}</li>)}</ul>
         </Sec>
-        <Sec id={t('jurnal', 'log')} title={t(<>Cum vezi ce a <Under color="var(--sun)" seed={7}>schimbat?</Under></>, <>How do you see what it <Under color="var(--sun)" seed={7}>changed?</Under></>)} lead={t('Jurnalul stă la tine. Spune ce asistent, când și în ce notiță, fără textul notițelor.', 'The log stays with you. It says which assistant, when and in which note, without the text of the notes.')}>
+        <Sec id={id('jurnal', 'log')} title={rich(t('Cum vezi ce a <1>schimbat?</1>', 'How do you see what it <1>changed?</1>'), [(c) => <Under color="var(--sun)" seed={7}>{c}</Under>])} lead={t('Jurnalul stă la tine. Spune ce asistent, când și în ce notiță, fără textul notițelor.', 'The log stays with you. It says which assistant, when and in which note, without the text of the notes.')}>
           <Terminal list={[['thinkfold journal', t('Ce au schimbat asistenții.', 'What assistants changed.')], ['thinkfold talks', t('Numără conversațiile din Claude Code și Codex, deja pe calculator. Cu `--write` le aduce ca notițe.', 'Counts the Claude Code and Codex conversations already on your computer. With `--write` it imports them as notes.')]]} />
           <p>{t('Conversațiile din ChatGPT și Claude vin din exportul făcut acolo. Nimic nu se aduce fără să ceri, iar după aceea le cauți la un loc cu restul.', 'ChatGPT and Claude conversations come from the export you make there. Nothing is imported unless you ask, and afterwards you search them along with the rest.')}</p>
         </Sec>
 
         <Torn seed={23} />
-        <Sec id="terminal" wide title={t(<>Direct din <Under color="var(--leaf)" seed={9}>terminal</Under></>, <>Straight from the <Under color="var(--leaf)" seed={9}>terminal</Under></>)} lead={t('Aceleași notițe, fără asistent și fără fereastră. Bun pentru scripturi și pentru asistenți care știu terminalul, dar nu și MCP.', 'The same notes, with no assistant and no window. Good for scripts and for assistants that can use a terminal but not MCP.')}>
+        <Sec id="terminal" wide title={rich(t('Direct din <1>terminal</1>', 'Straight from the <1>terminal</1>'), [(c) => <Under color="var(--leaf)" seed={9}>{c}</Under>])} lead={t('Aceleași notițe, fără asistent și fără fereastră. Bun pentru scripturi și pentru asistenți care știu terminalul, dar nu și MCP.', 'The same notes, with no assistant and no window. Good for scripts and for assistants that can use a terminal but not MCP.')}>
           <Terminal list={TERMINAL()} />
           <p><Link href="/ajutor#comenzi" className="p-more">{t('Toate comenzile', 'All commands')}</Link></p>
         </Sec>

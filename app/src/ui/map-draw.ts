@@ -1,5 +1,5 @@
 // Desenul hărții: ținuturi în lume, etichete și fișe pe ecran, la mărime citibilă.
-import { plain, type Item } from '../core/doc'
+import { pieces, plain, type Item } from '../core/doc'
 import type { Edge } from '../core/graph'
 import { CARDS, CELL, type Cam, NAMES, type Placed, type Region, Room, bundles, count, hash, openness, paths, smooth, strongest } from '../core/regions'
 import { oval } from './ink'
@@ -127,11 +127,11 @@ function wide(g: CanvasRenderingContext2D, font: string, text: string) {
 function wrap(g: CanvasRenderingContext2D, font: string, text: string, width: number, max: number) {
   const out: string[] = []
   let row = ''
-  for (const word of text.split(' ')) {
-    const next = row ? row + ' ' + word : word
+  for (const word of pieces(text)) {
+    const next = row ? row + word : word.trimStart()
     if (wide(g, font, next) <= width) { row = next; continue }
     if (row) out.push(row)
-    row = word
+    row = word.trimStart()
     if (out.length === max) break
   }
   if (row && out.length < max) { out.push(row); row = '' }
