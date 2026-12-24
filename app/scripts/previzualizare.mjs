@@ -1,4 +1,5 @@
 // Reface imaginile de distribuire (1200×630) din capul fiecărei pagini publice. Cere `pnpm build:site` înainte și încă o dată după.
+// Fără nimic după comandă le face pe toate; cu o bucată din nume, doar pe acelea: `node scripts/previzualizare.mjs despre`.
 import { mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
@@ -11,6 +12,7 @@ const pages = readdirSync('site/out', { recursive: true }).filter((f) => f.endsW
   const name = readFileSync(path.join('site/out', f), 'utf8').match(/property="og:image" content="[^"]*\/og\/([\w-]+)\.jpg"/)?.[1]
   return name ? [[f === 'index.html' ? '/' : '/' + f.slice(0, -5), name]] : []
 })
+const chosen = pages.filter(([, name]) => name.includes(process.argv[2] ?? ''))
 // Rămân sigla, titlul și desenul. Tot ce se apasă sau s-ar tăia jos dispare.
 const css = `.landing .top { position: static; margin: 0; background: none; box-shadow: none; border: 0 } .top :is(.lang, .gh, .site-menu, .go), .top > :not(.brand), .hero :is(.open, .cta, .go, .pledges, .works), .stage { display: none !important }
   .top nav, .top .doors, .hero .doors, .hero .prompt, .hero .crumb, .hero .by, .go, .window { display: none !important } .tale, .paper > *, .foot { visibility: hidden }
@@ -25,7 +27,7 @@ const b = await browser()
 try {
   await Promise.all([0, 1, 2, 3].map(async (n) => {
     const p = await b.newPage({ viewport: { width: 1440, height: 756 }, deviceScaleFactor: 2, bypassCSP: true })
-    for (const [url, name] of pages.filter((_, i) => i % 4 === n)) {
+    for (const [url, name] of chosen.filter((_, i) => i % 4 === n)) {
       await p.goto(s.url + url)
       await p.addStyleTag({ content: css })
       await p.evaluate(() => document.fonts.ready)
@@ -41,4 +43,4 @@ try {
 }
 const names = new Set(pages.map(([, name]) => name + '.jpg'))
 for (const f of readdirSync(out)) if (!names.has(f)) rmSync(path.join(out, f))
-console.log(`${pages.length} imagini în ${out}.`, 'Rulează încă o dată pnpm build:site.')
+console.log(`${chosen.length} imagini în ${out}.`, 'Rulează încă o dată pnpm build:site.')

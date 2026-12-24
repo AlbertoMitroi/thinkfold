@@ -1,4 +1,4 @@
-// Singurul JavaScript al site-ului public: meniul, limba, demo-ul, copierea și căutarea din Întrebări.
+// Singurul JavaScript al site-ului public: meniul, limba, demo-ul, copierea, căutarea din Întrebări și desenul care se strânge la scroll.
 // Paginile merg și fără el: meniul e un <details>, textele se pot selecta, întrebările sunt toate în pagină.
 const open = () => document.querySelector('.site-menu[open], .langs[open]')
 addEventListener('keydown', (e) => {
@@ -60,3 +60,23 @@ if (search) {
 const aimed = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el?.tagName === 'DETAILS') { el.open = true; el.scrollIntoView() } }
 addEventListener('hashchange', aimed)
 aimed()
+
+// Prima pagină: la scroll, creierul și foaia se apropie și devin logoul. Desenele sunt în `ui/site/meet.tsx`. Cu mișcare redusă rămân despărțite.
+const meet = document.querySelector('.meet')
+if (meet && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const num = /-?[\d.]+/g, ease = (x) => (x = Math.min(1, Math.max(0, x))) * x * (3 - 2 * x)
+  const parts = [...meet.querySelectorAll('[data-to]')].map((el) => [el, el.getAttribute('d'), el.dataset.to.match(num)])
+  let was
+  const draw = () => {
+    // E gata când scena ajunge puțin peste mijlocul ecranului.
+    const { top, height } = meet.getBoundingClientRect(), p = Math.min(1, scrollY / Math.max(280, top + scrollY + height / 2 - innerHeight * 0.4))
+    if (p === was) return
+    const m = ease((was = p) / 0.78)
+    meet.style.setProperty('--m', m)
+    meet.style.setProperty('--w', ease((p - 0.74) / 0.26))
+    for (const [el, from, to] of parts) { let i = 0; el.setAttribute('d', from.replace(num, (n) => (+n + (to[i++] - n) * m).toFixed(2))) }
+  }
+  addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true })
+  addEventListener('resize', draw)
+  draw()
+}

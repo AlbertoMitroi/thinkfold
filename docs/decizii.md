@@ -49,6 +49,7 @@ Ce s-a hotărât despre Thinkfold, cu data. Ce e doar propunere e scris separat,
 
 - **Simbolul e o foaie îndoită, jumătate creier, jumătate pagină**: think și fold, într-o singură formă. Înlocuiește avionul de hârtie, care spune „trimite” în alte aplicații, când la noi notițele rămân pe calculator. Avionul a ieșit și din ilustrațiile de pe site, unde apare acum simbolul.
 - **Un singur simbol, două desene.** Cel întreg are o cută în mijlocul creierului și două rânduri drepte pe pagină. Până la 24 de pixeli rămân doar creierul, linia din mijloc și pagina. Fără bec, fără colț îndoit și fără alt simbol pentru alte locuri.
+- **Pe prima pagină, simbolul se formează la scroll**: te gândești, iei o foaie, o îndoi, iar creierul și foaia devin logoul. Aceeași poveste e desenată pe pagina „Despre”. Cu mișcare redusă sau fără JavaScript, creierul și foaia rămân despărțite, cu poteca dintre ele.
 - **Culorile simbolului sunt fixe**, ziua și seara. Pe fundal închis conturul se pierde, iar forma o țin galbenul și albul.
 
 ## Alese de noi, de confirmat

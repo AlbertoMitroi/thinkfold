@@ -1771,7 +1771,7 @@
   "ro": "Hrănește maiaua",
   "where": [
    "src/core/examples.ts:19",
-   "src/ui/site/home.tsx:256"
+   "src/ui/site/home.tsx:254"
   ]
  },
  "Fifteen languages, picked at install or in Settings.": {
@@ -1844,7 +1844,7 @@
   "ro": "dosar",
   "where": [
    "src/ui/shell.tsx:278",
-   "src/ui/site/art.tsx:84"
+   "src/ui/site/art.tsx:85"
   ]
  },
  "Folder": {

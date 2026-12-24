@@ -252,7 +252,7 @@
    "{LICENSE}": "LICENSE"
   },
   "where": [
-   "src/ui/site/home.tsx:287"
+   "src/ui/site/home.tsx:285"
   ]
  },
  "{title}, drawn by hand": {
@@ -598,7 +598,7 @@
   "en": "`--dry-run` shows the plan without changing anything. [All the steps](/instalare#de-mana).",
   "ro": "`--dry-run` arată planul fără să schimbe ceva. [Toți pașii](/instalare#de-mana).",
   "where": [
-   "src/ui/site/home.tsx:302"
+   "src/ui/site/home.tsx:300"
   ]
  },
  "`⌘P` or `Ctrl P` prints the note without the app’s menus. For a PDF, choose “Save as PDF” in the print window.": {
@@ -742,7 +742,7 @@
    "<1>": "<b>{c}</b>"
   },
   "where": [
-   "src/ui/site/home.tsx:141"
+   "src/ui/site/home.tsx:139"
   ]
  },
  "<1>By hand,</1> in a terminal": {
@@ -783,7 +783,7 @@
    "<1>": "<b>{c}</b>"
   },
   "where": [
-   "src/ui/site/home.tsx:128"
+   "src/ui/site/home.tsx:126"
   ]
  },
  "<1>Move closer</1> to see what is inside.": {
@@ -793,7 +793,7 @@
    "<1>": "<b>{c}</b>"
   },
   "where": [
-   "src/ui/site/home.tsx:132"
+   "src/ui/site/home.tsx:130"
   ]
  },
  "<1>One message or two commands</1>, with what you see at each step.": {
@@ -813,7 +813,7 @@
    "<1>": "<Under color=\"var(--sun)\" seed={8}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/home.tsx:325"
+   "src/ui/site/home.tsx:323"
   ]
  },
  "> her words": {
@@ -869,7 +869,7 @@
   "en": "A board in Thinkfold with a drawn chart: how much you remember over time, with and without review.",
   "ro": "O planșă din Thinkfold cu un grafic desenat: cât ții minte în timp, cu și fără recapitulare.",
   "where": [
-   "src/ui/site/home.tsx:167"
+   "src/ui/site/home.tsx:165"
   ]
  },
  "A board inside a note looks like a picture. Click it to open it.": {
@@ -973,13 +973,6 @@
    "src/ui/site/legal.ts"
   ]
  },
- "a fold": {
-  "en": "a fold",
-  "ro": "o îndoitură",
-  "where": [
-   "src/ui/site/art.tsx:133"
-  ]
- },
  "A folder in the app is a real folder inside `~/Thinkfold`. It can hold notes, boards and other folders. You can move a note anywhere, and the links to it keep working.": {
   "en": "A folder in the app is a real folder inside `~/Thinkfold`. It can hold notes, boards and other folders. You can move a note anywhere, and the links to it keep working.",
   "ro": "Un dosar din aplicație e un folder adevărat din `~/Thinkfold`. În el stau și notițe, și planșe, și alte dosare. Poți muta o notiță oriunde, iar legăturile către ea merg în continuare.",
@@ -1007,14 +1000,14 @@
   "en": "A free board inside the note, with shapes, arrows and stickies.",
   "ro": "O planșă liberă în notiță, cu forme, săgeți și bilețele.",
   "where": [
-   "src/ui/site/home.tsx:69"
+   "src/ui/site/home.tsx:67"
   ]
  },
  "A free board next to every note: shapes, arrows, stickies. You see it right in the text.": {
   "en": "A free board next to every note: shapes, arrows, stickies. You see it right in the text.",
   "ro": "O planșă liberă lângă fiecare notiță: forme, săgeți, bilețele. O vezi direct în text.",
   "where": [
-   "src/ui/site/home.tsx:167"
+   "src/ui/site/home.tsx:165"
   ]
  },
  "A link to something that does not exist yet creates the note on the first click.": {
@@ -1028,7 +1021,7 @@
   "en": "a list",
   "ro": "o listă",
   "where": [
-   "src/ui/site/art.tsx:165"
+   "src/ui/site/art.tsx:168"
   ]
  },
  "A local MCP server: your AI assistant searches, reads, writes and links notes": {
@@ -1056,7 +1049,7 @@
   "en": "A map you zoom into",
   "ro": "O hartă pe care te apropii",
   "where": [
-   "src/ui/site/home.tsx:169"
+   "src/ui/site/home.tsx:167"
   ]
  },
  "A mistyped rule stops the app, with a clear message. It is not ignored.": {
@@ -1159,13 +1152,6 @@
    "src/ui/site/pagini/telefon.tsx:76"
   ]
  },
- "a sheet": {
-  "en": "a sheet",
-  "ro": "o foaie",
-  "where": [
-   "src/ui/site/art.tsx:133"
-  ]
- },
  "A sheet with no edges, where you draw shapes, arrows and sticky notes. You can put it inside a note, and it can hold links to other notes. It’s saved in the Excalidraw format, which other programs can open too.": {
   "en": "A sheet with no edges, where you draw shapes, arrows and sticky notes. You can put it inside a note, and it can hold links to other notes. It’s saved in the Excalidraw format, which other programs can open too.",
   "ro": "O foaie fără margini, pe care desenezi forme, săgeți și bilețele. O poți pune într-o notiță și poți pune pe ea legături către notițe. Se salvează în formatul Excalidraw, pe care îl deschid și alte programe.",
@@ -1184,7 +1170,7 @@
   "en": "a sketch",
   "ro": "o schiță",
   "where": [
-   "src/ui/site/art.tsx:165"
+   "src/ui/site/art.tsx:168"
   ]
  },
  "A strict <1>example</1>": {
@@ -1365,21 +1351,21 @@
   "en": "All of it, linked together",
   "ro": "Toate, legate între ele",
   "where": [
-   "src/ui/site/home.tsx:82"
+   "src/ui/site/home.tsx:80"
   ]
  },
  "All the articles": {
   "en": "All the articles",
   "ro": "Toate articolele",
   "where": [
-   "src/ui/site/home.tsx:337"
+   "src/ui/site/home.tsx:335"
   ]
  },
  "All the questions": {
   "en": "All the questions",
   "ro": "Toate întrebările",
   "where": [
-   "src/ui/site/home.tsx:327"
+   "src/ui/site/home.tsx:325"
   ]
  },
  "Almost anything. Thinkfold is open source, under the {LICENSE} license: you use it for free, change it and pass it on.": {
@@ -1417,14 +1403,14 @@
   "en": "an idea",
   "ro": "o idee",
   "where": [
-   "src/ui/site/art.tsx:165"
+   "src/ui/site/art.tsx:168"
   ]
  },
  "an idea, a fix, a translation": {
   "en": "an idea, a fix, a translation",
   "ro": "o idee, o reparație, o traducere",
   "where": [
-   "src/ui/site/home.tsx:285"
+   "src/ui/site/home.tsx:283"
   ]
  },
  "An issue is public. Read it before you send it, and remove note text, personal folder names, passwords and keys.": {
@@ -1568,7 +1554,7 @@
   "en": "As many notes as you want, on as many computers as you want",
   "ro": "Câte notițe vrei, pe câte calculatoare vrei",
   "where": [
-   "src/ui/site/home.tsx:96"
+   "src/ui/site/home.tsx:94"
   ]
  },
  "Ask": {
@@ -1585,7 +1571,7 @@
    "<1>": "<Under color=\"var(--sun)\" seed={8}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/home.tsx:236"
+   "src/ui/site/home.tsx:234"
   ]
  },
  "assistant": {
@@ -1613,7 +1599,7 @@
   "en": "Assistants that connect to Thinkfold",
   "ro": "Asistenți care se conectează la Thinkfold",
   "where": [
-   "src/ui/site/home.tsx:61"
+   "src/ui/site/home.tsx:59"
   ]
  },
  "Assistants, phone <1>and checking</1>": {
@@ -1658,7 +1644,7 @@
    "<1>": "<Link href=\"/firme\">{c}</Link>"
   },
   "where": [
-   "src/ui/site/home.tsx:303"
+   "src/ui/site/home.tsx:301"
   ]
  },
  "Awake, with Thinkfold installed. If it is asleep, the phone has nothing to open.": {
@@ -1738,7 +1724,7 @@
   "en": "Boiler",
   "ro": "Centrală",
   "where": [
-   "src/ui/site/home.tsx:206"
+   "src/ui/site/home.tsx:204"
   ]
  },
  "Bold text": {
@@ -1759,7 +1745,7 @@
   "en": "bread, apples",
   "ro": "pâine, mere",
   "where": [
-   "src/ui/site/art.tsx:191"
+   "src/ui/site/art.tsx:194"
   ]
  },
  "Built <1>in the open</1>": {
@@ -1769,7 +1755,7 @@
    "<1>": "<Under color=\"var(--sun)\" seed={3}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/home.tsx:292"
+   "src/ui/site/home.tsx:290"
   ]
  },
  "Bulleted list": {
@@ -1791,7 +1777,7 @@
   "en": "By hand, with Node 22 or later:",
   "ro": "De mână, cu Node 22 sau mai nou:",
   "where": [
-   "src/ui/site/home.tsx:298"
+   "src/ui/site/home.tsx:296"
   ]
  },
  "C:\\Users\\you> ": {
@@ -1805,14 +1791,14 @@
   "en": "call the cabin",
   "ro": "sună la cabană",
   "where": [
-   "src/ui/site/art.tsx:191"
+   "src/ui/site/art.tsx:194"
   ]
  },
  "call the electrician": {
   "en": "call the electrician",
   "ro": "sunat la electrician",
   "where": [
-   "src/ui/site/home.tsx:273"
+   "src/ui/site/home.tsx:271"
   ]
  },
  "Can an assistant ruin my notes?": {
@@ -1840,7 +1826,7 @@
   "en": "can I leave?",
   "ro": "cum plec?",
   "where": [
-   "src/ui/site/art.tsx:110"
+   "src/ui/site/art.tsx:111"
   ]
  },
  "Can I undo it if I don’t like what it wrote?": {
@@ -1899,21 +1885,21 @@
   "en": "cards",
   "ro": "fișe",
   "where": [
-   "src/ui/site/art.tsx:182"
+   "src/ui/site/art.tsx:185"
   ]
  },
  "Cards on a board": {
   "en": "Cards on a board",
   "ro": "Bilețele pe planșă",
   "where": [
-   "src/ui/site/home.tsx:72"
+   "src/ui/site/home.tsx:70"
   ]
  },
  "Catch anything": {
   "en": "Catch anything",
   "ro": "Prinde orice",
   "where": [
-   "src/ui/site/home.tsx:168"
+   "src/ui/site/home.tsx:166"
   ]
  },
  "Central administration": {
@@ -1991,21 +1977,21 @@
   "en": "Checkboxes from all your notes gather in “To do”.",
   "ro": "Căsuțele din toate notițele se adună în „De făcut”.",
   "where": [
-   "src/ui/site/home.tsx:274"
+   "src/ui/site/home.tsx:272"
   ]
  },
  "Checkboxes from all your notes, gathered together.": {
   "en": "Checkboxes from all your notes, gathered together.",
   "ro": "Căsuțele din toate notițele, strânse la un loc.",
   "where": [
-   "src/ui/site/home.tsx:71"
+   "src/ui/site/home.tsx:69"
   ]
  },
  "Checkboxes from all your notes, in one list.": {
   "en": "Checkboxes from all your notes, in one list.",
   "ro": "Căsuțele din toate notițele, într-o listă.",
   "where": [
-   "src/ui/site/home.tsx:170"
+   "src/ui/site/home.tsx:168"
   ]
  },
  "Checked against the official pages on <1/>. A star marks where we think an app does best. Often it is not us.": {
@@ -2022,7 +2008,7 @@
   "en": "choice",
   "ro": "alegere",
   "where": [
-   "src/ui/site/art.tsx:203"
+   "src/ui/site/art.tsx:206"
   ]
  },
  "Choose “Print and export” in a note’s menu. Put the note on paper, or in a file that people without Thinkfold can open.": {
@@ -2117,7 +2103,7 @@
   "en": "Close the demo",
   "ro": "Închide demo-ul",
   "where": [
-   "src/ui/site/home.tsx:46"
+   "src/ui/site/home.tsx:44"
   ]
  },
  "Close the open window": {
@@ -2156,7 +2142,7 @@
   "en": "coffee",
   "ro": "cafea",
   "where": [
-   "src/ui/site/art.tsx:211"
+   "src/ui/site/art.tsx:214"
   ]
  },
  "Command": {
@@ -2199,7 +2185,7 @@
   "en": "Connect your AI assistant and it searches, reads, writes and links your notes. You decide what stays.",
   "ro": "Conectezi asistentul tău AI, iar el caută, citește, scrie și leagă notițe. Tu alegi ce rămâne.",
   "where": [
-   "src/ui/site/home.tsx:237"
+   "src/ui/site/home.tsx:235"
   ]
  },
  "Connections to other apps.": {
@@ -2236,14 +2222,14 @@
   "en": "contract.docx",
   "ro": "contract.docx",
   "where": [
-   "src/ui/site/home.tsx:206"
+   "src/ui/site/home.tsx:204"
   ]
  },
  "Contribute": {
   "en": "Contribute",
   "ro": "Contribuie",
   "where": [
-   "src/ui/site/home.tsx:285"
+   "src/ui/site/home.tsx:283"
   ]
  },
  "conversations": {
@@ -2297,7 +2283,7 @@
   "where": [
    "src/ui/site/copy.tsx:18",
    "src/ui/site/copy.tsx:26",
-   "src/ui/site/home.tsx:311"
+   "src/ui/site/home.tsx:309"
   ]
  },
  "Copy the message on the home page and send it to an AI assistant that can run commands, such as Claude Code, Codex, Cursor or OpenCode. It does the rest. If you’d rather do it yourself, type `npm install -g thinkfold` in a terminal, then `thinkfold setup`. All the steps are on the [Install](/instalare) page.": {
@@ -2457,7 +2443,7 @@
   "en": "Documents and text, found by a single word.",
   "ro": "Documente și texte, găsite după un cuvânt.",
   "where": [
-   "src/ui/site/home.tsx:68"
+   "src/ui/site/home.tsx:66"
   ]
  },
  "Documents and wiki": {
@@ -2537,14 +2523,14 @@
   "en": "done!",
   "ro": "gata!",
   "where": [
-   "src/ui/site/art.tsx:53"
+   "src/ui/site/art.tsx:54"
   ]
  },
  "Dough": {
   "en": "Dough",
   "ro": "Aluat",
   "where": [
-   "src/ui/site/home.tsx:131"
+   "src/ui/site/home.tsx:129"
   ]
  },
  "Download a whole folder as a `.zip`, in Word, HTML, Markdown or plain text.": {
@@ -2573,7 +2559,7 @@
   "en": "Drawing next to text",
   "ro": "Desen lângă text",
   "where": [
-   "src/ui/site/home.tsx:69"
+   "src/ui/site/home.tsx:67"
   ]
  },
  "Drawing of a QR code": {
@@ -2660,7 +2646,7 @@
   "en": "Every feature, for everyone",
   "ro": "Toate funcțiile, pentru oricine",
   "where": [
-   "src/ui/site/home.tsx:96"
+   "src/ui/site/home.tsx:94"
   ]
  },
  "Every feature, no account.": {
@@ -2674,14 +2660,14 @@
   "en": "Every feature, with screenshots from the app",
   "ro": "Toate funcțiile, cu capturi din aplicație",
   "where": [
-   "src/ui/site/home.tsx:176"
+   "src/ui/site/home.tsx:174"
   ]
  },
  "Every page says which document it comes from, so you can check.": {
   "en": "Every page says which document it comes from, so you can check.",
   "ro": "Fiecare pagină spune din ce document vine, ca să poți verifica.",
   "where": [
-   "src/ui/site/home.tsx:222"
+   "src/ui/site/home.tsx:220"
   ]
  },
  "Everything in <1>one app</1>": {
@@ -2691,7 +2677,7 @@
    "<1>": "<Under color=\"var(--sun)\" seed={6}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/home.tsx:77"
+   "src/ui/site/home.tsx:75"
   ]
  },
  "Everything in one place, without moving anything.": {
@@ -2712,14 +2698,14 @@
   "en": "everything that runs on your computer",
   "ro": "tot ce rulează la tine",
   "where": [
-   "src/ui/site/home.tsx:284"
+   "src/ui/site/home.tsx:282"
   ]
  },
  "Everything you saved": {
   "en": "Everything you saved",
   "ro": "Tot ce ai adunat",
   "where": [
-   "src/ui/site/home.tsx:68"
+   "src/ui/site/home.tsx:66"
   ]
  },
  "Everything you see.": {
@@ -2740,7 +2726,7 @@
   "en": "exam",
   "ro": "examen",
   "where": [
-   "src/ui/site/art.tsx:211"
+   "src/ui/site/art.tsx:214"
   ]
  },
  "Export": {
@@ -2848,6 +2834,14 @@
    "src/ui/site/pagini/instalare.tsx:152"
   ]
  },
+ "fold it": {
+  "en": "fold it",
+  "ro": "o îndoi",
+  "where": [
+   "src/ui/site/art.tsx:136",
+   "src/ui/site/meet.tsx:37"
+  ]
+ },
  "For companies": {
   "en": "For companies",
   "ro": "Pentru firme",
@@ -2866,7 +2860,7 @@
   "en": "forgetting",
   "ro": "uitare",
   "where": [
-   "src/ui/site/art.tsx:211"
+   "src/ui/site/art.tsx:214"
   ]
  },
  "Forgetting": {
@@ -2952,7 +2946,7 @@
   "en": "from “Sourdough”",
   "ro": "din „Pâine cu maia”",
   "where": [
-   "src/ui/site/art.tsx:65"
+   "src/ui/site/art.tsx:66"
   ]
  },
  "from {from}": {
@@ -2962,7 +2956,7 @@
    "{from}": "from"
   },
   "where": [
-   "src/ui/site/home.tsx:197"
+   "src/ui/site/home.tsx:195"
   ]
  },
  "From afar": {
@@ -3012,7 +3006,7 @@
    "<1>": "<Under color=\"var(--sun)\" seed={9}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/home.tsx:335"
+   "src/ui/site/home.tsx:333"
   ]
  },
  "From the browser menu, like an app.": {
@@ -3036,7 +3030,7 @@
   "en": "Full control.",
   "ro": "Control maxim.",
   "where": [
-   "src/ui/site/home.tsx:100"
+   "src/ui/site/home.tsx:98"
   ]
  },
  "Full databases, with several ways to view them.": {
@@ -3107,7 +3101,7 @@
   "en": "Give it to your assistant",
   "ro": "Îl dai asistentului",
   "where": [
-   "src/ui/site/home.tsx:311"
+   "src/ui/site/home.tsx:309"
   ]
  },
  "guitar": {
@@ -3135,7 +3129,7 @@
   "en": "Headings, tables, checkboxes and images, in nested folders.",
   "ro": "Titluri, tabele, căsuțe și poze, în dosare puse unul în altul.",
   "where": [
-   "src/ui/site/home.tsx:66"
+   "src/ui/site/home.tsx:64"
   ]
  },
  "How <1>safe is it?</1>": {
@@ -3333,7 +3327,7 @@
   "en": "How it works, step by step",
   "ro": "Cum merge, pas cu pas",
   "where": [
-   "src/ui/site/home.tsx:225",
+   "src/ui/site/home.tsx:223",
    "src/ui/site/pagini/functii.tsx:81"
   ]
  },
@@ -3381,7 +3375,7 @@
   "en": "How to start",
   "ro": "Cum pornești",
   "where": [
-   "src/ui/site/home.tsx:174",
+   "src/ui/site/home.tsx:172",
    "src/ui/site/pagini/telefon.tsx:23"
   ]
  },
@@ -3405,7 +3399,7 @@
   "en": "How your notes are protected",
   "ro": "Cum sunt păzite notițele",
   "where": [
-   "src/ui/site/home.tsx:106"
+   "src/ui/site/home.tsx:104"
   ]
  },
  "I deleted something by mistake. What now?": {
@@ -3440,15 +3434,15 @@
   "en": "idea",
   "ro": "idee",
   "where": [
-   "src/ui/site/art.tsx:45",
-   "src/ui/site/art.tsx:141"
+   "src/ui/site/art.tsx:46",
+   "src/ui/site/art.tsx:144"
   ]
  },
  "idea: a map": {
   "en": "idea: a map",
   "ro": "idee: o hartă",
   "where": [
-   "src/ui/site/art.tsx:192"
+   "src/ui/site/art.tsx:195"
   ]
  },
  "If <1>something fails</1>": {
@@ -3575,7 +3569,7 @@
   "en": "import",
   "ro": "importul",
   "where": [
-   "src/ui/site/art.tsx:84"
+   "src/ui/site/art.tsx:85"
   ]
  },
  "Import": {
@@ -3654,7 +3648,7 @@
   "en": "in your head",
   "ro": "în cap",
   "where": [
-   "src/ui/site/art.tsx:163"
+   "src/ui/site/art.tsx:166"
   ]
  },
  "In your phone’s browser, through Tailscale, while the computer is on.": {
@@ -3953,7 +3947,7 @@
    "<1>": "<Under color=\"var(--sun)\" seed={6}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/home.tsx:315"
+   "src/ui/site/home.tsx:313"
   ]
  },
  "It is a separate service. Its free plan is <1>for personal use</1>, so at work you need a company plan, or you turn the phone off in the rules.": {
@@ -4029,7 +4023,7 @@
   "en": "IT rules",
   "ro": "Reguli IT",
   "where": [
-   "src/ui/site/art.tsx:83"
+   "src/ui/site/art.tsx:84"
   ]
  },
  "It saves it as a note. Passwords and keys it recognizes are removed.": {
@@ -4050,7 +4044,7 @@
   "en": "It says what it is about to do, you agree, and it installs.",
   "ro": "Îți spune ce urmează să facă, tu îi dai voie, iar el instalează.",
   "where": [
-   "src/ui/site/home.tsx:311"
+   "src/ui/site/home.tsx:309"
   ]
  },
  "It searches and reads": {
@@ -4085,7 +4079,7 @@
   "en": "It tells your assistant where the steps are.",
   "ro": "În el scrie unde sunt pașii.",
   "where": [
-   "src/ui/site/home.tsx:311"
+   "src/ui/site/home.tsx:309"
   ]
  },
  "It works in the phone’s browser, while the computer is on.": {
@@ -4106,7 +4100,7 @@
   "en": "It’s for anyone. Here are four ways to start.",
   "ro": "E pentru oricine. Iată patru feluri de a începe.",
   "where": [
-   "src/ui/site/home.tsx:251"
+   "src/ui/site/home.tsx:249"
   ]
  },
  "Italic text": {
@@ -4190,14 +4184,14 @@
   "en": "Leave it cold overnight",
   "ro": "Lași o noapte la rece",
   "where": [
-   "src/ui/site/home.tsx:256"
+   "src/ui/site/home.tsx:254"
   ]
  },
  "Leave whenever you want, with everything you wrote": {
   "en": "Leave whenever you want, with everything you wrote",
   "ro": "Pleci când vrei, cu tot ce ai scris",
   "where": [
-   "src/ui/site/home.tsx:101"
+   "src/ui/site/home.tsx:99"
   ]
  },
  "License": {
@@ -4250,15 +4244,15 @@
   "en": "links",
   "ro": "legături",
   "where": [
-   "src/ui/site/art.tsx:203",
-   "src/ui/site/home.tsx:238"
+   "src/ui/site/art.tsx:206",
+   "src/ui/site/home.tsx:236"
   ]
  },
  "Links and a map": {
   "en": "Links and a map",
   "ro": "Legături și hartă",
   "where": [
-   "src/ui/site/home.tsx:67"
+   "src/ui/site/home.tsx:65"
   ]
  },
  "Links and a map of all your notes, which you can filter.": {
@@ -4322,7 +4316,7 @@
   "en": "Loading…",
   "ro": "Se încarcă…",
   "where": [
-   "src/ui/site/home.tsx:46"
+   "src/ui/site/home.tsx:44"
   ]
  },
  "local": {
@@ -4367,7 +4361,7 @@
   "en": "macOS, Windows, Linux",
   "ro": "macOS, Windows, Linux",
   "where": [
-   "src/ui/site/home.tsx:31"
+   "src/ui/site/home.tsx:32"
   ]
  },
  "MagicDNS and HTTPS": {
@@ -4424,7 +4418,7 @@
   "en": "manual.pdf",
   "ro": "manual.pdf",
   "where": [
-   "src/ui/site/home.tsx:206"
+   "src/ui/site/home.tsx:204"
   ]
  },
  "Many, made by the community. You install them from the app.": {
@@ -4470,7 +4464,7 @@
   "en": "measure the kitchen",
   "ro": "măsurat bucătăria",
   "where": [
-   "src/ui/site/home.tsx:273"
+   "src/ui/site/home.tsx:271"
   ]
  },
  "memory": {
@@ -4478,7 +4472,7 @@
   "ro": "memorie",
   "where": [
    "src/ui/site/art-produs.tsx:31",
-   "src/ui/site/art.tsx:176"
+   "src/ui/site/art.tsx:179"
   ]
  },
  "Memory": {
@@ -4499,7 +4493,7 @@
   "en": "Mix water, flour, salt",
   "ro": "Amesteci apă, făină, sare",
   "where": [
-   "src/ui/site/home.tsx:256"
+   "src/ui/site/home.tsx:254"
   ]
  },
  "Move the note to Trash. `restore` puts it back": {
@@ -4513,7 +4507,7 @@
   "en": "Move them by hand, join them with arrows, no fixed columns.",
   "ro": "Le muți cu mâna, le legi cu săgeți, fără coloane fixe.",
   "where": [
-   "src/ui/site/home.tsx:72"
+   "src/ui/site/home.tsx:70"
   ]
  },
  "move-in": {
@@ -4527,21 +4521,21 @@
   "en": "Next time,",
   "ro": "Data viitoare,",
   "where": [
-   "src/ui/site/art.tsx:65"
+   "src/ui/site/art.tsx:66"
   ]
  },
  "No account": {
   "en": "No account",
   "ro": "Fără cont",
   "where": [
-   "src/ui/site/home.tsx:31"
+   "src/ui/site/home.tsx:32"
   ]
  },
  "No account, no card, no trial period": {
   "en": "No account, no card, no trial period",
   "ro": "Fără cont, fără card, fără perioadă de probă",
   "where": [
-   "src/ui/site/home.tsx:96"
+   "src/ui/site/home.tsx:94"
   ]
  },
  "No buttons that lead to “coming later”. When something is ready, you will find it. Until then, this page says it does not exist.": {
@@ -4576,7 +4570,7 @@
   "en": "No tracking, and your notes never pass through us",
   "ro": "Nu te urmărim, iar notițele nu trec pe la noi",
   "where": [
-   "src/ui/site/home.tsx:105"
+   "src/ui/site/home.tsx:103"
   ]
  },
  "No. Each computer stands on its own. The app answers only on that computer, at `127.0.0.1:4310`, and only to whoever has its local key.": {
@@ -4708,7 +4702,7 @@
   "en": "Notes are plain files, in your own folder",
   "ro": "Notițele sunt fișiere obișnuite, în folderul tău",
   "where": [
-   "src/ui/site/home.tsx:101"
+   "src/ui/site/home.tsx:99"
   ]
  },
  "Notes live on one computer. From the phone you still open the ones there.": {
@@ -4894,14 +4888,14 @@
   "en": "on paper",
   "ro": "pe hârtie",
   "where": [
-   "src/ui/site/art.tsx:167"
+   "src/ui/site/art.tsx:170"
   ]
  },
  "On paper, or as a file": {
   "en": "On paper, or as a file",
   "ro": "Pe hârtie sau ca fișier",
   "where": [
-   "src/ui/site/home.tsx:173"
+   "src/ui/site/home.tsx:171"
   ]
  },
  "On several devices": {
@@ -4955,14 +4949,14 @@
   "en": "On your phone, from anywhere",
   "ro": "Și pe telefon, de oriunde",
   "where": [
-   "src/ui/site/home.tsx:174"
+   "src/ui/site/home.tsx:172"
   ]
  },
  "on your phone, too": {
   "en": "on your phone, too",
   "ro": "la fel și pe telefon",
   "where": [
-   "src/ui/site/home.tsx:51"
+   "src/ui/site/home.tsx:49"
   ]
  },
  "One app. <1>Room for anything.</1>": {
@@ -4972,7 +4966,7 @@
    "<1>": "<Under color=\"var(--leaf)\" seed={5}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/home.tsx:165"
+   "src/ui/site/home.tsx:163"
   ]
  },
  "One at a time.": {
@@ -5043,14 +5037,14 @@
   "en": "One shortcut, one line, and it is on today’s page.",
   "ro": "O scurtătură, un rând, și ideea e în pagina de azi.",
   "where": [
-   "src/ui/site/home.tsx:70"
+   "src/ui/site/home.tsx:68"
   ]
  },
  "One word from the title or the text is enough.": {
   "en": "One word from the title or the text is enough.",
   "ro": "Un cuvânt din titlu sau din text ajunge.",
   "where": [
-   "src/ui/site/home.tsx:172"
+   "src/ui/site/home.tsx:170"
   ]
  },
  "One you install later": {
@@ -5167,14 +5161,14 @@
    "{LICENSE}": "LICENSE"
   },
   "where": [
-   "src/ui/site/home.tsx:96"
+   "src/ui/site/home.tsx:94"
   ]
  },
  "Open source, on GitHub": {
   "en": "Open source, on GitHub",
   "ro": "Open source, pe GitHub",
   "where": [
-   "src/ui/site/home.tsx:27"
+   "src/ui/site/home.tsx:28"
   ]
  },
  "Open source: you can read it, change it and pass it on.": {
@@ -5206,7 +5200,7 @@
    "<1>": "<span>{c}</span>"
   },
   "where": [
-   "src/ui/site/home.tsx:46"
+   "src/ui/site/home.tsx:44"
   ]
  },
  "Open the menu with headings, lists, checkboxes, tables and boards": {
@@ -5242,7 +5236,7 @@
   "en": "Open them in any editor, or copy them anywhere",
   "ro": "Le deschizi cu alt program sau le copiezi unde vrei",
   "where": [
-   "src/ui/site/home.tsx:101"
+   "src/ui/site/home.tsx:99"
   ]
  },
  "Open your assistant": {
@@ -5298,14 +5292,14 @@
   "en": "or ask for something missing",
   "ro": "sau cere ceva ce lipsește",
   "where": [
-   "src/ui/site/home.tsx:286"
+   "src/ui/site/home.tsx:284"
   ]
  },
  "Or by hand, with two commands": {
   "en": "Or by hand, with two commands",
   "ro": "Sau de mână, cu două comenzi",
   "where": [
-   "src/ui/site/home.tsx:316"
+   "src/ui/site/home.tsx:314"
   ]
  },
  "Or open the address and type the short code. Both work for up to ten minutes.": {
@@ -5326,14 +5320,14 @@
   "en": "overnight, cold",
   "ro": "o noapte la rece",
   "where": [
-   "src/ui/site/home.tsx:139"
+   "src/ui/site/home.tsx:137"
   ]
  },
  "Pages and folders": {
   "en": "Pages and folders",
   "ro": "Pagini și dosare",
   "where": [
-   "src/ui/site/home.tsx:66"
+   "src/ui/site/home.tsx:64"
   ]
  },
  "Pages in the Wiki folder: short, one per subject, linked to each other, with sources at the end.": {
@@ -5378,7 +5372,7 @@
   "en": "phone",
   "ro": "telefonul",
   "where": [
-   "src/ui/site/art.tsx:84",
+   "src/ui/site/art.tsx:85",
    "src/ui/site/pagini/firme.tsx:14"
   ]
  },
@@ -5407,14 +5401,14 @@
   "en": "Pick PDFs, Word and PowerPoint files, HTML pages, Markdown or text. The assistant you already have, Claude Code, Codex or a local model through Ollama, turns them into short pages, linked together.",
   "ro": "Alegi PDF-uri, fișiere Word și PowerPoint, pagini HTML, Markdown sau text. Asistentul pe care îl ai deja, Claude Code, Codex sau un model local prin Ollama, scrie din ele pagini scurte, legate între ele.",
   "where": [
-   "src/ui/site/home.tsx:218"
+   "src/ui/site/home.tsx:216"
   ]
  },
  "pick the color": {
   "en": "pick the color",
   "ro": "ales culoarea",
   "where": [
-   "src/ui/site/home.tsx:273"
+   "src/ui/site/home.tsx:271"
   ]
  },
  "Pick the day and how often it repeats. For well-known services, the logo shows up on its own.": {
@@ -5463,7 +5457,7 @@
   "en": "Plain files on your computer, [[links]] and a map you zoom into.",
   "ro": "Fișiere text la tine, [[legături]] și o hartă pe care te apropii.",
   "where": [
-   "src/ui/site/home.tsx:67"
+   "src/ui/site/home.tsx:65"
   ]
  },
  "Plain files on your own computer: notes in Markdown, boards in Excalidraw": {
@@ -5477,7 +5471,7 @@
   "en": "Plain words",
   "ro": "Pe înțeles",
   "where": [
-   "src/ui/site/art.tsx:154"
+   "src/ui/site/art.tsx:157"
   ]
  },
  "Plugins": {
@@ -5528,7 +5522,7 @@
   "en": "Press `⌘J` or `Ctrl J`, type a line, and it waits for you on today’s page.",
   "ro": "Apeși `⌘J` sau `Ctrl J`, scrii un rând, iar el te așteaptă în pagina de azi.",
   "where": [
-   "src/ui/site/home.tsx:168"
+   "src/ui/site/home.tsx:166"
   ]
  },
  "Press `⌘K` or `Ctrl K` and type any word you remember. It searches titles and text.": {
@@ -5556,7 +5550,7 @@
   "en": "Print any note, or save it as PDF, Word, HTML or Markdown.",
   "ro": "Orice notiță se tipărește sau se salvează ca PDF, Word, HTML ori Markdown.",
   "where": [
-   "src/ui/site/home.tsx:173"
+   "src/ui/site/home.tsx:171"
   ]
  },
  "Privacy": {
@@ -5585,7 +5579,7 @@
   "en": "Projects",
   "ro": "Proiecte",
   "where": [
-   "src/ui/site/home.tsx:272"
+   "src/ui/site/home.tsx:270"
   ]
  },
  "Put a <1/> file on the computer. Its rules win over the person’s own choices: in the app, in the terminal and when an assistant writes.": {
@@ -5631,7 +5625,7 @@
   "en": "Quick capture",
   "ro": "Notare rapidă",
   "where": [
-   "src/ui/site/home.tsx:70"
+   "src/ui/site/home.tsx:68"
   ]
  },
  "Quick capture into today’s page, with ⌘J or Ctrl J": {
@@ -5687,7 +5681,7 @@
   "en": "Read the code",
   "ro": "Citește codul",
   "where": [
-   "src/ui/site/home.tsx:284"
+   "src/ui/site/home.tsx:282"
   ]
  },
  "Read the plan and say yes": {
@@ -5701,7 +5695,7 @@
   "en": "reads",
   "ro": "citește",
   "where": [
-   "src/ui/site/home.tsx:238"
+   "src/ui/site/home.tsx:236"
   ]
  },
  "Ready _for work, too_": {
@@ -5730,7 +5724,7 @@
   "ro": "Rețete",
   "where": [
    "src/ui/site/art-produs.tsx:23",
-   "src/ui/site/home.tsx:255"
+   "src/ui/site/home.tsx:253"
   ]
  },
  "Related to <1>[[Memory]]</1> and <2>[[Focus]]</2>.": {
@@ -5801,7 +5795,7 @@
   "ro": "Raportează o problemă",
   "where": [
    "src/ui/site/chrome.tsx:72",
-   "src/ui/site/home.tsx:286"
+   "src/ui/site/home.tsx:284"
   ]
  },
  "Restart the assistant": {
@@ -5903,7 +5897,7 @@
   "en": "Search in Thinkfold, with results for a typed word.",
   "ro": "Căutarea din Thinkfold, cu rezultate pentru un cuvânt scris.",
   "where": [
-   "src/ui/site/home.tsx:172"
+   "src/ui/site/home.tsx:170"
   ]
  },
  "Search in titles and text, with ⌘K or Ctrl K": {
@@ -5945,7 +5939,7 @@
   "en": "searches",
   "ro": "caută",
   "where": [
-   "src/ui/site/home.tsx:238"
+   "src/ui/site/home.tsx:236"
   ]
  },
  "Searches and shows where it found matches.": {
@@ -5959,7 +5953,7 @@
   "en": "Secure.",
   "ro": "Securizat.",
   "where": [
-   "src/ui/site/home.tsx:104"
+   "src/ui/site/home.tsx:102"
   ]
  },
  "Security": {
@@ -6176,14 +6170,14 @@
   "en": "Sketch",
   "ro": "Schiță",
   "where": [
-   "src/ui/site/home.tsx:131"
+   "src/ui/site/home.tsx:129"
   ]
  },
  "sleep": {
   "en": "sleep",
   "ro": "somn",
   "where": [
-   "src/ui/site/art.tsx:211"
+   "src/ui/site/art.tsx:214"
   ]
  },
  "Sleep is when the brain settles what it learned during the day (p. 3).": {
@@ -6260,15 +6254,15 @@
   "en": "Sourdough",
   "ro": "Pâine cu maia",
   "where": [
-   "src/ui/site/home.tsx:137",
-   "src/ui/site/home.tsx:151"
+   "src/ui/site/home.tsx:135",
+   "src/ui/site/home.tsx:149"
   ]
  },
  "Sourdough notes?": {
   "en": "Sourdough notes?",
   "ro": "Ce știu despre maia?",
   "where": [
-   "src/ui/site/art.tsx:60"
+   "src/ui/site/art.tsx:61"
   ]
  },
  "sourdough?": {
@@ -6282,7 +6276,7 @@
   "en": "sport",
   "ro": "sport",
   "where": [
-   "src/ui/site/art.tsx:211"
+   "src/ui/site/art.tsx:214"
   ]
  },
  "Star": {
@@ -6341,14 +6335,14 @@
   "en": "Starter",
   "ro": "Maia",
   "where": [
-   "src/ui/site/home.tsx:131"
+   "src/ui/site/home.tsx:129"
   ]
  },
  "steps": {
   "en": "steps",
   "ro": "pași",
   "where": [
-   "src/ui/site/art.tsx:203"
+   "src/ui/site/art.tsx:206"
   ]
  },
  "Steps for AI assistants": {
@@ -6386,7 +6380,7 @@
   "en": "Subscriptions, payments and birthdays, on a page you tear off at the end of the month.",
   "ro": "Abonamente, plăți și zile de naștere, pe o foaie pe care o rupi la sfârșit de lună.",
   "where": [
-   "src/ui/site/home.tsx:171"
+   "src/ui/site/home.tsx:169"
   ]
  },
  "Subscriptions, payments, birthdays and events, on a calendar page. When the month is over, pull the corner and tear it off.": {
@@ -6484,11 +6478,19 @@
    "src/ui/site/pagini/securitate.tsx:13"
   ]
  },
+ "take a sheet": {
+  "en": "take a sheet",
+  "ro": "iei o foaie",
+  "where": [
+   "src/ui/site/art.tsx:136",
+   "src/ui/site/meet.tsx:37"
+  ]
+ },
  "Take back any run. What you changed since then stays.": {
   "en": "Take back any run. What you changed since then stays.",
   "ro": "Orice rulare o dai înapoi. Ce ai schimbat tu de atunci rămâne.",
   "where": [
-   "src/ui/site/home.tsx:222"
+   "src/ui/site/home.tsx:220"
   ]
  },
  "Team work, sync between computers, a separate phone app and plugins. The full list and the reasons are on the <1>About</1> page. If you need them now, see the <2>comparison</2>.": {
@@ -6726,7 +6728,7 @@
   "en": "The app only answers on your own computer",
   "ro": "Aplicația răspunde doar pe calculatorul tău",
   "where": [
-   "src/ui/site/home.tsx:105"
+   "src/ui/site/home.tsx:103"
   ]
  },
  "The app opens by itself. Later, reopen it from the Thinkfold icon or with the command.": {
@@ -6789,7 +6791,7 @@
   "en": "The calendar in Thinkfold, with subscription logos on the days they are due.",
   "ro": "Calendarul din Thinkfold, cu siglele abonamentelor în zilele în care se plătesc.",
   "where": [
-   "src/ui/site/home.tsx:171",
+   "src/ui/site/home.tsx:169",
    "src/ui/site/pagini/functii.tsx:58"
   ]
  },
@@ -6819,7 +6821,7 @@
   "en": "The code is open: anyone can check it",
   "ro": "Codul e la vedere: oricine îl poate verifica",
   "where": [
-   "src/ui/site/home.tsx:105"
+   "src/ui/site/home.tsx:103"
   ]
  },
  "The code is public, so anyone can read exactly what the app does. You can also turn off the internet: the app works the same. Or you can use a network tool to watch what leaves your computer.": {
@@ -6864,7 +6866,7 @@
   "en": "The connection to your phone is encrypted, over Tailscale",
   "ro": "Legătura cu telefonul e criptată, prin Tailscale",
   "where": [
-   "src/ui/site/home.tsx:105"
+   "src/ui/site/home.tsx:103"
   ]
  },
  "The contents of the NOTICE file, if the project has one.": {
@@ -6973,7 +6975,7 @@
   "en": "The map zooms in on three levels",
   "ro": "Harta se apropie pe trei niveluri",
   "where": [
-   "src/ui/site/home.tsx:125"
+   "src/ui/site/home.tsx:123"
   ]
  },
  "The menu shows only what exists": {
@@ -7099,7 +7101,7 @@
   "en": "The quick capture window in Thinkfold, open over a note, with one line typed.",
   "ro": "Fereastra de notare rapidă din Thinkfold, deschisă peste o notiță, cu un rând scris.",
   "where": [
-   "src/ui/site/home.tsx:168"
+   "src/ui/site/home.tsx:166"
   ]
  },
  "The quick capture window, open over a note.": {
@@ -7120,7 +7122,7 @@
   "en": "The route on a board, tickets and packing in the note.",
   "ro": "Traseul pe planșă, biletele și bagajul în notiță.",
   "where": [
-   "src/ui/site/home.tsx:263"
+   "src/ui/site/home.tsx:261"
   ]
  },
  "The rules bind Thinkfold. Someone who can run any program can read the files some other way.": {
@@ -7155,7 +7157,7 @@
   "en": "The same app on a phone, with a trip note and its route on a board.",
   "ro": "Aceeași aplicație pe telefon, cu o notiță de drum și o planșă cu traseul.",
   "where": [
-   "src/ui/site/home.tsx:50"
+   "src/ui/site/home.tsx:48"
   ]
  },
  "The same app, on a phone.": {
@@ -7245,7 +7247,7 @@
   "en": "The source in plain sight",
   "ro": "Cu sursa la vedere",
   "where": [
-   "src/ui/site/home.tsx:222"
+   "src/ui/site/home.tsx:220"
   ]
  },
  "The steps, one by one, are in <1>Help</1>.": {
@@ -7321,7 +7323,7 @@
   "en": "The Thinkfold map seen from afar: folders like regions, with their names and number of notes.",
   "ro": "Harta din Thinkfold văzută de departe: dosarele ca niște ținuturi, cu numele și numărul de notițe.",
   "where": [
-   "src/ui/site/home.tsx:169"
+   "src/ui/site/home.tsx:167"
   ]
  },
  "The title is the question, the note is the answer. Try from memory first. <1>Why this works</1>.": {
@@ -7331,21 +7333,21 @@
    "<1>": "<Link href=\"/blog/de-ce-uitam\">{c}</Link>"
   },
   "where": [
-   "src/ui/site/home.tsx:268"
+   "src/ui/site/home.tsx:266"
   ]
  },
  "The to-do list": {
   "en": "The to-do list",
   "ro": "Lista de făcut",
   "where": [
-   "src/ui/site/home.tsx:71"
+   "src/ui/site/home.tsx:69"
   ]
  },
  "The to-do list in Thinkfold, with checkboxes gathered from every note.": {
   "en": "The to-do list in Thinkfold, with checkboxes gathered from every note.",
   "ro": "Lista De făcut din Thinkfold, cu căsuțele adunate din toate notițele.",
   "where": [
-   "src/ui/site/home.tsx:170"
+   "src/ui/site/home.tsx:168"
   ]
  },
  "Then just talk to it: “find what I wrote about sourdough” or “write down that I’m calling the cabin on Friday”. What it can and can’t do is on the [AI assistants](/asistenti) page. What reaches the company behind it is on the [Security](/securitate#asistenti) page.": {
@@ -7423,7 +7425,7 @@
   "en": "they stay here",
   "ro": "rămân aici",
   "where": [
-   "src/ui/site/art.tsx:96"
+   "src/ui/site/art.tsx:97"
   ]
  },
  "They stay with you": {
@@ -7437,7 +7439,7 @@
   "en": "Think by drawing",
   "ro": "Gândește desenând",
   "where": [
-   "src/ui/site/home.tsx:167"
+   "src/ui/site/home.tsx:165"
   ]
  },
  "thinkfold add \"call the cabin\"": {
@@ -7480,7 +7482,7 @@
   "en": "Thinkfold demo",
   "ro": "Demo Thinkfold",
   "where": [
-   "src/ui/site/home.tsx:46"
+   "src/ui/site/home.tsx:44"
   ]
  },
  "Thinkfold does not pick a provider. It connects the one you approve. The text of the notes it reads goes to that provider, so what counts is your contract with them, not with us. <1>More on the Security page</1>.": {
@@ -7588,7 +7590,7 @@
   "en": "Thinkfold is open source: anyone can read its code. If you like it, a star on GitHub helps others find it.",
   "ro": "Thinkfold e open source: oricine îi poate citi codul. Dacă îți place, o stea pe GitHub îi ajută și pe alții să-l găsească.",
   "where": [
-   "src/ui/site/home.tsx:293"
+   "src/ui/site/home.tsx:291"
   ]
  },
  "Thinkfold is published under the Apache-2.0 license. The text that counts is the one in the [LICENSE file](https://github.com/AlbertoMitroi/thinkfold/blob/main/LICENSE), the same as on the [Apache Software Foundation website](https://www.apache.org/licenses/LICENSE-2.0). Here we explain it in plain words. This page doesn’t replace it and isn’t legal advice.": {
@@ -7637,7 +7639,7 @@
   "en": "Thinkfold on a phone, with a trip note and its route on a board.",
   "ro": "Thinkfold pe telefon, cu o notiță de drum și o planșă cu traseul.",
   "where": [
-   "src/ui/site/home.tsx:174"
+   "src/ui/site/home.tsx:172"
   ]
  },
  "Thinkfold only keeps track: it pays nothing and never connects to your bank.": {
@@ -7658,7 +7660,7 @@
   "en": "Thinkfold opens on your computer, and your assistant can find your notes.",
   "ro": "Thinkfold se deschide pe calculator, iar asistentul îți găsește notițele.",
   "where": [
-   "src/ui/site/home.tsx:311"
+   "src/ui/site/home.tsx:309"
   ]
  },
  "thinkfold phone on": {
@@ -7826,7 +7828,7 @@
   "en": "Thinkfold with a note open: the text, a drawn board and the map of links.",
   "ro": "Thinkfold cu notița „De ce uităm” deschisă: textul, o planșă desenată și harta legăturilor.",
   "where": [
-   "src/ui/site/home.tsx:47"
+   "src/ui/site/home.tsx:45"
   ]
  },
  "Thinkfold, meaning us": {
@@ -7887,7 +7889,7 @@
   "en": "Thoughts get scattered across many apps. Here they stay in one place.",
   "ro": "Gândurile se risipesc prin multe aplicații. Aici stau într-un singur loc.",
   "where": [
-   "src/ui/site/home.tsx:77"
+   "src/ui/site/home.tsx:75"
   ]
  },
  "Three <1>steps</1>": {
@@ -7918,7 +7920,7 @@
   "en": "ticks off",
   "ro": "bifează",
   "where": [
-   "src/ui/site/home.tsx:238"
+   "src/ui/site/home.tsx:236"
   ]
  },
  "To Anthropic, through your account.": {
@@ -7968,22 +7970,22 @@
   "en": "Totally free",
   "ro": "Total gratuit",
   "where": [
-   "src/ui/site/home.tsx:31"
+   "src/ui/site/home.tsx:32"
   ]
  },
  "Totally<1/>free.": {
   "en": "Totally<1/>free.",
   "ro": "Total<1/>gratuit.",
   "where": [
-   "src/ui/site/home.tsx:95"
+   "src/ui/site/home.tsx:93"
   ]
  },
  "Trips": {
   "en": "Trips",
   "ro": "Drumuri",
   "where": [
-   "src/ui/site/home.tsx:127",
-   "src/ui/site/home.tsx:261"
+   "src/ui/site/home.tsx:125",
+   "src/ui/site/home.tsx:259"
   ]
  },
  "Try it _on your own notes._": {
@@ -8049,7 +8051,7 @@
   "en": "Type `[[` and pick a note. The map draws itself, and you move in and out, like on a road map.",
   "ro": "Scrii `[[` și alegi o notiță. Harta se desenează singură, iar tu te apropii și te depărtezi, ca pe o hartă de drumuri.",
   "where": [
-   "src/ui/site/home.tsx:169"
+   "src/ui/site/home.tsx:167"
   ]
  },
  "Type `[[` and pick the note from the list. The link also shows in the other note and on the map. If you rename a note, the links to it fix themselves.": {
@@ -8077,7 +8079,7 @@
   "en": "Type `thinkfold phone on` and open the same notes on your phone, over your own Tailscale network, end-to-end encrypted. The computer stays on, because the notes live there.",
   "ro": "Scrii `thinkfold phone on` și deschizi aceleași notițe pe telefon, prin rețeaua ta Tailscale, criptat cap la cap. Calculatorul rămâne pornit, fiindcă notițele stau pe el.",
   "where": [
-   "src/ui/site/home.tsx:174"
+   "src/ui/site/home.tsx:172"
   ]
  },
  "Type `thinkfold uninstall`, then `npm uninstall -g thinkfold`. Your notes are not deleted. The `~/Thinkfold` folder stays where it is until you delete it.": {
@@ -8167,14 +8169,14 @@
    "<1>": "<Under color=\"var(--marker)\" seed={4}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/home.tsx:251"
+   "src/ui/site/home.tsx:249"
   ]
  },
  "use it, change it, pass it on": {
   "en": "use it, change it, pass it on",
   "ro": "îl folosești, îl schimbi, îl dai mai departe",
   "where": [
-   "src/ui/site/home.tsx:287"
+   "src/ui/site/home.tsx:285"
   ]
  },
  "Use less salt next time. It is in <1>Sourdough bread</1>.": {
@@ -8191,7 +8193,7 @@
   "en": "use less salt.",
   "ro": "mai puțină sare.",
   "where": [
-   "src/ui/site/art.tsx:65"
+   "src/ui/site/art.tsx:66"
   ]
  },
  "Use what the contributors’ patents cover, for their part of the code.": {
@@ -8339,7 +8341,7 @@
   "en": "Wednesday 23",
   "ro": "miercuri, 23",
   "where": [
-   "src/ui/site/art.tsx:190"
+   "src/ui/site/art.tsx:193"
   ]
  },
  "What _Thinkfold does_": {
@@ -8395,7 +8397,7 @@
   "en": "What an assistant can do",
   "ro": "Ce poate face un asistent",
   "where": [
-   "src/ui/site/home.tsx:240"
+   "src/ui/site/home.tsx:238"
   ]
  },
  "What assistants changed.": {
@@ -8719,7 +8721,7 @@
    "<1>": "<Link href=\"/comparatie\">{c}</Link>"
   },
   "where": [
-   "src/ui/site/home.tsx:84"
+   "src/ui/site/home.tsx:82"
   ]
  },
  "What it reads goes to its company": {
@@ -8812,7 +8814,7 @@
   "en": "What the assistant can do",
   "ro": "Ce poate face asistentul",
   "where": [
-   "src/ui/site/home.tsx:238"
+   "src/ui/site/home.tsx:236"
   ]
  },
  "What the plan looks like (example)": {
@@ -9000,7 +9002,7 @@
   "en": "Whatever it reads goes to the company behind it. Without an assistant, Thinkfold works just the same.",
   "ro": "Ce citește ajunge la firma care l-a făcut. Fără asistent, Thinkfold merge la fel.",
   "where": [
-   "src/ui/site/home.tsx:239"
+   "src/ui/site/home.tsx:237"
   ]
  },
  "When a sketch says more than a paragraph, what studies show and four simple drawings anyone can make: steps, connections, time and choice.": {
@@ -9099,7 +9101,7 @@
   "en": "where is it?",
   "ro": "unde stau?",
   "where": [
-   "src/ui/site/art.tsx:110"
+   "src/ui/site/art.tsx:111"
   ]
  },
  "Where is the data?": {
@@ -9302,7 +9304,7 @@
   "en": "who sees it?",
   "ro": "cine vede?",
   "where": [
-   "src/ui/site/art.tsx:110"
+   "src/ui/site/art.tsx:111"
   ]
  },
  "Who sees what": {
@@ -9339,7 +9341,7 @@
   "en": "Why does dough rise?",
   "ro": "De ce crește aluatul?",
   "where": [
-   "src/ui/site/home.tsx:267"
+   "src/ui/site/home.tsx:265"
   ]
  },
  "Why Thinkfold exists, the rules we follow when we build it, what you can do with it today and what it doesn’t have yet.": {
@@ -9368,7 +9370,7 @@
   "en": "With Claude Code or Codex it goes to Anthropic or OpenAI. With Ollama it stays on your computer.",
   "ro": "Cu Claude Code sau Codex, ajunge la Anthropic, respectiv OpenAI. Cu Ollama rămâne pe calculator.",
   "where": [
-   "src/ui/site/home.tsx:222"
+   "src/ui/site/home.tsx:220"
   ]
  },
  "With the file in the current folder, on a test computer.": {
@@ -9435,14 +9437,14 @@
   "en": "Works with the AI assistant you already have",
   "ro": "Merge cu asistentul AI pe care îl ai deja",
   "where": [
-   "src/ui/site/home.tsx:62"
+   "src/ui/site/home.tsx:60"
   ]
  },
  "Write": {
   "en": "Write",
   "ro": "Scrii",
   "where": [
-   "src/ui/site/home.tsx:311",
+   "src/ui/site/home.tsx:309",
    "src/ui/site/pagini/functii.tsx:32"
   ]
  },
@@ -9450,7 +9452,7 @@
   "en": "Write down what you would change next time, and the recipe becomes yours.",
   "ro": "Notezi ce ai schimba data viitoare, iar rețeta devine a ta.",
   "where": [
-   "src/ui/site/home.tsx:257"
+   "src/ui/site/home.tsx:255"
   ]
  },
  "Write quick notes, link them, draw boards, see it all on a map, keep folders and a to-do list, search, import and export. Every feature, one by one.": {
@@ -9486,21 +9488,21 @@
   "en": "writes",
   "ro": "scrie",
   "where": [
-   "src/ui/site/home.tsx:238"
+   "src/ui/site/home.tsx:236"
   ]
  },
  "writing": {
   "en": "writing",
   "ro": "scrierea",
   "where": [
-   "src/ui/site/art.tsx:84"
+   "src/ui/site/art.tsx:85"
   ]
  },
  "Yearly check": {
   "en": "Yearly check",
   "ro": "Revizia anuală",
   "where": [
-   "src/ui/site/home.tsx:206"
+   "src/ui/site/home.tsx:204"
   ]
  },
  "Yes, because the notes are in the cloud.": {
@@ -9651,7 +9653,7 @@
   "en": "you are here",
   "ro": "ești aici",
   "where": [
-   "src/ui/site/art.tsx:123"
+   "src/ui/site/art.tsx:124"
   ]
  },
  "You can [print it or export it to Word and PDF](#print).": {
@@ -9696,7 +9698,7 @@
   "en": "You can undo it",
   "ro": "Se poate anula",
   "where": [
-   "src/ui/site/home.tsx:222"
+   "src/ui/site/home.tsx:220"
   ]
  },
  "You can use Thinkfold for free, at home and at work.": {
@@ -9717,14 +9719,14 @@
   "en": "You choose where the text goes",
   "ro": "Alegi unde ajunge textul",
   "where": [
-   "src/ui/site/home.tsx:222"
+   "src/ui/site/home.tsx:220"
   ]
  },
  "You choose which assistant reads them, or none": {
   "en": "You choose which assistant reads them, or none",
   "ro": "Tu alegi ce asistent le citește, sau niciunul",
   "where": [
-   "src/ui/site/home.tsx:101"
+   "src/ui/site/home.tsx:99"
   ]
  },
  "You choose. With Claude Code or Codex, the text goes to the company behind it, through your account. With a model that runs on your computer, through Ollama, the text stays there. Either way, the assistant only gets the text, with no access to your files.": {
@@ -9863,6 +9865,14 @@
    "src/ui/site/compare.ts"
   ]
  },
+ "you think": {
+  "en": "you think",
+  "ro": "te gândești",
+  "where": [
+   "src/ui/site/art.tsx:136",
+   "src/ui/site/meet.tsx:45"
+  ]
+ },
  "You type": {
   "en": "You type",
   "ro": "Scrii",
@@ -9936,7 +9946,7 @@
   "en": "You write and draw in files on your own computer. Claude, Codex, Cursor, and other assistants search and take notes in the same place, so you don’t have to explain everything again.",
   "ro": "Scrii și desenezi în fișiere de pe calculatorul tău. Claude, Codex, Cursor și alți asistenți caută și notează în același loc, deci nu le mai explici totul de la început.",
   "where": [
-   "src/ui/site/home.tsx:29"
+   "src/ui/site/home.tsx:30"
   ]
  },
  "You write in the app, and the note becomes a file on your computer. It leaves only if you connect an AI assistant, ask one for a wiki or turn on the phone.": {
@@ -9996,14 +10006,14 @@
    "<1>": "<Under color=\"var(--sun)\" seed={4}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/home.tsx:217"
+   "src/ui/site/home.tsx:215"
   ]
  },
  "Your files stay with you": {
   "en": "Your files stay with you",
   "ro": "Fișierele rămân la tine",
   "where": [
-   "src/ui/site/home.tsx:31"
+   "src/ui/site/home.tsx:32"
   ]
  },
  "Your instructions, if you write any.": {
@@ -10030,7 +10040,7 @@
    "<3>": "<Under color=\"var(--sun)\" seed={6}>{c}</Under>"
   },
   "where": [
-   "src/ui/site/home.tsx:28"
+   "src/ui/site/home.tsx:29"
   ]
  },
  "Your notes come first": {

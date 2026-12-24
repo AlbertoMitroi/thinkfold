@@ -3,6 +3,7 @@ import { Sign, ink, oval } from '../ink'
 import { Arrow, Art, Box, Bubble, HUE, Line, Sheet } from './draw'
 import { t } from './lang'
 import { Label } from '../fit'
+import { Brain } from './meet'
 
 /** Desenele din capul paginilor și al articolelor. Toate au aceeași mână: tuș, hârtie și câteva culori. */
 const Lock = ({ x, y, k = 1 }: { x: number; y: number; k?: number }) => (
@@ -125,12 +126,14 @@ const ART = {
   ),
   despre: () => (
     <Art>
-      <Sheet x={14} y={58} w={88} h={116} lines={[0.9, 0.7, 0.85, 0.5]} seed={6} turn={-3} />
-      <Arrow d="M114 118Q130 108 146 116" tip="M146 116l-11 -5M146 116l-9 8" />
-      <path d={ink([[160, 172], [160, 100], [200, 58], [240, 100], [240, 172], [160, 172]], 5)} fill={HUE.white} stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" /><path d={ink([[160, 100], [240, 100]], 3)} stroke="var(--ink)" strokeWidth="2" fill="none" /><path d="M160 100L200 58L240 100Z" fill="#d8ecf7" /><Line p={[[160, 100], [200, 58], [240, 100]]} seed={5} /><path d="M200 62V170" stroke="var(--ink)" strokeWidth="1.8" strokeDasharray="6 7" />
-      <Arrow d="M252 118Q268 108 282 114" tip="M282 114l-11 -4M282 114l-8 9" />
-      <g transform="translate(284 56) scale(1.86)"><Sign /></g>
-      <Label x="58" y="206" textAnchor="middle" fontSize="18">{t('o foaie', 'a sheet')}</Label><Label x="200" y="206" textAnchor="middle" fontSize="18">{t('o îndoitură', 'a fold')}</Label><Label x="343" y="206" textAnchor="middle" fontSize="18">Thinkfold</Label>
+      <g transform="translate(4 86) scale(1.14)" stroke="var(--ink)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><Brain /></g>
+      <Arrow d="M84 122Q92 114 101 119" tip="M101 119l-9 -4M101 119l-7 7" />
+      <Sheet x={112} y={80} w={62} h={84} lines={[0.9, 0.6, 0.8]} seed={6} turn={-3} />
+      <Arrow d="M182 122Q190 114 199 119" tip="M199 119l-9 -4M199 119l-7 7" />
+      <path d={ink([[210, 164], [210, 82], [270, 82], [270, 164], [210, 164]], 5)} fill={HUE.white} stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" /><path d="M210 82L240 92V174L210 164Z" fill="#d8ecf7" stroke="var(--ink)" strokeWidth="2.2" strokeLinejoin="round" /><path d="M240 86V170" stroke="var(--ink)" strokeWidth="1.8" strokeDasharray="5 6" /><Line p={[[249, 106], [261, 105]]} color="#8fa4bb" width={2.6} /><Line p={[[249, 122], [259, 121]]} color="#8fa4bb" width={2.6} seed={4} />
+      <Arrow d="M280 122Q288 114 297 119" tip="M297 119l-9 -4M297 119l-7 7" />
+      <g transform="translate(304 78) scale(1.42)"><Sign /></g>
+      <Label x="41" y="196" textAnchor="middle" fontSize="16" max={90}>{t('te gândești', 'you think')}</Label><Label x="143" y="196" textAnchor="middle" fontSize="16" max={98}>{t('iei o foaie', 'take a sheet')}</Label><Label x="240" y="196" textAnchor="middle" fontSize="16" max={84}>{t('o îndoi', 'fold it')}</Label><Label x="349" y="196" textAnchor="middle" fontSize="16">Thinkfold</Label>
     </Art>
   ),
   blog: () => (

@@ -10,7 +10,20 @@
 
 /* aplicația, pe calculator și pe telefon */
 .stage { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
-.sky { position: relative; height: 84px; } .trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .emblem { position: absolute; right: -3%; top: -70px; width: min(150px, 10.5vw); filter: drop-shadow(0 22px 18px #1f7fa54d); animation: float 7s ease-in-out infinite; } .emblem svg { display: block; width: 100%; height: auto; } @keyframes float { 50% { transform: translateY(-12px) rotate(-1.6deg); } }
+/* Creierul și foaia. `site.js` pune --m (cât s-au apropiat) și --w (cât s-a scris din nume), de la 0 la 1. --q merge înaintea lui --m: piesele se micșorează și coboară înainte să ajungă sub listă.
+   --x și --y: locul de plecare față de mijloc. --k și --end: câți pixeli are o unitate din desen la început și la sfârșit. --size: litera din nume. */
+.meet { --m: 0; --w: 0; --q: min(1, 3.2 * var(--m)); --x: calc(50cqw - 82px); --y: -16px; --k: 1.9; --end: 1.5; --size: 82px; --wave: 84px; --hush: 5.4; --edge: 90px; --go: min(1, 1.8 * var(--w)); position: relative; height: 172px; container-type: inline-size; }
+.meet > * { position: absolute; }
+.piece { --s: calc(var(--k) + (var(--end) - var(--k)) * var(--q)); left: 50%; top: 50%; width: 0; height: 0; transform: translate(calc(var(--side) * (1 - var(--m)) * var(--x) - var(--go) * 1.81 * var(--size)), calc((1 - var(--q)) * var(--y))); }
+.thought { --side: -1; --turn: -5deg; --foot: 28; } .paper { --side: 1; --turn: 8deg; --foot: calc(34 - 8 * var(--m)); }
+.piece svg { position: absolute; left: -32px; top: -32px; width: 64px; height: 64px; overflow: visible; fill: none; stroke: #14243a; stroke-width: 2.4px; stroke-linecap: round; stroke-linejoin: round; transform: rotate(calc((1 - var(--m)) * var(--turn))) scale(var(--s)); animation: bob 6s ease-in-out infinite; } .paper svg { animation-duration: 7.5s; } @keyframes bob { 50% { translate: 0 calc(var(--q) * 3px - 3px); rotate: calc(2deg - var(--q) * 2deg); } }
+.piece .rim { stroke-width: calc(2.4px + 1.6px * var(--m)); } .piece .crinkle { stroke-width: calc(2.4px + .8px * var(--m)); } .piece .nook { opacity: calc(1 - 4 * var(--m)); } .piece .spare { opacity: calc(1 - 1.6 * var(--m)); } .piece .flap { opacity: calc(1 - 2 * var(--m)); }
+.piece .crease { stroke-width: 1.8px; stroke-dasharray: 2.6 4; opacity: min(6 * var(--m) - .6, 7.4 - 8 * var(--m)); } .piece .spark { stroke: var(--sun); stroke-width: 2.8px; opacity: calc(1 - 12 * var(--m)); }
+.piece p { position: absolute; display: grid; top: calc(var(--s) * var(--foot) * 1px + 5px); left: 0; margin: 0; text-align: center; white-space: nowrap; transform: translateX(max(-50%, -1 * var(--edge))); font: 600 17px/1.2 var(--hand); color: #1d3a57; } .paper p { transform: translateX(min(-50%, var(--edge) - 100%)); }
+.piece span { grid-area: 1 / 1; opacity: calc(var(--hush) - 7 * var(--m)); } .paper span:first-child { opacity: calc(1.8 - 7 * var(--m)); } .paper span:last-child { opacity: min(7 * var(--m) - 1.8, var(--hush) - 7 * var(--m)); }
+.trail { left: calc(50cqw - var(--x) + var(--k) * 34px + 14px); top: calc(50% - .5 * var(--wave) + (1 - var(--q)) * var(--y)); width: calc(2 * var(--x) - var(--k) * 63px - 28px); height: var(--wave); overflow: visible; fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 1 12; clip-path: inset(-20px calc(var(--m) * var(--x))); }
+/* Numele se scrie de lângă foaie: partea pe care o mai acoperă simbolul rămâne ascunsă până trece. */
+.meet .name { left: calc(50% - .97 * var(--size)); top: 50%; font: 400 var(--size)/1 var(--brush); transform: translateY(-54%); clip-path: inset(-20% calc(103% - 151% * max(0, var(--w) - .3)) -30% max(-3%, var(--end) * 24px + 8px + (.97 - 1.81 * var(--go)) * var(--size))); }
 .screens { position: relative; max-width: 1116px; margin: auto; }
 .window { position: relative; } .window > div { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 6px 0 16px; border-radius: 18px 18px 0 0; background: #f4f8fc; } .window i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #ff6159; } .window i:nth-child(2) { background: #ffbd2e; } .window i:nth-child(3) { background: #28c941; }
 .window a { display: inline-flex; align-items: center; gap: .28em; min-height: 36px; margin-left: auto; padding: 0 16px; border-radius: 11px 13px 10px 12px; background: var(--blue); color: #fff; font-weight: 600; font-size: 15.5px; } .window a:hover { background: var(--blue-on); }
@@ -93,14 +106,13 @@
   }
 }
 
-@media (max-width: 1240px) { .handset { right: 6px; } .emblem { top: -22px; right: 1%; width: 9vw; } }
+@media (max-width: 1240px) { .handset { right: 6px; } .meet { --x: calc(50cqw - 76px); --y: -8px; --k: 1.65; --wave: 66px; height: 172px; } }
 @media (max-width: 1100px) {
-  .emblem { width: 7vw; top: 6px; }
   .swap > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pile { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vows { grid-template-columns: minmax(0, 1fr); } .free { grid-row: auto; }
   .idea, .i-wide { grid-column: 1 / -1; } .i-full { grid-template-columns: minmax(0, 1fr); } .i-quick .shot { max-width: 560px; } .build { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
 }
 @media (max-width: 900px) {
-  .sky { height: 56px; } .trail { display: none; } .emblem { width: 46px; right: 4%; top: 7px; } .stage { padding: 0 16px; } .handset p { display: none; } .works { padding: 76px 20px 0; }
+  .meet { --x: calc(50cqw - 62px); --k: 1.45; --end: 1.25; --size: 68px; --wave: 56px; --edge: 70px; height: 156px; } .trail { stroke-width: 3; } .stage { padding: 0 16px; } .handset p { display: none; } .works { padding: 76px 20px 0; }
   .brief { gap: 4px 20px; font-size: 15.5px; }
   .swap, .vows, .all-in, .build { padding-inline: 16px; } .i-third { grid-column: 1 / -1; } .i-third .shot { width: 116%; } .i-third .shot img { aspect-ratio: 16 / 9; }
   .steps { padding: 30px 20px 0; } .steps ol { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 480px; margin-inline: auto; } .steps ol::before { left: 32px; right: auto; top: 32px; bottom: 60px; border-top: 0; border-left: 4px dotted var(--ink); animation: none !important; }
@@ -111,8 +123,8 @@
   .promises { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; } .start .talks { padding-top: 100px; }
 }
 @media (max-width: 620px) {
-  .reach { position: static; display: inline; white-space: normal; } .reach .under { position: relative; } .start .hero { padding-top: 12px; } .start .hero h1 { margin-top: 10px; font-size: clamp(34px, 12.4vw, 80px); } .start .hero > p { margin-top: 16px; font-size: 17px; } .start .hero .doors { flex-direction: column; align-items: stretch; margin-top: 22px; } .brief { gap: 4px 26px; margin-top: 18px; }
-  .sky { height: 60px; } .emblem { width: 54px; top: 3px; } .open { font-size: 15px; }
+  .meet { --x: calc(50cqw - 48px); --k: 1.2; --end: 1; --size: 55px; --wave: 38px; --hush: 4.4; --edge: 56px; height: 136px; } .trail { stroke-width: 2.6; stroke-dasharray: 1 9; } .piece p { font-size: 15px; } .reach { position: static; display: inline; white-space: normal; } .reach .under { position: relative; } .start .hero { padding-top: 12px; } .start .hero h1 { margin-top: 10px; font-size: clamp(34px, 12.4vw, 80px); } .start .hero > p { margin-top: 16px; font-size: 17px; } .start .hero .doors { flex-direction: column; align-items: stretch; margin-top: 22px; } .brief { gap: 4px 26px; margin-top: 18px; }
+  .open { font-size: 15px; }
   /* pe telefon rămâne notița, ca să se poată citi */
   .window > img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 42% 0; } .handset { right: -6px; bottom: -54px; width: 34%; } .handset img { border-width: 14px 5px 6px; border-radius: 24px; } .handset::after { left: calc(37% + 6px); top: 5px; height: 4px; } .window a { font-size: 14.5px; padding: 0 12px; } .window a span { display: none; }
   .works { padding-top: 66px; } .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; text-align: left; } .logos li { font-size: 15.5px; } .badge { width: 44px; height: 44px; } .badge img { width: 25px; height: 25px; }

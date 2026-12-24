@@ -242,7 +242,7 @@ const steps = {
     for (const u of pages) {
       assert.deepEqual(seen[u].scripts, ['/site.js'], u)
     }
-    assert.ok(readFileSync('site/out/site.js').length < 4500)
+    assert.ok(readFileSync('site/out/site.js').length < 5500)
     assert.ok(!readdirSync('site/out', { recursive: true }).some((f) => f.startsWith('_next') && f.endsWith('.js')))
     // O componentă cu JavaScript adăugată paginilor publice nu ar mai porni: trebuie scrisă și în `site/public/site.js`.
     const client = ['src/ui/site', 'src/ui/history', 'site/app'].flatMap((d) => readdirSync(d, { recursive: true }).filter((f) => /\.tsx?$/.test(f) && /^['"]use client/.test(readFileSync(`${d}/${f}`, 'utf8'))))
@@ -378,6 +378,28 @@ const steps = {
     assert.equal(await page.locator('.window iframe').count(), 0)
     assert.equal(await shot.isVisible(), true)
     assert.match(await open.innerText(), /^Open the live demo/)
+  },
+  'la scroll, creierul și foaia devin logoul, iar cu mișcare redusă rămân pe loc': async () => {
+    const read = () => {
+      const m = document.querySelector('.meet'), at = (q) => m.querySelector(q).getBoundingClientRect(), [brain, paper, name, box] = [at('.thought .rim'), at('.paper .rim'), at('.name'), m.getBoundingClientRect()]
+      return { apart: paper.left - brain.right, off: (brain.left + name.right) / 2 - innerWidth / 2, gap: name.left - paper.right, inside: brain.top > box.top && name.bottom < box.bottom, d: [...m.querySelectorAll('[data-to]')].map((e) => e.getAttribute('d').match(/-?[\d.]+/g).map(Number)), to: [...m.querySelectorAll('[data-to]')].map((e) => e.dataset.to.match(/-?[\d.]+/g).map(Number)), wide: document.documentElement.scrollWidth - innerWidth }
+    }
+    const down = async (p, y) => { await p.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y); await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); return p.evaluate(read) }
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 820, height: 1100 }, { width: 390, height: 844 }]) {
+      const p = await tab({ viewport }), said = `la ${viewport.width}`
+      await p.goto(s.url + '/')
+      const start = await down(p, 0), end = await down(p, 700)
+      assert.ok(start.apart > 120, `${said}: pornesc prea aproape`)
+      // Conturul e gros, deci cele două jumătăți se suprapun exact cât linia din mijloc.
+      assert.ok(Math.abs(end.apart) < 1.5 && Math.abs(end.off) < 6 && end.gap > 8 && end.inside && end.wide <= 0, `${said}: ${JSON.stringify({ ...end, d: 0, to: 0 })}`)
+      end.d.forEach((d, i) => d.forEach((n, j) => assert.ok(Math.abs(n - end.to[i][j]) < 0.02, `${said}: forma ${i}`)))
+      assert.deepEqual((await down(p, 0)).d, start.d, `${said}: înapoi sus, scena trebuie să fie ca la început`)
+      await p.close()
+    }
+    const calm = await tab({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+    await calm.goto(s.url + '/')
+    assert.deepEqual((await down(calm, 500)).d, (await down(calm, 0)).d)
+    await calm.close()
   },
   'pozele se încarcă, iar trecerea între limbi merge': async () => {
     for (const u of ['/', '/ro', '/features', '/ro/functii']) {
