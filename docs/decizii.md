@@ -44,6 +44,7 @@ Ce s-a hotărât despre Thinkfold, cu data. Ce e doar propunere e scris separat,
 - **De la 0.1.0 se trece la fel.** Comanda de acolo nu știe de `settle`, dar pornește serverul nou, iar el face restul în fundal.
 - **Căutarea zilnică de versiuni e oprită la început.** O pornește omul, din Setări. Altfel, Thinkfold întreabă npm doar la buton sau la comandă.
 - **Electron se ține la zi**: `pnpm add -D -E electron@<versiune>`, apoi `node scripts/electron.mjs` și `pnpm test:nativ`.
+- **Verificările rulează acasă, nu pe GitHub.** macOS direct, Linux în Docker, cu `pnpm test:linux`. Pe GitHub rămâne doar Windows, pornit cu mâna înainte de o versiune nouă: un push nu mai pornește nimic.
 
 ## 24 decembrie 2026
 

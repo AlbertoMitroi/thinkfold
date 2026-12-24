@@ -1,8 +1,7 @@
-name: ci
-on:
-  push:
-    branches: [main]
-  pull_request:
+# Verificările se fac local: `pnpm test:linux` pentru Linux, restul suitelor pe Mac. Aici rămâne doar Windows, pe care nu îl avem acasă.
+# Nu pornește la push și nici la pull request. Se pornește cu mâna, înainte de o versiune nouă: `gh workflow run ci.yml`.
+name: windows
+on: workflow_dispatch
 permissions:
   contents: read
 concurrency:
@@ -10,16 +9,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verifica:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
-        node: [22, 26]
-        exclude:
-          - { os: windows-latest, node: 26 }
-          - { os: macos-latest, node: 22 }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    runs-on: windows-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: app
@@ -29,10 +20,9 @@ jobs:
       - uses: pnpm/action-setup@v4
         with: { package_json_file: app/package.json }
       - uses: actions/setup-node@v5
-        with: { node-version: '${{ matrix.node }}', cache: pnpm, cache-dependency-path: app/pnpm-lock.yaml }
+        with: { node-version: '22', cache: pnpm, cache-dependency-path: app/pnpm-lock.yaml }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm typecheck
+      - run: pnpm exec playwright install --only-shell chromium
       - if: ${{ !cancelled() }}
         run: pnpm test
       - if: ${{ !cancelled() }}
@@ -41,10 +31,5 @@ jobs:
         run: pnpm pachet
       - if: ${{ !cancelled() }}
         run: pnpm test:pachet
-      # Ubuntu nu lasă programele nepuse de sistem să își facă o cutie izolată. Aici o permitem, ca să încercăm aplicația; la om, Thinkfold trece singur pe fereastra de browser.
-      - if: ${{ !cancelled() && matrix.os == 'ubuntu-latest' }}
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 && xvfb-run -a pnpm test:nativ
-      - if: ${{ !cancelled() && matrix.os != 'ubuntu-latest' }}
+      - if: ${{ !cancelled() }}
         run: pnpm test:nativ
-      - if: ${{ !cancelled() && matrix.os == 'ubuntu-latest' }}
-        run: pnpm build && pnpm test:app

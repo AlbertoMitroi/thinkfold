@@ -47,4 +47,5 @@ Codul e în `app/`, documentele în `docs/`, clipurile de prezentare în `videos
 - Numele unui dosar stă în adresă doar după `#`, ca să nu ajungă la server.
 - Next.js 16: citește `app/node_modules/next/dist/docs` înainte să folosești un API din memorie.
 - Lucrează în worktree propriu, sub `.claude/worktrees`, apoi adu munca pe `main`.
-- După o schimbare vizibilă: `pnpm build && pnpm test:app`, din `app/`. Pentru comandă, MCP sau server și `pnpm test:mcp`, apoi `pnpm pachet && pnpm test:pachet`. Pentru fereastra nativă și `pnpm test:nativ`. Pentru paginile publice și `pnpm build:site && pnpm test:site && pnpm test:demo`.
+- Verificările se fac local, nu pe GitHub. Acolo rămâne doar Windows (`.github/workflows/ci.yml`), pornit cu mâna înainte de o versiune nouă, cu acordul userului.
+- După o schimbare vizibilă: `pnpm build && pnpm test:app`, din `app/`. Pentru comandă, MCP sau server și `pnpm test:mcp`, apoi `pnpm pachet && pnpm test:pachet`. Pentru fereastra nativă și `pnpm test:nativ`. Tot pentru comandă, server și fereastră, `pnpm test:linux`, cu Docker pornit. Pentru paginile publice și `pnpm build:site && pnpm test:site && pnpm test:demo`.

@@ -27,9 +27,13 @@ const native = () => existsSync(path.join(where, MAC ? 'Contents/Resources' : 'r
 const until = async (what, test) => { for (let i = 0; i < 80; i++) { if (await test()) return; await new Promise((r) => setTimeout(r, 100)) } throw new Error(`nu s-a întâmplat: ${what}`) }
 
 let bad = 0
-const step = async (name, job) => { try { await job(); console.log('✓', name) } catch (e) { bad++; console.error('✗', name, '\n ', e.stack?.split('\n').slice(0, 6).join('\n  ')) } }
+const step = async (name, job) => { try { await job(); console.log('✓', name) } catch (e) { bad++; console.error('✗', name, '\n ', e.stack?.split('\n').slice(0, 6).join('\n  '), '\n ', await seen()) } }
 let el, page
-const launch = async () => { el = await _electron.launch({ executablePath: exe, env, timeout: 40_000 }); page = await el.firstWindow(); page.setDefaultTimeout(8000); await page.waitForSelector('.side .item') }
+/** Chromium aruncă tastele venite înainte de prima desenare, când nici omul nu vede încă nimic. */
+const drawn = () => page.evaluate(() => performance.getEntriesByName('first-contentful-paint').length > 0)
+/** Ce era pe ecran când un pas nu a trecut, ca să nu fie nevoie de o a doua rulare. */
+const seen = () => page?.evaluate(() => JSON.stringify({ pagina: location.pathname, focus: document.hasFocus(), activ: document.activeElement?.tagName, căsuțe: [...document.querySelectorAll('dialog.layer')].map((d) => `${d.ariaLabel}: ${d.open ? 'deschisă' : 'închisă'}`) })).catch(() => 'fereastra nu răspunde')
+const launch = async () => { el = await _electron.launch({ executablePath: exe, env, timeout: 40_000 }); page = await el.firstWindow(); page.setDefaultTimeout(8000); await page.waitForSelector('.side .item'); await until('se desenează', drawn) }
 const menu = (label) => el.evaluate(({ Menu }, label) => { const all = Menu.getApplicationMenu().items.flatMap((m) => m.submenu.items); const it = all.find((i) => i.label === label); if (!it) throw new Error('Nu e în meniu: ' + label); it.click() }, label)
 const visible = () => el.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().map((w) => w.isVisible()))
 
@@ -79,9 +83,9 @@ try {
     assert.equal(await el.evaluate(({ app }) => app.getName()), 'Thinkfold')
   })
   await step('pagina nu are nimic din Node și nu poate deschide ferestre sau alte site-uri', async () => {
-    assert.deepEqual(await page.evaluate(() => [typeof process, typeof require, window.open('https://example.com') === null]), ['undefined', 'undefined', true])
+    // Întâi se opresc linkurile, apoi se cere unul: altfel testul ar deschide browserul adevărat al omului.
     await el.evaluate(({ shell }) => { globalThis.sent = []; shell.openExternal = async (u) => { globalThis.sent.push(u) } })
-    await page.evaluate(() => { window.open('https://example.com/a'); window.open('file:///etc/passwd') })
+    assert.deepEqual(await page.evaluate(() => [typeof process, typeof require, window.open('https://example.com/a') === null, window.open('file:///etc/passwd') === null]), ['undefined', 'undefined', true, true])
     await until('linkurile pleacă în browser', async () => (await el.evaluate(() => globalThis.sent)).length > 0)
     assert.deepEqual(await el.evaluate(() => globalThis.sent), ['https://example.com/a'])
   })

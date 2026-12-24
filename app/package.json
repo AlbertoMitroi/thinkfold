@@ -34,6 +34,7 @@
     "pachet": "node scripts/pachet.mjs",
     "test:pachet": "node tests/pachet.mjs",
     "test:nativ": "node tests/nativ.mjs",
+    "test:linux": "node scripts/linux.mjs",
     "typecheck": "tsc --noEmit",
     "limbi": "node scripts/limbi.mjs",
     "test": "vitest run",
