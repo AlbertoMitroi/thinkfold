@@ -32,6 +32,7 @@
     "test:mcp": "vite build -c vite.cli.ts --logLevel warn && node tests/mcp.mjs",
     "start": "next start -H 127.0.0.1 -p 4310",
     "pachet": "node scripts/pachet.mjs",
+    "lansare": "vite build -c vite.cli.ts --logLevel warn && node scripts/lansare.mjs",
     "test:pachet": "node tests/pachet.mjs",
     "test:nativ": "node tests/nativ.mjs",
     "test:linux": "node scripts/linux.mjs",

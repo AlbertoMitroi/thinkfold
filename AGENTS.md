@@ -17,6 +17,7 @@ Codul e în `app/`, documentele în `docs/`, clipurile de prezentare în `videos
 - Actualizarea: `app/cli/update.ts` (`update` aduce pachetul, `settle` pune calculatorul la punct cu codul nou), `app/src/server/update.ts` (ce spune npm, încuietoarea, starea), `app/src/ui/version.tsx` (Setări și fereastra cu pași). La o versiune nouă scrii în `app/src/core/news.ts` ce se schimbă pentru om: `pnpm pachet` se oprește fără asta. Ce trebuie mutat la om de la o versiune la alta se pune în `settle`, nu într-o comandă nouă.
 - Bara laterală: `app/src/ui/side.tsx` (ascunsă, lățită, chemată de la margine), cu alegerea în `ui/look.ts` și starea dinaintea primei desenări în `ui/boot.ts`. Verificare: `node tests/bara.mjs`, inclus în `pnpm test:app`.
 - `app/scripts/pachet.mjs`: face pachetul npm, în `app/pachet`. Nu publica fără acordul userului.
+- `app/scripts/lansare.mjs` (`pnpm lansare`): după npm, pune tag-ul și face release-ul de pe GitHub; regulile sunt în `lansare-lib.mjs`, pașii în `docs/lansare.md`. `CHANGELOG.md` și `CHANGELOG.ro.md` se scriu din `app/src/core/news.ts`, cu `pnpm lansare --scrie`, nu de mână. `--da` publică fără să întrebe: doar cu acordul userului.
 - `app/src/app/api`: rute subțiri peste `server`.
 - `app/src/ui`: interfața. `session.ts` e salvarea unui fișier deschis, `use-document.ts` o leagă de React.
 - Harta: `core/regions.ts` hotărăște ținuturile (dosare, teme din legături) și așezarea, `ui/map-camera.ts` ține zoomul și gesturile, `ui/map-draw.ts` desenează pe canvas, iar `ui/map.tsx` le leagă.

@@ -101,7 +101,7 @@ Tot `pnpm build:site` construiește și demo-ul (`/demo`, `/ro/demo`): interfaț
 - Textele și componentele stau în `app/src/ui/site`. Lista paginilor e în `pages.ts`.
 - Cum adaugi un articol sau o pagină: [docs/seo.md](docs/seo.md). Cum se publică: [docs/publicare.md](docs/publicare.md).
 
-Cum contribui: [CONTRIBUTING.ro.md](CONTRIBUTING.ro.md). Cum e gândit: [docs/decizii.md](docs/decizii.md).
+Cum contribui: [CONTRIBUTING.ro.md](CONTRIBUTING.ro.md). Cum e gândit: [docs/decizii.md](docs/decizii.md). Ce s-a schimbat în fiecare versiune: [CHANGELOG.ro.md](CHANGELOG.ro.md).
 
 ## Licență
 

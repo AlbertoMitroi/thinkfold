@@ -126,6 +126,8 @@ The public site is built separately, as static files: `pnpm build:site`, then `p
 
 Bug reports, ideas and pull requests are welcome, in English or Romanian. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Code comments and internal docs are in Romanian.
 
+What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+
 ## Security
 
 The server answers only on your computer, and only to browsers you let in. What is and is not protected is in [SECURITY.md](SECURITY.md). Please report vulnerabilities privately. For companies: [docs/companies.md](docs/companies.md).

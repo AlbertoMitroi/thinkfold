@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, promises as fs, readFileSync, realpathSync } from 'node:fs'
 import path from 'node:path'
+import { source } from './lansare-lib.mjs'
 
 const app = path.join(import.meta.dirname, '..')
 const out = path.join(app, 'pachet', 'thinkfold')
@@ -99,6 +100,8 @@ await fs.writeFile(path.join(out, 'README.md'), await fs.readFile(path.join(app,
 const packed = JSON.parse(execFileSync('npm', ['pack', '--json', '--pack-destination', path.join(app, 'pachet')], { cwd: out, encoding: 'utf8', shell: WIN, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }))
 const info = Array.isArray(packed) ? packed[0] : Object.values(packed)[0]
 const files = info.files.map((f) => f.path)
+// Lângă arhivă, nu în ea: din ce cod s-a făcut. După publicare, `pnpm lansare` pune tag-ul exact pe codul ăsta.
+await fs.writeFile(path.join(app, 'pachet', 'sursa.json'), JSON.stringify({ version: me.version, integrity: info.integrity, app: source(path.join(app, '..')) }, null, 2) + '\n')
 // Un pachet public nu are voie să conțină căi sau nume de pe calculatorul pe care s-a construit.
 const leaks = []
 for (const f of files) { const t = await fs.readFile(path.join(out, f), 'latin1'); if (t.includes(app) || t.includes(process.env.HOME ?? '\0')) leaks.push(f) }
