@@ -19,7 +19,8 @@ const env = (): [string, string][] => [
   // La pornirea automată, sistemul dă un PATH scurt: fără el, Thinkfold nu ar mai găsi `claude`, `codex` sau `tailscale`.
   ['PATH', (process.env.PATH ?? '').split(path.delimiter).filter((d, i, all) => path.isAbsolute(d) && !/["\n]/.test(d) && existsSync(d) && all.indexOf(d) === i).join(path.delimiter)],
 ]
-const powershell = (code: string) => run('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', code])
+// Prima pornire a lui PowerShell poate dura peste jumătate de minut pe un calculator lent.
+const powershell = (code: string) => run('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', code], 90_000)
 
 const mac = () => H('Library', 'LaunchAgents', 'app.thinkfold.plist')
 const unit = () => H('.config', 'systemd', 'user', 'thinkfold.service')

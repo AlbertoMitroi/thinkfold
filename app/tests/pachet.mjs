@@ -25,7 +25,7 @@ const env = {
   THINKFOLD_LANG: 'ro', THINKFOLD_USER: home, ...(WIN && { SystemRoot: process.env.SystemRoot, PATHEXT: process.env.PATHEXT, ComSpec: process.env.ComSpec, TEMP: process.env.TEMP }),
 }
 const cli = WIN ? path.join(prefix, 'node_modules', 'thinkfold', 'cli', 'thinkfold.mjs') : path.join(prefix, 'lib', 'node_modules', 'thinkfold', 'cli', 'thinkfold.mjs')
-const run = (args, { more = {}, input = '' } = {}) => spawnSync(process.execPath, [cli, ...args], { env: { ...env, ...more }, encoding: 'utf8', input, timeout: 60_000 })
+const run = (args, { more = {}, input = '' } = {}) => spawnSync(process.execPath, [cli, ...args], { env: { ...env, ...more }, encoding: 'utf8', input, timeout: 120_000 })
 const tf = (args, o) => { const r = run(args, o); assert.equal(r.status, 0, `thinkfold ${args.join(' ')}\n${r.stdout}${r.stderr}`); return args.includes('--json') ? JSON.parse(r.stdout) : r.stdout }
 const no = (args, re, o) => { const r = run(args, o); assert.notEqual(r.status, 0, `thinkfold ${args.join(' ')} trebuia să refuze`); assert.match(r.stdout + r.stderr, re) }
 /** `fetch` nu lasă să schimbi Host, iar exact asta trebuie încercat. */
@@ -82,7 +82,7 @@ try {
     const r = run(['setup', '--yes', '--no-open', '--json', '--port', String(PORT)])
     assert.equal(r.status, 3, r.stderr + r.stdout)
     const d = JSON.parse(r.stdout)
-    assert.equal(d.url, `http://127.0.0.1:${PORT}`); assert.equal(d.wrong.length, 1); assert.match(d.wrong[0], /nu l-am atins/)
+    assert.equal(d.url, `http://127.0.0.1:${PORT}`); assert.equal(d.wrong.length, 1, d.wrong.join('\n')); assert.match(d.wrong[0], /nu l-am atins/)
     assert.match(await fs.readFile(at('.codeium/windsurf/mcp_config.json'), 'utf8'), /al meu/)
     const c = JSON.parse(await fs.readFile(claude, 'utf8'))
     assert.equal(c.tema, 'alba'); assert.equal(c.mcpServers.altul.command, 'x'); assert.equal(c.mcpServers.thinkfold.args.at(-1), 'mcp')
