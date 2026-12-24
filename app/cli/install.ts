@@ -79,7 +79,8 @@ export const service = {
 const bundle = where
 const desktop = () => H('.local', 'share', 'applications', 'thinkfold.desktop')
 // `Create`: fără el, un folder lipsă dă un text gol, iar scurtătura ar ajunge în folderul din care a pornit comanda.
-const START = "[IO.Path]::Combine([Environment]::GetFolderPath('Programs','Create'),'Thinkfold.lnk')"
+// Parantezele din jur contează: după `Test-Path` sau `Remove-Item`, PowerShell ia altfel calculul drept text și nu găsește nimic.
+const START = "([IO.Path]::Combine([Environment]::GetFolderPath('Programs','Create'),'Thinkfold.lnk'))"
 /** O aplicație făcută de noi, nu una cu același nume pusă de om. */
 const ours = () => { try { return readFileSync(path.join(bundle(), 'Contents', 'Info.plist'), 'utf8').includes('app.thinkfold.local') } catch { return false } }
 
@@ -119,7 +120,7 @@ export const shortcut = {
       mkdirSync(at('Resources'), { recursive: true })
       if (existsSync(icon('icns'))) copyFileSync(icon('icns'), at('Resources', 'thinkfold.icns'))
     } else if (process.platform === 'win32') {
-      const r = powershell(`$s=(New-Object -ComObject WScript.Shell).CreateShortcut(${START}); ${native() ? `$s.TargetPath=${ps(exe())};` : `$s.TargetPath='conhost.exe'; $s.Arguments=${ps('--headless ' + quoted(cmd))};`} $s.IconLocation=${ps(icon('ico'))}; $s.Description='Thinkfold'; $s.Save()`)
+      const r = powershell(`$s=(New-Object -ComObject WScript.Shell).CreateShortcut(${START}); ${native() ? `$s.TargetPath=${ps(exe())}; $s.Arguments='';` : `$s.TargetPath='conhost.exe'; $s.Arguments=${ps('--headless ' + quoted(cmd))};`} $s.IconLocation=${ps(icon('ico'))}; $s.Description='Thinkfold'; $s.Save()`)
       if (!r.ok) throw new Error(t('Windows nu a făcut scurtătura: {err}', 'Windows did not create the shortcut: {err}', { err: r.err.trim().split('\n')[0] }))
     } else put(desktop(), `[Desktop Entry]\nType=Application\nName=Thinkfold\nExec=${quoted(cmd)}\nIcon=${icon('png')}\nStartupWMClass=thinkfold\nCategories=Office;\n`)
   },

@@ -34,6 +34,13 @@ const state = () => {
   const link = WIN && spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', "$p=[Environment]::GetFolderPath('Programs'); $l=[IO.Path]::Combine($p,'Thinkfold.lnk'); \"programe: [$p] scurtatura: $(Test-Path $l) argumente: $((New-Object -ComObject WScript.Shell).CreateShortcut($l).Arguments)\""], { env, cwd: home, encoding: 'utf8', timeout: 90_000 })
   return [`cli: ${cli}`, `config: ${file('config.json')}`, `update.json: ${file('update.json')}`, `update.log: ${file('update.log')}`, ...(link ? [link.stdout + link.stderr] : [])].join('\n')
 }
+/** Scurtătura din meniul Start, citită de Windows, nu de noi. */
+const LINK = at('AppData', 'Roaming', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Thinkfold.lnk')
+const link = () => {
+  assert.ok(existsSync(LINK), 'scurtătura lipsește din meniul Start')
+  const r = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `$s=(New-Object -ComObject WScript.Shell).CreateShortcut('${LINK}'); $s.TargetPath; $s.Arguments`], { env, encoding: 'utf8', timeout: 90_000 })
+  const [to = '', args = ''] = r.stdout.split(/\r?\n/); return { to: path.basename(to).toLowerCase(), args }
+}
 let el, page
 /** Chromium aruncă tastele venite înainte de prima desenare, când nici omul nu vede încă nimic. */
 const drawn = () => page.evaluate(() => performance.getEntriesByName('first-contentful-paint').length > 0)
@@ -51,7 +58,7 @@ try {
     assert.equal(r.status, 3, r.stdout + r.stderr); assert.match(r.stdout, /suma de control/); assert.match(r.stdout, /thinkfold app on/)
     assert.ok(!native()); assert.match(tf(['app']), /fereastră de browser/)
     if (MAC) assert.match(readFileSync(path.join(where, 'Contents/Info.plist'), 'utf8'), /LSUIElement/)
-    if (WIN) assert.ok(!existsSync('Thinkfold.lnk'), 'scurtătura a ajuns în folderul din care a pornit comanda')
+    if (WIN) { assert.ok(!existsSync('Thinkfold.lnk'), 'scurtătura a ajuns în folderul din care a pornit comanda'); const l = link(); assert.equal(l.to, 'conhost.exe'); assert.ok(l.args.includes(cli), l.args) }
   })
   await step('de la 0.1.0, `thinkfold update` ajunge: aplicația se pune, lansatorul vechi dispare, notițele rămân', async () => {
     // Ce lasă în urmă 0.1.0: fără versiune ținută minte, cu lansatorul spre browser, plus o pornire automată și un asistent rămase la un pachet șters.
@@ -69,6 +76,7 @@ try {
     const cursor = JSON.parse(readFileSync(at('.cursor/mcp.json'), 'utf8')).mcpServers; assert.ok(cursor.thinkfold.args.includes(cli)); assert.deepEqual(cursor.altul, { command: 'x' })
     assert.equal(readFileSync(at('Notițe/Notes/A mea.md'), 'utf8'), 'neatinsă\n'); assert.equal((await fs.stat(at('Notițe/Notes/A mea.md'))).mtimeMs, mine)
     assert.equal(JSON.parse(readFileSync(at('.thinkfold/update.json'), 'utf8')).seen, false)
+    if (WIN) assert.deepEqual(link(), { to: 'thinkfold.exe', args: '' })
     // Se deschide singură.
     for (let i = 0; i < 300 && !existsSync(at('.thinkfold/window.json')); i++) await new Promise((r) => setTimeout(r, 100)); assert.ok(existsSync(at('.thinkfold/window.json')), `fereastra nu s-a deschis\n${state()}`); assert.equal(spawnSync(exe, ['--quit'], { env, timeout: 30_000 }).status, 43)
     tf(['app', 'off']); assert.ok(!native())
@@ -162,6 +170,7 @@ try {
     tf(['app', 'off']); assert.ok(!native()); assert.ok(!existsSync(at('.thinkfold/window')))
     tf(['app', 'on']); tf(['uninstall', '--yes'])
     assert.ok(!existsSync(where)); assert.ok(!existsSync(at('.thinkfold')), 'a rămas .thinkfold'); assert.ok(existsSync(at('Notițe')))
+    if (WIN) assert.ok(!existsSync(LINK), 'a rămas scurtătura din meniul Start')
   })
 } finally {
   await el?.close().catch(() => {})
