@@ -22,43 +22,48 @@ export function ink(points: Pt[], seed = 7, wobble = 1.1): string {
   return d
 }
 
-const N: Pt = [505, 22], A: Pt = [14, 128], F: Pt = [182, 178], K: Pt = [206, 292], G: Pt = [252, 206], D: Pt = [404, 300]
-const fill = (...p: Pt[]) => `M${p.join('L')}Z`
+const HALF = 'M34 16.2A9.4 9.4 0 0 0 15.22 15.62A9.4 9.4 0 0 0 8.82 31.3A9.4 9.4 0 0 0 14.34 47.56A11 11 0 0 0 28.46 56.31L34 54.59', PAGE = 'L55.61 47.89A3.4 3.4 0 0 0 58 44.64V11.57A3.4 3.4 0 0 0 53.59 8.33L34 14.4Z', FOLD = 'M34 14.4V54.59'
 
-export function Plane({ width, weight = 6 }: { width: number; weight?: number }) {
-  const small = weight > 10
+/**
+ * Simbolul: o foaie îndoită, cu o jumătate de creier și una de pagină. Același desen ca în `icons/thinkfold.svg`; `src/app/icon.svg` e cel mic, fără cută și rânduri.
+ * Cuta e făcută din arce tangente și stă la aceeași distanță de îndoitură și de marginea creierului. Culorile sunt fixe: pe bara de seară conturul se pierde în fundal și rămân creierul galben și pagina albă.
+ */
+export function Emblem({ width }: { width: number }) {
+  return <svg width={width} height={(width * 56) / 58} viewBox="3 4 58 56" aria-hidden="true"><Sign /></svg>
+}
+
+/** Desenul simbolului, pentru un SVG care îl conține deja. Ocupă de la 4 la 60, pe ambele axe. */
+export function Sign() {
   return (
-    <svg width={width} height={(width * 310) / 520} viewBox="0 0 520 310" aria-hidden="true" overflow="visible">
-      <path d={fill(N, F, K, G)} fill="#6fb9d8" />
-      <path d={fill(N, A, F)} fill="#f3fbfe" />
-      <path d={fill(N, G, D)} fill="#e6f6fd" />
-      <g fill="none" stroke="var(--ink)" strokeWidth={weight} strokeLinecap="round" strokeLinejoin="round">
-        <path d={ink([N, A, F, N], 3)} />
-        <path d={ink([F, K, G], 5)} />
-        <path d={ink([N, G, D, N], 8)} />
-        {!small && <path d={ink([K, G], 2)} />}
+    <>
+      <path d={HALF + 'Z'} fill="#f3bd3d" />
+      <path d={FOLD + PAGE} fill="#fffefb" />
+      <g fill="none" stroke="#14243a" strokeWidth="4" strokeLinecap="round">
+        <path d={HALF + PAGE + FOLD} />
+        <path d="M26.49 24.8V26A6.2 6.2 0 0 1 17 31.26M23.58 31.26A9 9 0 0 0 19.34 38.89" strokeWidth="3.2" />
+        <path d="M39.4 28.42L52.6 24.33M39.4 37.22L47.58 34.68" strokeWidth="2.4" />
       </g>
-    </svg>
+    </>
   )
 }
 
 export function Logo({ size = 34, line = true }: { size?: number; line?: boolean }) {
   return (
     <span className="logo" style={{ fontSize: size }}>
-      <Plane width={size * 1.25} weight={24} />
-      <Under color="var(--sun)" on={line} seed={4}>thinkfold</Under>
+      <Emblem width={size * 1.07} />
+      <Under color="var(--sun)" on={line} seed={4} flat>thinkfold</Under>
     </span>
   )
 }
 
-/** Text subliniat cu markerul. */
-export function Under({ children, color = 'var(--marker)', seed = 3, on = true }: { children: ReactNode; color?: string; seed?: number; on?: boolean }) {
+/** Text subliniat cu markerul. `flat` e linia aproape dreaptă de sub siglă. */
+export function Under({ children, color = 'var(--marker)', seed = 3, on = true, flat = false }: { children: ReactNode; color?: string; seed?: number; on?: boolean; flat?: boolean }) {
   return (
     <span className="under">
       {children}
       {on && (
         <svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">
-          <path d={ink([[4, 11], [110, 6], [210, 5], [296, 8]], seed, 1)} fill="none" stroke={color} strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path d={flat ? ink([[4, 8.8], [150, 7.4], [296, 7.8]], seed, .4) : ink([[4, 11], [110, 6], [210, 5], [296, 8]], seed, 1)} fill="none" stroke={color} strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
       )}
     </span>

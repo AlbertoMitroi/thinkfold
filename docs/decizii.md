@@ -13,7 +13,7 @@ Ce s-a hotărât despre Thinkfold, cu data. Ce e doar propunere e scris separat,
 - **Documentele devin wiki.** Omul alege documente și un asistent pe care îl are deja, iar acesta face pagini legate, în dosarul Wiki.
 - **Telefonul intră prin Tailscale**, criptat, fără nimic deschis spre internet.
 - **Bun și pentru firme:** reguli puse de administrator, jurnal, fără telemetrie. Vezi `firme.md`.
-- **Stilul**: cer albastru și avion de hârtie pe pagina de start; bară bleu, hârtie crem și titluri cu markerul în aplicație.
+- **Stilul**: cer albastru și simbolul Thinkfold pe pagina de start (până pe 24 decembrie 2026, un avion de hârtie); bară bleu, hârtie crem și titluri cu markerul în aplicație.
 - **Dosare ca foldere adevărate**, oricât de adânci, cu arborele în stânga și fiecare dosar ca pagină. Notițele și planșele stau împreună în ele. Un nume rămâne unic în tot folderul, deci legăturile nu depind de dosar. Etichetele rămân pentru ce se întâlnește în mai multe dosare.
 - **Harta se citește ca o hartă de drumuri:** de departe se văd dosarele, de aproape notițele, iar derularea mărește. Tragi harta, nu notițele.
 - **Pagina `/second-brain`** spune istoria gândirii dincolo de creier. Engleza e limba principală, româna e la `/ro/second-brain`. Istoria are surse, iar părerea noastră e separată.
@@ -44,6 +44,12 @@ Ce s-a hotărât despre Thinkfold, cu data. Ce e doar propunere e scris separat,
 - **De la 0.1.0 se trece la fel.** Comanda de acolo nu știe de `settle`, dar pornește serverul nou, iar el face restul în fundal.
 - **Căutarea zilnică de versiuni e oprită la început.** O pornește omul, din Setări. Altfel, Thinkfold întreabă npm doar la buton sau la comandă.
 - **Electron se ține la zi**: `pnpm add -D -E electron@<versiune>`, apoi `node scripts/electron.mjs` și `pnpm test:nativ`.
+
+## 24 decembrie 2026
+
+- **Simbolul e o foaie îndoită, jumătate creier, jumătate pagină**: think și fold, într-o singură formă. Înlocuiește avionul de hârtie, care spune „trimite” în alte aplicații, când la noi notițele rămân pe calculator. Avionul a ieșit și din ilustrațiile de pe site, unde apare acum simbolul.
+- **Un singur simbol, două desene.** Cel întreg are o cută în mijlocul creierului și două rânduri drepte pe pagină. Până la 24 de pixeli rămân doar creierul, linia din mijloc și pagina. Fără bec, fără colț îndoit și fără alt simbol pentru alte locuri.
+- **Culorile simbolului sunt fixe**, ziua și seara. Pe fundal închis conturul se pierde, iar forma o țin galbenul și albul.
 
 ## Alese de noi, de confirmat
 

@@ -517,7 +517,6 @@
  "It does not take orders from notes": "노트의 지시를 따르지 않아요",
  "It does not work, and neither does the Claude app on a phone: they cannot start a program on your computer. ChatGPT connects only <1>to servers on the internet</1>. You can instead import the conversations you export from it into Thinkfold.": "작동하지 않아요. 휴대폰의 Claude 앱도 마찬가지예요. 내 컴퓨터의 프로그램을 시작할 수 없기 때문이에요. ChatGPT는 <1>인터넷에 있는 서버</1>에만 연결돼요. 대신 ChatGPT에서 내보낸 대화를 Thinkfold로 가져올 수 있어요.",
  "It downloads one package, with everything it needs inside.": "필요한 것이 모두 든 패키지 하나를 내려받아요.",
- "it flies": "날아요",
  "It gathers the unchecked boxes from all your notes. Type `[ ]` at the start of a line, in any note. Or add a task right on the **To do** page, and it goes into today’s page. When you check something off in the list, it’s checked in the note too.": "모든 노트의 체크 안 한 체크박스를 모아요. 아무 노트에서나 줄 맨 앞에 `[ ]`를 입력하세요. **할 일** 페이지에서 바로 할 일을 추가하면 오늘 페이지에 들어가요. 목록에서 체크하면 노트에서도 체크돼요.",
  "It gathers the unticked checkboxes from all notes and ticks off the finished ones.": "모든 노트에서 체크 안 한 체크박스를 모으고, 끝낸 일은 체크해요.",
  "It gets": "받는 것",

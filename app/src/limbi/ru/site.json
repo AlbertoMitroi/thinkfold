@@ -517,7 +517,6 @@
  "It does not take orders from notes": "Не выполняет приказы из заметок",
  "It does not work, and neither does the Claude app on a phone: they cannot start a program on your computer. ChatGPT connects only <1>to servers on the internet</1>. You can instead import the conversations you export from it into Thinkfold.": "Не работает, как и приложение Claude на телефоне: они не могут запустить программу на твоём компьютере. ChatGPT подключается только <1>к серверам в интернете</1>. Зато переписки, которые ты из него выгружаешь, можно импортировать в Thinkfold.",
  "It downloads one package, with everything it needs inside.": "Скачивается один пакет, в котором есть всё нужное.",
- "it flies": "летит",
  "It gathers the unchecked boxes from all your notes. Type `[ ]` at the start of a line, in any note. Or add a task right on the **To do** page, and it goes into today’s page. When you check something off in the list, it’s checked in the note too.": "Она собирает неотмеченные флажки из всех заметок. Набери `[ ]` в начале строки в любой заметке. Или добавь задачу прямо на странице **Задачи**, и она попадёт на страницу сегодняшнего дня. Когда отмечаешь пункт в списке, он отмечается и в заметке.",
  "It gathers the unticked checkboxes from all notes and ticks off the finished ones.": "Он собирает неотмеченные флажки из всех заметок и отмечает выполненные.",
  "It gets": "Он получает",

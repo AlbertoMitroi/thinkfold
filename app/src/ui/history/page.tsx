@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { Fragment } from 'react'
-import { Plane, Rays, Torn, Under } from '../ink'
+import { Emblem, Rays, Torn, Under } from '../ink'
 import { SiteFooter, SiteHeader } from '../site/chrome'
 import { Ld, essay, organization, trail } from '../site/ld'
 import { id, lang as pageLang } from '../site/lang'
@@ -61,7 +61,7 @@ export default function History() {
             <Art of="slips" spark={[268, 40, 24, 'var(--blue)']} /><Hop d="M4 24C34 62 66 56 96 26" />
             <Art of="bush" spark={[318, 38, 20]} /><Hop d="M4 40C28 14 52 26 64 38S86 48 96 34" />
             <Art of="net" />
-            <div className="glide"><svg viewBox="0 0 180 90"><path d="M4 86C22 40 60 40 92 44S150 34 172 6" /></svg><Plane width={112} weight={9} /></div>
+            <div className="glide"><svg viewBox="0 0 180 90"><path d="M4 86C22 40 60 40 92 44S150 34 172 6" /></svg><Emblem width={92} /></div>
           </div>
         </section>
 
@@ -104,7 +104,7 @@ export default function History() {
         <div className="paper-end"><Torn seed={21} flip /></div>
 
         <section className="next">
-          <div className="next-head"><Heading title={t.next.title} color="var(--sun)" /><svg viewBox="0 0 260 80" aria-hidden="true"><path d="M4 66C50 82 80 30 124 34S196 66 256 22" /></svg><Plane width={150} weight={8} /></div>
+          <div className="next-head"><Heading title={t.next.title} color="var(--sun)" /><svg viewBox="0 0 260 80" aria-hidden="true"><path d="M4 66C50 82 80 30 124 34S196 66 256 22" /></svg><Emblem width={104} /></div>
           <p className="lead">{t.next.view}</p>
           <ul>{t.next.items.map((b) => <li key={b.name}><h3>{b.name}</h3><p>{b.text}</p></li>)}</ul>
           <div className="close"><p>{t.next.place}</p><div className="doors"><Start /><Code /></div></div>

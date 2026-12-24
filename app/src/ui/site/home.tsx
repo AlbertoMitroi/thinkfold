@@ -1,6 +1,6 @@
 import { ArrowRight, CircleDot, Code as CodeIcon, GitPullRequest, Scale } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Logo, type Pt, Plane, Rays, Torn, Under, ink, oval } from '../ink'
+import { Emblem, Logo, type Pt, Rays, Torn, Under, ink, oval } from '../ink'
 import { COMMANDS, LICENSE, REPO } from '../public'
 import { articles } from './articles'
 import { Drawing } from './art-continut'
@@ -38,7 +38,7 @@ export function Stage() {
     <div className="stage">
       <div className="sky" aria-hidden="true">
         <svg className="trail" viewBox="0 0 1280 150" preserveAspectRatio="none"><path d="M20 130C120 40 210 40 250 92S170 150 190 80S330 30 470 70S760 140 900 74S1040 20 1130 46" fill="none" stroke="var(--ink)" strokeWidth="3.4" strokeLinecap="round" strokeDasharray="1 12" vectorEffect="non-scaling-stroke" /></svg>
-        <div className="plane"><Plane width={230} /></div>
+        <div className="emblem"><Emblem width={150} /></div>
       </div>
       {/* Capturi reale din aplicație: node scripts/captura.mjs. Pe ecran mare, `site.js` pune demo-ul în locul pozei. */}
       <div className="screens">

@@ -517,7 +517,6 @@
  "It does not take orders from notes": "Notlardan emir almaz",
  "It does not work, and neither does the Claude app on a phone: they cannot start a program on your computer. ChatGPT connects only <1>to servers on the internet</1>. You can instead import the conversations you export from it into Thinkfold.": "Çalışmaz; telefondaki Claude uygulaması da çalışmaz: bilgisayarında bir program başlatamazlar. ChatGPT yalnızca <1>internetteki sunuculara</1> bağlanır. Bunun yerine ondan dışa aktardığın sohbetleri Thinkfold'a içe aktarabilirsin.",
  "It downloads one package, with everything it needs inside.": "İhtiyaç duyduğu her şey içinde olan tek bir paket indirir.",
- "it flies": "uçuyor",
  "It gathers the unchecked boxes from all your notes. Type `[ ]` at the start of a line, in any note. Or add a task right on the **To do** page, and it goes into today’s page. When you check something off in the list, it’s checked in the note too.": "Tüm notlarındaki işaretlenmemiş kutuları toplar. Herhangi bir notta satır başına `[ ]` yaz. Ya da **Yapılacaklar** sayfasında doğrudan bir görev ekle; bugünün sayfasına gider. Listede bir şeyi işaretlediğinde notta da işaretlenir.",
  "It gathers the unticked checkboxes from all notes and ticks off the finished ones.": "Tüm notlardaki işaretlenmemiş kutuları toplar ve bitenleri işaretler.",
  "It gets": "Eline geçenler",

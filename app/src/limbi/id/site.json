@@ -517,7 +517,6 @@
  "It does not take orders from notes": "Ia tidak menerima perintah dari catatan",
  "It does not work, and neither does the Claude app on a phone: they cannot start a program on your computer. ChatGPT connects only <1>to servers on the internet</1>. You can instead import the conversations you export from it into Thinkfold.": "Tidak bisa, begitu juga aplikasi Claude di ponsel: mereka tidak bisa menjalankan program di komputermu. ChatGPT hanya terhubung <1>ke server di internet</1>. Sebagai gantinya, kamu bisa mengimpor percakapan hasil ekspornya ke Thinkfold.",
  "It downloads one package, with everything it needs inside.": "Perintah ini mengunduh satu paket, dengan semua yang diperlukan di dalamnya.",
- "it flies": "terbang",
  "It gathers the unchecked boxes from all your notes. Type `[ ]` at the start of a line, in any note. Or add a task right on the **To do** page, and it goes into today’s page. When you check something off in the list, it’s checked in the note too.": "Halaman ini mengumpulkan kotak yang belum dicentang dari semua catatanmu. Ketik `[ ]` di awal baris, di catatan mana pun. Atau tambahkan tugas langsung di halaman **Tugas**, dan tugas itu masuk ke halaman hari ini. Kalau kamu mencentang di daftar, di catatannya juga tercentang.",
  "It gathers the unticked checkboxes from all notes and ticks off the finished ones.": "Ia mengumpulkan kotak yang belum dicentang dari semua catatan dan mencentang yang sudah selesai.",
  "It gets": "Yang diterimanya",

@@ -517,7 +517,6 @@
  "It does not take orders from notes": "它不听从笔记里的指令",
  "It does not work, and neither does the Claude app on a phone: they cannot start a program on your computer. ChatGPT connects only <1>to servers on the internet</1>. You can instead import the conversations you export from it into Thinkfold.": "不支持，手机上的 Claude 应用也一样：它们无法启动你电脑上的程序。ChatGPT 只能连接<1>互联网上的服务器</1>。你可以把从中导出的对话导入 Thinkfold。",
  "It downloads one package, with everything it needs inside.": "它下载一个软件包，所需的东西都在里面。",
- "it flies": "飞起来",
  "It gathers the unchecked boxes from all your notes. Type `[ ]` at the start of a line, in any note. Or add a task right on the **To do** page, and it goes into today’s page. When you check something off in the list, it’s checked in the note too.": "它汇总所有笔记里未勾选的复选框。在任意笔记的行首输入 `[ ]` 即可。也可以直接在**待办**页面添加任务，它会写进今天的页面。在清单里打勾，笔记里也同时勾上。",
  "It gathers the unticked checkboxes from all notes and ticks off the finished ones.": "它汇总所有笔记里未勾选的复选框，并给做完的打勾。",
  "It gets": "它拿到",

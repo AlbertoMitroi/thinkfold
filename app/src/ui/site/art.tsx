@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ink, oval } from '../ink'
+import { Sign, ink, oval } from '../ink'
 import { Arrow, Art, Box, Bubble, HUE, Line, Sheet } from './draw'
 import { t } from './lang'
 import { Label } from '../fit'
@@ -63,7 +63,7 @@ const ART = {
       <path d="M136 178C160 160 170 176 190 166" fill="none" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="1 9" />
       <path d={ink([[196, 116], [386, 110], [388, 206], [358, 206], [364, 234], [326, 208], [198, 212], [196, 116]], 7)} fill={HUE.white} stroke="var(--ink)" strokeWidth="2.6" strokeLinejoin="round" />
       <Label x="214" y="146" fontSize="19">{t('Data viitoare,', 'Next time,')}</Label><Label x="214" y="170" fontSize="19">{t('mai puțină sare.', 'use less salt.')}</Label><Label x="214" y="197" fontSize="15.5" fill="var(--link)">{t('din „Pâine cu maia”', 'from “Sourdough”')}</Label>
-      <g transform="translate(276 28) scale(.2)" stroke="var(--ink)" strokeWidth="12" strokeLinejoin="round"><path d="M505 22L182 178L206 292L252 206Z" fill="#6fb9d8" /><path d="M505 22L14 128L182 178Z" fill="#f3fbfe" /><path d="M505 22L252 206L404 300Z" fill="#d9f1fa" /></g>
+      <g transform="translate(292 20) scale(1.3)"><Sign /></g>
     </Art>
   ),
   telefon: () => (
@@ -129,9 +129,8 @@ const ART = {
       <Arrow d="M114 118Q130 108 146 116" tip="M146 116l-11 -5M146 116l-9 8" />
       <path d={ink([[160, 172], [160, 100], [200, 58], [240, 100], [240, 172], [160, 172]], 5)} fill={HUE.white} stroke="var(--ink)" strokeWidth="2.4" strokeLinejoin="round" /><path d={ink([[160, 100], [240, 100]], 3)} stroke="var(--ink)" strokeWidth="2" fill="none" /><path d="M160 100L200 58L240 100Z" fill="#d8ecf7" /><Line p={[[160, 100], [200, 58], [240, 100]]} seed={5} /><path d="M200 62V170" stroke="var(--ink)" strokeWidth="1.8" strokeDasharray="6 7" />
       <Arrow d="M252 118Q268 108 282 114" tip="M282 114l-11 -4M282 114l-8 9" />
-      <g transform="translate(286 66) scale(.22)" stroke="var(--ink)" strokeWidth="12" strokeLinejoin="round"><path d="M505 22L182 178L206 292L252 206Z" fill="#6fb9d8" /><path d="M505 22L14 128L182 178Z" fill="#f3fbfe" /><path d="M505 22L252 206L404 300Z" fill="#e6f6fd" /></g>
-      <path d="M306 176C330 206 372 196 386 160" fill="none" stroke="var(--ink)" strokeWidth="2.8" strokeLinecap="round" strokeDasharray="1 10" />
-      <Label x="58" y="206" textAnchor="middle" fontSize="18">{t('o foaie', 'a sheet')}</Label><Label x="200" y="206" textAnchor="middle" fontSize="18">{t('o îndoitură', 'a fold')}</Label><Label x="342" y="226" textAnchor="middle" fontSize="18">{t('zboară', 'it flies')}</Label>
+      <g transform="translate(284 56) scale(1.86)"><Sign /></g>
+      <Label x="58" y="206" textAnchor="middle" fontSize="18">{t('o foaie', 'a sheet')}</Label><Label x="200" y="206" textAnchor="middle" fontSize="18">{t('o îndoitură', 'a fold')}</Label><Label x="343" y="206" textAnchor="middle" fontSize="18">Thinkfold</Label>
     </Art>
   ),
   blog: () => (

@@ -517,7 +517,6 @@
  "It does not take orders from notes": "Não recebe ordens das notas",
  "It does not work, and neither does the Claude app on a phone: they cannot start a program on your computer. ChatGPT connects only <1>to servers on the internet</1>. You can instead import the conversations you export from it into Thinkfold.": "Não funciona, e o app do Claude no celular também não: eles não conseguem iniciar um programa no seu computador. O ChatGPT se conecta apenas <1>a servidores na internet</1>. Em vez disso, você pode importar para o Thinkfold as conversas que exportar dele.",
  "It downloads one package, with everything it needs inside.": "Baixa um único pacote, com tudo o que precisa dentro.",
- "it flies": "voa",
  "It gathers the unchecked boxes from all your notes. Type `[ ]` at the start of a line, in any note. Or add a task right on the **To do** page, and it goes into today’s page. When you check something off in the list, it’s checked in the note too.": "Ela reúne as caixas de seleção desmarcadas de todas as notas. Digite `[ ]` no começo de uma linha, em qualquer nota. Ou adicione uma tarefa direto na página **A fazer**, e ela vai para a página de hoje. Quando você marca algo na lista, fica marcado na nota também.",
  "It gathers the unticked checkboxes from all notes and ticks off the finished ones.": "Ele reúne as caixas de seleção desmarcadas de todas as notas e marca as concluídas.",
  "It gets": "Ele recebe",

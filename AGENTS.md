@@ -28,6 +28,7 @@ Codul e în `app/`, documentele în `docs/`, clipurile de prezentare în `videos
 - `app/demo`: demo-ul de la `/demo` și `/ro/demo`, singura excepție cu React. E interfața adevărată peste un disc ținut în memorie: `server.ts` răspunde în locul API-ului, `seed.ts` are notițele de probă. O rută nouă de API folosită de interfață are nevoie de perechea ei în `demo/server.ts`. Verificare: `pnpm test:demo`.
 - Export și tipărire: `src/core/export` (fără browser și fără disc, folosit și de CLI), `src/ui/export.tsx` și `src/ui/export-load.ts`.
 - Pozele aplicației de pe site se refac cu `node scripts/captura.mjs`, după `pnpm build`, în ambele limbi, din notițele demo-ului. Imaginile de distribuire, cu `node scripts/previzualizare.mjs`, după `pnpm build:site`. Logourile altor aplicații sunt în `site/public/logo` și aparțin proprietarilor lor.
+- Simbolul: `app/icons/thinkfold.svg` e desenul întreg, `app/src/app/icon.svg` cel mic, pentru cel mult 24 de pixeli, iar `Emblem` din `app/src/ui/ink.tsx` e sigla din pagini. După o schimbare: toate trei, apoi `node scripts/iconite.mjs`, pe macOS.
 - `app/src/ui/ink.tsx`: tot ce pare desenat cu markerul. Stilul stă în `app/src/app/globals.css`, pe variabile.
 
 ## Reguli

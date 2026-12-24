@@ -708,8 +708,8 @@
   "en": "time",
   "ro": "timp",
   "where": [
-   "src/ui/site/art.tsx:177",
-   "src/ui/site/art.tsx:204",
+   "src/ui/site/art.tsx:176",
+   "src/ui/site/art.tsx:203",
    "demo/boards.ts:37"
   ]
  },
@@ -833,7 +833,7 @@
   "en": "Why we forget",
   "ro": "De ce uităm",
   "where": [
-   "src/ui/site/art.tsx:140",
+   "src/ui/site/art.tsx:139",
    "demo/seed.ts:18",
    "src/ui/site/pages.ts"
   ]
@@ -849,7 +849,7 @@
   "en": "with reviews",
   "ro": "cu repetiții",
   "where": [
-   "src/ui/site/art.tsx:177",
+   "src/ui/site/art.tsx:176",
    "demo/boards.ts:37"
   ]
  },
@@ -857,7 +857,7 @@
   "en": "without reviews",
   "ro": "fără repetiții",
   "where": [
-   "src/ui/site/art.tsx:177",
+   "src/ui/site/art.tsx:176",
    "demo/boards.ts:37"
   ]
  },
